@@ -1,0 +1,90 @@
+{
+  "contract_version": "0.1.0",
+  "run_id": "00000000-0000-4000-8000-000000000001",
+  "mode": "mock",
+  "generated_at": "2026-01-01T00:00:02Z",
+  "scenario_id": "flood_replay",
+  "integration_scope": "composed_demo",
+  "provenance_summary": [
+    "FICTIONAL_FIXTURE"
+  ],
+  "model_versions": [
+    "fictional-nids:fixture"
+  ],
+  "processed_events": 1,
+  "failed_events": 0,
+  "results": [
+    {
+      "contract_version": "0.1.0",
+      "run_id": "00000000-0000-4000-8000-000000000001",
+      "event_id": "fixture-event-1",
+      "policy_version": "or-v1",
+      "linkage": "scenario_composition",
+      "integration_scope": "composed_demo",
+      "fused": true,
+      "state": "attack_suspected_fault_unknown",
+      "attack_detected": true,
+      "fault_detected": null,
+      "type_disagreement": false,
+      "branch_predictions": [
+        {
+          "contract_version": "0.1.0",
+          "run_id": "00000000-0000-4000-8000-000000000001",
+          "event_id": "fixture-event-1",
+          "observation_id": "fixture-nids-1",
+          "modality": "nids",
+          "status": "ok",
+          "model_id": "fictional-nids",
+          "model_version": "fixture",
+          "algorithm": "rf",
+          "model_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "feature_profile_id": "fixture-only-not-for-training",
+          "label_namespace": "fixture",
+          "normal_label": "Normal",
+          "predicted_label": "DDoS",
+          "class_probabilities": {
+            "Normal": 0.1,
+            "DDoS": 0.9
+          },
+          "attack_detected": true,
+          "attack_score": 0.9,
+          "fault_detected": null,
+          "fault_score": null,
+          "score_semantics": "uncalibrated_model_probability",
+          "evidence": [
+            {
+              "kind": "observation",
+              "feature": "example_packets",
+              "value": 10,
+              "description": "허구 예시 관측값이며 모델 설명·실제 공격 근거가 아닙니다."
+            }
+          ],
+          "latency_ms": 1,
+          "limitations": [
+            "FICTIONAL_FIXTURE: UI 개발용 허구 출력, 모델 성능 아님"
+          ],
+          "error_code": null
+        }
+      ],
+      "limitations": [
+        "FICTIONAL_FIXTURE",
+        "고장 근거 없음; 실제 통합 성능 검증 아님"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "code": "CHECK_TRAFFIC",
+      "target_asset_ids": [
+        "gateway-01"
+      ],
+      "text": "게이트웨이와 대상 서버의 통신량·로그를 담당자가 확인하세요.",
+      "human_review_required": true
+    }
+  ],
+  "auto_action_executed": false,
+  "metrics": null,
+  "limitations": [
+    "허구 UI 예시. 현장 탐지 성능 및 장비 피해를 입증하지 않습니다."
+  ]
+}

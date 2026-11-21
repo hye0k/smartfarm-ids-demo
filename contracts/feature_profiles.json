@@ -1,0 +1,26 @@
+{
+  "contract_version": "0.1.0",
+  "profiles": [
+    {
+      "id": "nids-nf-farm-v0-pending",
+      "status": "pending_validation",
+      "training_dataset": "NF-ToN-IoT-v2",
+      "external_dataset": "Farm-Flow",
+      "features": [],
+      "blockers": [
+        "NFStream/nProbe feature semantics and units require validation",
+        "Final common feature list and split manifest not locked"
+      ]
+    },
+    {
+      "id": "hids-v0-pending",
+      "status": "pending_validation",
+      "features": [],
+      "fault_supported": false,
+      "blockers": [
+        "Observable host features and labels require validation",
+        "No validated fault classifier or paired smart-farm incident data"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Observation",
+  "type": "object",
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modality": {
+      "enum": [
+        "nids",
+        "hids"
+      ]
+    },
+    "asset_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "asset_mapping": {
+      "enum": [
+        "virtual",
+        "observed"
+      ]
+    },
+    "feature_profile_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "window_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "window_end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "replay_offset_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "dataset_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capture_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "extractor_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "dataset_id",
+        "capture_id",
+        "record_ids",
+        "extractor_id"
+      ],
+      "additionalProperties": false
+    },
+    "features": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": [
+          "number",
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "required": [
+    "contract_version",
+    "run_id",
+    "event_id",
+    "observation_id",
+    "modality",
+    "asset_ids",
+    "asset_mapping",
+    "feature_profile_id",
+    "window_start",
+    "window_end",
+    "replay_offset_ms",
+    "provenance",
+    "features"
+  ],
+  "additionalProperties": false
+}

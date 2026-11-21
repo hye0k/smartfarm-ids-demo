@@ -1,0 +1,27 @@
+{
+  "contract_version": "0.1.0",
+  "run_id": "00000000-0000-4000-8000-000000000001",
+  "event_id": "fixture-event-1",
+  "observation_id": "fixture-nids-1",
+  "modality": "nids",
+  "asset_ids": [
+    "gateway-01"
+  ],
+  "asset_mapping": "virtual",
+  "feature_profile_id": "fixture-only-not-for-training",
+  "window_start": "2026-01-01T00:00:00Z",
+  "window_end": "2026-01-01T00:00:01Z",
+  "replay_offset_ms": 0,
+  "provenance": {
+    "dataset_id": "FICTIONAL_FIXTURE",
+    "capture_id": null,
+    "record_ids": [
+      "fictional-1"
+    ],
+    "extractor_id": "fixture-generator"
+  },
+  "features": {
+    "example_packets": 10,
+    "example_bytes": 600
+  }
+}

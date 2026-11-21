@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ModelManifest",
+  "type": "object",
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modality": {
+      "enum": [
+        "nids",
+        "hids"
+      ]
+    },
+    "algorithm": {
+      "enum": [
+        "rf",
+        "xgboost",
+        "mlp",
+        "soft_vote"
+      ]
+    },
+    "artifact_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "feature_profile_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "feature_profile_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "label_namespace": {
+      "type": "string",
+      "minLength": 1
+    },
+    "normal_label": {
+      "const": "Normal"
+    },
+    "class_order": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "training_dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "runtime_versions": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "fault_supported": {
+      "type": "boolean"
+    },
+    "fault_validation_reference": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "score_semantics": {
+      "enum": [
+        "uncalibrated_model_probability",
+        "calibrated_probability"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "contract_version",
+    "model_id",
+    "model_version",
+    "modality",
+    "algorithm",
+    "artifact_sha256",
+    "feature_profile_id",
+    "feature_profile_sha256",
+    "label_namespace",
+    "normal_label",
+    "class_order",
+    "training_dataset_id",
+    "split_manifest_sha256",
+    "seed",
+    "runtime_versions",
+    "fault_supported",
+    "fault_validation_reference",
+    "score_semantics",
+    "limitations"
+  ],
+  "additionalProperties": false
+}

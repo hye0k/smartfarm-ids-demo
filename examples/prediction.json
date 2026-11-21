@@ -1,0 +1,38 @@
+{
+  "contract_version": "0.1.0",
+  "run_id": "00000000-0000-4000-8000-000000000001",
+  "event_id": "fixture-event-1",
+  "observation_id": "fixture-nids-1",
+  "modality": "nids",
+  "status": "ok",
+  "model_id": "fictional-nids",
+  "model_version": "fixture",
+  "algorithm": "rf",
+  "model_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "feature_profile_id": "fixture-only-not-for-training",
+  "label_namespace": "fixture",
+  "normal_label": "Normal",
+  "predicted_label": "DDoS",
+  "class_probabilities": {
+    "Normal": 0.1,
+    "DDoS": 0.9
+  },
+  "attack_detected": true,
+  "attack_score": 0.9,
+  "fault_detected": null,
+  "fault_score": null,
+  "score_semantics": "uncalibrated_model_probability",
+  "evidence": [
+    {
+      "kind": "observation",
+      "feature": "example_packets",
+      "value": 10,
+      "description": "허구 예시 관측값이며 모델 설명·실제 공격 근거가 아닙니다."
+    }
+  ],
+  "latency_ms": 1,
+  "limitations": [
+    "FICTIONAL_FIXTURE: UI 개발용 허구 출력, 모델 성능 아님"
+  ],
+  "error_code": null
+}
