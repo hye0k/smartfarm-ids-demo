@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "checked_features": [
+    "PROTOCOL",
+    "IN_BYTES",
+    "IN_PKTS",
+    "OUT_BYTES",
+    "OUT_PKTS",
+    "DURATION_IN",
+    "DURATION_OUT",
+    "MIN_IP_PKT_LEN",
+    "MAX_IP_PKT_LEN",
+    "TCP_FLAGS",
+    "CLIENT_TCP_FLAGS",
+    "SERVER_TCP_FLAGS",
+    "TCP_WIN_MAX_IN",
+    "TCP_WIN_MAX_OUT"
+  ],
+  "fixtures": [
+    "bidirectional TCP",
+    "unidirectional UDP"
+  ],
+  "verified": "IP-byte units, packet counts, directional ms durations, IP length extrema, OR flags, max raw TCP windows",
+  "not_verified": "bit-for-bit identity with original NF-ToN-IoT-v2 nProbe exporter or flow segmentation"
+}

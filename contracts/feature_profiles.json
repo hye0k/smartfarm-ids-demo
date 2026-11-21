@@ -1,26 +1,73 @@
 {
   "contract_version": "0.1.0",
+  "modeling_version": "2026-11-21.1",
   "profiles": [
     {
-      "id": "nids-nf-farm-v0-pending",
-      "status": "pending_validation",
-      "training_dataset": "NF-ToN-IoT-v2",
-      "external_dataset": "Farm-Flow",
-      "features": [],
-      "blockers": [
-        "NFStream/nProbe feature semantics and units require validation",
-        "Final common feature list and split manifest not locked"
-      ]
+      "id": "nids-nf-farm-ip13-v1",
+      "status": "locked_comparable_proxy",
+      "branch": "nids",
+      "features": [
+        "PROTOCOL",
+        "IN_BYTES",
+        "IN_PKTS",
+        "OUT_BYTES",
+        "OUT_PKTS",
+        "DURATION_IN",
+        "DURATION_OUT",
+        "MAX_IP_PKT_LEN",
+        "TCP_FLAGS",
+        "CLIENT_TCP_FLAGS",
+        "SERVER_TCP_FLAGS",
+        "TCP_WIN_MAX_IN",
+        "TCP_WIN_MAX_OUT"
+      ],
+      "definition_path": "nids/config/feature_contract.json",
+      "definition_sha256": "0b3ba8b8d4c6c48795712c51b71b85ca45ea83995445e2adeab01b35a80e370f",
+      "technical_handoff_ready": true,
+      "fault_supported": false,
+      "exact_exporter_equivalence": false
     },
     {
-      "id": "hids-v0-pending",
-      "status": "pending_validation",
-      "features": [],
+      "id": "hids-x-host30-v1",
+      "status": "locked_attack_only",
+      "branch": "hids",
+      "features": [
+        "Avg_user_time",
+        "Std_user_time",
+        "Avg_nice_time",
+        "Std_nice_time",
+        "Avg_system_time",
+        "Std_system_time",
+        "Avg_iowait_time",
+        "Std_iowait_time",
+        "Avg_ideal_time",
+        "Std_ideal_time",
+        "Avg_tps",
+        "Std_tps",
+        "Avg_rtps",
+        "Std_rtps",
+        "Avg_wtps",
+        "Std_wtps",
+        "Avg_ldavg_1",
+        "Std_ldavg_1",
+        "Avg_kbmemused",
+        "Std_kbmemused",
+        "Avg_num_Proc/s",
+        "Std_num_proc/s",
+        "Avg_num_cswch/s",
+        "std_num_cswch/s",
+        "Login_attempt",
+        "Succesful_login",
+        "File_activity",
+        "Process_activity",
+        "read_write_physical.process",
+        "is_privileged"
+      ],
+      "definition_path": "hids/config/feature_contract.json",
+      "definition_sha256": "1a4ec1c77a414108655359b3e0872f1192763a91c5c438bf175cc04eaa947cab",
+      "technical_handoff_ready": true,
       "fault_supported": false,
-      "blockers": [
-        "Observable host features and labels require validation",
-        "No validated fault classifier or paired smart-farm incident data"
-      ]
+      "exact_exporter_equivalence": null
     }
   ]
 }

@@ -13,6 +13,8 @@ data/*
 *.pcap
 *.pcapng
 *.csv
+!nids/reports/*.csv
+!hids/reports/*.csv
 *.parquet
 *.joblib
 *.pkl

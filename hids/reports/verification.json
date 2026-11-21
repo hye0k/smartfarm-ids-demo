@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "scope": "technical execution, not final performance",
+  "models": [
+    {
+      "model": "rf",
+      "fit_rows": 533,
+      "inference_rows": 170967,
+      "status": "passed",
+      "warnings": []
+    },
+    {
+      "model": "xgb",
+      "fit_rows": 533,
+      "inference_rows": 170967,
+      "status": "passed",
+      "warnings": []
+    },
+    {
+      "model": "mlp",
+      "fit_rows": 533,
+      "inference_rows": 170967,
+      "status": "passed",
+      "warnings": [
+        "Stochastic Optimizer: Maximum iterations (3) reached and the optimization hasn't converged yet."
+      ]
+    }
+  ],
+  "fault_supported": false,
+  "block_overlap_with_training": false,
+  "host_input_repeats": {
+    "validation": 16,
+    "integration_check": 19,
+    "test": 16158
+  }
+}
