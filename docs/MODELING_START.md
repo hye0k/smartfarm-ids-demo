@@ -5,9 +5,19 @@ NIDS/HIDS의 공격 탐지 학습을 시작할 수 있습니다. **최종 본학
 ## 1. 먼저 받을 것
 
 1. 이 GitHub 저장소를 clone/download합니다. 비공개이므로 팀원 계정에 접근 권한이 필요합니다.
-2. 팀 자료실에서 담당 파트 ZIP을 받아 저장소 최상위에 풉니다. nids/ 또는 hids/ 폴더가 합쳐져야 합니다. 다운로드 ZIP의 SHA256은 `docs/package_inventory.json`과 맞추세요.
+2. [팀 노션 자료실](https://app.notion.com/p/41eb67a952c481c1b1e5e2cd37cfa82d)에서 담당 파트 분할 ZIP을 전부 받습니다. 파일당 5MB 제한 때문에 NIDS 3개, HIDS 5개입니다. 아래 방법으로 원본 ZIP을 복원한 뒤 저장소 최상위에 풉니다. nids/ 또는 hids/ 폴더가 합쳐져야 합니다. 원본 SHA256은 `docs/package_inventory.json`, 분할 파일은 `docs/notion_transport_inventory.json`에 있습니다.
 3. 데이터는 GitHub에 올리지 않습니다. 원본 IP·PCAP·키·모델 가중치도 올리지 않습니다.
 4. Python 3.12에서 각 파트 requirements를 설치합니다. Colab은 `nids/notebooks/NIDS_start.ipynb`, `hids/notebooks/HIDS_start.ipynb`의 경로·모델·run ID만 지정하세요.
+
+### 노션 분할 ZIP 복원
+
+담당 파트 분할 ZIP을 모두 같은 폴더에 저장하고 파일명을 바꾸지 않습니다. 그중 하나를 같은 폴더에 압축 해제하면 `restore_modeling_packages.py`가 나옵니다. 나머지 분할 ZIP도 같은 폴더에 그대로 둔 채 실행합니다.
+
+```powershell
+python restore_modeling_packages.py
+```
+
+스크립트는 조각별 SHA256과 완성 ZIP의 SHA256을 검사합니다. 복원된 `smartfarm_nids_modeling_2026-11-21.zip` 또는 `smartfarm_hids_modeling_2026-11-21.zip`을 프로젝트 최상위에 풀면 됩니다. 일부 조각만 받거나 손상된 경우 중단합니다. 분할 전후 데이터·코드·원본 ZIP 체크섬은 같습니다. 이 과정은 네트워크 접근이나 모델 학습을 하지 않습니다.
 
 ## 2. 역할과 명령
 
