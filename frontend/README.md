@@ -1,5 +1,11 @@
 # 웹 담당 시작점
 
-스택 제안: React + TypeScript. 아직 웹 구현은 없습니다. `contracts/openapi.json`과 `examples/`의 허구 JSON으로 먼저 구성도·경고·보고서를 개발할 수 있습니다. 레이아웃은 센서/제어기 → 스위치 → 게이트웨이 → 관리 서버로 시작합니다.
+빌드 없는 HTML/CSS/JS 데모를 `demo/`에 구현했습니다. 비공개 배포: https://smartfarm-ids-lab-demo.sinhyeog68.chatgpt.site
+
+프로젝트 최상위에서 `python -m http.server 8766 --directory frontend/demo/dist` 실행 후 http://localhost:8766 에서 확인합니다. `node frontend/demo/tests/engine.test.js`로 시나리오·출력 규칙을 검사합니다.
+
+정상/DDoS/Scanning/가정한 고장/공격+고장 시나리오, 재생·일시정지·속도 변경·초기화, 장비 상세, 두 IDS 예시 결과, HIDS 입력 누락, 예시 보고서 이력·JSON 다운로드·인쇄/PDF를 지원합니다. 전체가 mock이며 실제 모델·공개 PCAP 재생 API는 아직 연결하지 않았습니다. 고장은 가정 상태로만 표시하고 모델 fault_detected는 null입니다.
+
+후속 서버는 `contracts/openapi.json`과 공통 Prediction/FusionResult/Report를 따릅니다. `demo/dist/demo-engine.js`의 허구 데이터 공급을 실제 API 응답으로 교체하고 mode·출처 배지를 함께 갱신합니다. 화면을 위해 실제 모델의 누락·오탐을 숨기지 않습니다. 초기 데스크톱 화면·재생 시작은 확인했고, 브라우저 연결 중단으로 보고서·모바일 최종 시각 검수는 미완료입니다. 시나리오 로직·팀 JSON 계약 검사는 통과했습니다.
 
 mock/model 배지를 유지하고 모델이 탐지하지 않은 사건을 시나리오 정답으로 빨갛게 바꾸지 마세요. ready가 아닌 모델 시나리오는 비활성화합니다. 출력 오류·누락은 회색, 공격/고장 경고는 빨강과 설명, 정상 후보는 초록과 제한 설명을 표시합니다. 키보드로 조작하고 색 외에 아이콘·텍스트를 함께 사용합니다.
