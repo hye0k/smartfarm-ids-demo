@@ -8,7 +8,7 @@
       "available_modes": [
         "mock"
       ],
-      "reason": "공통 피처 프로필·실제 모델·재생 manifest 확정 필요",
+      "reason": "Final trained models and replay manifest pending; common NIDS profile already locked.",
       "asset_mapping": "virtual",
       "supports_live_attack": false
     },
@@ -19,7 +19,7 @@
       "available_modes": [
         "mock"
       ],
-      "reason": "공통 피처 프로필·실제 모델·재생 manifest 확정 필요",
+      "reason": "Final trained models and replay manifest pending; common NIDS profile already locked.",
       "asset_mapping": "virtual",
       "supports_live_attack": false
     },
@@ -30,7 +30,7 @@
       "available_modes": [
         "mock"
       ],
-      "reason": "공통 피처 프로필·실제 모델·재생 manifest 확정 필요",
+      "reason": "Final trained models and replay manifest pending; common NIDS profile already locked.",
       "asset_mapping": "virtual",
       "supports_live_attack": false
     },

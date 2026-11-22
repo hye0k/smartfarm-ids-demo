@@ -27,7 +27,7 @@
 
 ## 폴더·PR 규칙
 
-`models/nids/`, `models/hids/`: 추론 어댑터와 manifest. 실제 가중치는 별도 공유.
+`nids/scripts/prediction_adapter.py`, `hids/scripts/prediction_adapter.py`: 제공된 웹 추론 어댑터. 개인 산출물은 각 파트 `runs/실행ID/` 전체로 제출합니다. `models/nids/`, `models/hids/`는 통합 서버용 정리 위치이며 개인 학습의 기본 출력 위치가 아닙니다. 실제 가중치는 별도 공유.
 `backend/`: API·재생·보고서. `frontend/`: 구성도·웹. `contracts/`: 공통 계약, 변경 시 합의.
 `data/README.md`: 출처·확보 방법·체크섬. 원본 업로드 금지.
 `tests/`: 계약·통합 확인. `examples/`: 명확히 허구로 표시한 고정 fixture.

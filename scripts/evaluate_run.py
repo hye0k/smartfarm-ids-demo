@@ -5,6 +5,8 @@ import numpy as np
 import pandas as pd
 import joblib
 from sklearn.metrics import confusion_matrix,accuracy_score,f1_score
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
+from backend.data_integrity import verify_recorded_files
 
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def metrics(y,p):
@@ -16,8 +18,8 @@ def metrics(y,p):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--run',required=True);p.add_argument('--branch-root',required=True)
     p.add_argument('--split',choices=['test','farm_external','integration_check'],required=True);p.add_argument('--lock',required=True);a=p.parse_args()
-    run=Path(a.run).resolve();root=Path(a.branch_root).resolve();lock=json.loads(Path(a.lock).read_text())
-    m=json.loads((run/'manifest.json').read_text());c=json.loads((run/'feature_contract.json').read_text());features=c['features']
+    run=Path(a.run).resolve();root=Path(a.branch_root).resolve();lock=json.loads(Path(a.lock).read_text(encoding='utf-8'))
+    m=json.loads((run/'manifest.json').read_text(encoding='utf-8'));c=json.loads((run/'feature_contract.json').read_text(encoding='utf-8'));features=c['features']
     entry=next(x for x in lock['models'] if x['model_id']==m['model_id'])
     assert sha(run/'pipeline.joblib')==m['artifact_sha256']==entry['artifact_sha256']
     assert sha(run/'manifest.json')==entry['manifest_sha256'] and sha(run/'feature_contract.json')==entry['feature_profile_sha256']
@@ -29,6 +31,11 @@ def main():
     else:
         if a.split=='farm_external':raise ValueError('Farm has no host input')
         data=root/'data';file='x_test.parquet' if a.split=='test' else 'x_integration_check.parquet';training='x_train.parquet'
+    prepared=root/'reports'/('ip13_preparation.json' if m['modality']=='nids' else 'preparation.json')
+    if sha(prepared)!=m['split_manifest_sha256']:raise ValueError('Preparation manifest differs from trained model')
+    source=json.loads(prepared.read_text(encoding='utf-8'))
+    used=[data/training,data/file]+([data/'nf_validation.parquet'] if m['modality']=='nids' and a.split=='test' else [])
+    verify_recorded_files(root,source,used)
     train=pd.read_parquet(data/training);d=pd.read_parquet(data/file);removed=0
     train_hash=set(pd.util.hash_pandas_object(train[features].astype('float64'),index=False))
     keys=pd.util.hash_pandas_object(d[features].astype('float64'),index=False)

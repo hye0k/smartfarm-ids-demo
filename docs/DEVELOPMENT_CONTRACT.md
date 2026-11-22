@@ -138,8 +138,8 @@ MVP 서버는 로컬·팀 시연용입니다. 공개 서비스 운영 전 인증
 1. 학습 전처리를 포함한 직렬화 파이프라인과 SHA256. MLP는 피처 순서·scaler를 반드시 포함.
 2. `manifest.json`: 모델 ID/버전, 알고리즘, class_order, 라벨 namespace, Normal 라벨, 피처 프로필과 해시, 학습 데이터/분할 해시, seed, 라이브러리 버전, 성능·한계, fault 지원 여부.
 3. `predict_batch` 어댑터와 실행 안내. 신뢰한 팀 모델만 로드하며 외부 임의 pickle은 받지 않음.
-4. validation/test 예측 파일: observation_id, 실제 라벨, 예측 라벨, 클래스별 점수, split. 정답 파일은 추론 입력과 분리.
-5. metrics.json, confusion matrix, 클래스 지원 수, 전처리 누수/ID 중복 점검.
+4. 학습 시작 코드가 생성하는 `validation_predictions.parquet`: `row_id`, `target_binary`, `predicted_label`, `score_<클래스명>` 컬럼. 분할은 파일명으로 구분합니다. `row_id`는 원본 관측 식별자이며 웹 추론 요청을 만들 때 `observation_id`로 매핑합니다. 웹 Prediction JSON과 학습 예측 parquet는 다른 양식입니다. 정답은 추론 입력에 넣지 않습니다.
+5. 개인 학습은 `result.json`의 validation 지표(TN/FP/FN/TP 포함)와 `validation_type_recall.csv`를 제출합니다. 공통 평가기는 `<split>_metrics.json`, `<split>_views.csv`, `<split>_predictions.parquet`를 생성하며 원 데이터 유형이 있는 경우 `<split>_type_recall.csv`를 추가합니다. 혼동행렬 그림은 TN/FP/FN/TP 또는 예측 파일에서 보고서 담당이 생성합니다. 없는 `metrics.json`이나 그림 파일이 자동 생성된 것으로 안내하지 않습니다.
 
 학습/검증/시험 분할과 seed는 공통 담당이 잠급니다. 개인별 무작위 재분할 금지, scaler/OHE/대치기는 train에서만 학습합니다. Farm 외부 시험 자료로 모델·임계값·가중치를 선정하지 않습니다. 이전 실험과 피처가 바뀌면 새 버전으로 재학습합니다.
 
