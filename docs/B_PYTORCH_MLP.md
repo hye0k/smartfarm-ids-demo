@@ -1,0 +1,95 @@
+# B의 첫 딥러닝: PyTorch MLP
+
+## 우리가 풀 문제
+
+flow 한 행의 13피처로 Normal 또는 공격 9종을 분류한다. 정답 이름을 0~9 정수로 바꿔 학습한다. Normal은 0으로 고정하고 클래스 순서를 manifest에 저장한다. 가장 높은 점수의 이름이 Normal이면 정상, 아니면 해당 공격으로 판정한다.
+
+MLP는 표의 숫자를 입력받아 여러 층의 곱셈·덧셈·활성화 계산으로 분류하는 신경망이다. 한 행은 하나의 관측이다. 이번 모델은 시계열 순서를 기억하거나 패킷 본문을 읽지 않는다.
+
+## 처음 알아둘 계산
+
+한 Linear 층은 `z = xW + b` 계산이다. W는 입력을 얼마나 반영할지 정하는 가중치, b는 편향이다. ReLU는 음수 계산값을 0으로 바꾼다. 비선형 활성화가 있어 여러 층이 복잡한 조합을 학습할 수 있다. 마지막 Linear는 클래스 10개의 원점수(logit)를 출력한다.
+
+학습할 때 CrossEntropyLoss에 logit과 정답 번호를 직접 넣는다. Softmax를 먼저 적용하지 않는다. 예측할 때만 Softmax로 합이 1인 클래스 점수를 만든다. 이 점수는 보정된 실제 사고 확률이 아니다.
+
+역전파는 loss를 줄이는 방향의 기울기를 계산하고, Adam이 기울기로 가중치를 조금 조정한다. `optimizer.zero_grad()`는 지난 batch의 기울기를 지우고, `loss.backward()`는 이번 기울기를 계산하며, `optimizer.step()`은 가중치를 갱신한다.
+
+## 계획: 작은 모델 한 개부터
+
+| 설정 | 값 | 이유 |
+|---|---|---|
+| 입력 | 13피처의 train 기준 전처리 뒤 실제 d열 | PROTOCOL 원-핫으로 13노드와 다를 수 있음 |
+| 구조 | d → 64 → ReLU → 32 → ReLU → 10 | 기초적인 완전연결망; 복잡한 층 추가 없음 |
+| 손실 | train 빈도 기반 가중 CrossEntropyLoss | 다수 클래스만 학습하는 경향을 줄이기 위한 기본 처리 |
+| 최적화 | Adam, learning rate 0.001 | 기본적인 출발값이며 최적값이라는 뜻 아님 |
+| batch | 512행 | 한 번의 업데이트에 쓰는 묶음 |
+| 최대 epoch | 50 | 한 epoch는 train 전체를 한 번 순회 |
+| 조기 종료 | 7 epoch 동안 선택 기준 개선 없음 | 과도한 반복을 제한 |
+| epoch 선택 | validation 이진 Macro-F1 최대, 동점이면 validation loss 최소 | 프로젝트의 정상/공격 평가에 맞춤 |
+| 재현 | seed 42, CPU 기본 | 기록한 환경에서 반복 가능한 출발점 |
+
+전처리는 기존 NIDS와 같은 중앙값 대치·log1p·표준화·프로토콜 원-핫이다. train 200,000행에서만 fit한다. validation 40,000행은 transform·평가만 한다. test/Farm은 이 스크립트에서 열지 않는다. validation은 epoch 선택에 사용하므로 최종 독립 시험 점수라고 부르지 않는다.
+
+## 처음 실행
+
+프로젝트 전체와 배포 ZIP의 nids 데이터를 준비한다. 노트북만 내려받으면 모델 코드와 데이터를 찾을 수 없다. 브랜치 `model/b-nids`의 최신 소스가 필요하다.
+
+```powershell
+python -m pip install -r nids/requirements.txt
+python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install "matplotlib>=3.9,<4"
+python nids/scripts/check_ready.py
+python nids/scripts/train_pytorch_mlp.py --run-id b-nids-torch-20261124-01
+```
+
+CPU PyTorch 공식 인덱스를 사용하면 불필요한 CUDA 패키지 설치를 피할 수 있다. Colab도 입문 실험은 CPU로 실행 가능하다. GPU를 쓰려면 해당 환경에서 CUDA를 지원하는 공식 PyTorch를 설치하고 `--device cuda`를 사용한다. 환경에 따른 수치 차이는 기록한다.
+
+같은 RUN_ID가 이미 있으면 덮어쓰지 않는다. 새로 학습할 때 끝 번호를 바꾼다. `--smoke`는 기술 점검용 소량 실행일 뿐이며 본학습에 붙이지 않는다. 기존 `train_ip13.py --model mlp`는 sklearn MLP이므로 이번 PyTorch 실험과 구분한다.
+
+입문 노트북: [NIDS_MLP_PyTorch_B.ipynb](../nids/notebooks/NIDS_MLP_PyTorch_B.ipynb)
+
+## 코드 읽는 순서
+
+1. [pytorch_mlp.py](../nids/pytorch_mlp.py)의 `BasicMLP`: 신경망 정의·forward
+2. [train_pytorch_mlp.py](../nids/scripts/train_pytorch_mlp.py)의 데이터·전처리·DataLoader 준비
+3. 같은 파일의 epoch/batch 루프: 예측 → loss → 역전파 → Adam 갱신
+4. validation 평가·최고 epoch 저장·조기 종료
+5. 저장·[verify_pytorch_run.py](../nids/scripts/verify_pytorch_run.py)의 새 프로세스 복원/API 확인
+
+팀 호환용 wrapper는 학습 이론보다 인계에 필요한 부분이다. `pipeline.predict_proba(원래 표)`를 유지해 A의 모델과 동일한 파일 구조로 인계한다. 신경망 학습의 핵심은 BasicMLP와 epoch/batch 루프다.
+
+## 결과 파일 읽기
+
+| 파일 | 용도 |
+|---|---|
+| history.csv, learning_curves.png | epoch별 학습·검증 변화 |
+| result.json | 선택된 epoch·validation 성능·실행 환경/조건 확인 |
+| validation_type_recall.csv | 유형을 정확히 맞힌 비율과 악성으로 잡은 비율 구분 |
+| validation_confusion_binary.png | 정상 오탐·공격 누락 개수 |
+| validation_confusion_types.png | 어떤 공격 유형끼리 혼동하는지 |
+| pipeline.joblib | 팀 공통 도구에 넘길 전처리+PyTorch 추론 모델 |
+| model.pt | 직접 PyTorch로 복원하는 state_dict·구조·클래스 |
+| preprocessor.joblib | 학습된 전처리 객체 |
+| manifest.json, feature_contract.json | 클래스 순서·프로필·환경·파일 해시 |
+| validation_predictions.parquet | 관측별 예측·클래스 점수; A와 결합할 때 사용 |
+| reload_verification.json | 새 프로세스 예측 재현·공통 JSON·누락 입력 거부 점검 |
+
+train loss는 클래스 가중치가 있고 validation loss는 없다. 두 높이를 같은 목적함수처럼 직접 비교하지 말고 변화 추세와 train/validation의 같은 지표인 이진 Macro-F1·Accuracy를 같이 본다. 최고 validation epoch가 마지막 epoch와 다르면 최고 가중치를 사용한다.
+
+정확도만 높아도 정상 오탐이 많을 수 있다. 이진 Macro-F1은 정상/공격 F1의 동일 가중 평균이고 FAR는 실제 정상 중 공격으로 오탐한 비율이다. 세부 유형 Macro-F1과는 다르다. 학습 곡선만으로 일반화 성공을 확정하지 않는다.
+
+## 인계·재현
+
+```powershell
+python nids/scripts/verify_pytorch_run.py --run nids/runs/b-nids-torch-20261124-01
+```
+
+저장된 실행 폴더 전체와 B 결과 메모를 인계한다. 수신자는 `nids/pytorch_mlp.py`가 포함된 최신 저장소와 PyTorch를 설치해야 joblib 안의 사용자 정의 클래스를 불러올 수 있다. model.pt만 사용할 때도 저장한 전처리·구조·클래스 순서를 함께 사용한다. 임의 외부 joblib 가중치를 로드하지 않는다.
+
+Git에는 소스·노트북·작은 집계 보고서만 넣고 모델·대용량 예측은 넣지 않는다. 현재 UI는 예시 데이터이며 이번 모델을 학습했다고 실제 웹/API 연결이 자동 완료되는 것은 아니다. A의 다른 알고리즘 모델이 도착한 뒤 같은 프로필/클래스/관측으로 50:50 평균하고, 네 모델 고정 뒤 test/Farm 평가를 진행한다.
+
+## 공식 학습 자료
+
+- [신경망 구성](https://docs.pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html)
+- [학습 루프](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html)
+- [CrossEntropyLoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html)

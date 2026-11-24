@@ -1,0 +1,112 @@
+{
+  "model": "mlp",
+  "framework": "pytorch",
+  "run_id": "b-nids-torch-20261124-01",
+  "feature_profile_id": "nids-nf-farm-ip13-v1",
+  "class_order": [
+    "Normal",
+    "backdoor",
+    "ddos",
+    "dos",
+    "injection",
+    "mitm",
+    "password",
+    "ransomware",
+    "scanning",
+    "xss"
+  ],
+  "source_fit_rows": 200000,
+  "validation_rows": 40000,
+  "smoke_only": false,
+  "best_epoch": 17,
+  "epochs_completed": 24,
+  "seed": 42,
+  "seconds": 102.72,
+  "warnings": [
+    "PyTorch warned about a read-only NumPy label array during the initial training. Labels were never modified by the training code. The trainer now requests an owned copy before torch.from_numpy; subsequent technical training validates the fix."
+  ],
+  "metrics": {
+    "validation": {
+      "rows": 40000,
+      "normal": 2960,
+      "attack": 37040,
+      "TN": 1552,
+      "FP": 1408,
+      "FN": 446,
+      "TP": 36594,
+      "accuracy": 0.95365,
+      "binary_macro_f1": 0.800676365083879,
+      "attack_recall": 0.9879589632829374,
+      "far": 0.4756756756756757,
+      "type_accuracy": 0.71555,
+      "type_macro_f1": 0.41747284483642355,
+      "type_macro_f1_supported": 0.46385871648491506,
+      "type_macro_f1_scope": "all model classes; absent validation classes contribute zero; supported version excludes them"
+    }
+  },
+  "final_test_used": false,
+  "external_used_for_fitting": false,
+  "external_evaluated": false,
+  "artifact_hashes": {
+    "pipeline.joblib": "4c28df0ce6a57136d3bc5e1bb481943f663795db1af627d9990b4e12f1db3157",
+    "preprocessor.joblib": "47586db671397ef2e2556036cdcd977f4ea4ba1423d8b36a89403b690e435311",
+    "model.pt": "573b3e3273c715620d1e48b44e83b3c078dbd1e5612585d93a5dae0ca1545ae2"
+  },
+  "post_run_code_note": "Label-array copy and warning recording added after the initial run; network/loss/seed/data/selection settings unchanged. No retraining or held-out test/Farm scoring performed for this maintenance.",
+  "reload_verification": {
+    "status": "passed",
+    "validation_rows_reloaded": 40000,
+    "api_examples": 12,
+    "missing_feature_rejected": true,
+    "fault_supported": false,
+    "test_used": false,
+    "farm_used": false,
+    "portable_module": "nids.pytorch_mlp",
+    "runtime_torch": "2.15.0+cpu"
+  },
+  "training_config": {
+    "framework": "pytorch",
+    "hidden_dims": [
+      64,
+      32
+    ],
+    "input_dim": 17,
+    "output_dim": 10,
+    "learning_rate": 0.001,
+    "batch_size": 512,
+    "max_epochs": 50,
+    "patience": 7,
+    "device": "cpu",
+    "seed": 42,
+    "class_counts": {
+      "Normal": 83243,
+      "backdoor": 252,
+      "ddos": 21216,
+      "dos": 9904,
+      "injection": 7088,
+      "mitm": 96,
+      "password": 12241,
+      "ransomware": 50,
+      "scanning": 44156,
+      "xss": 21754
+    },
+    "class_weights": {
+      "Normal": 0.24026043713092804,
+      "backdoor": 79.36508178710938,
+      "ddos": 0.9426847696304321,
+      "dos": 2.019386053085327,
+      "injection": 2.8216705322265625,
+      "mitm": 208.3333282470703,
+      "password": 1.6338534355163574,
+      "ransomware": 400.0,
+      "scanning": 0.45293956995010376,
+      "xss": 0.9193711280822754
+    },
+    "selection": "validation binary Macro-F1; tie -> lower unweighted validation loss",
+    "train_rows": 200000,
+    "validation_rows": 40000,
+    "final_test_used": false,
+    "farm_used": false,
+    "smoke_only": false
+  }
+}

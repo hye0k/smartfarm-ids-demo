@@ -4,6 +4,8 @@
 
 역할 배정은 완료되었고 사용자는 B입니다. B는 MLP로 진행할 예정이며, HIDS의 X/VAST 선택은 아직 미정입니다. [현재 준비 상태·역할 조정·B MLP 시작 안내](READINESS_2026-11-24.md)를 확인하세요. NIDS와 기본 X-HIDS의 실제 배포 데이터 검사 및 계약 검사는 통과했고, VAST 4상태는 별도 데이터/출력 준비가 필요합니다.
 
+B의 MLP는 이후 **PyTorch 기본 MLP**로 구현했습니다. [입문 개념·실행 안내](B_PYTORCH_MLP.md), [첫 본학습 결과·해석](B_PYTORCH_RESULT.md), [실습 노트북](../nids/notebooks/NIDS_MLP_PyTorch_B.ipynb)을 사용하세요. 기존 sklearn MLP 명령과 구분합니다. 첫 validation은 높은 정상 오탐률이 남는 기초 기준 결과이며 최종 test/Farm은 평가하지 않았습니다.
+
 ## 읽을 링크는 네 개
 
 | 링크 | 용도 |
