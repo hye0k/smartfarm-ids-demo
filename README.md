@@ -4,7 +4,7 @@
 
 **팀원에게 처음 공유할 때는 [여기서 시작](docs/START_HERE.md)을 보내세요.** 데이터 복원·담당 모델·제출물·개발 Contract·공유 권한 확인을 한곳에 모았습니다.
 
-**현재 상태: NIDS/HIDS 공격 탐지의 학습 준비·작은 기술 검증 완료. 예시 결과 기반 웹 데모 구현·비공개 배포 완료. 최종 본학습과 실제 모델/API 연결은 아직입니다.**
+**현재 상태: B의 PyTorch MLP 본학습·개선 01~06 완료. A/C/D 결과는 미수신이며 최종 앙상블·test/Farm 본평가·실제 모델/API 연결은 아직입니다.** NIDS/X-HIDS 데이터 준비와 예시 결과 기반 웹 데모는 완료했습니다. [현재 상태·다음 인계](docs/PROJECT_STATUS.md)에서 완료와 남은 일을 구분합니다.
 
 [온실지킴 웹 데모](https://smartfarm-ids-lab-demo.sinhyeog68.chatgpt.site) · [웹 소스·로컬 실행 안내](frontend/README.md)
 

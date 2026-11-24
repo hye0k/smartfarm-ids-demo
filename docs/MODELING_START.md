@@ -1,13 +1,13 @@
 # 팀원 모델링 시작 — 2026-11-21.1
 
-NIDS/HIDS의 공격 탐지 학습을 시작할 수 있습니다. **최종 본학습·모델 성능·실제 스마트팜 통합 검증이 끝난 상태는 아닙니다.** 원본 자료와 과거 패키지는 보존했고 최신 기준을 분리했습니다.
+NIDS와 기본 X-HIDS의 공격 탐지 학습을 시작할 수 있습니다. **B의 PyTorch MLP 학습·개선은 완료됐지만 A/C/D의 완료 결과·최종 앙상블·test/Farm·실제 통합은 아직입니다.** [현재 상태·남은 인계](PROJECT_STATUS.md)를 먼저 확인하세요. 원본 자료와 과거 패키지는 보존했고 최신 기준을 분리했습니다.
 
 ## 1. 먼저 받을 것
 
 1. 이 GitHub 저장소를 clone/download합니다. 비공개이므로 팀원 계정에 접근 권한이 필요합니다.
 2. [팀 노션 자료실](https://app.notion.com/p/41eb67a952c481c1b1e5e2cd37cfa82d)에서 담당 파트 분할 ZIP을 전부 받습니다. 파일당 5MB 제한 때문에 NIDS 3개, HIDS 5개입니다. 아래 방법으로 원본 ZIP을 복원한 뒤 저장소 최상위에 풉니다. nids/ 또는 hids/ 폴더가 합쳐져야 합니다. 원본 SHA256은 `docs/package_inventory.json`, 분할 파일은 `docs/notion_transport_inventory.json`에 있습니다.
 3. 데이터는 GitHub에 올리지 않습니다. 원본 IP·PCAP·키·모델 가중치도 올리지 않습니다.
-4. Python 3.12에서 각 파트 requirements를 설치합니다. Colab은 `nids/notebooks/NIDS_start.ipynb`, `hids/notebooks/HIDS_start.ipynb`의 경로·모델·run ID만 지정하세요.
+4. Python 3.12에서 각 파트 requirements를 설치합니다. A와 기본 X-HIDS는 `nids/notebooks/NIDS_start.ipynb`, `hids/notebooks/HIDS_start.ipynb`를 사용합니다. B는 최신 브랜치의 `nids/notebooks/NIDS_MLP_PyTorch_B.ipynb`와 PyTorch 설치가 필요합니다. 배포 ZIP의 데이터는 유지하며 최신 코드는 저장소에서 받습니다.
 
 ### 노션 분할 ZIP 복원
 
@@ -21,15 +21,18 @@ python restore_modeling_packages.py
 
 ## 2. 역할과 명령
 
-아래는 배정 예시입니다. 실제 이름은 미정이며 RF/XGBoost/MLP 중 파트별 서로 다른 두 모델을 학습 전에 합의합니다. 개인당 하나입니다.
+B는 PyTorch MLP로 확정·개발 완료했습니다. A의 RF와 C/D의 RF·MLP는 아래 명령을 보여주기 위한 예시이며 확정 배정이 아닙니다. C/D 명령은 X-HIDS용이고 VAST에는 사용할 수 없습니다. 개인당 하나, 같은 파트에서 다른 알고리즘 두 개를 유지합니다.
 
 ```powershell
 python -m pip install -r nids/requirements.txt
 python nids/scripts/check_ready.py
+python -m pip install -r hids/requirements.txt
 python hids/scripts/check_ready.py
 
 python nids/scripts/train_ip13.py --model rf --run-id a-nids-rf-01
-python nids/scripts/train_ip13.py --model xgb --run-id b-nids-xgb-01
+python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install "matplotlib>=3.9,<4"
+python nids/scripts/train_pytorch_mlp.py --run-id b-nids-torch-reproduce-05 --class-weight-power 0 --weight-decay 0.0001 --hidden-dims 128 64 --seed 42
 python hids/scripts/train_host.py --model rf --run-id c-hids-rf-01
 python hids/scripts/train_host.py --model mlp --run-id d-hids-mlp-01
 ```
@@ -43,16 +46,18 @@ python hids/scripts/train_host.py --model mlp --run-id d-hids-mlp-01
 ## 4. 파트별 50:50 확인
 
 ```powershell
-python scripts/ensemble_predictions.py --first nids/runs/a-nids-rf-01 --second nids/runs/b-nids-xgb-01 --split validation --out runs/nids-validation
+python scripts/ensemble_predictions.py --first nids/runs/a-nids-rf-01 --second nids/runs/b-nids-torch-20261124-05 --split validation --out runs/nids-validation
 python scripts/ensemble_predictions.py --first hids/runs/c-hids-rf-01 --second hids/runs/d-hids-mlp-01 --split validation --out runs/hids-validation
 ```
 
-클래스·namespace·관측 ID·정답·피처 해시가 같은지 검사하고 클래스별 점수를 평균합니다. NIDS 점수와 HIDS 점수를 평균하는 명령이 아닙니다.
+위 B 폴더는 이미 완료된 05의 실제 로컬 실행입니다. 팀원 PC에는 모델 폴더 전체를 별도 전달해야 하며 GitHub 코드만으로 생기지 않습니다. 새 재현 실행을 사용하면 경로를 그 ID로 바꿉니다. A/C/D 경로도 실제 선택 실행으로 바꿉니다.
+
+클래스·namespace·관측 ID·정답·피처 해시가 같은지 검사하고 클래스별 점수를 평균합니다. NIDS 점수와 HIDS 점수를 평균하는 명령이 아닙니다. 현재 자동 집계는 이진 지표입니다. 개별·앙상블의 정확한 유형 Accuracy/Macro-F1·유형별 재현율 비교 표는 별도 작업이며 [통합 추가 체크](PROJECT_STATUS.md)를 따릅니다.
 
 ## 5. 네 모델을 고정한 뒤 시험
 
 ```powershell
-python scripts/freeze_models.py --runs nids/runs/a-nids-rf-01 nids/runs/b-nids-xgb-01 hids/runs/c-hids-rf-01 hids/runs/d-hids-mlp-01 --out runs/experiment_lock.json
+python scripts/freeze_models.py --runs nids/runs/a-nids-rf-01 nids/runs/b-nids-torch-20261124-05 hids/runs/c-hids-rf-01 hids/runs/d-hids-mlp-01 --out runs/experiment_lock.json
 python scripts/evaluate_run.py --run nids/runs/a-nids-rf-01 --branch-root nids --split test --lock runs/experiment_lock.json
 python scripts/evaluate_run.py --run nids/runs/a-nids-rf-01 --branch-root nids --split farm_external --lock runs/experiment_lock.json
 python scripts/evaluate_run.py --run hids/runs/c-hids-rf-01 --branch-root hids --split test --lock runs/experiment_lock.json

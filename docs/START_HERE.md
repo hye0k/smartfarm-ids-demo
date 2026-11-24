@@ -2,7 +2,7 @@
 
 최종 안내 점검: 2026-11-24. 데이터·모델링 패키지는 **2026-11-21.1**, 웹 출력 계약은 **v0.1.0**입니다. 날짜가 다른 것은 안내 점검일과 데이터 버전이 다르기 때문입니다.
 
-역할 배정은 완료되었고 사용자는 B입니다. B는 MLP로 진행할 예정이며, HIDS의 X/VAST 선택은 아직 미정입니다. [현재 준비 상태·역할 조정·B MLP 시작 안내](READINESS_2026-11-24.md)를 확인하세요. NIDS와 기본 X-HIDS의 실제 배포 데이터 검사 및 계약 검사는 통과했고, VAST 4상태는 별도 데이터/출력 준비가 필요합니다.
+역할 배정은 완료되었고 사용자는 B입니다. B의 PyTorch MLP 학습·개선은 완료됐고, HIDS의 X/VAST 선택은 아직 미정입니다. [현재 준비 상태·역할 조정·B MLP 시작 안내](READINESS_2026-11-24.md)를 확인하세요. NIDS와 기본 X-HIDS의 실제 배포 데이터 검사 및 계약 검사는 통과했고, VAST 4상태는 별도 데이터/출력 준비가 필요합니다.
 
 B의 MLP는 이후 **PyTorch 기본 MLP**로 구현했습니다. [입문 개념·실행 안내](B_PYTORCH_MLP.md), [첫 본학습 결과·해석](B_PYTORCH_RESULT.md), [실습 노트북](../nids/notebooks/NIDS_MLP_PyTorch_B.ipynb)을 사용하세요. 기존 sklearn MLP 명령과 구분합니다. 첫 validation은 높은 정상 오탐률이 남는 기초 기준 결과이며 최종 test/Farm은 평가하지 않았습니다.
 
@@ -23,13 +23,13 @@ B의 개선 실험 01~06도 완료했습니다. [회차별 결과와 선택 이�
 
 ## 각자 할 일
 
-1. A/B=NIDS, C/D=HIDS 중 역할과 모델을 정합니다. RF·XGBoost·MLP 중 같은 파트에서 다른 두 종류를 선택하고 개인당 하나를 학습합니다. NIDS RF+XGBoost / HIDS RF+MLP는 예시입니다.
+1. 역할은 A/B=NIDS, C/D=HIDS입니다. B는 PyTorch MLP로 완료했습니다. A는 RF/XGBoost 중 확정 모델을 기록하고 C/D는 같은 HIDS 버전에서 서로 다른 두 알고리즘을 정합니다. [현재 인계 상태](PROJECT_STATUS.md)를 확인합니다.
 2. 담당 파트의 분할 ZIP을 모두 같은 폴더에 받습니다. 한 개를 압축 해제해 복원 스크립트를 꺼내고 `python restore_modeling_packages.py`를 실행합니다.
 3. 복원된 원본 ZIP을 프로젝트 폴더에 풉니다. `nids/` 또는 `hids/`가 직접 보이는 위치가 프로젝트 최상위입니다. 해시와 `check_ready.py`를 확인합니다.
-4. Colab 시작 노트북에서 PROJECT·MODEL·RUN_ID를 지정하거나 명령줄로 본학습합니다. **본학습에는 --smoke를 붙이지 않습니다.** 기본 명령은 validation만 평가합니다.
+4. 일반 시작 노트북은 PROJECT·MODEL·RUN_ID를, B PyTorch 노트북은 PROJECT·RUN_ID·구조/가중치/seed 설정을 지정하거나 명령줄로 본학습합니다. **본학습에는 --smoke를 붙이지 않습니다.** 기본 명령은 validation만 평가합니다.
 5. 아래 제출물을 파트너에게 전달합니다. 시험·Farm 결과는 네 모델과 규칙을 고정한 뒤 공통 담당이 엽니다.
 
-개인 본학습은 담당 ZIP 안의 코드·노트북으로 시작할 수 있습니다. 공통 평균·시험 도구와 웹 소스는 GitHub 저장소에 있으므로 통합 담당은 저장소도 확보하세요. Colab 기본 경로는 `/content/drive/MyDrive/smartfarm-ids-demo/nids` 또는 `.../hids`이며 실제 업로드 위치에 맞게 PROJECT만 변경합니다.
+일반 개인 본학습은 담당 ZIP 안의 코드·노트북으로 시작할 수 있습니다. B의 PyTorch 구현·개선은 최신 model/b-nids 브랜치의 코드가 추가로 필요합니다. 공통 평균·시험 도구와 웹 소스는 GitHub 저장소에 있으므로 통합 담당은 저장소도 확보하세요. Colab 기본 경로는 `/content/drive/MyDrive/smartfarm-ids-demo/nids` 또는 `.../hids`이며 실제 업로드 위치에 맞게 PROJECT만 변경합니다.
 
 ## 제출물: runs/실행ID 폴더 전체
 
