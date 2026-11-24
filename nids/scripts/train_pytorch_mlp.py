@@ -75,9 +75,9 @@ def plot_results(dest, history, y_type, probabilities, classes):
     from sklearn.metrics import ConfusionMatrixDisplay
 
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
-    axes[0].plot(history.epoch, history.train_weighted_loss, label='Train weighted loss')
+    axes[0].plot(history.epoch, history.train_weighted_loss, label='Train objective (see class weights)')
     axes[0].plot(history.epoch, history.validation_loss, label='Validation unweighted loss')
-    axes[0].set(xlabel='Epoch', ylabel='Cross entropy', title='Loss (different weighting)')
+    axes[0].set(xlabel='Epoch', ylabel='Cross entropy', title='Loss (check weighting in config)')
     axes[1].plot(history.epoch, history.train_binary_macro_f1, label='Train')
     axes[1].plot(history.epoch, history.validation_binary_macro_f1, label='Validation')
     axes[1].set(xlabel='Epoch', ylabel='Binary Macro-F1', title='Normal vs attack')
@@ -106,17 +106,22 @@ def main():
     parser.add_argument('--patience', type=int, default=7)
     parser.add_argument('--batch-size', type=int, default=512)
     parser.add_argument('--learning-rate', type=float, default=.001)
+    parser.add_argument('--class-weight-power', type=float, choices=[0., .5, 1.], default=1.,
+        help='0=equal loss, 0.5=sqrt inverse frequency, 1=original inverse frequency')
+    parser.add_argument('--weight-decay', type=float, default=0.)
+    parser.add_argument('--hidden-dims', type=int, nargs=2, default=[64,32])
+    parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--threads', type=int, default=2)
     parser.add_argument('--device', choices=['cpu','cuda'], default='cpu')
     parser.add_argument('--smoke', action='store_true', help='Technical check only; rejected by final lock')
     args = parser.parse_args()
-    if min(args.epochs, args.patience, args.batch_size, args.threads) < 1 or args.learning_rate <= 0:
+    if min(args.epochs, args.patience, args.batch_size, args.threads, *args.hidden_dims) < 1 or args.learning_rate <= 0 or args.weight_decay < 0:
         parser.error('Epochs/patience/batch/threads/lr must be positive')
     if Path(args.run_id).name != args.run_id or args.run_id in {'.','..'}:
         parser.error('Use a single folder name as run-id')
     if args.device == 'cuda' and not torch.cuda.is_available():
         parser.error('CUDA is unavailable; use --device cpu')
-    seed = 42
+    seed = args.seed
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
     if torch.cuda.is_available(): torch.cuda.manual_seed_all(seed)
     torch.set_num_threads(args.threads)
@@ -165,14 +170,17 @@ def main():
         generator=torch.Generator().manual_seed(seed))
 
     # 3. A small network, balanced training loss, and ordinary Adam.
-    model = BasicMLP(x_train.shape[1], len(classes)).to(device)
+    hidden_dims = tuple(args.hidden_dims)
+    model = BasicMLP(x_train.shape[1], len(classes), hidden_dims).to(device)
     counts = np.bincount(y_train, minlength=len(classes))
-    weights = torch.tensor(len(train)/(len(classes)*counts), dtype=torch.float32, device=device)
+    weights = torch.tensor((len(train)/(len(classes)*counts))**args.class_weight_power,
+        dtype=torch.float32, device=device)
     criterion = nn.CrossEntropyLoss(weight=weights)
-    optimizer = torch.optim.Adam(model.parameters(), lr=args.learning_rate)
-    config = dict(framework='pytorch', hidden_dims=[64,32], input_dim=x_train.shape[1],
+    optimizer = torch.optim.Adam(model.parameters(), lr=args.learning_rate, weight_decay=args.weight_decay)
+    config = dict(framework='pytorch', hidden_dims=list(hidden_dims), input_dim=x_train.shape[1],
         output_dim=len(classes), learning_rate=args.learning_rate, batch_size=args.batch_size,
         max_epochs=args.epochs, patience=args.patience, device=str(device), seed=seed,
+        class_weight_power=args.class_weight_power, weight_decay=args.weight_decay,
         class_counts=dict(zip(classes, counts.tolist())), class_weights=dict(zip(classes, weights.cpu().tolist())),
         selection='validation binary Macro-F1; tie -> lower unweighted validation loss',
         train_rows=len(train), validation_rows=len(valid), final_test_used=False, farm_used=False,
@@ -226,13 +234,13 @@ def main():
             break
 
     # 5. Restore the chosen weights and save both PyTorch and team formats.
-    predictor = TorchMLPPredictor(x_train.shape[1], len(classes)).set_trained_weights(best_state)
+    predictor = TorchMLPPredictor(x_train.shape[1], len(classes), hidden_dims).set_trained_weights(best_state)
     pipeline = Pipeline([('preprocess', preprocessor), ('model', predictor)])
     probabilities = pipeline.predict_proba(valid[features])
     selected = probabilities.argmax(axis=1)
     joblib.dump(pipeline, dest/'pipeline.joblib')
     joblib.dump(preprocessor, dest/'preprocessor.joblib')
-    torch.save(dict(state_dict=best_state, input_dim=x_train.shape[1], hidden_dims=[64,32], classes=classes), dest/'model.pt')
+    torch.save(dict(state_dict=best_state, input_dim=x_train.shape[1], hidden_dims=list(hidden_dims), classes=classes), dest/'model.pt')
     manifest = dict(contract_version='0.1.0', model_id='nids-pytorch-mlp-'+args.run_id,
         model_version='smoke-only' if args.smoke else '1', modality='nids', algorithm='mlp',
         artifact_sha256=sha(dest/'pipeline.joblib'), feature_profile_id=contract['feature_profile_id'],

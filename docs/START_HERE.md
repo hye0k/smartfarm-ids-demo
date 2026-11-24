@@ -8,6 +8,8 @@ B의 MLP는 이후 **PyTorch 기본 MLP**로 구현했습니다. [입문 개념�
 
 ## 읽을 링크는 네 개
 
+B의 개선 실험 01~06도 완료했습니다. [회차별 결과와 선택 이유](B_PYTORCH_IMPROVEMENT_RESULTS.md)를 확인하세요. 이진 Macro-F1 기준 후보는 05이며 정상 오탐과 공격 유형 구분의 약점은 남습니다. 모든 수치는 validation이고 test/Farm·실제 웹 연결은 아직입니다.
+
 | 링크 | 용도 |
 |---|---|
 | [팀 노션 기획서](https://app.notion.com/p/41eb67a952c4817f9112fc5305cf780b) | 목표·역할·완료/미완료 범위 |

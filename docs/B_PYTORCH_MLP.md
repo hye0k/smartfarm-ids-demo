@@ -32,6 +32,14 @@ MLP는 표의 숫자를 입력받아 여러 층의 곱셈·덧셈·활성화 계
 
 ## 처음 실행
 
+아래 01 명령은 첫 기준 모델 재현용이다. 완료된 01은 덮어쓰지 않는다. 현재 개선 후보는 **05: 128/64, 비가중 loss, L2 0.0001, seed 42**다. [개선 계획](B_PYTORCH_IMPROVEMENT.md)과 [회차별 결과·절충](B_PYTORCH_IMPROVEMENT_RESULTS.md)을 함께 읽는다. 노트북 기본값도 05로 갱신했다.
+
+```powershell
+python nids/scripts/train_pytorch_mlp.py --run-id b-nids-torch-reproduce-05 --class-weight-power 0 --weight-decay 0.0001 --hidden-dims 128 64 --seed 42
+```
+
+새 실행은 고유 ID를 사용한다. 실행 사이 선택은 이진 Macro-F1, 동점이면 FAR 기준이다. 각 실행의 epoch 선택은 위 표처럼 동점 validation loss 기준이다. 정확한 공격 유형 Accuracy는 04가 91.31%, 05가 77.19%이므로 05가 모든 면에서 우수하다는 뜻은 아니다.
+
 프로젝트 전체와 배포 ZIP의 nids 데이터를 준비한다. 노트북만 내려받으면 모델 코드와 데이터를 찾을 수 없다. 브랜치 `model/b-nids`의 최신 소스가 필요하다.
 
 ```powershell
@@ -74,7 +82,7 @@ CPU PyTorch 공식 인덱스를 사용하면 불필요한 CUDA 패키지 설치�
 | validation_predictions.parquet | 관측별 예측·클래스 점수; A와 결합할 때 사용 |
 | reload_verification.json | 새 프로세스 예측 재현·공통 JSON·누락 입력 거부 점검 |
 
-train loss는 클래스 가중치가 있고 validation loss는 없다. 두 높이를 같은 목적함수처럼 직접 비교하지 말고 변화 추세와 train/validation의 같은 지표인 이진 Macro-F1·Accuracy를 같이 본다. 최고 validation epoch가 마지막 epoch와 다르면 최고 가중치를 사용한다.
+01·03은 train loss에 클래스 가중치가 있고 validation loss에는 없다. 02·04~06은 둘 다 비가중 loss다. L2는 Adam 갱신에 적용되지만 표시 loss에는 더하지 않는다. train loss는 학습 중, validation loss는 epoch 종료 시점 계산이라는 차이도 있다. 같은 지표인 train/validation 이진 Macro-F1·Accuracy도 같이 본다. 최고 validation epoch가 마지막 epoch와 다르면 최고 가중치를 사용한다.
 
 정확도만 높아도 정상 오탐이 많을 수 있다. 이진 Macro-F1은 정상/공격 F1의 동일 가중 평균이고 FAR는 실제 정상 중 공격으로 오탐한 비율이다. 세부 유형 Macro-F1과는 다르다. 학습 곡선만으로 일반화 성공을 확정하지 않는다.
 
