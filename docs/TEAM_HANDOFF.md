@@ -37,3 +37,9 @@
 실제 생성된 브랜치: `model/a-nids`, `model/b-nids`, `model/c-hids`, `model/d-hids`. PR에는 변경·실행법·검증 결과·계약 영향·한계를 씁니다. 별도 데이터셋으로 낸 수치는 한 표에서 같은 시험처럼 비교하지 않습니다.
 
 VAST 4상태는 현재 X용 모델/어댑터와 호환된다고 가정하지 않습니다. 고장만 상태를 공격으로 처리하지 않도록 별도 라벨/상태 매핑과 계약·평가 도구를 구현·검증한 뒤 연결해야 합니다. B는 이 변환을 화면에서 임의 처리하지 않고 D가 반환한 결과를 표시합니다. 현재 공통 최종 평가 잠금은 네 모델을 요구하므로 NIDS 학습·validation은 먼저 진행하되 test/Farm 평가 시점은 파트 준비를 취합한 뒤 정합니다.
+
+## B PyTorch 후속 인계 메모
+
+B의 01~06 개발 실험과 최신 실행 방법은 [개선 결과](B_PYTORCH_IMPROVEMENT_RESULTS.md)·[PyTorch 안내](B_PYTORCH_MLP.md)에 있다. 선택 후보 05는 이진 Macro-F1, 비교 후보 04는 정확한 유형 구분에 강점이 있으므로 A와 validation 앙상블 결과도 함께 확인한다. 복원에는 최신 `nids/pytorch_mlp.py`와 PyTorch가 필요하며 모델·전처리·manifest·관측별 점수 전체를 전달한다.
+
+현재 공격 판정은 클래스 최고점이 Normal인지에 따른다. `attack_score = 1-P(Normal)`을 화면에서 임의로 0.5와 비교해 판정을 바꾸지 않는다. 실패/입력 없음은 Normal로, 미지원 고장은 false로 바꾸지 않는다. 최종 test/Farm 전 네 모델과 정책을 고정한다.
