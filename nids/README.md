@@ -1,5 +1,7 @@
 # NIDS NF → Farm 학습 준비 패키지
 
+현재 실행 파일 위치는 [전체 코드 지도](../docs/CODE_MAP.md), Colab 학습은 [준비·실행 안내](../docs/COLAB_GUIDE.md)를 따른다. 아래 2026-11-21 내용은 데이터 준비 당시 기술 검증 기록이다. 이후 B의 PyTorch MLP 개인 학습/개선은 완료했고 최종 test/Farm은 아직이다. B는 notebooks/NIDS_MLP_PyTorch_B.ipynb와 scripts/train_pytorch_mlp.py를 사용한다.
+
 **2026-11-21: 기술 연결 검증 완료. 최종 본학습·연구 성능 평가는 미실시.**
 
 현재 사용 프로필: `nids-nf-farm-ip13-v1`. 이전 31개 nProbe 후보와 이전 5개 공통 피처 패키지는 이번 NIDS 학습에 사용하지 않습니다. 원본 데이터·기존 결과는 삭제하지 않았습니다.

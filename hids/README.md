@@ -1,5 +1,7 @@
 # HIDS 공격 탐지 학습 시작
 
+Colab 실행은 [공통 안내](../docs/COLAB_GUIDE.md)와 notebooks/HIDS_start.ipynb를 사용한다. 실제 학습은 scripts/train_host.py에 있다. [전체 코드 지도](../docs/CODE_MAP.md)에서 모델/검사/어댑터/웹의 역할을 구분한다. 이 노트북은 X용이며 VAST 4상태 학습 파일이 아니다.
+
 현재 프로필은 `hids-x-host30-v1`, X-IIoTID 게이트웨이 호스트 지표 30개입니다. 센서 고장 데이터가 아니며 고장 판정은 항상 null입니다. NIDS의 13개 입력과 억지로 합치지 않습니다.
 
 Python 3.12에서 `pip install -r requirements.txt` 후 실행합니다.
