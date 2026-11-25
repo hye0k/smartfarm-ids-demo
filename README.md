@@ -11,6 +11,8 @@
 [온실지킴 웹 데모](https://smartfarm-ids-lab-demo.sinhyeog68.chatgpt.site) · [웹 소스·로컬 실행 안내](frontend/README.md)
 
 - [전체 개발 계약](docs/DEVELOPMENT_CONTRACT.md)
+- [B 모델 공부 가이드 — 12단계](docs/B_MODELING_STUDY_GUIDE.md)
+- [웹 개선·학습 자료 반영 기록](docs/WEB_UPDATE_20261125.md)
 - [4인 역할·제출물·개발 순서](docs/TEAM_HANDOFF.md)
 - [바로 모델링 시작하기](docs/MODELING_START.md)
 - [REST API](contracts/openapi.json)
