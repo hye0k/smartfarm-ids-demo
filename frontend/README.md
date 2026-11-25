@@ -1,5 +1,7 @@
 # 웹 담당 시작점
 
+2026-11-25 현재 구현 목표는 [공격 징후 탐지·확인 지원 기획](../docs/PROJECT_PLAN.md)과 [평가 계획](../docs/EVALUATION_PLAN.md)을 따른다. 아래 기존 mock 기능 목록은 구현 이력이며 현재 MVP의 고장 진단 성과가 아니다. 고장 기능은 미지원/null·확장 후보로 유지하고 추정 유형·관측 출처·미확인·다음 확인 대상을 구분해 표시해야 한다. 기본 텍스트 목록과 같은 사실을 담는 제안 화면의 과제 평가는 새 작업이며 아직 구현·모집·실행 완료가 아니다. 이 문서 갱신으로 배포 웹이 바뀐 것은 아니다.
+
 빌드 없는 HTML/CSS/JS 데모를 `demo/`에 구현했습니다. 비공개 배포: https://smartfarm-ids-lab-demo.sinhyeog68.chatgpt.site
 
 프로젝트 최상위에서 `python -m http.server 8766 --directory frontend/demo/dist` 실행 후 http://localhost:8766 에서 확인합니다. `node frontend/demo/tests/engine.test.js`로 시나리오·출력 규칙을 검사합니다.

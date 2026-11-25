@@ -85,6 +85,8 @@ Farm은 캡처 시나리오 라벨로 개별 플로우의 악성 여부가 모�
 
 ## 7. 웹 연결과 미완료 사항
 
+2026-11-25 [현재 기획](PROJECT_PLAN.md)은 공격 징후 탐지와 확인 지원으로 한정했다. [평가 계획](EVALUATION_PLAN.md)에 따라 모델 성능과 화면의 사실 해석/다음 확인 대상 선택을 분리해 검증한다. 고장 원인·현장 피해 감소·두 계층 결합 효과를 검증한 것으로 쓰지 않는다. 사용자 과제는 validation 예시/명시적 허구로 준비하며 보류 test/Farm을 화면 설계나 모델 선택에 쓰지 않는다.
+
 어댑터는 `nids/scripts/prediction_adapter.py`, `hids/scripts/prediction_adapter.py`입니다. 공통 `contracts/*.schema.json`과 모델 manifest를 따릅니다. 네트워크 관측과 호스트 관측은 다른 입력입니다. 데이터가 없거나 실패하면 null/unavailable이며 Normal로 바꾸지 않습니다.
 
 Farm과 X가 같은 사건의 짝 데이터가 아니므로 지금은 두 실제 결과를 병렬 표시하거나 명시적 가상 시나리오로만 조합합니다. X의 같은 row_id에 NIDS 13피처가 있다고 가정하지 마세요. 현장 통합 탐지 성능·센서 고장 판별·자동 대응 효과는 이번 자료로 검증할 수 없습니다.
