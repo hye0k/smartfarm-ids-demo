@@ -56,10 +56,38 @@ class PyTorchMLPTests(unittest.TestCase):
         before=pipeline.predict_proba(frame)
         self.assertEqual(before.shape,(2,3))
         np.testing.assert_allclose(before.sum(axis=1),1,atol=1e-6)
+        # Simulate a legacy saved wrapper before optional regularization existed.
+        del predictor.dropout
+        del predictor.batch_norm
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/'model.joblib'; joblib.dump(pipeline,path)
-            np.testing.assert_allclose(before,joblib.load(path).predict_proba(frame),atol=1e-7)
+            restored=joblib.load(path)
+            np.testing.assert_allclose(before,restored.predict_proba(frame),atol=1e-7)
+            self.assertEqual(restored.named_steps['model'].get_params()['dropout'],0.)
         with self.assertRaises(ValueError):pipeline.predict_proba(frame.drop(columns='IN_BYTES'))
+
+    def test_regularized_model_learns_and_restores_in_eval_mode(self):
+        x = torch.tensor([[-2.,-1.],[-1.,-2.],[1.,2.],[2.,1.]])
+        y = torch.tensor([0,0,1,1])
+        model = BasicMLP(2,2,(16,8),dropout=.1,batch_norm=True)
+        optimizer = torch.optim.AdamW(model.parameters(),lr=.01)
+        criterion = torch.nn.CrossEntropyLoss(label_smoothing=.05)
+        for _ in range(60):
+            model.train(); optimizer.zero_grad()
+            loss = criterion(model(x),y); loss.backward(); optimizer.step()
+        model.eval()
+        with torch.inference_mode():
+            expected = torch.softmax(model(x),dim=1).numpy()
+        np.testing.assert_array_equal(expected.argmax(axis=1),y.numpy())
+        running = {k:v.clone() for k,v in model.state_dict().items() if 'running_' in k}
+        wrapped = TorchMLPPredictor(2,2,(16,8),dropout=.1,batch_norm=True).set_trained_weights(model.state_dict())
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'regularized.joblib'; joblib.dump(wrapped,path)
+            restored=joblib.load(path)
+            np.testing.assert_allclose(expected,restored.predict_proba(x.numpy()),atol=1e-7)
+            np.testing.assert_array_equal(restored.predict_proba(x.numpy()),restored.predict_proba(x.numpy()))
+            for k,v in running.items():
+                torch.testing.assert_close(v,restored.model_.state_dict()[k])
 
 
 if __name__=='__main__':unittest.main()

@@ -6,7 +6,7 @@
 
 **팀원에게 처음 공유할 때는 [여기서 시작](docs/START_HERE.md)을 보내세요.** 데이터 복원·담당 모델·제출물·개발 Contract·공유 권한 확인을 한곳에 모았습니다.
 
-**현재 상태: B의 PyTorch MLP 본학습·개선 01~06 완료. A/C/D 결과는 미수신이며 최종 앙상블·test/Farm 본평가·실제 모델/API 연결은 아직입니다.** NIDS/X-HIDS 데이터 준비와 예시 결과 기반 웹 데모는 완료했습니다. [현재 상태·다음 인계](docs/PROJECT_STATUS.md)에서 완료와 남은 일을 구분합니다.
+**현재 상태: B의 PyTorch MLP 본학습·개선 01~18 완료. A/C/D 결과는 미수신이며 최종 앙상블·test/Farm 본평가·실제 모델/API 연결은 아직입니다.** NIDS/X-HIDS 데이터 준비와 예시 결과 기반 웹 데모는 완료했습니다. [현재 상태·다음 인계](docs/PROJECT_STATUS.md)에서 완료와 남은 일을 구분합니다.
 
 [온실지킴 웹 데모](https://smartfarm-ids-lab-demo.sinhyeog68.chatgpt.site) · [웹 소스·로컬 실행 안내](frontend/README.md)
 
@@ -40,3 +40,5 @@ NIDS는 NF-ToN-IoT-v2 학습 → Farm-Flow 외부 평가 방향입니다. 무료
 HIDS는 X-IIoTID의 별도 호스트 30피처와 19개 클래스를 사용합니다. 블록 분할·결측·지원 유형·작은 3모델 실행을 점검했으며 공격 탐지 학습을 시작할 수 있습니다. 호스트 입력 반복과 시각 품질·희귀 클래스 한계를 기록했습니다. 센서 고장 탐지는 지원하지 않습니다.
 
 학습 준비 완료와 완성 모델은 다릅니다. 모델·재생 manifest가 준비될 때까지 model 모드 시나리오는 blocked입니다. 서로 다른 사건을 같은 사건이라고 합치지 않습니다. 고장·공격+고장 시나리오는 고장 근거 확보 전에는 허구 UI 예시뿐입니다. 팀 노션은 공동 전달사항·역할·자료실로 사용하고 GitHub의 실행 규약과 함께 관리합니다.
+
+B 단독 2차 개선: [전체 결과](docs/B_PYTORCH_PHASE2_RESULTS.md), [쉬운 방법 설명](docs/B_PYTORCH_PHASE2_STUDY.md). 현재 후보 b-nids-torch-20261125-14는 개발 validation 결과이며 독립 시험·앙상블 결과가 아닙니다.

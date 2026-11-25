@@ -14,6 +14,7 @@ import pandas as pd
 import torch
 from backend.contract_runtime import validate
 from prediction_adapter import NIDSAdapter
+from nids.pytorch_mlp import BasicMLP
 
 
 def main():
@@ -32,6 +33,14 @@ def main():
     raw=pd.read_parquet(ROOT/'data/ip13/nf_validation.parquet').set_index('row_id').loc[saved.row_id].reset_index()
     if not raw.row_id.equals(saved.row_id):raise ValueError('Observation alignment changed')
     probabilities=pipeline.predict_proba(raw[contract['features']])
+    standalone=BasicMLP(weights['input_dim'],len(weights['classes']),tuple(weights['hidden_dims']),
+        dropout=weights.get('dropout',0.),batch_norm=weights.get('batch_norm',False))
+    standalone.load_state_dict(weights['state_dict']); standalone.eval()
+    transformed=np.asarray(pipeline.named_steps['preprocess'].transform(raw[contract['features']]),dtype=np.float32)
+    with torch.inference_mode():
+        portable=np.concatenate([torch.softmax(standalone(torch.from_numpy(transformed[i:i+4096])),dim=1).numpy()
+            for i in range(0,len(transformed),4096)])
+    np.testing.assert_allclose(probabilities,portable,atol=1e-7,rtol=1e-6)
     columns=['score_'+label for label in manifest['class_order']]
     np.testing.assert_allclose(probabilities,saved[columns].to_numpy(),atol=1e-7,rtol=1e-6)
     adapter=NIDSAdapter(pipeline,manifest,contract)

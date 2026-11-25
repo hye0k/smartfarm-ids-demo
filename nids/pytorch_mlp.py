@@ -41,16 +41,24 @@ def make_preprocessor(features):
 
 
 class BasicMLP(nn.Module):
-    """Numbers -> Linear -> ReLU -> Linear -> ReLU -> raw class scores."""
-    def __init__(self, input_dim, num_classes, hidden_dims=(64, 32)):
+    """Two hidden layers, with optional train/eval-aware normalization/dropout."""
+    def __init__(self, input_dim, num_classes, hidden_dims=(64, 32), dropout=0., batch_norm=False):
         super().__init__()
-        self.layers = nn.Sequential(
-            nn.Linear(input_dim, hidden_dims[0]),
-            nn.ReLU(),
-            nn.Linear(hidden_dims[0], hidden_dims[1]),
-            nn.ReLU(),
-            nn.Linear(hidden_dims[1], num_classes),
-        )
+        if not 0 <= dropout < 1:
+            raise ValueError('dropout must be in [0, 1)')
+        layers = []
+        previous = input_dim
+        for width in hidden_dims:
+            layers.append(nn.Linear(previous, width))
+            if batch_norm:
+                layers.append(nn.BatchNorm1d(width))
+            layers.append(nn.ReLU())
+            if dropout:
+                layers.append(nn.Dropout(dropout))
+            previous = width
+        layers.append(nn.Linear(previous, num_classes))
+        # Defaults retain the old layers.0/2/4 checkpoint keys.
+        self.layers = nn.Sequential(*layers)
 
     def forward(self, x):
         # No Softmax here: CrossEntropyLoss expects raw scores (logits).
@@ -63,14 +71,24 @@ class TorchMLPPredictor(ClassifierMixin, BaseEstimator):
     It is the last step of pipeline.joblib, so the API/final evaluator can
     keep passing a raw feature DataFrame to pipeline.predict_proba.
     """
-    def __init__(self, input_dim, num_classes, hidden_dims=(64, 32), batch_size=4096):
+    def __init__(self, input_dim, num_classes, hidden_dims=(64, 32), batch_size=4096,
+                 dropout=0., batch_norm=False):
         self.input_dim = input_dim
         self.num_classes = num_classes
         self.hidden_dims = hidden_dims
         self.batch_size = batch_size
+        self.dropout = dropout
+        self.batch_norm = batch_norm
+
+    def __setstate__(self, state):
+        # Old joblib models predate these optional constructor parameters.
+        state.setdefault('dropout', 0.)
+        state.setdefault('batch_norm', False)
+        super().__setstate__(state)
 
     def set_trained_weights(self, state_dict):
-        self.model_ = BasicMLP(self.input_dim, self.num_classes, self.hidden_dims)
+        self.model_ = BasicMLP(self.input_dim, self.num_classes, self.hidden_dims,
+                               self.dropout, self.batch_norm)
         self.model_.load_state_dict(state_dict)
         self.model_.cpu().eval()
         self.classes_ = np.arange(self.num_classes)

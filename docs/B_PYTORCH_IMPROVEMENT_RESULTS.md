@@ -1,5 +1,14 @@
 # PyTorch MLP 개선 결과와 선택
 
+2026-11-25 단독 MLP 2차 개선 완료. 현재 개발 후보는 **b-nids-torch-20261125-14**다. 같은 validation에서 이진 Macro-F1 **91.56%**, 정상 FAR **19.12%**, 공격 Recall **99.12%**, 정확한 유형 Accuracy **78.26%**다. 07~18의 추가 12회(설정 비교 10회+초기값 확인 2회)를 수행했다. test/Farm은 사용하지 않았다.
+
+선택 설정: 은닉층 128/64, adamw, lr 0.001, batch 512, 클래스 weight power 0.0, weight decay 0.0001, Dropout 0.0, BatchNorm False, label smoothing 0.0, 최대 100 epoch/patience 12.
+
+[2차 전체 결과](B_PYTORCH_PHASE2_RESULTS.md) · [방법 공부](B_PYTORCH_PHASE2_STUDY.md) · [사전 계획](B_PYTORCH_PHASE2_PLAN.md). 기존01~06과 후보05는 1차 기록으로 보존한다. 17/18은 선택에서 제외한 seed 확인이다. 아래의 1차 실험 설명은 과거 기록이며 현재 후보는 위와 같다.
+
+같은 설정의 세 seed Macro-F1 평균은 **89.50%**, 범위는 **88.12–91.56%**다. 최고값이 다른 초기값에서 유지되지 않아 안정적 개선이 입증됐다고 하지 않는다. 현재 후보는 개발 선택 기록이며 운영 모델 확정이 아니다.
+
+
 모든 값은 반복 사용한 validation 결과다. test/Farm은 사용하지 않았다. 좋은 회차만 남기지 않고 전체 실험을 보존한다.
 
 | 회차 | 가중치 power | 구조 | L2 | seed | Macro-F1 (%) | FAR (%) | 공격 Recall (%) | 유형 Accuracy (%) |

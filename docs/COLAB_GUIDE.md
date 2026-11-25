@@ -46,18 +46,27 @@ B의 첫 Colab 재현은 기존 CPU 기준을 따른다. CPU용 PyTorch 설치 �
 
 ## 4. B 설정과 실행
 
-PROJECT는 **nids 폴더**다. 후보 05 설정을 새 ID로 재현할 때의 값은 다음과 같다.
+PROJECT는 **nids 폴더**다. 현재 후보 14 설정을 새 ID로 재현할 때의 값은 다음과 같다.
 
 ```python
 PROJECT = Path('/content/drive/MyDrive/smartfarm-ids-demo/nids')
-RUN_ID = 'b-nids-colab-01'
+RUN_ID = 'b-nids-colab-phase2-01'
 CLASS_WEIGHT_POWER = 0.0
 WEIGHT_DECAY = 0.0001
 HIDDEN_DIMS = (128, 64)
 SEED = 42
+MAX_EPOCHS = 100
+PATIENCE = 12
+LEARNING_RATE = 0.001
+BATCH_SIZE = 512
+DROPOUT = 0.0
+BATCH_NORM = False
+LABEL_SMOOTHING = 0.0
+OPTIMIZER = 'adamw'
+
 ```
 
-경로·설정 셀은 위에서부터 실행한다. B 노트북의 기본 ID는 기존 05이므로 새 재현에는 반드시 새 ID로 바꾼다. 완료된 폴더가 있으면 기존 결과를 읽고 재학습하지 않도록 되어 있다. 미완료 폴더는 덮어쓰지 않는다.
+경로·설정 셀은 위에서부터 실행한다. B 노트북의 기본 ID는 현재 개발 후보이므로 새 재현에는 반드시 새 ID로 바꾼다. 완료된 폴더가 있으면 기존 결과를 읽고 재학습하지 않도록 되어 있다. 미완료 폴더는 덮어쓰지 않는다.
 
 노트북 설치 → check_ready.py → 코드 확인 → 본학습 → 결과·그래프 → 저장 모델 복원 순서다. 본학습에는 --smoke를 붙이지 않는다. check_ready는 파일/해시/행 수 검수이며 보류 파일도 읽을 수 있다. 개인 모델 학습/설정 선택은 train/validation만 사용하고 test/Farm 성능은 평가하지 않는다.
 
@@ -90,3 +99,11 @@ B 노트북
 - 기존 PCAP 추출·분할 생성: 준비한 Parquet를 사용하므로 개인 학습자가 다시 수행하지 않는다.
 
 현재 상태는 **Colab용 실행 노트북과 코드가 있음 / 실제 본학습은 로컬 완료 / Colab 전체 설치·학습 재현은 미확인**이다. 실행 장소를 정했다고 기존 결과가 Colab에서 생성된 것으로 바뀌지는 않는다.
+
+현재 후보 재현용 전체 명령(기존 ID 덮어쓰기 금지):
+
+```powershell
+python nids/scripts/train_pytorch_mlp.py --run-id b-nids-torch-reproduce-14 --epochs 100 --patience 12 --learning-rate 0.001 --batch-size 512 --class-weight-power 0.0 --weight-decay 0.0001 --hidden-dims 128 64 --dropout 0.0 --label-smoothing 0.0 --optimizer adamw --seed 42
+```
+
+2차 실제 학습도 로컬에서 수행했다. 노트북 코드 문법 검사와 로컬 학습 스크립트 검증은 통과했지만 Colab 설치부터 끝까지 실행한 것으로 표시하지 않는다.

@@ -1,0 +1,49 @@
+{
+  "scope": "development partitions only; descriptive, not a predictor",
+  "splits": {
+    "train": {
+      "rows": 200000,
+      "unique_inputs": 22483,
+      "duplicate_excess_rows": 177517,
+      "rows_in_repeated_groups": 182870,
+      "exact_type_conflict_groups": 204,
+      "binary_conflict_groups": 79,
+      "class_counts": {
+        "Normal": 83243,
+        "scanning": 44156,
+        "xss": 21754,
+        "ddos": 21216,
+        "password": 12241,
+        "dos": 9904,
+        "injection": 7088,
+        "backdoor": 252,
+        "mitm": 96,
+        "ransomware": 50
+      },
+      "normal_share": 0.416215
+    },
+    "validation": {
+      "rows": 40000,
+      "unique_inputs": 6742,
+      "duplicate_excess_rows": 33258,
+      "rows_in_repeated_groups": 35101,
+      "exact_type_conflict_groups": 95,
+      "binary_conflict_groups": 18,
+      "class_counts": {
+        "scanning": 14030,
+        "xss": 9443,
+        "ddos": 8621,
+        "Normal": 2960,
+        "password": 2573,
+        "injection": 2141,
+        "dos": 225,
+        "ransomware": 4,
+        "mitm": 3
+      },
+      "normal_share": 0.074
+    }
+  },
+  "test_used": false,
+  "farm_used": false,
+  "interpretation": "Class proportions differ between train and validation; this alone does not prove model overfitting or label errors. No rows removed/relabelled."
+}

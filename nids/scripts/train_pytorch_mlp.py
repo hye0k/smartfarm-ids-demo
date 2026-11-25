@@ -106,9 +106,13 @@ def main():
     parser.add_argument('--patience', type=int, default=7)
     parser.add_argument('--batch-size', type=int, default=512)
     parser.add_argument('--learning-rate', type=float, default=.001)
-    parser.add_argument('--class-weight-power', type=float, choices=[0., .5, 1.], default=1.,
+    parser.add_argument('--class-weight-power', type=float, choices=[0., .25, .5, 1.], default=1.,
         help='0=equal loss, 0.5=sqrt inverse frequency, 1=original inverse frequency')
     parser.add_argument('--weight-decay', type=float, default=0.)
+    parser.add_argument('--dropout', type=float, default=0.)
+    parser.add_argument('--batch-norm', action='store_true')
+    parser.add_argument('--label-smoothing', type=float, default=0.)
+    parser.add_argument('--optimizer', choices=['adam', 'adamw'], default='adam')
     parser.add_argument('--hidden-dims', type=int, nargs=2, default=[64,32])
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--threads', type=int, default=2)
@@ -119,6 +123,8 @@ def main():
         parser.error('Epochs/patience/batch/threads/lr must be positive')
     if Path(args.run_id).name != args.run_id or args.run_id in {'.','..'}:
         parser.error('Use a single folder name as run-id')
+    if not 0 <= args.dropout < 1 or not 0 <= args.label_smoothing < 1:
+        parser.error('Dropout and label smoothing must be in [0, 1)')
     if args.device == 'cuda' and not torch.cuda.is_available():
         parser.error('CUDA is unavailable; use --device cpu')
     seed = args.seed
@@ -166,21 +172,27 @@ def main():
     if not np.isfinite(x_train).all() or not np.isfinite(x_valid).all():
         raise ValueError('Preprocessing must produce finite numbers')
     train_dataset = TensorDataset(torch.from_numpy(x_train), torch.from_numpy(y_train))
+    if args.batch_norm and (args.batch_size < 2 or len(train_dataset) % args.batch_size == 1):
+        raise ValueError('BatchNorm needs at least two training rows per batch; choose another batch size')
     loader = DataLoader(train_dataset, batch_size=args.batch_size, shuffle=True, num_workers=0,
         generator=torch.Generator().manual_seed(seed))
 
-    # 3. A small network, balanced training loss, and ordinary Adam.
+    # 3. A small network; optional regularization is recorded in the config.
     hidden_dims = tuple(args.hidden_dims)
-    model = BasicMLP(x_train.shape[1], len(classes), hidden_dims).to(device)
+    model = BasicMLP(x_train.shape[1], len(classes), hidden_dims,
+                     args.dropout, args.batch_norm).to(device)
     counts = np.bincount(y_train, minlength=len(classes))
     weights = torch.tensor((len(train)/(len(classes)*counts))**args.class_weight_power,
         dtype=torch.float32, device=device)
-    criterion = nn.CrossEntropyLoss(weight=weights)
-    optimizer = torch.optim.Adam(model.parameters(), lr=args.learning_rate, weight_decay=args.weight_decay)
+    criterion = nn.CrossEntropyLoss(weight=weights, label_smoothing=args.label_smoothing)
+    optimizer_class = torch.optim.AdamW if args.optimizer == 'adamw' else torch.optim.Adam
+    optimizer = optimizer_class(model.parameters(), lr=args.learning_rate, weight_decay=args.weight_decay)
     config = dict(framework='pytorch', hidden_dims=list(hidden_dims), input_dim=x_train.shape[1],
         output_dim=len(classes), learning_rate=args.learning_rate, batch_size=args.batch_size,
         max_epochs=args.epochs, patience=args.patience, device=str(device), seed=seed,
         class_weight_power=args.class_weight_power, weight_decay=args.weight_decay,
+        dropout=args.dropout, batch_norm=args.batch_norm,
+        label_smoothing=args.label_smoothing, optimizer=args.optimizer,
         class_counts=dict(zip(classes, counts.tolist())), class_weights=dict(zip(classes, weights.cpu().tolist())),
         selection='validation binary Macro-F1; tie -> lower unweighted validation loss',
         train_rows=len(train), validation_rows=len(valid), final_test_used=False, farm_used=False,
@@ -204,7 +216,7 @@ def main():
             if not torch.isfinite(loss): raise RuntimeError('Nonfinite training loss')
             optimizer.zero_grad()  # 이전 batch의 기울기 지우기
             loss.backward()        # 역전파: 기울기 계산
-            optimizer.step()       # Adam으로 가중치 갱신
+            optimizer.step()       # 선택한 Adam/AdamW로 가중치 갱신
             denominator = float(weights[batch_y].sum())
             loss_sum += float(loss.detach()) * denominator
             weight_sum += denominator
@@ -234,13 +246,15 @@ def main():
             break
 
     # 5. Restore the chosen weights and save both PyTorch and team formats.
-    predictor = TorchMLPPredictor(x_train.shape[1], len(classes), hidden_dims).set_trained_weights(best_state)
+    predictor = TorchMLPPredictor(x_train.shape[1], len(classes), hidden_dims,
+        dropout=args.dropout, batch_norm=args.batch_norm).set_trained_weights(best_state)
     pipeline = Pipeline([('preprocess', preprocessor), ('model', predictor)])
     probabilities = pipeline.predict_proba(valid[features])
     selected = probabilities.argmax(axis=1)
     joblib.dump(pipeline, dest/'pipeline.joblib')
     joblib.dump(preprocessor, dest/'preprocessor.joblib')
-    torch.save(dict(state_dict=best_state, input_dim=x_train.shape[1], hidden_dims=list(hidden_dims), classes=classes), dest/'model.pt')
+    torch.save(dict(state_dict=best_state, input_dim=x_train.shape[1], hidden_dims=list(hidden_dims),
+        dropout=args.dropout, batch_norm=args.batch_norm, classes=classes), dest/'model.pt')
     manifest = dict(contract_version='0.1.0', model_id='nids-pytorch-mlp-'+args.run_id,
         model_version='smoke-only' if args.smoke else '1', modality='nids', algorithm='mlp',
         artifact_sha256=sha(dest/'pipeline.joblib'), feature_profile_id=contract['feature_profile_id'],

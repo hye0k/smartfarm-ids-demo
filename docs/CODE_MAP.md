@@ -1,5 +1,14 @@
 # 전체 코드 지도 — 어디에 무엇이 있나?
 
+2026-11-25 단독 MLP 2차 개선 완료. 현재 개발 후보는 **b-nids-torch-20261125-14**다. 같은 validation에서 이진 Macro-F1 **91.56%**, 정상 FAR **19.12%**, 공격 Recall **99.12%**, 정확한 유형 Accuracy **78.26%**다. 07~18의 추가 12회(설정 비교 10회+초기값 확인 2회)를 수행했다. test/Farm은 사용하지 않았다.
+
+선택 설정: 은닉층 128/64, adamw, lr 0.001, batch 512, 클래스 weight power 0.0, weight decay 0.0001, Dropout 0.0, BatchNorm False, label smoothing 0.0, 최대 100 epoch/patience 12.
+
+[2차 전체 결과](B_PYTORCH_PHASE2_RESULTS.md) · [방법 공부](B_PYTORCH_PHASE2_STUDY.md) · [사전 계획](B_PYTORCH_PHASE2_PLAN.md). 기존01~06과 후보05는 1차 기록으로 보존한다. 17/18은 선택에서 제외한 seed 확인이다. 아래의 1차 실험 설명은 과거 기록이며 현재 후보는 위와 같다.
+
+같은 설정의 세 seed Macro-F1 평균은 **89.50%**, 범위는 **88.12–91.56%**다. 최고값이 다른 초기값에서 유지되지 않아 안정적 개선이 입증됐다고 하지 않는다. 현재 후보는 개발 선택 기록이며 운영 모델 확정이 아니다.
+
+
 정리일 2026-11-25. 프로젝트 폴더는 smartfarm-ids-demo다. 현재 B 소스는 model/b-nids 브랜치에 있고 main 반영은 PR #1 검토 중이다. 다른 팀원의 작업 브랜치를 임의로 바꾸거나 덮어쓰지 않는다.
 
 **권장 실행 구분:** 개인 모델 학습·validation·그래프는 Colab, 최종 고정 평가/평균은 담당자의 한 환경, 실제 API·웹은 로컬 또는 별도 배포 환경이다. Colab 노트북이 실제 .py 코드를 호출하는 현재 구조를 유지한다. .ipynb만 있어서는 코드·데이터·모델이 자동으로 포함되지 않는다. [Colab 실행 안내](COLAB_GUIDE.md)를 함께 읽는다.
@@ -108,13 +117,13 @@ NIDS_start의 mlp 옵션과 HIDS_start의 mlp 옵션은 sklearn MLP다. B는 별
 | hids/data/ | x_train·x_validation·x_integration_check·x_test.parquet, 별도 복원 |
 | nids/runs/실행ID/ | 모델·전처리·manifest·점수·설정·history·그래프·메모 |
 | hids/runs/실행ID/ | X-HIDS 모델·전처리·manifest·validation 점수·지표 |
-| nids/reports/ | 데이터 준비 근거, B 01~06 집계·선택 기록·그림 |
+| nids/reports/ | 데이터 준비 근거, B 01~18 집계·선택 기록·그림 |
 | [B 공부 가이드](B_MODELING_STUDY_GUIDE.md) | 이해할 개념·코드·실험·예상 질문 12단계 |
 | [B 실행 안내](B_PYTORCH_MLP.md) | 설치·명령·결과 파일·저장 모델 복원 |
-| [B 개선 결과](B_PYTORCH_IMPROVEMENT_RESULTS.md) | 6회 개발 지표와 04/05 절충·한계 |
+| [B 개선 결과](B_PYTORCH_IMPROVEMENT_RESULTS.md) | 1차6회 개발 기록; 2차는 B_PYTORCH_PHASE2_RESULTS.md |
 | [전체 기획](PROJECT_PLAN.md)·[평가 계획](EVALUATION_PLAN.md) | 목적·범위·역할·앞으로 검증할 것 |
 
-B의 기존 선택 폴더는 nids/runs/b-nids-torch-20261124-05/다. 새로운 Colab 재현은 b-nids-colab-01처럼 새 ID를 쓰고 CPU/GPU·패키지 버전을 기록한다. 기존 05를 덮어쓰지 않는다.
+B의 현재 선택 폴더는 nids/runs/b-nids-torch-20261125-14/다. 예전05 폴더도 보존한다. 새로운 Colab 재현은 b-nids-colab-01처럼 새 ID를 쓰고 CPU/GPU·패키지 버전을 기록한다. 기존 실행 폴더를 덮어쓰지 않는다.
 
 ## 8. B가 지금 읽고 실행할 최소 순서
 

@@ -1,5 +1,14 @@
 # B의 첫 딥러닝: PyTorch MLP
 
+2026-11-25 단독 MLP 2차 개선 완료. 현재 개발 후보는 **b-nids-torch-20261125-14**다. 같은 validation에서 이진 Macro-F1 **91.56%**, 정상 FAR **19.12%**, 공격 Recall **99.12%**, 정확한 유형 Accuracy **78.26%**다. 07~18의 추가 12회(설정 비교 10회+초기값 확인 2회)를 수행했다. test/Farm은 사용하지 않았다.
+
+선택 설정: 은닉층 128/64, adamw, lr 0.001, batch 512, 클래스 weight power 0.0, weight decay 0.0001, Dropout 0.0, BatchNorm False, label smoothing 0.0, 최대 100 epoch/patience 12.
+
+[2차 전체 결과](B_PYTORCH_PHASE2_RESULTS.md) · [방법 공부](B_PYTORCH_PHASE2_STUDY.md) · [사전 계획](B_PYTORCH_PHASE2_PLAN.md). 기존01~06과 후보05는 1차 기록으로 보존한다. 17/18은 선택에서 제외한 seed 확인이다. 아래의 1차 실험 설명은 과거 기록이며 현재 후보는 위와 같다.
+
+같은 설정의 세 seed Macro-F1 평균은 **89.50%**, 범위는 **88.12–91.56%**다. 최고값이 다른 초기값에서 유지되지 않아 안정적 개선이 입증됐다고 하지 않는다. 현재 후보는 개발 선택 기록이며 운영 모델 확정이 아니다.
+
+
 실행 환경을 Colab으로 정리할 때는 [Colab 준비 안내](COLAB_GUIDE.md)를 따릅니다. [코드 지도](CODE_MAP.md)에서 .ipynb 실행 입구와 .py 학습 로직·저장 결과의 위치를 구분합니다. 기존 로컬 학습 결과와 Colab 재현 실행은 다른 ID로 보존합니다.
 
 처음 공부한다면 [B 공부 가이드 — 개념·코드·실험·설명 연습](B_MODELING_STUDY_GUIDE.md)을 01~12 순서로 읽는다. 이 문서는 실행 안내이며 공부 가이드는 이해와 질문 대응용이다. 노트북 끝에도 같은 가이드를 넣었고 웹의 B 모델 학습노트에서도 읽을 수 있다.
@@ -36,10 +45,10 @@ MLP는 표의 숫자를 입력받아 여러 층의 곱셈·덧셈·활성화 계
 
 ## 처음 실행
 
-아래 01 명령은 첫 기준 모델 재현용이다. 완료된 01은 덮어쓰지 않는다. 현재 개선 후보는 **05: 128/64, 비가중 loss, L2 0.0001, seed 42**다. [개선 계획](B_PYTORCH_IMPROVEMENT.md)과 [회차별 결과·절충](B_PYTORCH_IMPROVEMENT_RESULTS.md)을 함께 읽는다. 노트북 기본값도 05로 갱신했다.
+아래 01 명령은 첫 기준 모델 재현용이다. 완료된 01은 덮어쓰지 않는다. 1차 개선 후보는 **05: 128/64, 비가중 loss, L2 0.0001, seed 42**였다. [개선 계획](B_PYTORCH_IMPROVEMENT.md)과 [회차별 결과·절충](B_PYTORCH_IMPROVEMENT_RESULTS.md)을 함께 읽는다. 현재 노트북 기본값은 위 2차 선택 설정이다.
 
 ```powershell
-python nids/scripts/train_pytorch_mlp.py --run-id b-nids-torch-reproduce-05 --class-weight-power 0 --weight-decay 0.0001 --hidden-dims 128 64 --seed 42
+python nids/scripts/train_pytorch_mlp.py --run-id b-nids-torch-reproduce-14 --epochs 100 --patience 12 --learning-rate 0.001 --batch-size 512 --class-weight-power 0.0 --weight-decay 0.0001 --hidden-dims 128 64 --dropout 0.0 --label-smoothing 0.0 --optimizer adamw --seed 42
 ```
 
 새 실행은 고유 ID를 사용한다. 실행 사이 선택은 이진 Macro-F1, 동점이면 FAR 기준이다. 각 실행의 epoch 선택은 위 표처럼 동점 validation loss 기준이다. 정확한 공격 유형 Accuracy는 04가 91.31%, 05가 77.19%이므로 05가 모든 면에서 우수하다는 뜻은 아니다.
