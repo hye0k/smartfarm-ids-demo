@@ -1,0 +1,12 @@
+{
+  "policy_id": "equal-weight-demo-not-selected",
+  "status": "demo_only",
+  "weights": {
+    "nids": 0.5,
+    "hids": 0.5
+  },
+  "threshold": 0.5,
+  "score_transform": "identity_uncalibrated",
+  "selection_reference": null,
+  "model_references": null
+}

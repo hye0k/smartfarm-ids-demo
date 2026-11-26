@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExperimentalWeightedFusionPolicy",
+  "type": "object",
+  "properties": {
+    "policy_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "demo_only",
+        "validation_selected_not_tested"
+      ]
+    },
+    "weights": {
+      "type": "object",
+      "properties": {
+        "nids": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "hids": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "nids",
+        "hids"
+      ],
+      "additionalProperties": false
+    },
+    "threshold": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "score_transform": {
+      "const": "identity_uncalibrated"
+    },
+    "selection_reference": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "model_references": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "nids": {
+              "type": "object",
+              "properties": {
+                "model_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "model_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "model_id",
+                "model_sha256"
+              ],
+              "additionalProperties": false
+            },
+            "hids": {
+              "type": "object",
+              "properties": {
+                "model_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "model_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "model_id",
+                "model_sha256"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "nids",
+            "hids"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "policy_id",
+    "status",
+    "weights",
+    "threshold",
+    "score_transform",
+    "selection_reference",
+    "model_references"
+  ],
+  "additionalProperties": false
+}

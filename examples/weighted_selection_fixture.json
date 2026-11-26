@@ -1,0 +1,15 @@
+{
+  "provenance": {
+    "kind": "synthetic_fixture",
+    "split": "validation",
+    "pairing_verified": true,
+    "pairing_reference": "FICTIONAL: software test cases, not real paired events"
+  },
+  "model_references": null,
+  "rows": [
+    {"pair_id":"fixture-1","nids_observation_id":"n1","hids_observation_id":"h1","split":"validation","target_binary":0,"nids_score":0.1,"hids_score":0.7,"nids_attack_detected":false,"hids_attack_detected":true},
+    {"pair_id":"fixture-2","nids_observation_id":"n2","hids_observation_id":"h2","split":"validation","target_binary":0,"nids_score":0.2,"hids_score":0.6,"nids_attack_detected":false,"hids_attack_detected":true},
+    {"pair_id":"fixture-3","nids_observation_id":"n3","hids_observation_id":"h3","split":"validation","target_binary":1,"nids_score":0.9,"hids_score":0.4,"nids_attack_detected":true,"hids_attack_detected":false},
+    {"pair_id":"fixture-4","nids_observation_id":"n4","hids_observation_id":"h4","split":"validation","target_binary":1,"nids_score":0.8,"hids_score":0.3,"nids_attack_detected":true,"hids_attack_detected":false}
+  ]
+}

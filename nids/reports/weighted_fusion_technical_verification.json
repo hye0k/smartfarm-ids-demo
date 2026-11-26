@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-26",
+  "scope": "software_verification_not_detection_benchmark",
+  "unittest_command": "python -m unittest discover -s tests -v",
+  "tests_passed": 34,
+  "existing_contract_validation": "passed",
+  "demo_cli": {
+    "status": "scored",
+    "combined_score": 0.55,
+    "attack_detected": true,
+    "inputs": "fictional fixture",
+    "weights_selected_from_real_data": false
+  },
+  "selection_cli": {
+    "scope": "synthetic_fixture",
+    "conditions_compared": 15,
+    "baselines": 4,
+    "policy_status": "demo_only"
+  },
+  "source_audit": "nids/reports/weighted_fusion_input_feasibility.json",
+  "real_paired_evaluation_completed": false,
+  "calibration_fitted": false,
+  "test_or_farm_scored": false,
+  "existing_models_retrained": false,
+  "api_or_website_connected": false,
+  "original_contract_runtime_sha256": "c1b1e947cfcc1b76d1e16e1fa464f028029a8d64e844d55140989831752bcb03"
+}
