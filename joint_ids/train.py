@@ -78,12 +78,7 @@ def train(data,role,out,model=None,smoke=False,epochs=40):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--data',type=Path,required=True);p.add_argument('--role',choices=list(ROLES),required=True)
-    p.add_argument('--out',type=Path,required=True);p.add_argument('--model',choices=['rf','xgb','mlp'],required=True);p.add_argument('--smoke',action='store_true');p.add_argument('--epochs',type=int,default=40)
-    a=p.parse_args()
-    if a.epochs<1:raise ValueError('Positive epochs required')
-    r=train(a.data,a.role,a.out,a.model,a.smoke,a.epochs)
-    print(f"{a.role}: {'technical only' if a.smoke else 'trained'}; {r['train_rows']} train; no fusion/test use")
+    raise SystemExit('Retired X-internal training entry. Use cross_dataset.train with external source data; HIDS external alignment must be approved first.')
 
 
 if __name__=='__main__':main()

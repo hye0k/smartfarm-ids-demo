@@ -1,56 +1,45 @@
-# 개발 Contract — output-fusion-v1
+# 개발 Contract — 외부 학습·X 공동 평가 v3
 
-## 1. 경계
+## 1. 실험의 경계
 
-NIDS와 HIDS는 독립 구현이다. HIDS의 피처 수·데이터셋·모델·언어·전처리·저장 형식을 통합부가 강제하지 않는다. 각 IDS는 실행 가능한 예측 인터페이스 또는 배치 출력 생성기를 제공한다. 역할별 모델 선택은 자유이며 동일 알고리즘 선택도 가능하다. 제공 train.py의 rf/xgb/mlp는 예제 지원 범위다.
+실험 ID는 `external-train-x-eval-v3`다. NIDS와 HIDS는 **서로 다른 외부 데이터셋으로 학습·개별 모델 선택**하고, **X-IIoTID는 두 IDS의 공동 가중치 검증·최종 시험 전용**으로 사용한다. X로 개별 모델, 전처리 통계, 점수 보정기를 학습하거나 모델·피처·내부 앙상블을 선택하지 않는다.
 
-통합부에 전달하는 것은 각 IDS의 **최종 출력 한 개**다. 파트 내부 모델 수·선택/앙상블 방식은 모델 선택용 검증에서 정하고 고정한다. NIDS/HIDS 피처 통일이나 공격 유형 명칭 통일은 필수가 아니다. 공동 평가의 사례·대상·관측 단위·정답과 split은 일치해야 한다.
+현재 NIDS의 준비된 출발점은 NF-ToN-IoT-v2 공통 5피처다. Farm-Flow는 별도 NIDS 후보이며 NF와 자동 병합하지 않는다. HIDS의 외부 원본/입력 매핑은 아직 승인되지 않았다. VAST와 ToN-IoT OS 후보는 이름만으로 X 호스트 지표와 동등하다고 볼 수 없다. 준비가 안 됐다는 이유로 X 학습으로 되돌아가면서 같은 실험으로 보고하지 않는다.
 
-## 2. 배치 JSON
+모델·라이브러리·저장 형식은 자유다. RF/XGBoost/MLP는 제공 예제일 뿐 역할별 강제가 아니다. 각 IDS 내부 단일 모델 선택/앙상블은 외부 원본의 model_validation에서 정해 IDS당 출력 하나를 고정한다.
 
-기계 검증 스키마: contracts/ids_output.schema.json. 모든 행은 같은 IDS·평가 체계·split·시스템 버전이다.
+## 2. 입력 정합 승인
 
-```json
-{
-  "contract_version": "output-fusion-v1",
-  "evaluation_id": "공동 평가 명세의 고정 ID",
-  "split": "fusion_validation",
-  "modality": "hids",
-  "system_sha256": "모델·전처리·점수변환·내부결합 설정 묶음의 SHA256",
-  "records": [
-    {"event_id":"사례 ID","observation_id":"해당 IDS 관측 ID","status":"ok","attack_score":0.8,"attack_type":"선택적 유형"}
-  ]
-}
-```
+각 파트는 원본 컬럼→공통 의미→단위→관측 대상→집계 구간→결측 처리의 매핑표를 제출한다. 없는 피처를 0으로 만들어 맞추거나 정답을 보고 입력을 구성하지 않는다. NIDS/HIDS의 피처를 서로 같게 만드는 것이 아니라 **각 IDS의 외부 학습 입력과 X 평가 입력을 각각 맞춘다.**
 
-예시의 해시는 설명용 문자열이다. 실제로는 소문자 16진수 64자여야 한다. records에 정답·고장 코드·실제 온도 등 정답 유래 필드를 넣지 않는다. 검증/시험 전체 사례를 누락 없이 한 번씩 제출한다. 순서는 달라도 ID로 결합한다.
+현재 NIDS 프로필은 `nf-x-network5-v1`: ip_protocol, packets_total, packet_imbalance, ip_bytes_total, ip_byte_imbalance. 추출 도구·환경 차이는 남는다. X의 host30은 사용 가능한 목표 관측의 참조 목록이며 HIDS 학습 피처 강제가 아니고 외부 호환성 승인도 아니다.
 
-- status: ok / unavailable / invalid_input / error.
-- attack_score: ok이면 [0,1]의 유한 실수. 클수록 공격 의심. 분류 확률이면 1-P(Normal). 다른 원점수는 개발 자료만으로 변환기를 맞춘 뒤 고정한다. 이 점수는 현장 사고 확률을 뜻하지 않는다.
-- attack_type: 해당 IDS의 유형 또는 null. 서로 다른 이름도 허용한다. 값이 정상이라고 해서 공격 점수를 강제로 0으로 바꾸지 않는다. 최종 이진 판정은 가중 점수로만 정한다.
-- 실패/누락이면 attack_score와 attack_type 모두 null. 빈 값이나 미지원은 정상/0으로 바꾸지 않는다.
-- system_sha256: 모델뿐 아니라 전처리·점수 변환·내부 앙상블 설정까지 묶은 고정 아티팩트/manifest의 해시다. 검증 이후 하나라도 바꾸면 새 검증이 필요하다.
+## 3. 출력 약속은 유지
 
-## 3. 공통 평가 명세와 정답
+공통 출력 형식은 `output-fusion-v1`이다. 배치에는 contract_version, evaluation_id, split, modality, system_sha256, records를 넣는다. records는 event_id, observation_id, status, attack_score, attack_type을 담는다. 정확한 JSON Schema는 `contracts/ids_output.schema.json`을 따른다.
 
-통합 담당자가 별도 truth JSON을 보유한다: evaluation_id, split, pairing_reference, records[{event_id,y_true,nids_observation_id,hids_observation_id}]. y_true는 정상0/공격1. 출처가 확인된 관측 ID로 두 IDS 출력을 연결한다. 같은 공격 라벨이라는 이유만으로 서로 다른 사건을 짝짓지 않는다. 공통 평가는 학습/개발 자료와 분리하고, 입력 어댑터는 정답 파일을 읽지 않는다.
+- split은 X의 fusion_validation 또는 test다. evaluation_id는 새 X 평가 manifest의 지문으로 만든 `external-x:...`다. 기존 `x-joint:...` 결과는 재사용하지 않는다.
+- status는 ok/unavailable/invalid_input/error다. ok의 점수는 0~1 유한 실수이며 클수록 공격 의심이다. 확률 모델은 1-P(Normal)을 사용한다. 점수 변환은 외부 개발 자료로만 고정한다.
+- 실패/입력 부재는 점수·유형 모두 null이다. 정상/0으로 바꾸지 않는다.
+- 공격 유형은 선택 사항이며 서로 다른 이름 체계를 강제 통일하지 않는다. 제공 v3 이진 기준 모델은 유형을 출력하지 않는다. 최종 가중합으로 새 유형·센서 고장을 추론하지 않는다.
+- 같은 X 배포 행의 두 관측과 같은 event_id를 연결한다. 다른 데이터셋 행을 공격 이름으로 짝짓지 않는다.
 
-준비된 X 데이터는 사용 가능한 공통 평가 경로다. HIDS가 다른 데이터/피처를 선택했다면 이 평가 사례를 처리할 입력 근거가 있어야 한다. 불가능하면 내부 학습·출력 형식 검증까지만 가능하고 가중치/결합 성능 검증은 보류한다. CSV 컬럼명을 바꾸는 것만으로 피처 의미가 맞는 것은 아니다.
+## 4. 학습 출처 증빙 추가
 
-## 4. 하나의 최종 결과
+출력 JSON에 임의 필드를 추가하지 않고 **별도 `system_provenance.json`**을 제출한다. 최소 항목은 protocol_id, modality, training_datasets, preprocessing_fit_datasets, individual_model_selection_datasets, target_used_for_model_fit=false, target_used_for_model_selection=false, feature_profile_id, feature_mapping_sha256, feature_alignment_status, technical_check_only=false, 모델/설정/데이터 버전 근거다.
 
-S = wN × scoreN + (1-wN) × scoreH. S >= threshold이면 attack_suspected, 그 외 no_attack_alarm. 두 입력 중 하나가 실패하거나 실제 연결이 확인되지 않으면 insufficient_evidence다. 한쪽 가중치가0이어도 현재 계약은 두 관측을 요구한다.
+feature_alignment_status는 매핑 검토를 통과하면 approved_with_exporter_caveat다. pending 상태는 결합 성능 검증을 시작하지 않는다. HIDS 내부 아티팩트 이름은 자유지만 모델·전처리·보정·내부 결합의 전체 지문을 출처 파일에 기록한다. 배치 system_sha256은 이 출처 파일의 SHA-256이다. 모델이 바뀌면 출처 파일·지문도 새로 고정해야 한다.
 
-최종 결과의 핵심 필드는 event_id·final_label·attack_detected·combined_score·weights·threshold다. evidence는 개별 입력 점수/유형을 감사·설명 용도로만 보존한다. 최종 판정은 하나다. OR는 비교 지표에만 남긴다. 최종 공격 유형이나 고장을 점수 가중합으로 추론하지 않는다.
+새 평가 입구는 `cross_dataset.fusion`이다. X 학습/개별 선택 선언, 미승인 매핑, 소규모 점검 모델, 출처 해시 불일치를 거부한다. 이 검사는 정직한 기록과 담당자 검토를 전제로 하며 거짓으로 작성한 학습 이력을 자동 인증하지는 않는다. 일반 `backend.output_fusion`은 저수준 구현이며 새 실험의 출처 검사를 대신하지 않는다.
 
-## 5. 고정과 평가
+## 5. X에서 허용하는 선택과 최종 주장
 
-각 IDS 개발/내부 결합 선택 → 시스템 버전 고정 → fusion_validation으로 15개 정책 후보 비교 → 비중·임계값·시스템 해시 고정 → 별도 test 평가. 후보 wN=0/.25/.5/.75/1, threshold=.3/.5/.7. Macro-F1 최대, FAR 최소, 공격 Recall 최대, .5/.5 근접 순으로 선택한다. 시험 사례와 검증 사례 ID 중복·평가 ID 불일치·모델 해시 변경을 거부한다.
+외부에서 각 IDS를 고정한 뒤 X fusion_validation에서 최종 비중·임계값 15후보만 비교한다. NIDS 비중 0/.25/.5/.75/1과 임계값 .3/.5/.7이며 Macro-F1 최대→FAR 최소→공격 Recall 최대→비중 .5 근접→임계값 .5 근접 순서다. test는 모든 설정을 고정한 뒤 평가한다.
 
-판단 보류는 정상으로 계산하지 않는다. 전체/정상/공격 표본 수, 처리율·보류율, 유효 사례 Macro-F1/FAR/Recall을 함께 보고한다. 처리 대상이 다른 비교는 공통 유효 부분에서도 따로 비교해야 한다. 결합 성능이 나빠도 그대로 보고한다.
+최종 점수 S=wN×scoreN+(1-wN)×scoreH이며 S>=임계값이면 공격 의심이다. 한쪽 입력 실패·짝 미확인은 판단 보류다. 비중 0인 쪽도 현재 계약은 유효 관측을 요구한다. OR는 비교 기준이다.
 
-## 6. 인계물
+X에서 비중을 선택했으므로 최종 통합은 **목표 환경 검증 자료로 정책을 조정한 외부 학습 모델의 결합 평가**다. 완전한 zero-shot 통합이라고 부르지 않는다. X 시험 점수를 보고 개별 모델이나 비중을 바꾸지 않는다.
 
-각 파트: 출력 생성기/실행 방법, 모델·전처리·점수 의미·해시 명세, model_validation 결과, 공동 검증/시험 JSON. HIDS 내부 전체 코드를 특정 경로로 이식할 의무는 없다. 단, 통합 담당자가 다시 실행할 방법은 제공한다.
+## 6. 완료와 인계
 
-통합: policy.json, 별도 test result.json, 단독/비교 지표·보류율·한계, 최종 판정 중심 웹/보고서. 공개 저장소에는 원본 데이터·개인 IP·가중치를 올리지 않는다.
+각 파트는 외부 원본·외부 train/model_validation 분할·입력 매핑·실행기·출처 증빙·개발 결과를 인계한다. 공동 평가의 입력만 읽어 예측한 뒤 별도 truth로 평가한다. 최종 policy.json, result.json, 단독/OR/고정 평균 비교, 처리율·보류율·유형별 표본 수를 보관한다. HIDS 외부 입력 호환성 미승인 상태에서는 공동 결합 완료를 선언하지 않는다.

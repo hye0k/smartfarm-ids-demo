@@ -1,0 +1,35 @@
+{
+  "protocol_id": "external-train-x-eval-v3",
+  "model_training": {
+    "target_x_allowed": false,
+    "nids_source": "nf-ton-iot-v2",
+    "nids_profile": "nf-x-network5-v1",
+    "nids_prepared_rows": {"train": 38084, "model_validation": 9556},
+    "farm_flow_role": "optional separate NIDS source or external study; not pooled into prepared NF source",
+    "hids_source": null,
+    "hids_source_status": "pending_external_source_and_input_alignment",
+    "hids_candidates": ["VAST: sensor/host units and windows not equivalent to X host30", "ToN-IoT OS mirrors: process-level records lack matching time/window/host definitions"]
+  },
+  "target_evaluation": {
+    "dataset": "x-iiotid",
+    "allowed_splits": ["fusion_validation", "test"],
+    "model_fit_allowed": false,
+    "individual_model_selection_allowed": false,
+    "fusion_validation_rows": 18923,
+    "test_rows": 3857,
+    "test_common5_repeats_removed": 15066,
+    "nids_features": 5,
+    "hids_target_reference_features": 30,
+    "hids_reference_is_not_a_source_alignment_approval": true,
+    "legacy_x_joint_v2_zip_is_not_a_valid_external_training_package": true
+  },
+  "fusion": {
+    "output_contract": "output-fusion-v1",
+    "provenance_sidecar_required": true,
+    "entry_point": "cross_dataset.fusion",
+    "policy_selection_domain": "X-IIoTID fusion_validation",
+    "claim": "externally trained individual models; target-calibrated weighted fusion, not zero-shot fusion",
+    "ready": false,
+    "blocking_reason": "HIDS external input compatibility not approved"
+  }
+}

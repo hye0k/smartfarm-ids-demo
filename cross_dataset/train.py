@@ -1,0 +1,74 @@
+"""Source-only binary baseline. X-IIoTID is never used for fitting or selection."""
+from pathlib import Path
+import argparse,copy,json,random,time
+import joblib,numpy as np,pandas as pd,torch
+from torch import nn
+from torch.utils.data import DataLoader,TensorDataset
+from sklearn.pipeline import Pipeline
+from sklearn.ensemble import RandomForestClassifier
+from xgboost import XGBClassifier
+from joint_ids.common import preprocessing
+from nids.pytorch_mlp import BasicMLP,TorchMLPPredictor
+from backend.output_fusion import metrics
+from cross_dataset.prepare import sha,write,PROTOCOL
+
+def train(data,role,model,out,epochs=40,smoke=False):
+    if role not in ['A','B']:raise ValueError('External HIDS source/alignment is not approved yet; do not fall back to X training')
+    m=json.loads((data/'manifest.json').read_text(encoding='utf-8'))
+    if m.get('protocol_id')!=PROTOCOL or m.get('source_dataset')!='nf-ton-iot-v2' or m.get('target_data_used') is not False:
+        raise ValueError('Reviewed external NF source-only development data required')
+    if out.exists():raise FileExistsError('Use a fresh run directory')
+    tables={}
+    for part in ['train','model_validation']:
+        for view in ['inputs','labels']:
+            name=f'{part}_{view}.parquet';r=next(v for v in m['files'] if v['file']==name)
+            if sha(data/name)!=r['sha256']:raise ValueError('Changed source file')
+            tables[part,view]=pd.read_parquet(data/name)
+        if not tables[part,'inputs'].row_id.equals(tables[part,'labels'].row_id):raise ValueError('Source row linkage mismatch')
+    def get(part):
+        x=tables[part,'inputs'][m['profile']['features']];y=tables[part,'labels'].target_binary
+        if smoke:
+            take=y.groupby(y).head(16).index;x=x.loc[take];y=y.loc[take]
+        return x,y.to_numpy(dtype=int)
+    x,y=get('train');v,yv=get('model_validation');pre=preprocessing(m['profile']);random.seed(42);np.random.seed(42);torch.manual_seed(42);torch.set_num_threads(2)
+    started=time.monotonic();history=[]
+    if model=='mlp':
+        a=pre.fit_transform(x).astype('float32');b=pre.transform(v).astype('float32')
+        net=BasicMLP(a.shape[1],2,hidden_dims=(128,64),dropout=.1);opt=torch.optim.Adam(net.parameters(),lr=.001)
+        loader=DataLoader(TensorDataset(torch.from_numpy(a),torch.tensor(y,dtype=torch.long)),batch_size=256,shuffle=True,generator=torch.Generator().manual_seed(42))
+        best=float('inf');state=None;stale=0
+        for epoch in range(1,(2 if smoke else epochs)+1):
+            net.train();loss_sum=0.
+            for xb,yb in loader:
+                opt.zero_grad();loss=nn.functional.cross_entropy(net(xb),yb);loss.backward();opt.step();loss_sum+=loss.item()*len(xb)
+            net.eval()
+            with torch.inference_mode():val_loss=float(nn.functional.cross_entropy(net(torch.from_numpy(b)),torch.tensor(yv,dtype=torch.long)))
+            history.append({'epoch':epoch,'train_loss':loss_sum/len(y),'source_model_validation_loss':val_loss})
+            if val_loss<best-1e-6:best=val_loss;state=copy.deepcopy(net.state_dict());stale=0
+            else:stale+=1
+            if stale>=6:break
+        estimator=TorchMLPPredictor(a.shape[1],2,(128,64),dropout=.1).set_trained_weights(state)
+        pipe=Pipeline([('preprocess',pre),('model',estimator)])
+    else:
+        est=RandomForestClassifier(n_estimators=5 if smoke else 200,max_depth=5 if smoke else 20,random_state=42,n_jobs=2) if model=='rf' else XGBClassifier(n_estimators=5 if smoke else 200,max_depth=3 if smoke else 6,learning_rate=.08,random_state=42,n_jobs=2,tree_method='hist',eval_metric='logloss')
+        pipe=Pipeline([('preprocess',pre),('model',est)]);pipe.fit(x,y)
+    scores=pipe.predict_proba(v)[:,list(pipe.classes_).index(1)]
+    out.mkdir(parents=True);joblib.dump(pipe,out/'pipeline.joblib')
+    restored=joblib.load(out/'pipeline.joblib')
+    if not np.allclose(scores,restored.predict_proba(v)[:,list(restored.classes_).index(1)]):raise ValueError('Restored source model differs')
+    write(out/'result.json',{'protocol_id':PROTOCOL,'technical_check_only':smoke,'source_model_validation':metrics(list(zip(yv.tolist(),(scores>=.5).tolist()))),
+          'target_data_used':False,'source_train_rows':len(y),'source_validation_rows':len(yv),'seconds':time.monotonic()-started,'epoch_history':history})
+    write(out/'system_provenance.json',{'protocol_id':PROTOCOL,'modality':'nids','role':role,'algorithm':model,
+        'training_datasets':['nf-ton-iot-v2'],'preprocessing_fit_datasets':['nf-ton-iot-v2'],
+        'individual_model_selection_datasets':['nf-ton-iot-v2'],'target_used_for_model_fit':False,'target_used_for_model_selection':False,
+        'source_manifest_sha256':sha(data/'manifest.json'),'artifact_sha256':sha(out/'pipeline.joblib'),
+        'feature_profile_id':m['profile']['feature_profile_id'],'feature_mapping_sha256':sha(Path(__file__).with_name('prepare.py')),
+        'feature_alignment_status':'approved_with_exporter_caveat','technical_check_only':smoke,
+        'limitations':['Binary source baseline; attack_type is not produced','NF/X exporters and domain shift remain','Class-capped unique-pattern sample is not natural traffic prevalence']})
+    return out
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--data',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--role',choices=['A','B','C','D'],required=True);p.add_argument('--model',choices=['rf','xgb','mlp'],required=True);p.add_argument('--epochs',type=int,default=40);p.add_argument('--smoke',action='store_true');a=p.parse_args()
+    if a.epochs<1:raise ValueError('Positive epochs required')
+    print(train(a.data,a.role,a.model,a.out,a.epochs,a.smoke))

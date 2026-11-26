@@ -1,20 +1,20 @@
-# 데이터 용도별 구분
+# 데이터 — 외부 학습·X 공동 평가 v3
 
-| 구간 | 준비된 X 사례 수 | 용도 | 이용자 | 금지 사항 |
-|---|---:|---|---|---|
-| train | 25,987 | 각 IDS 모델·전처리·점수 변환 학습 | A/B/C/D | 검증·시험으로 fit |
-| model_validation | 4,556 | 각 IDS 모델/설정/내부 앙상블 선택 | A/B/C/D | 최종 성능으로 발표 |
-| fusion_validation | 2,887 | 고정된 두 IDS를 동일 사례에 실행, 비중/임계값 선택 | 통합 담당자 | 개별 모델 재튜닝 |
-| test | 4,416 | 고정 모델·비중·임계값의 최종 평가 | 통합 담당자 | 결과 보고 비중·모델 선택 |
+현재 프로토콜은 `external-train-x-eval-v3`다. 기존 `joint_ids_v2`와 `by_purpose`는 이전 X 내부 학습 설계의 보존 자료이며 현재 실험에 사용하지 않는다.
 
-`data/by_purpose/01_train`, `02_model_validation`, `03_fusion_validation`, `04_test`에 실제 파일을 나눠 둔다. 각 폴더 inputs/nids.parquet, inputs/hids.parquet가 같은 pair_id를 가진다. 둘 다 정답 열이 없다. 학습/모델 선택의 labels.parquet와 공동 평가의 ground_truth/truth.json은 입력과 분리한다. 공동 평가에는 output_templates/nids.json·hids.json도 제공한다. 템플릿은 unavailable/null이며 실제 예측 결과가 아니다.
+| 위치 | 원본 | 용도·실제 수 |
+|---|---|---|
+| external_x_v3/source_nids | NF-ToN-IoT-v2 | NIDS 학습 38,084 / 모델 선택 9,556 |
+| HIDS 외부 개발 자료 | 미확정 | X 입력 정합 승인 전, 학습 자료 준비 미완료 |
+| external_x_v3/target_x/fusion_validation | X-IIoTID | 고정 두 IDS의 비중·기준 선택 18,923짝 |
+| external_x_v3/target_x/test | X-IIoTID | 고정 시스템 최종 시험 3,857짝 |
 
-배포 ZIP도 모델개발용(학습+모델선택), 가중치검증용, 최종시험용으로 나눈다. 모델개발용에는 fusion_validation/test 입력과 정답이 없다. 가중치검증용과 최종시험용은 통합 담당자가 보관한다. 파일 배포 분리이지 보안 접근제어 시스템은 아니다.
+원본 CSV·Parquet·모델 가중치는 GitHub에 넣지 않는다. 팀 노션 자료실이나 작업 폴더의 `배포자료_외부학습_X검증_v3`에서 다음 파일을 받는다.
 
-호환 학습 입구용 `data/joint_ids_v2`는 선택 가능한 참조 데이터 형식이다. 네트워크 network26·호스트 host30은 준비된 입력 예시이며 HIDS의 의무 피처가 아니다. 자체 HIDS가 이 공동 평가 입력을 처리할 수 있는지 먼저 확인한다. 다른 시뮬레이터로 학습한 HIDS를 의미가 다른 X 피처에 바로 적용할 수 있다고 가정하지 않는다.
+- external_v3_nids_development.zip: NF 개발 입력/정답과 v3 코드, A/B용. X 행 없음.
+- external_v3_x_fusion_validation.zip: 같은 X 검증 사례의 두 입력·별도 정답, 모델 고정 후 사용.
+- external_v3_x_final_test.zip: 같은 X 시험 사례의 두 입력·별도 정답, 정책 고정 후 사용.
 
-원본: X-IIoTID 820,834행·68열. 저자 저장소 https://github.com/Alhawawreh/X-IIoTID, 저자명 Kaggle 배포 https://www.kaggle.com/datasets/munaalhawawreh/xiiotid-iiot-intrusion-dataset . SHA256 7b9290057ee42e784da3c0d84b781815502c9205c74175c96374e71a5ffd98a0. 같은 배포 행의 두 관측이며 원본 로그 동기화를 독립 재검증한 것은 아니다.
+개발 검사: `python -m cross_dataset.check_ready --data data/external_x_v3 --source-only --out source-check.json`. 공동 평가 검사에는 두 X ZIP도 같은 프로젝트 폴더에 복원한 뒤 `--source-only`를 뺀다. 검사가 성공해도 HIDS 매핑 미승인은 그대로 보고하므로 `fusion_ready`는 false다.
 
-원본 전체에서 유효 호스트 자원/시각 확인, 명목10초 창·동일 자원24 벡터의 연결 그룹, 라벨 비의존 대표 선택, 그룹 단위 분할, 구간 간 반복 네트워크 입력 제거를 거쳤다. 구간 사이 pair_id·그룹·명목 시간창·자원 해시·네트워크 해시 중복은0이다. 완전한 호스트/공격 회차 분리의 증명은 아니다.
-
-학습 클래스18(정상+17공격), 보류 구간은 정상+13공격의 support다. Fake_notification은 유효 자원 부족으로 제외, BruteForce/RDOS/Scanning_vulnerability/crypto-ransomware는 train-only. MiTM은 시험 표본이 매우 작다. 모든 유형의 안정적 성능을 주장하지 않는다. 센서 고장 정답·스마트팜 현장 실측은 없다.
+자세한 사용 경계는 [데이터 용도](../docs/DATA_USAGE.md), [원본·가공·현재 상태](../docs/DATA_SOURCES.md), [Contract](../docs/DEVELOPMENT_CONTRACT.md)를 따른다. X로 개별 모델·전처리·점수 보정을 학습하거나 모델을 고르지 않는다.

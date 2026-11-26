@@ -1,3 +1,3 @@
-# 실행 안내
+# 가중 결합
 
-[모델 개발](MODELING_START.md) → [데이터 용도](DATA_USAGE.md) → [출력 Contract](DEVELOPMENT_CONTRACT.md) → [가중 결합 평가](EVALUATION_PLAN.md) → [인계](TEAM_HANDOFF.md). 역할별 모델은 자유 선택이고 HIDS 내부 구조를 강제하지 않는다. 최종 판정은 가중 결과 하나다.
+현재 실험은 external-train-x-eval-v3다. [출력/출처 Contract](DEVELOPMENT_CONTRACT.md), [외부 학습·공동 평가 순서](INTEGRATION_GUIDE.md)를 따른다. X에서 개별 모델을 개발하는 이전 구성은 사용하지 않는다.

@@ -1,9 +1,7 @@
-# Colab에서 시작하기
+# Colab — v3 외부 NIDS 개발
 
-자료실에서 `smartfarm_model_development.zip`을 받고 자기 역할의 `joint_ids/notebooks/A_start.ipynb`~`D_start.ipynb`를 Colab에서 연다. 노트북의 ZIP 업로드 → 설치 → 선택/검사 → 학습 → 결과 확인 → 실행 폴더 다운로드 셀을 위에서부터 실행한다.
+`cross_dataset/notebooks/NIDS_start.ipynb`를 열고 `external_v3_nids_development.zip`을 업로드한다. ROLE은 A/B 중 본인 역할, ALGORITHM은 rf/xgb/mlp 중 직접 지정한다. 다른 모델은 별도 실행기를 사용한다.
 
-`ALGORITHM`은 직접 지정한다. 제공 선택지는 `rf`, `xgb`, `mlp`이며 다른 구현은 자기 실행기를 사용한다. 먼저 `SMOKE_CHECK=True`로 작은 연결 검사를 하고, 본학습은 새 실행에서 `False`로 진행한다. 기술 점검 모델은 실제 최종 평가에 사용하지 않는다.
+처음에는 SMOKE_CHECK=True로 학습·저장·복원을 확인하고, 본학습은 False로 바꿔 새 실행 폴더를 만든다. X 입력/정답은 이 노트북에 없다. 모델은 NF source model_validation으로 선택한다.
 
-노트북 실행 폴더의 `result.json`은 개별 모델의 개발 검증 결과다. 최종 통합 결과와 다르며 test 성능이 아니다. 다운로드할 때는 모델 파일 하나가 아니라 실행 폴더 전체와 선택 이유를 함께 넘긴다.
-
-구체적인 명령·지표·인계 기준은 [모델 개발 시작](MODELING_START.md)의 자기 역할 안내를 따른다. Colab 서비스에서의 전체 설치·본학습 재현은 미확인이고, 제공 코드의 로컬 소규모 학습·복원을 점검한 상태다.
+제공 코드의 로컬 실행·복원을 점검했으며 실제 Colab 전체 재현은 미확인이다. C/D용 외부 HIDS 자료는 아직 없다. 이전 joint_ids/notebooks는 X 내부 학습을 포함했던 폐기된 시작 경로다.
