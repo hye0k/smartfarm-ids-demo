@@ -4,6 +4,7 @@
 
 - [8단계 진행 순서](docs/PROJECT_FLOW.md)
 - [전체 기획](docs/PROJECT_PLAN.md)
+- [전체 구상도·확인할 문제·담당별 통과 기준](docs/ARCHITECTURE.md)
 - [개발 Contract](docs/DEVELOPMENT_CONTRACT.md)
 - [용도별 데이터](docs/DATA_USAGE.md)
 - [모델 개발 시작](docs/MODELING_START.md)
