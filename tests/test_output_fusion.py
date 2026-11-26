@@ -1,5 +1,6 @@
 import copy,unittest
 from backend.output_fusion import paired,select,evaluate,final_result,check_batch
+from backend.ensemble_outputs import average
 
 
 def example(split='fusion_validation',prefix='v'):
@@ -13,6 +14,14 @@ def example(split='fusion_validation',prefix='v'):
 
 
 class OutputFusionTests(unittest.TestCase):
+    def test_optional_internal_average_fingerprint_is_stable_across_splits(self):
+        n,h,t=example();other=copy.deepcopy(n);other['system_sha256']='c'*64
+        v=average(n,other)
+        n2,h2,t2=example('test','t');other2=copy.deepcopy(n2);other2['system_sha256']='c'*64
+        self.assertEqual(v['system_sha256'],average(n2,other2)['system_sha256'])
+    def test_optional_internal_average_does_not_fill_missing_with_normal(self):
+        n,h,t=example();other=copy.deepcopy(n);other['records'][0].update(status='error',attack_score=None,attack_type=None)
+        self.assertIsNone(average(n,other)['records'][0]['attack_score'])
     def test_one_final_weighted_verdict_not_or(self):
         n,h,t=example();a=n['records'][1];b=h['records'][1]
         out=final_result(a,b,.25,.5)
