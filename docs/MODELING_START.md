@@ -1,5 +1,7 @@
 # 자유 모델 선택으로 시작하기
 
+역할별 상세 안내: [A NIDS](ROLE_A_GUIDE.md), [B NIDS](ROLE_B_GUIDE.md), [C HIDS](ROLE_C_GUIDE.md), [D HIDS](ROLE_D_GUIDE.md). 각 페이지에 시작 파일, 선택 가능한 구현 경로, 개발 검증, 기록 지표, 인계물과 모델링 이후 작업을 정리했다.
+
 1. A/B는 NIDS, C/D는 HIDS다. 모델·전처리·파트 내부 선택/앙상블은 자유롭게 정한다. 알고리즘 중복도 허용한다.
 2. 모델개발용 ZIP만 풀고 train/model_validation으로 개발한다. HIDS는 제공 host30 예제를 쓸 수도 있고 별도 구현할 수도 있다.
 3. 내부 코드보다 DEVELOPMENT_CONTRACT.md의 출력과 동일 사례 처리 가능 여부를 먼저 맞춘다.
