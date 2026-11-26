@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "scope": "dataset hashes, paired IDs, feature/label isolation and split overlap; not performance",
+  "dataset_id": "x-joint-grouped-v2",
+  "manifest_sha256": "1bb83aff21a15538c99f6ed4d0a2404b6d1290aaf2af5d62fb8b3c2a74043dc5",
+  "rows": {
+    "train": {
+      "pairs": 25987,
+      "normal": 20294,
+      "attack": 5693
+    },
+    "model_validation": {
+      "pairs": 4556,
+      "normal": 3403,
+      "attack": 1153
+    },
+    "fusion_validation": {
+      "pairs": 2887,
+      "normal": 2119,
+      "attack": 768
+    },
+    "test": {
+      "pairs": 4416,
+      "normal": 3301,
+      "attack": 1115
+    }
+  },
+  "four_new_models_required": true,
+  "test_predictions_generated": false,
+  "raw_alignment_independently_verified": false
+}

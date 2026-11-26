@@ -2,7 +2,7 @@ import {weightedDemo} from './weighted-fusion.js';
 export const scenarios={
   normal:{title:'정상 운영',description:'센서와 관리 서버의 주기적인 통신',nids:'Normal',hids:'Normal',traffic:[12,18,15,21,17,24,19,16],fault:false},
   ddos:{title:'DDoS · 통신량 폭증',description:'외부 통신이 게이트웨이에 집중되는 가정',nids:'ddos',hids:'RDOS',traffic:[14,19,30,160,370,580,710,660],fault:false},
-  scan:{title:'Scanning · 서비스 탐색',description:'여러 서비스에 접속을 시도하는 가정',nids:'scanning',hids:'Generic_scanning',traffic:[11,17,28,57,88,105,93,116],fault:false},
+  scan:{title:'Scanning · 서비스 탐색',description:'여러 서비스에 접속을 시도하는 가정',nids:'Generic_scanning',hids:'Generic_scanning',traffic:[11,17,28,57,88,105,93,116],fault:false},
   fault:{title:'장비 고장 · 가정 시연',description:'온도 센서 고장을 시나리오로 가정한 화면',nids:'Normal',hids:'Normal',traffic:[17,14,12,10,11,9,12,10],fault:true},
   combined:{title:'공격 + 고장 · 가정 시연',description:'네트워크 공격과 온도 센서 고장을 함께 가정',nids:'ddos',hids:'RDOS',traffic:[15,20,33,180,390,560,680,720],fault:true}
 };

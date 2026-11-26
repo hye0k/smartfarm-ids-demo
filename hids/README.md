@@ -1,3 +1,5 @@
+> 이전 프로토콜 보관 경로입니다. 현재 주 실험은 [joint_ids/README](../joint_ids/README.md)의 공통 v2를 사용합니다. 아래 파일·모델·명령은 새 실험에 섞지 않습니다.
+
 # HIDS 공격 탐지 학습 시작
 
 Colab 실행은 [공통 안내](../docs/COLAB_GUIDE.md)와 notebooks/HIDS_start.ipynb를 사용한다. 실제 학습은 scripts/train_host.py에 있다. [전체 코드 지도](../docs/CODE_MAP.md)에서 모델/검사/어댑터/웹의 역할을 구분한다. 이 노트북은 X용이며 VAST 4상태 학습 파일이 아니다.

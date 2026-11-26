@@ -1,3 +1,5 @@
+> 이전 프로토콜 보관 경로입니다. 현재 주 실험은 [joint_ids/README](../joint_ids/README.md)의 공통 v2를 사용합니다. 아래 파일·모델·명령은 새 실험에 섞지 않습니다.
+
 # NIDS NF → Farm 학습 준비 패키지
 
 현재 실행 파일 위치는 [전체 코드 지도](../docs/CODE_MAP.md), Colab 학습은 [준비·실행 안내](../docs/COLAB_GUIDE.md)를 따른다. 아래 2026-11-21 내용은 데이터 준비 당시 기술 검증 기록이다. 이후 B의 PyTorch MLP 개인 학습/개선은 완료했고 최종 test/Farm은 아직이다. B는 notebooks/NIDS_MLP_PyTorch_B.ipynb와 scripts/train_pytorch_mlp.py를 사용한다.

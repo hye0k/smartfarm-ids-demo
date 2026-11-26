@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/engine.test.js && node tests/weighted.test.js"
+    "test": "node tests/engine.test.js && node tests/weighted.test.js && node tests/joint.test.js"
   }
 }
