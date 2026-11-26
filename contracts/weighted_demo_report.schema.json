@@ -1,0 +1,1112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WeightedDemoReport",
+  "type": "object",
+  "properties": {
+    "contract_version": {
+      "const": "0.2.0-experimental"
+    },
+    "report_kind": {
+      "const": "weighted_demo"
+    },
+    "legacy_report": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "RunReport",
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "0.1.0"
+        },
+        "run_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "mode": {
+          "enum": [
+            "mock",
+            "model"
+          ]
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "scenario_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "integration_scope": {
+          "enum": [
+            "same_event_evidence",
+            "composed_demo",
+            "separate_results_only"
+          ]
+        },
+        "provenance_summary": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "model_versions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "processed_events": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed_events": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "title": "FusionResult",
+            "type": "object",
+            "properties": {
+              "contract_version": {
+                "const": "0.1.0"
+              },
+              "run_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "event_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "policy_version": {
+                "const": "or-v1"
+              },
+              "linkage": {
+                "enum": [
+                  "same_event",
+                  "scenario_composition",
+                  "unpaired"
+                ]
+              },
+              "integration_scope": {
+                "enum": [
+                  "same_event_evidence",
+                  "composed_demo",
+                  "separate_results_only"
+                ]
+              },
+              "fused": {
+                "type": "boolean"
+              },
+              "state": {
+                "enum": [
+                  "attack_and_fault_suspected",
+                  "attack_suspected",
+                  "fault_suspected",
+                  "normal_candidate",
+                  "attack_suspected_fault_unknown",
+                  "fault_suspected_attack_unknown",
+                  "insufficient_evidence"
+                ]
+              },
+              "attack_detected": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "fault_detected": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type_disagreement": {
+                "type": "boolean"
+              },
+              "branch_predictions": {
+                "type": "array",
+                "items": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "title": "Prediction",
+                  "type": "object",
+                  "properties": {
+                    "contract_version": {
+                      "const": "0.1.0"
+                    },
+                    "run_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "event_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "observation_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "modality": {
+                      "enum": [
+                        "nids",
+                        "hids"
+                      ]
+                    },
+                    "status": {
+                      "enum": [
+                        "ok",
+                        "unavailable",
+                        "invalid_input",
+                        "error"
+                      ]
+                    },
+                    "model_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "model_version": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "algorithm": {
+                      "enum": [
+                        "rf",
+                        "xgboost",
+                        "mlp",
+                        "soft_vote"
+                      ]
+                    },
+                    "model_sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "feature_profile_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "label_namespace": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "normal_label": {
+                      "const": "Normal"
+                    },
+                    "predicted_label": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "class_probabilities": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "attack_detected": {
+                      "anyOf": [
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "attack_score": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "fault_detected": {
+                      "anyOf": [
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "fault_score": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "score_semantics": {
+                      "enum": [
+                        "uncalibrated_model_probability",
+                        "calibrated_probability"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "observation",
+                              "local_explanation",
+                              "global_reference"
+                            ]
+                          },
+                          "feature": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "value": {
+                            "type": [
+                              "number",
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "description": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "feature",
+                          "value",
+                          "description"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "latency_ms": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "limitations": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "error_code": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "contract_version",
+                    "run_id",
+                    "event_id",
+                    "observation_id",
+                    "modality",
+                    "status",
+                    "model_id",
+                    "model_version",
+                    "algorithm",
+                    "model_sha256",
+                    "feature_profile_id",
+                    "label_namespace",
+                    "normal_label",
+                    "predicted_label",
+                    "class_probabilities",
+                    "attack_detected",
+                    "attack_score",
+                    "fault_detected",
+                    "fault_score",
+                    "score_semantics",
+                    "evidence",
+                    "latency_ms",
+                    "limitations",
+                    "error_code"
+                  ],
+                  "additionalProperties": false,
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "status": {
+                            "const": "ok"
+                          }
+                        }
+                      },
+                      "then": {
+                        "properties": {
+                          "predicted_label": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "attack_detected": {
+                            "type": "boolean"
+                          },
+                          "attack_score": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "class_probabilities": {
+                            "minProperties": 2
+                          },
+                          "error_code": {
+                            "type": "null"
+                          }
+                        }
+                      },
+                      "else": {
+                        "properties": {
+                          "predicted_label": {
+                            "type": "null"
+                          },
+                          "attack_detected": {
+                            "type": "null"
+                          },
+                          "attack_score": {
+                            "type": "null"
+                          },
+                          "fault_detected": {
+                            "type": "null"
+                          },
+                          "fault_score": {
+                            "type": "null"
+                          },
+                          "class_probabilities": {
+                            "maxProperties": 0
+                          },
+                          "error_code": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "contract_version",
+              "run_id",
+              "event_id",
+              "policy_version",
+              "linkage",
+              "integration_scope",
+              "fused",
+              "state",
+              "attack_detected",
+              "fault_detected",
+              "type_disagreement",
+              "branch_predictions",
+              "limitations"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "recommendations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "target_asset_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "human_review_required": {
+                "const": true
+              }
+            },
+            "required": [
+              "code",
+              "target_asset_ids",
+              "text",
+              "human_review_required"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "auto_action_executed": {
+          "const": false
+        },
+        "metrics": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "label_scope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evaluated_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "accuracy": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "binary_macro_f1": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "attack_recall": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "far": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "undefined_reasons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "required": [
+                "label_scope",
+                "evaluated_count",
+                "accuracy",
+                "binary_macro_f1",
+                "attack_recall",
+                "far",
+                "undefined_reasons"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "contract_version",
+        "run_id",
+        "mode",
+        "generated_at",
+        "scenario_id",
+        "integration_scope",
+        "provenance_summary",
+        "model_versions",
+        "processed_events",
+        "failed_events",
+        "results",
+        "recommendations",
+        "auto_action_executed",
+        "metrics",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "weighted_results": {
+      "type": "array",
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "ExperimentalWeightedFusionResult",
+        "type": "object",
+        "properties": {
+          "contract_version": {
+            "const": "0.2.0-experimental"
+          },
+          "policy_version": {
+            "const": "weighted-binary-v1"
+          },
+          "policy_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "policy_status": {
+            "enum": [
+              "demo_only",
+              "validation_selected_not_tested"
+            ]
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "event_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "linkage": {
+            "enum": [
+              "same_event",
+              "scenario_composition",
+              "unpaired"
+            ]
+          },
+          "status": {
+            "enum": [
+              "scored",
+              "abstained"
+            ]
+          },
+          "abstention_reason": {
+            "anyOf": [
+              {
+                "enum": [
+                  "unpaired_records",
+                  "missing_or_failed_branch",
+                  "pairing_not_verified",
+                  "selected_policy_requires_real_pair",
+                  "model_reference_mismatch"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "attack_detected": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "combined_score": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "weights": {
+            "type": "object",
+            "properties": {
+              "nids": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "hids": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "nids",
+              "hids"
+            ],
+            "additionalProperties": false
+          },
+          "threshold": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "score_semantics": {
+            "const": "experimental_uncalibrated_weighted_attack_score"
+          },
+          "binary_disagreement": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "branch_predictions": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "title": "Prediction",
+              "type": "object",
+              "properties": {
+                "contract_version": {
+                  "const": "0.1.0"
+                },
+                "run_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "event_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "observation_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "modality": {
+                  "enum": [
+                    "nids",
+                    "hids"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "ok",
+                    "unavailable",
+                    "invalid_input",
+                    "error"
+                  ]
+                },
+                "model_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "model_version": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "algorithm": {
+                  "enum": [
+                    "rf",
+                    "xgboost",
+                    "mlp",
+                    "soft_vote"
+                  ]
+                },
+                "model_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "feature_profile_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "label_namespace": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "normal_label": {
+                  "const": "Normal"
+                },
+                "predicted_label": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "class_probabilities": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "attack_detected": {
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "attack_score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "fault_detected": {
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "fault_score": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "score_semantics": {
+                  "enum": [
+                    "uncalibrated_model_probability",
+                    "calibrated_probability"
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "observation",
+                          "local_explanation",
+                          "global_reference"
+                        ]
+                      },
+                      "feature": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "value": {
+                        "type": [
+                          "number",
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "description": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "feature",
+                      "value",
+                      "description"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "latency_ms": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "limitations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "error_code": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "contract_version",
+                "run_id",
+                "event_id",
+                "observation_id",
+                "modality",
+                "status",
+                "model_id",
+                "model_version",
+                "algorithm",
+                "model_sha256",
+                "feature_profile_id",
+                "label_namespace",
+                "normal_label",
+                "predicted_label",
+                "class_probabilities",
+                "attack_detected",
+                "attack_score",
+                "fault_detected",
+                "fault_score",
+                "score_semantics",
+                "evidence",
+                "latency_ms",
+                "limitations",
+                "error_code"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "status": {
+                        "const": "ok"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "predicted_label": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "attack_detected": {
+                        "type": "boolean"
+                      },
+                      "attack_score": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "class_probabilities": {
+                        "minProperties": 2
+                      },
+                      "error_code": {
+                        "type": "null"
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "predicted_label": {
+                        "type": "null"
+                      },
+                      "attack_detected": {
+                        "type": "null"
+                      },
+                      "attack_score": {
+                        "type": "null"
+                      },
+                      "fault_detected": {
+                        "type": "null"
+                      },
+                      "fault_score": {
+                        "type": "null"
+                      },
+                      "class_probabilities": {
+                        "maxProperties": 0
+                      },
+                      "error_code": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "pairing_reference": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "selection_reference": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "contract_version",
+          "policy_version",
+          "policy_id",
+          "policy_status",
+          "run_id",
+          "event_id",
+          "linkage",
+          "status",
+          "abstention_reason",
+          "attack_detected",
+          "combined_score",
+          "weights",
+          "threshold",
+          "score_semantics",
+          "binary_disagreement",
+          "branch_predictions",
+          "pairing_reference",
+          "selection_reference",
+          "limitations"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "scored"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "combined_score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "attack_detected": {
+                  "type": "boolean"
+                },
+                "abstention_reason": {
+                  "type": "null"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "combined_score": {
+                  "type": "null"
+                },
+                "attack_detected": {
+                  "type": "null"
+                },
+                "abstention_reason": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "metrics": {
+      "type": "null"
+    },
+    "auto_action_executed": {
+      "const": false
+    }
+  },
+  "required": [
+    "contract_version",
+    "report_kind",
+    "legacy_report",
+    "weighted_results",
+    "metrics",
+    "auto_action_executed"
+  ],
+  "additionalProperties": false
+}

@@ -1,5 +1,8 @@
 # 팀원에게 공유할 시작 페이지
 
+> 2026-11-26 공통 개정: 두 IDS의 이진 가중 결합을 실험 확장으로 추가했습니다. 같은 IDS 안의 50:50·argmax, 개별 모델/데이터는 유지합니다. 가상 조합만 시연하며 실제 최적 가중치·결합 성능은 짝 검증 전 보류합니다. 아래 기존 v0.1 설명 중 OR/병렬 표시는 기본 계약 설명이며 새 단계·역할·평가는 [가중 결합 공통 기획](WEIGHTED_FUSION_PLAN.md)을 함께 따릅니다.
+
+
 2026-11-25 단독 MLP 2차 개선 완료. 현재 개발 후보는 **b-nids-torch-20261125-14**다. 같은 validation에서 이진 Macro-F1 **91.56%**, 정상 FAR **19.12%**, 공격 Recall **99.12%**, 정확한 유형 Accuracy **78.26%**다. 07~18의 추가 12회(설정 비교 10회+초기값 확인 2회)를 수행했다. test/Farm은 사용하지 않았다.
 
 선택 설정: 은닉층 128/64, adamw, lr 0.001, batch 512, 클래스 weight power 0.0, weight decay 0.0001, Dropout 0.0, BatchNorm False, label smoothing 0.0, 최대 100 epoch/patience 12.

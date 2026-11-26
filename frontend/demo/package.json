@@ -1,1 +1,8 @@
-{"name":"smartfarm-ids-demo-ui","private":true,"type":"module","scripts":{"test":"node tests/engine.test.js"}}
+{
+  "name": "smartfarm-ids-demo-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/engine.test.js && node tests/weighted.test.js"
+  }
+}
