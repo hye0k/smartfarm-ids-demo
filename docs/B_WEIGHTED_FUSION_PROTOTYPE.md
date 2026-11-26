@@ -1,6 +1,6 @@
 # B의 두 IDS 가중 결합 시제품 — 2026-11-26
 
-사용자가 두 IDS 결과의 가중 결합을 요청하여 만든 선택 실행용 시제품이다. 기존 NF/Farm NIDS·X-HIDS 학습, 같은 IDS 내부50:50, 개인 모델의 argmax 판정, OR-v1·기존0.1.0 API/웹은 변경하지 않았다. 이 기록은 B의 추가 개발이며 팀 공통 정책 적용 완료가 아니다.
+사용자가 두 IDS 결과의 가중 결합을 요청하여 만든 선택 실행용 시제품이다. 기존 NF/Farm NIDS·X-HIDS 학습, 같은 IDS 내부50:50, 개인 모델의 argmax 판정과 OR-v1·기존0.1.0 API는 유지한다. 웹에는 별도 가중 결합 시연을 추가했다. 이 기록은 B의 추가 개발이며 팀 공통 정책 적용 완료가 아니다. 노션의 공통 부분은 수정하지 않고 B 개인 검토로 관리한다.
 
 ## 추가한 구조
 
@@ -66,10 +66,12 @@
 | backend/fusion_selection.py | 검토된validation의 제한된 가중치/임계값 비교 |
 | scripts/run_weighted_fusion.py | 공통Prediction JSON으로 실행 |
 | scripts/select_weighted_policy.py | paired validation JSON 입력 → 선택 기록 |
+| backend/fusion_evaluation.py | 선택 기록·모델 잠금을 확인하고 독립 paired test 평가 |
+| scripts/evaluate_weighted_policy.py | 고정된 선택 파일을 입력받아 탐색 없이 비교 평가 |
 | scripts/audit_weighted_pairing.py | 원본 해시·피처 정합 가능성 점검 |
 | contracts/weighted_fusion*.schema.json | 별도0.2.0-experimental 결과·정책 규약 |
 
-기존Prediction0.1.0을 입력으로 받고 별도 실험 결과를 반환한다. 기존report/OpenAPI/UI는 이 새 결과를 아직 소비하지 않으며 D와 계약·보고서·화면 연결을 검토하기 전 자동 활성화하지 않는다.
+기존Prediction0.1.0을 입력으로 받고 별도 실험 결과를 반환한다. 기존report/OpenAPI는 유지하고, 웹은 별도 실험 보고서 봉투로 허구 가중 결과를 표시한다. 실제 서버 API와 학습 모델을 연결하기 전까지 실제 탐지라고 안내하지 않는다.
 
 프로젝트 최상위에서 새 출력 파일명으로 실행한다. 아래는 **허구 입력의 기능 시연**이다.
 
@@ -79,3 +81,22 @@ python scripts/select_weighted_policy.py --input examples/weighted_selection_fix
 ```
 
 출력은 덮어쓰지 않는다. 실제 paired validation 자료가 준비되기 전에는 최적 가중치·실제 탐지율 향상·OR보다 낫다는 결론을 내리지 않는다. OR/가중치 계산의 기능 시험과 실제 탐지 성능 검증을 구분한다.
+
+## 선택 → 고정 → 독립 평가를 구분하기
+
+두 IDS가 완성되면 먼저 각각의 모델을 고정하고, **같은 사건의 네트워크/호스트 관측과 정답이 있는 validation**에서 가중치와 임계값을 선택한다. 현재 선택 도구는 15개 후보에서 이진 Macro-F1 최대 조건을 고른다. F1과 FAR의 동률 처리 규칙도 사전에 고정한다. 최종 test에서 가장 좋아 보이는 값을 고르는 방식은 사용하지 않는다.
+
+예를 들어 NIDS 점수가 0.8, HIDS 점수가 0.2일 때 NIDS 비중이 0.75이면 합산 점수는 0.65다. 기준 0.5라면 경고, 기준 0.7이라면 경보 없음이 된다. 이는 설명용 숫자이며 실제 선택값이 아니다. 개별 NIDS 경고는 최종 판정과 별도로 계속 표시한다.
+
+선택 출력의 `selection_manifest`에는 validation의 pair ID와 두 관측 ID가 들어간다. 평가 도구는 이 ID와 겹치거나 같은 호스트 관측을 여러 번 사용한 test 입력을 거부한다. 모델 ID/해시가 선택 당시와 달라도 거부한다. 다만 ID가 다르다고 동일 호스트·연속 시간창·동일 실행 회차의 누수가 없다는 뜻은 아니다. 해당 분할 검토 문서를 `split_review_reference`로 남겨야 한다. 실제 선택 뒤 모델·전처리·보정 방식을 바꾸면 이전 정책을 그대로 쓰지 않고 검증부터 다시 한다.
+
+고정 정책 평가에서는 NIDS 단독·HIDS 단독·OR·50:50/기준0.5·검증 선택 정책을 **같은 완전한 짝 표본**에서 비교한다. 원래 두 판정이 엇갈린 부분의 결과도 별도 집계한다. 정상 표본이 없으면 FAR은 null이다. 누락/실패/짝 없는 입력은 실행 단계에서 보류하며, 완전한 짝만 받는 이 평가 도구의 성능을 전체 입력 성능으로 해석하지 않는다. 전체 보류율·coverage는 별도 실행 로그 집계가 필요하다.
+
+아래 두 명령은 허구 fixture로 실행 절차만 확인한다. 선택 기록과 평가 입력 파일의 SHA-256을 출력에 남기며 기존 파일을 덮어쓰지 않는다. 선택 파일 자체를 다른 정책으로 수정해서 시험하지 않는다.
+
+```powershell
+python scripts/select_weighted_policy.py --input examples/weighted_selection_fixture.json --out selection-fixture.json
+python scripts/evaluate_weighted_policy.py --selection selection-fixture.json --input examples/weighted_test_fixture.json --out evaluation-fixture.json
+```
+
+합성 fixture의 평가도 `held_out_performance_established=false`로 남는다. 실제 데이터 평가는 `real_paired`, 실제 모델 참조, 짝/그룹 분할 근거와 독립 test가 필요하다. 현재 자료의 짝 문제를 이 코드가 해결한 것은 아니다.

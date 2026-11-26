@@ -1,0 +1,16 @@
+{
+  "provenance": {
+    "kind": "synthetic_fixture",
+    "split": "test",
+    "pairing_verified": true,
+    "pairing_reference": "FICTIONAL: software fixtures, never actual paired events",
+    "split_review_reference": "FICTIONAL: disjoint fixture IDs only, no real host/time split"
+  },
+  "model_references": null,
+  "rows": [
+    {"pair_id":"test-fixture-1","nids_observation_id":"tn1","hids_observation_id":"th1","split":"test","target_binary":0,"nids_score":0.15,"hids_score":0.65,"nids_attack_detected":false,"hids_attack_detected":true},
+    {"pair_id":"test-fixture-2","nids_observation_id":"tn2","hids_observation_id":"th2","split":"test","target_binary":0,"nids_score":0.7,"hids_score":0.2,"nids_attack_detected":true,"hids_attack_detected":false},
+    {"pair_id":"test-fixture-3","nids_observation_id":"tn3","hids_observation_id":"th3","split":"test","target_binary":1,"nids_score":0.85,"hids_score":0.4,"nids_attack_detected":true,"hids_attack_detected":false},
+    {"pair_id":"test-fixture-4","nids_observation_id":"tn4","hids_observation_id":"th4","split":"test","target_binary":1,"nids_score":0.2,"hids_score":0.8,"nids_attack_detected":false,"hids_attack_detected":true}
+  ]
+}

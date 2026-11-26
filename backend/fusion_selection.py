@@ -14,7 +14,9 @@ def metrics(y, predicted):
     tp=sum(a==1 and p for a,p in zip(y,predicted))
     f1=lambda correct:2*correct/(2*correct+fp+fn) if 2*correct+fp+fn else 0.
     return dict(TN=tn,FP=fp,FN=fn,TP=tp,binary_macro_f1=(f1(tn)+f1(tp))/2,
-                far=fp/(tn+fp),attack_recall=tp/(tp+fn))
+                far=fp/(tn+fp) if tn+fp else None,
+                attack_recall=tp/(tp+fn) if tp+fn else None,
+                normal_support=tn+fp,attack_support=tp+fn)
 
 
 def select_policy(rows, provenance, model_references):
@@ -63,6 +65,7 @@ def select_policy(rows, provenance, model_references):
     return dict(scope=provenance['kind'],split='validation',rows=len(rows),policy=policy,
         selection_rule='max binary Macro-F1, min FAR, max attack recall, closest equal weights/threshold 0.5',
         selected=best,baselines=baselines,trials=trials,calibration_fitted=False,test_used=False,
+        selection_manifest={key:[r[key] for r in rows] for key in seen},
         held_out_performance_established=False,
         limitations=['Weights and threshold selected on these records; results are optimistic development estimates',
                      'Raw 1-P(Normal) scores are uncalibrated; branch decisions use original argmax',
