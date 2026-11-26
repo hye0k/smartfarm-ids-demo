@@ -2,6 +2,7 @@
 
 역할별 자유 모델로 NIDS·HIDS를 독립 개발하고 **공통 공격 점수에 가중치를 부여해 최종 판정 하나**를 내립니다. HIDS 내부 피처/모델/라이브러리를 강제하지 않습니다.
 
+- [8단계 진행 순서](docs/PROJECT_FLOW.md)
 - [전체 기획](docs/PROJECT_PLAN.md)
 - [개발 Contract](docs/DEVELOPMENT_CONTRACT.md)
 - [용도별 데이터](docs/DATA_USAGE.md)
