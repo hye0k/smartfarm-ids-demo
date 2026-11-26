@@ -1,8 +1,9 @@
-# 외부 원본으로 모델 개발 시작
+# 외부 모델 개발 시작 — v4
 
-현재 프로토콜은 `external-train-x-eval-v3`다. X로 학습하는 joint-v2 노트북·ZIP은 새 실험의 입구가 아니다.
+A/B는 NIDS 개발 ZIP, C/D는 HIDS 개발 ZIP을 사용한다. 공통 코랩은 cross_dataset/notebooks/IDS_start.ipynb다. ROLE에 따라 source_nids 또는 source_hids를 자동 선택한다. RF/XGBoost/PyTorch MLP는 예제이며 모델 선택은 자유다.
 
-- A/B: [역할 A](ROLE_A_GUIDE.md), [역할 B](ROLE_B_GUIDE.md). 새 external_v3_nids_development.zip과 `cross_dataset/notebooks/NIDS_start.ipynb`를 사용한다.
-- C/D: [역할 C](ROLE_C_GUIDE.md), [역할 D](ROLE_D_GUIDE.md). 외부 원본과 X 입력 정합 승인 전에는 본학습 준비 완료가 아니다.
-
-원본 안에서 train/model_validation을 나누고 모델·전처리·내부 결합·점수 보정을 고정한다. 그 다음 X fusion_validation에서 비중·최종 임계값만 고른다. [데이터 용도](DATA_USAGE.md)와 [새 Contract](DEVELOPMENT_CONTRACT.md)를 따른다.
+1. DATA_USAGE.md에서 원본·분할 용도를 읽는다.
+2. FEATURE_COMPATIBILITY.md에서 피처 의미와 남은 차이를 확인한다.
+3. ROLE_A/B/C/D_GUIDE.md에서 본인 실행 순서·전달물을 확인한다.
+4. 기술 점검 후 새 실행 폴더로 본학습한다. X는 개별 모델 개발에 사용하지 않는다.
+5. 외부 개발 결과로 IDS별 방식 하나를 고정한 뒤 INTEGRATION_GUIDE.md와 DEVELOPMENT_CONTRACT.md를 따라 공동 평가한다.

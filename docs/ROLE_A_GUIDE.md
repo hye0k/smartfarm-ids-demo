@@ -1,39 +1,28 @@
-## 역할 A — NIDS 외부 학습
+# 역할 A — NIDS 외부 모델 개발
 
-새 실험은 외부 원본에서 개별 IDS를 개발하고 X에서는 고정된 결과를 함께 평가한다. 모델은 자유 선택이다. A는 NF↔X 통신 의미·결측·반복 입력 통제와 사례를 검수한다.
+모델은 자유 선택이다. 제공 RF/XGBoost/PyTorch MLP는 실행 가능한 예제이며 특정 알고리즘 배정이 아니다. A는 NF 공통5 source train으로 학습하고 같은 원본의 model_validation으로 모델·설정·점수 변환을 선택한다. 같은 IDS의 두 담당자가 협의해 단일 모델 또는 내부 앙상블을 하나로 고정한다. 서로 다른 IDS의 입력 피처를 같게 만들지는 않는다.
 
-## 1. 외부 NF 자료로 개발하기
+## 시작 순서
 
-새 `external_v3_nids_development.zip`을 사용한다. 기준 폴더는 `smartfarm_external_v3`, 개발 입력은 `data/external_x_v3/source_nids`다. X 입력/정답은 이 ZIP에 없다. 이전 joint-v2의 X train ZIP으로 시작하지 않는다.
+1. 자료실의 external_v4_nids_development.zip을 받는다. 새 폴더에 풀고 docs/FEATURE_COMPATIBILITY.md를 읽는다.
+2. 코랩이면 cross_dataset/notebooks/IDS_start.ipynb를 열어 ROLE='A', ALGORITHM을 직접 선택한다. 먼저 SMOKE_CHECK=True로 연결·저장·복원을 확인한다. 이 점수는 최종 성능이 아니다.
+3. 데이터 검사가 통과하면 False로 바꾸고 새 실행 폴더로 본학습한다. 결측 대체·스케일링은 train에서만 학습한다.
+4. 모델 선택은 source model_validation만 사용한다. 정상/공격 Macro-F1, 공격 Recall, FAR, 혼동행렬·표본 수·실패 사례를 기록한다. FAR은 실제 정상 중 오탐 비율이다.
+5. 상대 담당자와 IDS 내부 방식을 고정하고 전처리·점수 변환·모델·설정·출처 파일을 함께 인계한다. 이후 X를 보고 개별 모델을 다시 고르지 않는다.
 
 ```powershell
-python -m pip install -r joint_ids/requirements.txt
-python -m cross_dataset.train --data data/external_x_v3/source_nids --role A --model rf --smoke --out runs/A-external-check-01
+python -m cross_dataset.check_ready --data data/external_x_v4 --source-only --modality nids --out runs/A-data-check.json
+python -m cross_dataset.train --data data/external_x_v4/source_nids --role A --model mlp --out runs/A-first --smoke
 ```
 
-`rf`는 선택 예이며 `xgb`, `mlp`도 제공한다. 다른 모델 구현도 가능하다. 작은 실행은 저장·복원 점검용으로, 그 점수를 정식 성능으로 발표하지 않는다. 본학습은 `--smoke`를 빼고 새 폴더에 실행한다. Colab 입구는 `cross_dataset/notebooks/NIDS_start.ipynb`에서 ROLE='A'와 ALGORITHM을 직접 지정한다.
+위 mlp는 예시이며 rf/xgb로 바꿀 수 있다. 다른 모델을 구현해도 같은 입력 의미와 공통 출력 Contract·출처 기록을 지키면 된다.
 
-입력 5개는 ip_protocol, packets_total, packet_imbalance, ip_bytes_total, ip_byte_imbalance다. 이진 기본 예제의 attack_type은 null이다. 유형 모델을 별도 개발하면 이름 체계와 지원 범위를 기록하고 X 유형을 미리 보고 재설계하지 않는다.
+## 전달물과 이후 일
 
-## 2. 무엇으로 모델을 고르나
+실행 폴더 전체(pipeline.joblib, training_config.json, result.json, system_provenance.json), 실행 명령·환경, 선택 이유, 피처 정합과 한계, 오류/누락 사례를 전달한다. 공격 점수는 클수록 공격이며 제공 이진 예제는 공격 유형을 출력하지 않는다. 유형이 필요하면 외부 라벨로 학습 가능한 별도 출력만 추가한다.
 
-NF source train 38,084행으로 학습·전처리를 fit하고 NF model_validation 9,556행으로 설정·모델·내부 결합을 고른다. X 검증·시험으로 개별 모델을 고르거나 보정하지 않는다. NIDS 원본과 X의 집계 도구·환경 차이가 남고 입력이 5개뿐이라는 한계를 기록한다.
+통합 담당 B/D는 두 IDS의 고정 출처를 검사하고 X fusion_validation 입력만 모델에 넣어 점수를 만든 뒤 별도 truth로 가중치·기준을 선택한다. 최종 시험까지 모델/점수 변환을 고정한다. A/C는 데이터·단독 오류·희귀 유형 검수와 결과 해석을 함께 맡는다. 웹은 실제 저장된 결과를 읽는 데모이며 자동 차단은 하지 않는다.
 
-제공 결과 폴더에는 pipeline.joblib, result.json, system_provenance.json이 있다. result.json은 **NF 개발 검증 결과**이며 X 최종 결과가 아니다. 출처 파일에는 NF 학습·개별 선택, X 미사용, 피처 매핑 지문·모델 지문·기술 점검 여부가 들어 있다.
+## 반드시 설명할 한계
 
-## 3. 전달과 X 예측
-
-실행 폴더 전체·실행 방법·피처 매핑·선택 이유·오탐/누락을 전달한다. A/B가 NF model_validation에서 최종 NIDS 출력 방식을 고정한 후 B가 X 입력 어댑터를 맡는다. 제공 예제는 `cross_dataset.export`로 X 입력만 읽어 점수를 만든다. X 평가 manifest를 학습 manifest와 같게 속이거나 이전 network26 모델을 재사용하지 않는다.
-
-## 지표와 기록
-
-정상/공격 Macro-F1, 공격 Recall, FAR, 표본 수·오류·지원 유형을 기록한다. Macro-F1은 정상 F1과 공격 F1의 평균, FAR은 실제 정상 중 오탐 비율이다. 유형을 맞힌 비율과 악성으로 경고한 비율은 다르다.
-
-- 실행명·모델·외부 원본/분할:
-- 피처 매핑·단위·관측 대상·구간:
-- 변경 이유와 source model_validation 결과:
-- X 개별 학습/선택 미사용 확인:
-- 실행 폴더·시스템 출처 지문·재실행 방법:
-- 남은 입력 호환성·희귀 유형·도구/환경 차이:
-
-각 IDS는 출력 하나를 내고 B/D가 출처 검사를 통과시킨다. HIDS 외부 입력이 승인되고 두 모델이 고정되기 전에는 공동 성능 검증을 시작하지 않는다. X 비중 선택·시험은 07 통합 절차를 따른다. 이전 X 내부 학습 결과는 새 실험 결과로 가져오지 않는다.
+공통5는 의도적으로 좁은 전이 입력이다. 서비스·응용 프로토콜을 쓰는 과거 40개 모델의 점수를 재사용하지 않는다. 추출 도구의 방향·플로우 경계와 출처 간 동일 입력 문제를 함께 보고한다.

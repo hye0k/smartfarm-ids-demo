@@ -1,7 +1,9 @@
-# Colab — v3 외부 NIDS 개발
+# 외부 모델 개발 시작 — v4
 
-`cross_dataset/notebooks/NIDS_start.ipynb`를 열고 `external_v3_nids_development.zip`을 업로드한다. ROLE은 A/B 중 본인 역할, ALGORITHM은 rf/xgb/mlp 중 직접 지정한다. 다른 모델은 별도 실행기를 사용한다.
+A/B는 NIDS 개발 ZIP, C/D는 HIDS 개발 ZIP을 사용한다. 공통 코랩은 cross_dataset/notebooks/IDS_start.ipynb다. ROLE에 따라 source_nids 또는 source_hids를 자동 선택한다. RF/XGBoost/PyTorch MLP는 예제이며 모델 선택은 자유다.
 
-처음에는 SMOKE_CHECK=True로 학습·저장·복원을 확인하고, 본학습은 False로 바꿔 새 실행 폴더를 만든다. X 입력/정답은 이 노트북에 없다. 모델은 NF source model_validation으로 선택한다.
-
-제공 코드의 로컬 실행·복원을 점검했으며 실제 Colab 전체 재현은 미확인이다. C/D용 외부 HIDS 자료는 아직 없다. 이전 joint_ids/notebooks는 X 내부 학습을 포함했던 폐기된 시작 경로다.
+1. DATA_USAGE.md에서 원본·분할 용도를 읽는다.
+2. FEATURE_COMPATIBILITY.md에서 피처 의미와 남은 차이를 확인한다.
+3. ROLE_A/B/C/D_GUIDE.md에서 본인 실행 순서·전달물을 확인한다.
+4. 기술 점검 후 새 실행 폴더로 본학습한다. X는 개별 모델 개발에 사용하지 않는다.
+5. 외부 개발 결과로 IDS별 방식 하나를 고정한 뒤 INTEGRATION_GUIDE.md와 DEVELOPMENT_CONTRACT.md를 따라 공동 평가한다.

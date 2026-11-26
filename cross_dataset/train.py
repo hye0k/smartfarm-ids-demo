@@ -1,6 +1,6 @@
 """Source-only binary baseline. X-IIoTID is never used for fitting or selection."""
 from pathlib import Path
-import argparse,copy,json,random,time
+import argparse,copy,json,random,time,platform
 import joblib,numpy as np,pandas as pd,torch
 from torch import nn
 from torch.utils.data import DataLoader,TensorDataset
@@ -13,10 +13,14 @@ from backend.output_fusion import metrics
 from cross_dataset.prepare import sha,write,PROTOCOL
 
 def train(data,role,model,out,epochs=40,smoke=False):
-    if role not in ['A','B']:raise ValueError('External HIDS source/alignment is not approved yet; do not fall back to X training')
+    if role not in ['A','B','C','D']:raise ValueError('Unknown role')
+    modality='nids' if role in ['A','B'] else 'hids'
+    from cross_dataset.host import HOST_SOURCE,HOST_PROFILE
+    expected_source='nf-ton-iot-v2' if modality=='nids' else HOST_SOURCE
     m=json.loads((data/'manifest.json').read_text(encoding='utf-8'))
-    if m.get('protocol_id')!=PROTOCOL or m.get('source_dataset')!='nf-ton-iot-v2' or m.get('target_data_used') is not False:
-        raise ValueError('Reviewed external NF source-only development data required')
+    if m.get('protocol_id')!=PROTOCOL or m.get('source_dataset')!=expected_source or m.get('target_data_used') is not False:
+        raise ValueError('Reviewed role-specific external source-only development data required')
+    if modality=='hids' and m['profile']!=HOST_PROFILE:raise ValueError('Reviewed SAR18 input profile required')
     if out.exists():raise FileExistsError('Use a fresh run directory')
     tables={}
     for part in ['train','model_validation']:
@@ -58,13 +62,20 @@ def train(data,role,model,out,epochs=40,smoke=False):
     if not np.allclose(scores,restored.predict_proba(v)[:,list(restored.classes_).index(1)]):raise ValueError('Restored source model differs')
     write(out/'result.json',{'protocol_id':PROTOCOL,'technical_check_only':smoke,'source_model_validation':metrics(list(zip(yv.tolist(),(scores>=.5).tolist()))),
           'target_data_used':False,'source_train_rows':len(y),'source_validation_rows':len(yv),'seconds':time.monotonic()-started,'epoch_history':history})
-    write(out/'system_provenance.json',{'protocol_id':PROTOCOL,'modality':'nids','role':role,'algorithm':model,
-        'training_datasets':['nf-ton-iot-v2'],'preprocessing_fit_datasets':['nf-ton-iot-v2'],
-        'individual_model_selection_datasets':['nf-ton-iot-v2'],'target_used_for_model_fit':False,'target_used_for_model_selection':False,
+    config={'model':model,'role':role,'modality':modality,'seed':42,'source_manifest_sha256':sha(data/'manifest.json'),
+        'preprocess':'train-only median, specified log1p, standardization, optional one-hot',
+        'mlp':{'hidden':[128,64],'dropout':.1,'optimizer':'Adam','learning_rate':.001,'batch_size':256,'max_epochs':2 if smoke else epochs,'patience':6,'selection':'source validation cross entropy'},
+        'tree':{'n_estimators':5 if smoke else 200,'max_depth':(5 if smoke else 20) if model=='rf' else (3 if smoke else 6),'n_jobs':2,'learning_rate':.08 if model=='xgb' else None}}
+    write(out/'training_config.json',config)
+    write(out/'system_provenance.json',{'protocol_id':PROTOCOL,'modality':modality,'role':role,'algorithm':model,
+        'training_datasets':[expected_source],'preprocessing_fit_datasets':[expected_source],
+        'individual_model_selection_datasets':[expected_source],'target_used_for_model_fit':False,'target_used_for_model_selection':False,
         'source_manifest_sha256':sha(data/'manifest.json'),'artifact_sha256':sha(out/'pipeline.joblib'),
-        'feature_profile_id':m['profile']['feature_profile_id'],'feature_mapping_sha256':sha(Path(__file__).with_name('prepare.py')),
+        'training_config_sha256':sha(out/'training_config.json'),'training_source_sha256':sha(Path(__file__)),
+        'runtime_versions':{'python':platform.python_version(),'pandas':pd.__version__,'torch':torch.__version__},
+        'feature_profile_id':m['profile']['feature_profile_id'],'feature_mapping_sha256':sha(Path(__file__).with_name('prepare.py' if modality=='nids' else 'host.py')),
         'feature_alignment_status':'approved_with_exporter_caveat','technical_check_only':smoke,
-        'limitations':['Binary source baseline; attack_type is not produced','NF/X exporters and domain shift remain','Class-capped unique-pattern sample is not natural traffic prevalence']})
+        'limitations':m['limitations']+['Binary source baseline; attack_type is not produced']})
     return out
 
 if __name__=='__main__':

@@ -1,12 +1,17 @@
-# 현재 코드 지도
+# 코드 위치
 
-- cross_dataset/prepare.py: NF source 개발과 X target-only 평가 재현.
-- cross_dataset/train.py: 외부 NF 이진 RF/XGBoost/PyTorch MLP 예제. HIDS 미승인 시 거부.
-- cross_dataset/export.py: 외부 고정 NIDS를 새 X 입력에 적용. truth를 읽지 않음.
-- cross_dataset/fusion.py: 두 IDS 학습 출처/매핑 승인/지문 검사 후 기존 가중 결합 호출.
-- contracts/cross_dataset_protocol.json: 새 데이터 용도·준비 상태.
-- contracts/ids_output.schema.json: 기존 공통 점수 출력 양식 유지.
-- backend/output_fusion.py: 저수준 점수/비중 계산·비교. 새 실험은 출처 검사를 포함한 cross_dataset.fusion으로 진입.
-- joint_ids/common.py와 nids/pytorch_mlp.py: 공통 변환/MLP 구현 재사용.
-- joint_ids/train.py 및 이전 A~D 노트북: X 내부 학습 설계의 이전 입구. 새 실험에 사용하지 않음.
-- frontend/demo/dist: 저장된 최종 판단 표시. 실시간 모델 추론 아님.
+| 위치 | 하는 일 |
+|---|---|
+| cross_dataset/prepare.py | NF 개발 분할·X 공동 검증/시험 생성 |
+| cross_dataset/host.py | CIC 1초 SAR를 10초 평균·표준편차 18개로 가공 |
+| cross_dataset/check_ready.py | 파일 지문·분할·짝·반복 입력 검사 |
+| cross_dataset/notebooks/IDS_start.ipynb | A/B/C/D 공통 코랩 시작 |
+| cross_dataset/train.py | 외부 자료만으로 RF/XGBoost/PyTorch MLP 예제 개발 |
+| cross_dataset/export.py | 고정 IDS로 X 입력을 예측해 공통 출력 생성 |
+| cross_dataset/fusion.py | 학습 출처 검수·가중 정책 선택·최종 시험 |
+| cross_dataset/event.py | 한 사례 입력→두 IDS→최종 결과 |
+| backend/output_fusion.py | 공통 점수 결합·지표 계산 |
+| contracts/ | 출력 형식·실험 규칙 |
+| frontend/demo/dist/ | 웹 데모·기획 안내 |
+
+data/external_x_v4는 데이터, runs는 각자 모델과 결과다. 둘 다 Git에 넣지 않는다. 원본과 학습 ZIP은 자료실을 이용한다. 이전 joint_ids 학습 노트북은 새 실험에서 사용하지 않는다.

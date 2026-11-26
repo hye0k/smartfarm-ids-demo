@@ -8,7 +8,7 @@ from joint_ids.prepare import grouped_components
 FEATURES=['ip_protocol','packets_total','packet_imbalance','ip_bytes_total','ip_byte_imbalance']
 PROFILE={'feature_profile_id':'nf-x-network5-v1','features':FEATURES,'categorical':['ip_protocol'],
          'log1p':['packets_total','ip_bytes_total']}
-PROTOCOL='external-train-x-eval-v3'
+PROTOCOL='external-train-x-eval-v4'
 
 def sha(path):
     h=hashlib.sha256()
@@ -70,7 +70,7 @@ def prepare_source(csv,out,train_cap=20000,val_cap=5000,chunk_size=200000):
         stats[part]={'rows':len(d),'normal':int(d.target_binary.eq(0).sum()),'attack':int(d.target_binary.eq(1).sum())}
     a=set(combined.loc[combined.partition.eq('train'),'feature_hash']);b=set(combined.loc[combined.partition.eq('model_validation'),'feature_hash'])
     if a&b:raise ValueError('Source feature group reuse')
-    manifest={'protocol_id':PROTOCOL,'dataset_id':'nf-source-development-v3','source_dataset':'nf-ton-iot-v2',
+    manifest={'protocol_id':PROTOCOL,'dataset_id':'nf-source-development-v4','source_dataset':'nf-ton-iot-v2',
         'source_csv_sha256':sha(csv),'source_rows_scanned':rows,'profile':PROFILE,'splits':stats,'files':files,
         'target_data_used':False,'selected_conflicting_hashes_removed':len(bad),
         'sampling':'uint64 canonical-feature hash; 80/20 hash buckets; lowest hashes capped separately by binary label; first occurrence per feature pattern',
@@ -81,68 +81,82 @@ def prepare_source(csv,out,train_cap=20000,val_cap=5000,chunk_size=200000):
     write(out/'manifest.json',manifest);print(json.dumps({'source_development':stats},ensure_ascii=True),flush=True)
     return manifest
 
-def prepare_target(legacy,out):
+def prepare_target(source,out):
+    """Rebuild paired target inputs directly from the immutable original X CSV."""
+    from joint_ids.profiles import PROFILES,clean_network,EXPECTED_SHA
+    from cross_dataset.host import HOST_FEATURES,HOST_PROFILE,host_hash
     if out.exists():raise FileExistsError(out)
-    old=json.loads((legacy/'manifest.json').read_text(encoding='utf-8'))
-    frames={k:pd.concat([pd.read_parquet(legacy/f'{part}_{k}.parquet') for part in old['splits']],ignore_index=True) for k in ['index','nids','hids']}
-    for part in old['splits']:
-        for k in frames:
-            p=legacy/f'{part}_{k}.parquet';record=next(r for r in old['files'] if r['file']==p.name)
-            if sha(p)!=record['sha256']:raise ValueError('Changed X reference data')
-    idx,n,h=frames['index'],frames['nids'],frames['hids']
-    if not idx.pair_id.equals(n.pair_id) or not idx.pair_id.equals(h.pair_id):raise ValueError('X pairing mismatch')
-    net=x_network(n);nh=fingerprint(net)
-    # Preserve original time/resource dependency groups. Projection to five
-    # inputs creates coincidences, not proof of physical event dependence.
-    # Remove repeated projected inputs from the later test split instead.
-    groups=idx.group_id.to_numpy()
+    if sha(source)!=EXPECTED_SHA:raise ValueError('Unreviewed original X version')
+    raw=pd.read_csv(source,low_memory=False);cols=PROFILES['hids']['features']
+    h=raw[cols].apply(pd.to_numeric,errors='coerce').astype(float)
+    h=h.mask(~np.isfinite(h)|(h<0));n=clean_network(raw)
+    resource=pd.util.hash_pandas_object(h[cols[:24]],index=False)
+    bucket=np.floor(pd.to_numeric(raw.Timestamp,errors='coerce')/10)
+    valid=h[cols[:24]].notna().all(axis=1)&~h[cols[:24]].fillna(0).eq(0).all(axis=1)&bucket.notna()
+    ids=np.where(valid)[0]
+    groups_all=grouped_components(bucket.iloc[ids].to_numpy(),resource.iloc[ids].to_numpy())
+    frame=pd.DataFrame({'source_row':ids,'group':groups_all,'bucket':bucket.iloc[ids].to_numpy(),'resource_hash':resource.iloc[ids].to_numpy()})
+    frame=frame.drop_duplicates('bucket').drop_duplicates('resource_hash').sort_values('source_row').reset_index(drop=True)
+    selected=frame.source_row.to_numpy();groups=frame.group.to_numpy()
+    labels=raw.class1.iloc[selected].to_numpy();pairs=['xjoint:'+str(i) for i in selected]
+    idx=pd.DataFrame({'pair_id':pairs,'source_row_number':selected,'target_group_id':groups,
+        'nominal_10s_bucket':frame.bucket,'resource_hash':frame.resource_hash,
+        'attack_fine':labels,'target_binary':(labels!='Normal').astype(int),
+        'nids_observation_id':['xn:'+str(i) for i in selected],'hids_observation_id':['xh:'+str(i) for i in selected]})
+    net=x_network(n.iloc[selected].reset_index(drop=True));host=h.loc[selected,HOST_FEATURES].reset_index(drop=True)
+    nh=fingerprint(net);hh=host_hash(host)
     sizes=pd.Series(groups).value_counts();assignment={};totals=[0,0]
     for group,size in sorted(sizes.items(),key=lambda r:(-r[1],r[0])):
         side=int(totals[1]<totals[0]);assignment[group]=side;totals[side]+=int(size)
     parts=np.array(['fusion_validation' if assignment[g]==0 else 'test' for g in groups])
     before={p:int((parts==p).sum()) for p in ['fusion_validation','test']}
-    repeats=(parts=='test')&nh.isin(set(nh[parts=='fusion_validation'])).to_numpy()
-    parts[repeats]='excluded'
-    out.mkdir(parents=True);files=[];stats={};common_groups={}
-    net.insert(0,'pair_id',idx.pair_id)
+    repeat_n=(parts=='test')&nh.isin(set(nh[parts=='fusion_validation'])).to_numpy()
+    repeat_h=(parts=='test')&hh.isin(set(hh[parts=='fusion_validation'])).to_numpy()
+    parts[repeat_n|repeat_h]='excluded'
+    net.insert(0,'pair_id',pairs);host.insert(0,'pair_id',pairs)
+    out.mkdir(parents=True);files=[];stats={}
     for part in ['fusion_validation','test']:
-        take=parts==part;d=idx.loc[take].copy();d['partition']=part;d['target_group_id']=groups[take]
-        if set(d.target_binary)!={0,1}:raise ValueError('Both binary target classes required in each split')
+        take=parts==part;d=idx.loc[take].copy();d['partition']=part
+        if set(d.target_binary)!={0,1}:raise ValueError('Both binary target classes required')
         (out/part/'inputs').mkdir(parents=True);(out/part/'ground_truth').mkdir();(out/part/'output_templates').mkdir()
-        for modality,table in [('nids',net),('hids',h)]:
+        for modality,table in [('nids',net),('hids',host)]:
             p=out/part/'inputs'/f'{modality}.parquet';table.loc[take].reset_index(drop=True).to_parquet(p,index=False)
-            files.append({'file':str(p.relative_to(out)).replace('\\','/'),'sha256':sha(p),'rows':len(d)})
-        p=out/part/'index.parquet';d.to_parquet(p,index=False);files.append({'file':str(p.relative_to(out)).replace('\\','/'),'sha256':sha(p),'rows':len(d)})
+            files.append({'file':p.relative_to(out).as_posix(),'sha256':sha(p),'rows':len(d)})
+        p=out/part/'index.parquet';d.to_parquet(p,index=False);files.append({'file':p.relative_to(out).as_posix(),'sha256':sha(p),'rows':len(d)})
         stats[part]={'rows':len(d),'normal':int(d.target_binary.eq(0).sum()),'attack':int(d.target_binary.eq(1).sum()),
-                     'classes':{str(k):int(v) for k,v in d.attack_fine.value_counts().items()},'groups':int(d.target_group_id.nunique())}
-        common_groups[part]=set(nh[take])
-    if common_groups['fusion_validation']&common_groups['test']:raise ValueError('Target common5 reuse')
-    manifest={'protocol_id':PROTOCOL,'dataset_id':'x-target-evaluation-v3','source_dataset':'x-iiotid',
-        'source_raw_sha256':old['source_sha256'],'reference_selection_manifest_sha256':sha(legacy/'manifest.json'),
-        'reference_rows':len(idx),'model_training_permitted':False,'individual_model_selection_permitted':False,
-        'profiles':{'nids':PROFILE,'hids':old['profiles']['hids']},'splits':stats,'files':files,
-        'hids_alignment_status':'pending_external_source_approval','pre_purge_splits':before,
-        'test_common5_repeats_removed':int(repeats.sum()),
-        'split_rule':'reuse selected X representative cases; greedy whole original time/resource-group two-way balance; purge test common5 inputs seen in fusion_validation',
-        'limitations':old['limitations'][:5]+['All X partitions here are target-only; former X train IDs are NOT external training data',
-            'HIDS host30 inputs provided as target observations only, not proof VAST can process them',
-            'NIDS/HIDS source datasets must be external and reviewed; no final model/fusion performance measured']}
+            'classes':{str(k):int(v) for k,v in d.attack_fine.value_counts().items()},'groups':int(d.target_group_id.nunique())}
+    for values in [nh,hh]:
+        if set(values[parts=='fusion_validation'])&set(values[parts=='test']):raise ValueError('Target input repetition survived')
+    manifest={'protocol_id':PROTOCOL,'dataset_id':'x-target-evaluation-v4','source_dataset':'x-iiotid',
+        'source_raw_sha256':sha(source),'source_rows':len(raw),'excluded_invalid_resource_or_time_rows':int((~valid).sum()),
+        'candidate_representatives':len(idx),'model_training_permitted':False,'individual_model_selection_permitted':False,
+        'profiles':{'nids':PROFILE,'hids':HOST_PROFILE},'splits':stats,'files':files,
+        'hids_alignment_status':'approved_with_exporter_caveat','pre_purge_splits':before,
+        'test_repeats_removed':{'nids':int(repeat_n.sum()),'hids':int(repeat_h.sum()),'either':int((repeat_n|repeat_h).sum())},
+        'split_rule':'original X valid resource24/time connected groups; label-blind first representative per time/resource; whole-group two-way balance; purge either-modality repeated test inputs',
+        'limitations':['Industrial gateway benchmark, not smart-farm field data',
+            'Publisher row correlation inherited; original raw-log alignment not independently checked',
+            'Source/target SAR version, std estimator and exact window origin may differ',
+            'Representative selection and repeat purge change flow/class proportions',
+            'No model training or individual model selection may use any X rows; no final performance measured']}
     write(out/'manifest.json',manifest);evaluation_id='external-x:'+sha(out/'manifest.json')
     for part in stats:
         d=pd.read_parquet(out/part/'index.parquet')
         rows=[{'event_id':r.pair_id,'y_true':int(r.target_binary),'nids_observation_id':r.nids_observation_id,'hids_observation_id':r.hids_observation_id} for r in d.itertuples()]
-        write(out/part/'ground_truth'/'truth.json',{'evaluation_id':evaluation_id,'split':part,'pairing_reference':'same publisher-correlated X release row; source '+old['source_sha256'],'records':rows})
+        write(out/part/'ground_truth'/'truth.json',{'evaluation_id':evaluation_id,'split':part,'pairing_reference':'same publisher-correlated X release row; source '+manifest['source_raw_sha256'],'records':rows})
         for modality in ['nids','hids']:
             write(out/part/'output_templates'/f'{modality}.json',{'contract_version':'output-fusion-v1','evaluation_id':evaluation_id,
                 'split':part,'modality':modality,'system_sha256':'0'*64,'records':[{'event_id':r['event_id'],'observation_id':r[modality+'_observation_id'],
                     'status':'unavailable','attack_score':None,'attack_type':None} for r in rows]})
-    print(json.dumps({'target_evaluation':stats,'hids_alignment':'pending'},ensure_ascii=True),flush=True)
+    print(json.dumps({'target_evaluation':stats,'repeats_removed':manifest['test_repeats_removed']},ensure_ascii=True),flush=True)
     return manifest
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--nf-common',type=Path,required=True);p.add_argument('--x-reference',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--nf-common',type=Path,required=True);p.add_argument('--x-raw',type=Path,required=True);p.add_argument('--host-sar',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
     a=p.parse_args()
-    if a.out.exists():raise FileExistsError('Use a fresh v3 directory')
+    if a.out.exists():raise FileExistsError('Use a fresh v4 directory')
     a.out.mkdir(parents=True)
     prepare_source(a.nf_common,a.out/'source_nids')
-    prepare_target(a.x_reference,a.out/'target_x')
+    from cross_dataset.host import prepare_host
+    prepare_host(a.host_sar,a.out/'source_hids')
+    prepare_target(a.x_raw,a.out/'target_x')
