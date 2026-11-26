@@ -1,46 +1,11 @@
-<!doctype html>
-<html lang="ko">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="가상 스마트팜의 통신 기록을 재생하고 탐지 결과와 대응 권고를 살펴보는 IDS 데모입니다.">
-  <title>온실지킴 — 스마트팜 보안 실험실</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<aside class="sidebar">
-  <a class="brand" href="#dashboard"><span class="brand-icon">♧</span><span>온실지킴<small>SMART FARM SECURITY</small></span></a>
-  <div class="workspace"><span class="farm-icon">⌂</span><div>그린밸리 스마트팜<small>가상 온실 · TEAM 2</small></div><span class="chevron">⌄</span></div>
-  <p class="nav-label">WORKSPACE</p>
-  <nav aria-label="메인 메뉴">
-    <button class="nav-item active" data-view="dashboard"><span>▦</span> 관제 대시보드</button>
-    <button class="nav-item" data-view="reports"><span>▤</span> 탐지 보고서 <span class="nav-count" id="report-count">0</span></button>
-    <a class="nav-item study-link" href="learning.html"><span>▣</span> B 모델 학습노트</a>
-    <button class="nav-item" id="guide-button"><span>ⓘ</span> 데모 이용 안내</button>
-  </nav>
-  <div class="sidebar-note"><div class="tiny-sprout">✳</div><strong>이상은 빠르게,<br>판단은 신중하게.</strong><p>네트워크와 호스트의 관측을<br>한 화면에서 확인하세요.</p><span>탐지·판단 지원 전용</span></div>
-  <div class="team"><span class="avatar">T2</span><div>TEAM 2<small>AI & SECURITY PROJECT</small></div><span class="version">v2</span></div>
-</aside>
-<div class="main-shell">
-<header class="topbar"><div class="breadcrumb">스마트팜 보안 실험실 <span>/</span> <b id="crumb">관제 대시보드</b></div><div class="top-actions"><span class="mock-badge" id="source-badge">DEMO · 허구 출력</span><button class="icon-button" id="help" aria-label="데모 안내">?</button></div></header>
-<main>
-<section id="dashboard-view">
-  <div class="page-heading"><div><div class="eyebrow">SMART FARM SECURITY LAB</div><h1>경고의 출처부터, 차근차근.</h1><p>같은 X-IIoTID 행의 네트워크·호스트 관측을 결합합니다. 스마트팜은 적용을 가정한 구성도입니다.</p></div><button class="button secondary" id="reset-button">↻ 초기화</button></div>
-  <div class="demo-notice"><span class="notice-symbol">i</span><div id="mode-notice"><b>현재는 허구 시나리오 데모입니다.</b> v2 모델 결과 파일을 불러오면 고정 정책의 저장된 예측을 재생합니다. 실제 공격·자동 차단은 실행하지 않습니다.</div><button id="connect-button">모델 연결 안내</button></div>
-  <section class="panel import-panel"><h2>공통 v2 모델 결과</h2><p>네 모델을 고정하고 가중치를 검증한 뒤 내보낸 web_replay.json을 불러오세요. 실행 점검 파일은 본학습 결과와 구분합니다.</p><div class="import-actions"><label class="button secondary" for="replay-file">결과 JSON 불러오기</label><input id="replay-file" type="file" accept=".json,application/json" class="sr-only"><button class="button secondary" id="load-local-replay">로컬 API 결과 연결</button><button class="button secondary" id="load-readiness-replay">실행 점검 예시</button><a class="button secondary" href="plan.html">현재 기획·역할·데이터</a></div><p id="import-status" role="status">허구 데모 모드 · 최종 모델과 가중치는 미확정</p></section>
-  <section class="scenario-bar" aria-labelledby="scenario-title">
-    <div class="scenario-label"><span class="sliders">☷</span><div><h2 id="scenario-title">시나리오 실험</h2><p>농장에 어떤 상황이 생길까요?</p></div></div>
-    <label class="select-wrap"><span class="sr-only">시나리오 선택</span><select id="scenario-select"><option value="normal">정상 운영</option><option value="ddos" selected>DDoS · 통신량 폭증</option><option value="scan">Scanning · 서비스 탐색</option><option value="fault" disabled>고장 판별 · 후속 확장</option><option value="combined" disabled>공격 + 고장 · 후속 확장</option></select><span>⌄</span></label>
-    <label class="speed-control">재생 속도 <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
-    <button class="button primary" id="play-button"><span class="play-symbol">▶</span> 시나리오 재생</button>
-  </section>
-  <div class="stats-grid">
-    <article class="stat"><div class="stat-top">표시 장비 <span class="stat-icon">▦</span></div><div class="stat-number">7 <small>대</small></div><div class="stat-caption">센서·제어기 4 · 네트워크 장비 3</div></article>
-    <article class="stat"><div class="stat-top">재생한 관측 <span class="stat-icon">⌁</span></div><div class="stat-number" id="observations">0 <small>건</small></div><div class="stat-caption" id="observation-caption">재생을 시작하면 기록이 나타납니다</div></article>
-    <article class="stat"><div class="stat-top">탐지 경고 <span class="stat-icon alert-icon">♧</span></div><div class="stat-number" id="alert-count">0 <small>건</small></div><div class="stat-caption" id="alert-caption">모델 예시 출력에 따른 경고</div></article>
-    <article class="stat"><div class="stat-top">현재 상태 <span class="stat-icon">◷</span></div><div class="stat-status" id="overall-status">재생 대기</div><div class="stat-caption" id="overall-caption">실제 모델은 아직 연결되지 않았습니다</div></article>
-  </div>
-  <div class="workspace-grid">
-    <section class="panel topology-panel"><div class="panel-heading"><div><h2>스마트팜 구성도 <span class="tag">VIRTUAL FARM</span></h2><p>장비를 선택하면 관측 범위와 경고를 확인할 수 있어요.</p></div><span class="live-state" id="live-state"><i></i> 대기</span></div>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>온실지킴 — 최종 판단</title><link rel="stylesheet" href="styles.css"><style>
+.final-shell{max-width:1320px;margin:auto;padding:28px 24px 60px}.final-header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:30px}.final-header a{color:#456345}.final-heading{font-size:34px;color:#244735;margin:12px 0}.lead{font-size:17px;line-height:1.8;color:#526456}.final-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;margin-top:24px}.verdict-panel{padding:30px;background:#edf4e9;border:1px solid #cbdcc4;border-radius:18px}.verdict-panel.danger{background:#fff1ed;border-color:#e3bdb0}.verdict-panel h2{font-size:30px;margin:14px 0}.verdict-panel p{font-size:16px;line-height:1.8}.file-actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.file-actions>*{font-size:15px}.context{font-size:15px;line-height:1.8;color:#586d5c}.evidence-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.evidence-grid article{padding:18px;border:1px solid #dbe3d8;border-radius:12px;background:#fff}.evidence-grid h3{font-size:17px;margin:0 0 12px}.evidence-grid p{font-size:15px;line-height:1.8}.case-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0}.case-controls select{padding:10px;border-radius:8px;border:1px solid #bccdb7;background:white;font-size:15px;max-width:100%}.final-info{padding:24px;margin-top:24px}.final-info h2{font-size:20px}.final-info p,.final-info li{font-size:16px;line-height:1.9}.status-note{font-size:15px;line-height:1.8;padding:16px;border-left:4px solid #63855a;background:#f1f6ee;overflow-wrap:anywhere}.data-table{border-collapse:collapse;width:100%;font-size:15px}.data-table td,.data-table th{text-align:left;padding:12px;border-bottom:1px solid #dce5d8}@media(max-width:900px){.final-layout{grid-template-columns:1fr}.final-shell{padding:18px 14px}.final-heading{font-size:27px}.final-header{align-items:flex-start;flex-direction:column}.evidence-grid{grid-template-columns:1fr}}@media print{.file-actions,.case-controls,.final-header nav{display:none}.final-shell{padding:0}.final-layout{display:block}.map-canvas{break-inside:avoid}}
+</style></head><body><main class="final-shell"><header class="final-header"><a class="brand" href="index.html"><span class="brand-icon">♧</span><span>온실지킴<small>SMART FARM SECURITY</small></span></a><nav><a href="plan.html">기획·역할·데이터</a> · <a href="https://github.com/hye0k/smartfarm-ids-demo/blob/project/joint-v2/docs/DEVELOPMENT_CONTRACT.md" target="_blank" rel="noopener">개발 Contract</a></nav></header>
+<p class="tag">출력 기반 가중 결합 · 모델 자유 선택</p><h1 class="final-heading">두 관측을 바탕으로,<br>하나의 최종 판단을.</h1><p class="lead">NIDS·HIDS가 전달한 공격 점수에 검증에서 정한 비중을 적용합니다.<br>개별 탐지 결과는 근거로 남기고, 최종 가중 판정 하나를 보여줍니다.</p>
+<div class="file-actions"><label class="button primary" for="result-file">최종 결과 JSON 불러오기</label><input id="result-file" type="file" accept=".json,application/json" class="sr-only"><button class="button secondary" id="demo-button">가중 판단 예시</button><button class="button secondary" id="api-button">로컬 결과 연결</button><button class="button secondary" id="print-button">보고서 인쇄·PDF</button></div>
+<p class="status-note" id="file-status" role="status">본학습·최종 정책 검증 결과는 아직 없습니다. 결과 파일을 불러오거나 허구 예시로 판정 방식을 확인하세요.</p>
+<div class="case-controls"><label for="case-select">평가 사례</label><select id="case-select" disabled><option>아직 결과 없음</option></select><span id="source-status" class="tag">대기</span></div>
+<div class="final-layout"><section class="panel topology-panel"><div class="panel-heading"><div><h2>스마트팜 구성도 <span class="tag">VIRTUAL FARM</span></h2><p>장비를 선택하면 관측 범위와 경고를 확인할 수 있어요.</p></div><span class="live-state" id="live-state"><i></i> 대기</span></div>
       <div class="map-canvas" id="map-canvas">
         <div class="map-zone greenhouse-zone"><span class="zone-label">온실 A동 <small>재배·환경 제어</small></span><div class="crop-grid" aria-hidden="true"></div></div>
         <div class="map-zone network-zone"><span class="zone-label">통신·관리 구역</span></div>
@@ -53,35 +18,10 @@
         <button class="device network switch" data-device="switch" aria-label="스위치 상세"><span class="device-symbol">▥</span><strong>스위치</strong><small>SF-SW-01</small><span class="device-indicator"></span></button>
         <button class="device network gateway" data-device="gateway" aria-label="게이트웨이 상세"><span class="device-symbol">⌁</span><strong>게이트웨이</strong><small>SF-GW-01</small><span class="device-indicator"></span><span class="device-alert">!</span></button>
         <button class="device network server" data-device="server" aria-label="관리 서버 상세"><span class="device-symbol">▤</span><strong>관리 서버</strong><small>SF-SRV-01</small><span class="device-indicator"></span></button>
-        <div class="map-legend"><span><i class="legend-gray"></i>관측 대기</span><span><i class="legend-green"></i>경고 없음</span><span><i class="legend-red"></i>예시 탐지 경고</span><span>고장 판별 미지원</span></div>
+        <div class="map-legend"><span><i class="legend-gray"></i>관측 대기</span><span><i class="legend-green"></i>경고 없음</span><span><i class="legend-red"></i>최종 공격 의심 표시</span><span>고장 판별 미지원</span></div>
       </div>
       <div class="selected-device" id="device-detail"><span class="detail-icon">ⓘ</span><div><strong>게이트웨이 · SF-GW-01</strong><p>온실과 관리 서버의 통신을 연결합니다. 경고 위치는 가상 장비 매핑이며 실제 감염 위치를 확정하지 않습니다.</p></div></div>
-      <div class="replay-footer"><span id="replay-label">재생 준비 완료</span><div class="progress-track"><div id="progress"></div></div><span id="replay-time">00:00 / 00:24</span></div>
-    </section>
-    <aside class="panel detection-panel"><div class="panel-heading"><div><h2>탐지 결과</h2><p>개별 판정·유형과 최종 가중 판정을 확인합니다.</p></div><span class="tag" id="prediction-mode">MOCK</span></div>
-      <div class="ids-card"><div class="ids-title"><span class="ids-emblem">N</span><div><h3>NIDS</h3><p>네트워크 플로우 관측</p></div><span class="result-badge" id="nids-status">대기</span></div><div class="prediction-label" id="nids-label">아직 관측하지 않았어요</div><div class="score-label"><span>예시 분류 점수 · 사고 확률 아님</span><b id="nids-score">—</b></div><div class="score-track"><div id="nids-bar"></div></div><small>A: RF · B: PyTorch MLP · network26<br><span id="nids-model-note">현재 카드는 실제 모델이 아닌 허구 출력</span></small></div>
-      <div class="ids-card"><div class="ids-title"><span class="ids-emblem host">H</span><div><h3>HIDS</h3><p>게이트웨이 호스트 관측</p></div><span class="result-badge" id="hids-status">대기</span></div><div class="prediction-label" id="hids-label">아직 관측하지 않았어요</div><div class="score-label"><span>예시 분류 점수 · 사고 확률 아님</span><b id="hids-score">—</b></div><div class="score-track"><div id="hids-bar"></div></div><small>C: RF · D: XGBoost · host30<br>산업용 호스트 관측을 가상 자산에 매핑</small></div>
-      <div class="observation-controls"><label class="missing-control"><input id="missing-host" type="checkbox"> HIDS 입력 없음</label><label class="missing-control"><input id="host-error" type="checkbox"> HIDS 처리 오류</label><small>다른 조건은 초기화 후 새로 재생합니다.</small></div>
-      <section class="weighted-controls" aria-labelledby="weighted-title"><h3 id="weighted-title">두 판정의 가중 결합</h3><p>시연용 가중치 · 실제 데이터 최적화 전</p>
-      <label for="nids-weight">NIDS 비중 <output id="weight-value">50% / HIDS 50%</output></label><input id="nids-weight" type="range" min="0" max="100" step="25" value="50">
-      <label for="fusion-threshold">경고 기준 <output id="threshold-value">0.50</output></label><input id="fusion-threshold" type="range" min="10" max="90" step="10" value="50">
-      <label for="linkage-select">관측 연결 근거</label><select id="linkage-select"><option value="scenario_composition">같은 사건으로 가정한 시연</option><option value="unpaired">짝 없는 자료 · 결합 보류</option></select>
-      <small>가중합 = NIDS 비중 × NIDS 점수 + HIDS 비중 × HIDS 점수. 기준 이상이면 예시 경고입니다.</small></section>
-      <div class="fusion-box" id="fusion-box"><div>가중 결합 <span>시연용 · 실제 결합 성능 미검증</span></div><strong id="fusion-label">관측 결과를 기다리고 있어요</strong><p id="fusion-description">서로 다른 자료의 결과를 같은 사건으로 가정한 화면 시연입니다.</p></div>
-      <p class="weighted-comparison" id="weighted-comparison" aria-live="polite">개별 판정과 OR 참고 결과를 함께 표시합니다.</p>
-      <div class="fault-note"><span>ⓘ</span><p><b>고장 판별 모델은 미지원</b><br>고장·공격+고장은 후속 확장입니다. 현재 고장 여부는 미확인(null)입니다.</p></div>
-      <button class="button report-button" id="report-button" disabled>▤ 탐지 보고서 보기</button>
-    </aside>
-  </div>
-  <section class="panel verification-panel" aria-labelledby="verify-title"><div class="panel-heading"><div><h2 id="verify-title">지금 무엇을 확인할 수 있나요?</h2><p>경고가 곧 원인 확정은 아닙니다. 관측부터 다음 확인까지 살펴보세요.</p></div><span class="tag">허구 기록</span></div><div class="verification-grid"><article><h3>관측 사실</h3><ul id="facts-list"></ul></article><article><h3>모델의 추정</h3><ul id="estimates-list"></ul></article><article class="unknown-card"><h3>아직 모르는 것</h3><ul id="unknowns-list"></ul></article><article><h3>다음 확인</h3><ul id="checks-list"></ul></article></div></section>
-  <div class="bottom-grid"><section class="panel traffic-panel"><div class="panel-heading compact"><div><h2>통신량 변화</h2><p>재생 구간의 예시 패킷 수</p></div><span class="chart-key"><i></i>패킷 / 구간</span></div><div class="chart" id="traffic-chart" aria-label="예시 통신량 차트"><span class="chart-placeholder">시나리오를 재생하면 통신 변화가 표시됩니다.</span></div><div class="chart-axis"><span>0초</span><span>8초</span><span>16초</span><span>24초</span></div></section>
-  <section class="panel event-panel"><div class="panel-heading compact"><div><h2>관측 타임라인</h2><p>예시 기록과 탐지 이벤트</p></div><span class="tag" id="event-count">0 EVENTS</span></div><div class="event-list" id="event-list" aria-live="polite"><div class="empty-events"><span>◷</span>아직 기록이 없습니다.<small>시나리오를 재생해 보세요.</small></div></div></section></div>
-  <footer class="page-footer"><span>온실지킴 · TEAM 2</span><span>동일 배포 행의 두 관측 · 저장 결과 재생 · 고장/자동 대응 미지원</span></footer>
-</section>
-<section id="reports-view" hidden><div class="page-heading"><div><div class="eyebrow">INCIDENT REPORTS</div><h1>탐지 보고서</h1><p>이 브라우저에서 재생한 예시 결과를 확인하세요.</p></div><button class="button secondary" data-view="dashboard">대시보드로 돌아가기</button></div><div class="demo-notice"><span class="notice-symbol">i</span><div>모든 보고서는 <b>예시 예측</b>입니다. 실제 모델 성능·농장 피해·대응 효과를 입증하지 않습니다.</div></div><div id="report-history"></div></section>
-</main></div>
-<dialog id="report-dialog"><div class="modal-header"><div><span class="eyebrow">MOCK INCIDENT REPORT</span><h2>탐지 결과 보고서</h2></div><button class="icon-button close-modal" aria-label="보고서 닫기">×</button></div><div id="report-content"></div><div class="modal-actions"><button class="button secondary" id="download-report">JSON 다운로드</button><button class="button primary" id="print-report">인쇄 · PDF 저장</button></div></dialog>
-<dialog id="guide-dialog"><div class="modal-header"><h2>데모 이용 안내</h2><button class="icon-button close-modal" aria-label="안내 닫기">×</button></div><div class="guide-content"><h3>농장의 이상을 살펴보는 세 단계</h3><ol><li>시나리오를 고르고 재생합니다.</li><li>구성도와 NIDS·HIDS 예시 결과를 확인합니다.</li><li>보고서에서 근거·권고·한계를 확인합니다.</li></ol><h3>이 데모가 보여주는 범위</h3><p>네트워크 공격을 실제로 발생시키지 않습니다. 기본 시나리오는 허구 예시입니다. 공통 v2 결과 파일을 불러오면 저장된 모델 예측으로 전환하며, 실행 점검과 본학습 결과를 구분합니다. 예시 점수는 정확도나 현장 정답 확률이 아닙니다.</p><p>고장/공격+고장은 후속 확장으로 선택할 수 없습니다. 입력 없음과 처리 오류는 정상과 다르게 표시합니다. 재생 중에는 관측 조건을 바꿀 수 없습니다. 실제 고장 탐지는 지원하지 않습니다. NIDS·HIDS의 두 경고를 공격+고장으로 해석하지 않습니다.</p><h3>가중 결합을 어떻게 검증하나요?</h3><p>개별 모델 → 같은 IDS 안의 두 모델 평균 → 두 IDS의 가중 결합 순서입니다. 각 IDS의 공격 유형은 따로 보존합니다. 짝 없는 자료나 누락·오류는 결합을 보류합니다. 실제 가중치는 동일 사건의 검증 자료에서만 선택하고 고정한 뒤 독립 시험 자료에서 평가합니다. 공통 v2는 X-IIoTID의 같은 배포 행에서 두 관측을 분리합니다. 원본 로그의 동기화를 독립 재검증한 것은 아니며, 본학습 전에는 최종 가중치·향상 성능을 제시하지 않습니다.</p><h3>공통 v2 결과 연결</h3><p>현재 본실험은 X-IIoTID network26·host30을 같은 분할로 새로 학습합니다. 같은 IDS는 50:50 평균하고, 별도 가중치 검증 구간에서 두 IDS의 가중치·임계값을 선택합니다. 결과 파일 불러오기 또는 로컬 재생 API를 이용할 수 있습니다. API는 저장된 고정 모델 결과를 제공하며 실시간 침입 수집·공격 실행 서버가 아닙니다. 파일 검사는 형식·점수 일관성 검사이며 원본/모델을 독립 인증하는 기능은 아닙니다.</p><a href="https://github.com/hye0k/smartfarm-ids-demo/blob/project/joint-v2/docs/DEVELOPMENT_CONTRACT.md" target="_blank" rel="noopener">개발 계약서 확인</a></div></dialog>
-<div class="toast" id="toast" role="status"></div>
-<script type="module" src="app.js"></script>
-</body></html>
+      </section><section><article class="verdict-panel" id="verdict"><span class="tag">최종 판정</span><h2 id="final-label">판단 대기</h2><p id="final-score">가중 결과가 아직 없습니다.</p><p id="final-policy">실제 가중치는 두 IDS를 고정한 뒤 검증 자료로 선택합니다.</p></article><div class="evidence-grid"><article><h3>NIDS 근거</h3><p id="nids-evidence">출력 대기</p></article><article><h3>HIDS 근거</h3><p id="hids-evidence">출력 대기</p></article></div><p class="context">HIDS 내부 모델·피처·학습 방식은 독립적입니다. 두 출력은 같은 사례에 대한 것이어야 합니다. 점수는 현장 사고 확률이 아니며, 입력 누락·오류는 정상으로 판단하지 않습니다.</p></section></div>
+<section class="panel final-info"><h2>이 결과를 어떻게 해석하나요?</h2><p id="interpretation">최종 점수 = NIDS 비중 × NIDS 공격 점수 + HIDS 비중 × HIDS 공격 점수. 기준 이상이면 공격 의심, 미만이면 공격 경보 없음, 입력이 불충분하면 판단 보류입니다.</p><p>구성도는 스마트팜을 가정한 설명입니다. 빨간 위치는 관측과 연결한 가상 표시이며 실제 감염 장비나 고장 원인을 확정하지 않습니다. 담당자는 원본 통신·호스트 기록을 추가 확인해야 합니다. 자동 차단·장비 정지·고장 판별은 실행하지 않습니다.</p></section>
+<section class="panel final-info"><h2>학습부터 최종 시험까지</h2><table class="data-table"><tr><th>용도</th><th>준비된 X 사례</th><th>사용 시점</th></tr><tr><td>각 IDS 학습</td><td>25,987</td><td>모델·전처리 학습</td></tr><tr><td>각 IDS 모델 선택</td><td>4,556</td><td>개별 설정/내부 결합 선택</td></tr><tr><td>두 IDS 가중치 검증</td><td>2,887</td><td>모델 고정 후 비중·기준 선택</td></tr><tr><td>최종 시험</td><td>4,416</td><td>모든 설정 고정 후 평가</td></tr></table><p>참조 데이터의 네트워크/호스트 입력은 같은 배포 행의 두 관측이며 정답은 입력과 분리합니다. 원본 로그 동기화를 독립 재검증한 것은 아닙니다. 스마트팜 현장 성능은 아직 검증하지 않았습니다.</p></section>
+</main><script type="module" src="app.js"></script></body></html>

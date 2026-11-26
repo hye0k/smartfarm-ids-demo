@@ -13,10 +13,9 @@ if HAS_TORCH:
     import torch
     from sklearn.pipeline import Pipeline
     from nids.pytorch_mlp import BasicMLP, TorchMLPPredictor, make_preprocessor
-    from nids.scripts.train_ip13 import build
 
 
-@unittest.skipUnless(HAS_TORCH, 'Install nids/requirements-pytorch.txt for B model tests')
+@unittest.skipUnless(HAS_TORCH, 'Install torch for optional model example checks')
 class PyTorchMLPTests(unittest.TestCase):
     def setUp(self):
         torch.manual_seed(42)
@@ -39,8 +38,7 @@ class PyTorchMLPTests(unittest.TestCase):
         train = pd.DataFrame({'PROTOCOL':[6,17,6], 'IN_BYTES':[20,200,np.nan],
             'IN_PKTS':[1,10,2], 'TCP_FLAGS':[2,16,18]})
         pre = make_preprocessor(features)
-        reference = build('rf',features).named_steps['preprocess']
-        np.testing.assert_allclose(pre.fit_transform(train),reference.fit_transform(train))
+        pre.fit(train)
         mean_before = pre.named_transformers_['magnitude'].named_steps['scale'].mean_.copy()
         valid = train.iloc[[0]].copy(); valid['IN_BYTES']=1e12; valid['PROTOCOL']=255
         transformed = pre.transform(valid)

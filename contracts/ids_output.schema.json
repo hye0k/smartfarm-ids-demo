@@ -1,0 +1,25 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"IDS output batch — output-fusion-v1",
+  "type":"object","additionalProperties":false,
+  "required":["contract_version","evaluation_id","split","modality","system_sha256","records"],
+  "properties":{
+    "contract_version":{"const":"output-fusion-v1"},
+    "evaluation_id":{"type":"string","minLength":1},
+    "split":{"enum":["fusion_validation","test","demo"]},
+    "modality":{"enum":["nids","hids"]},
+    "system_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "records":{"type":"array","minItems":1,"items":{
+      "type":"object","additionalProperties":false,
+      "required":["event_id","observation_id","status","attack_score","attack_type"],
+      "properties":{
+        "event_id":{"type":"string","minLength":1},
+        "observation_id":{"type":"string","minLength":1},
+        "status":{"enum":["ok","unavailable","error","invalid_input"]},
+        "attack_score":{"type":["number","null"],"minimum":0,"maximum":1},
+        "attack_type":{"type":["string","null"],"minLength":1}
+      },
+      "allOf":[{"if":{"properties":{"status":{"const":"ok"}}},"then":{"properties":{"attack_score":{"type":"number"}}},"else":{"properties":{"attack_score":{"type":"null"},"attack_type":{"type":"null"}}}}]
+    }}
+  }
+}

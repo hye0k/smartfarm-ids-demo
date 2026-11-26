@@ -1,3 +1,3 @@
-# 시작 안내 — 공통 v2
+# 실행 안내
 
-[joint_ids/README](../joint_ids/README.md)에서 자료 복원 → 역할별 Colab/본학습 → 네 모델 인계 → 잠금 → 가중치 선택 → 독립 시험 → 웹 연결을 진행한다. 이전 restore_modeling_packages.py/NF13/X 개별 패키지는 현재 주 실험에 사용하지 않는다.
+[모델 개발](MODELING_START.md) → [데이터 용도](DATA_USAGE.md) → [출력 Contract](DEVELOPMENT_CONTRACT.md) → [가중 결합 평가](EVALUATION_PLAN.md) → [인계](TEAM_HANDOFF.md). 역할별 모델은 자유 선택이고 HIDS 내부 구조를 강제하지 않는다. 최종 판정은 가중 결과 하나다.

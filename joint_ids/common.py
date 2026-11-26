@@ -9,7 +9,7 @@ from sklearn.preprocessing import FunctionTransformer,OneHotEncoder,StandardScal
 from sklearn.metrics import f1_score,accuracy_score
 from backend.fusion_selection import metrics
 
-ROLES={'A':('nids','rf'),'B':('nids','mlp'),'C':('hids','rf'),'D':('hids','xgb')}
+ROLES={'A':('nids',None),'B':('nids',None),'C':('hids',None),'D':('hids',None)}
 PARTS=['train','model_validation','fusion_validation','test']
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()

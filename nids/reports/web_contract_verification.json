@@ -1,9 +1,0 @@
-{
-  "status": "passed",
-  "real_scenarios": 8,
-  "real_schema_valid_outputs": 8,
-  "rejected_missing_feature": true,
-  "model_scope": "RF technical probe fitted on 320 NF rows; not final demo/research model",
-  "fault_claimed": false,
-  "source_truth_passed_to_model": false
-}

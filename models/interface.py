@@ -1,14 +1,12 @@
-"""Shared adapter signature. Implementations must follow the JSON schemas."""
+"""Optional interface; any implementation producing ids_output batches is accepted."""
 from typing import Protocol
 
-class ModelAdapter(Protocol):
-    manifest: dict
 
-    def predict_batch(self, observations: list[dict]) -> list[dict]:
-        """Return one validated Prediction per input, preserving order and IDs.
+class IDSAdapter(Protocol):
+    def predict_batch(self, observations: list[dict], evaluation_id: str, split: str) -> dict:
+        """Return one ids_output.schema.json batch, preserving reviewed case IDs.
 
-        Check the locked feature profile and manifest before preprocessing.
-        Input includes no ground-truth labels. Never silently pad missing columns.
-        Unsupported/failed inputs produce explicit failure predictions, not Normal.
+        Internal feature/model/storage choices are independent of the fusion layer.
+        Never read ground truth while predicting. Report unavailable/error explicitly.
         """
         ...

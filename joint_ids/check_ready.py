@@ -4,9 +4,9 @@ import argparse
 from joint_ids.common import PARTS,dataset,load_view,sha,write
 
 
-def check(data):
+def check(data,development_only=False):
     m=dataset(data);seen={k:set() for k in ['pair_id','group_id','nominal_10s_bucket','resource_hash','network_hash']};rows={}
-    for part in PARTS:
+    for part in (PARTS[:2] if development_only else PARTS):
         xn,i=load_view(data,part,'nids');xh,j=load_view(data,part,'hids')
         if not i.equals(j):raise ValueError('Network/host ground truth differs')
         for key in seen:
@@ -19,12 +19,14 @@ def check(data):
     if set(m['profiles']['nids']['features'])&set(m['profiles']['hids']['features']):raise ValueError('Feature view overlap')
     return {'status':'passed','scope':'dataset hashes, paired IDs, feature/label isolation and split overlap; not performance',
         'dataset_id':m['dataset_id'],'manifest_sha256':sha(data/'manifest.json'),'rows':rows,
-        'four_new_models_required':True,'test_predictions_generated':False,'raw_alignment_independently_verified':False}
+        'development_only':development_only,'fusion_and_test_cross_checks_completed':not development_only,
+        'test_predictions_generated':False,'raw_alignment_independently_verified':False}
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--data',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
-    a=p.parse_args();r=check(a.data);write(a.out,r);print(r)
+    p.add_argument('--development-only',action='store_true')
+    a=p.parse_args();r=check(a.data,a.development_only);write(a.out,r);print(r)
 
 
 if __name__=='__main__':main()

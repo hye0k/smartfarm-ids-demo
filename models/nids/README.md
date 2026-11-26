@@ -1,3 +1,3 @@
-# NIDS 모델 납품 위치
+# NIDS 인계
 
-학습 전처리가 포함된 파이프라인을 별도 공유하고, 이 폴더에는 추론 어댑터·manifest·실행 안내를 넣습니다. `contracts/model_manifest.schema.json`을 따릅니다. NF/Farm 공통 피처 프로필이 잠기기 전에는 이전 후보 피처로 본학습하지 마세요.
+A/B의 모델은 자유 선택입니다. 내부 구조 대신 `contracts/ids_output.schema.json`의 IDS 출력 배치와 실행 방법·시스템 해시 명세를 전달합니다. 파트 내부 선택/앙상블은 개발 검증으로 고정하고 공동 평가 사례에 대해 NIDS 출력 하나를 만듭니다.

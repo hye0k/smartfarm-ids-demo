@@ -1,18 +1,14 @@
-# 현재 코드 지도 — 공통 v2
+# 코드 위치
 
-| 파일 | 역할 |
-|---|---|
-| joint_ids/prepare.py | 같은 원본의 두 입력·연결 그룹·4분할 재구성 |
-| joint_ids/check_ready.py | 해시·짝·피처/정답 분리·분할 중복 확인 |
-| joint_ids/common.py | 데이터 로더·학습 전처리·지표·출력 양식 |
-| joint_ids/train.py | A~D RF/XGB/PyTorch MLP 공통 학습·validation·저장/복원 |
-| nids/pytorch_mlp.py | 재사용하는 BasicMLP·CPU 저장 추론 래퍼; 이전 NF 학습 가중치는 재사용하지 않음 |
-| joint_ids/freeze.py | 네 모델과 새 데이터 잠금 |
-| joint_ids/integrate.py | 파트 평균·가중치 선택/독립 시험·웹 결과 생성 |
-| backend/weighted_fusion.py | 가중 판정·불일치·보류 |
-| backend/fusion_selection.py / fusion_evaluation.py | 검증 선택 / 고정 시험 분리 |
-| joint_ids/serve.py | 웹과 저장 결과 재생 API |
-| frontend/demo/dist | 구성도·개별/결합 결과·불러오기·보고서 |
-| joint_ids/notebooks | 역할별 실제 Colab 실행 입구 |
+- contracts/ids_output.schema.json: IDS별 공통 출력 Contract.
+- backend/output_fusion.py: 출력 검증·사례 연결·가중치 선택·고정 시험·최종 판정 하나.
+- backend/ensemble_outputs.py: 선택적 같은 IDS 내부 점수 평균. 의무 방식 아님.
+- joint_ids/output_templates.py: 공통 평가 정답/짝·빈 출력 템플릿 생성.
+- joint_ids/export_outputs.py: 제공 X 학습 예제 모델을 공통 출력으로 변환하는 선택적 어댑터.
+- joint_ids/train.py: RF/XGBoost/PyTorch MLP 예제. --model 필수. HIDS 구현 강제 아님.
+- joint_ids/prepare.py, profiles.py, check_ready.py: 준비된 참조 데이터의 재현·무결성 검사.
+- joint_ids/notebooks/A_start.ipynb 등: 각자 모델을 선택하는 Colab 입구.
+- frontend/demo/dist: 최종 결과 JSON을 설명하는 데모 웹.
+- docs/DATA_USAGE.md: 용도별 파일과 평가 담당자.
 
-옛 nids/scripts/train_pytorch_mlp.py와 hids/scripts/train_host.py는 이전 데이터 실험용으로 보존한다. 새 실행은 joint_ids.train만 사용한다.
+backend의 나머지 schema/runtime 모듈은 검증·테스트용 공통 지원 코드다. 이전 실험 보고서·개발 회차·구 학습 입구는 현재 저장소에서 제거했다. Git 과거 커밋은 보존한다.

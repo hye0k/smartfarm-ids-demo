@@ -25,7 +25,8 @@
       "attack": 1115
     }
   },
-  "four_new_models_required": true,
+  "development_only": false,
+  "fusion_and_test_cross_checks_completed": true,
   "test_predictions_generated": false,
   "raw_alignment_independently_verified": false
 }
