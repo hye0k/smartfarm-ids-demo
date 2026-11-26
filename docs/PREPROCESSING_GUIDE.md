@@ -1,96 +1,58 @@
-# 현재 데이터와 용도 — v4
+## 3. 재가공: 학습과 평가의 입력 구조 통일
 
-| 담당·용도 | 확보한 원본 | 제공 가공본 | 행 수 |
+같은 사례 묶음에서 NIDS는 네트워크 13개, HIDS는 호스트 18개를 읽는다. 두 IDS끼리 피처를 같게 만들지는 않는다. **각 IDS 안에서 외부 학습 입력과 X 입력의 의미·단위·순서를 맞춘다.**
+
+### NIDS: ToN Zeek → X, 공통 입력 13개
+
+| 통일한 입력 | ToN 원본 | X 원본 / 계산 | 의미 |
 |---|---|---|---|
-| A/B NIDS 학습 | NF-ToN-IoT-v2 공개 CSV 16,940,496행 | source_nids 공통5, train / model_validation | 38,084 / 9,556 |
-| C/D HIDS 학습 | CIC-YNU-IoTMal 2026 x86 SAR Parquet 529,212행 | source_hids SAR18, train / model_validation | 37,472 / 8,621 |
-| 두 IDS 가중치·기준 선택 | X-IIoTID 원본 CSV 820,834행 | target_x/fusion_validation의 NIDS5 + HIDS18 동시 관측 | 21,600짝 |
-| 고정 최종 시험 | 같은 X 원본의 분리 구간 | target_x/test의 두 관측 | 3,949짝 |
+| ip_protocol | proto | Protocol | TCP·UDP·ICMP |
+| dst_port_service | dst_port | Des_port | 같은 고정 포트표로 계산한 서비스 그룹 |
+| duration_seconds | duration | Duration | 연결 지속시간, 초 |
+| src_payload_bytes | src_bytes | Scr_bytes | 출발 측이 보낸 페이로드 바이트 |
+| dst_payload_bytes | dst_bytes | Des_bytes | 반대 측 페이로드 바이트 |
+| missed_payload_bytes | missed_bytes | missed_bytes | 관측된 내용 공백의 바이트; 공격량 자체가 아님 |
+| src_packets | src_pkts | Scr_pkts | 출발 측 패킷 수 |
+| dst_packets | dst_pkts | Des_pkts | 반대 측 패킷 수 |
+| src_ip_bytes | src_ip_bytes | Scr_ip_bytes | 출발 측 IP 바이트 |
+| dst_ip_bytes | dst_ip_bytes | Des_ip_bytes | 반대 측 IP 바이트 |
+| packets_per_second | 양쪽 패킷 합 / 지속시간 | 같은 식으로 재계산 | 초당 패킷 수 |
+| ip_bytes_per_second | 양쪽 IP 바이트 합 / 지속시간 | 같은 식으로 재계산 | 초당 IP 바이트 |
+| mean_ip_packet_bytes | IP 바이트 합 / 패킷 합 | 같은 식으로 재계산 | 평균 IP 패킷 크기 |
 
-원본이 달라도 각 IDS 안에서 의미·단위·집계 정의를 맞춘다. X의 같은 배포 행에서 두 관측을 꺼내므로 실제 짝이 있다. 서로 다른 데이터셋을 같은 공격 이름으로 짝짓지 않는다.
+앞의 10개는 원본에서 읽거나 포트를 같은 규칙으로 묶은 입력이고, 뒤의 3개는 전송 속도·평균 크기를 표현하는 파생 입력이다. 파생 입력 3개가 독립적인 새 원시 관측이라는 뜻은 아니다. 원핫 인코딩으로 늘어난 열 수도 13개와 구분한다.
 
-## 무엇을 확보했고 무엇을 만들었나
+IP 바이트와 페이로드 바이트는 다르므로 합쳐 세지 않는다. X의 기존 total_bytes·byte_rate를 그대로 쓰지 않고 위 식으로 재계산한다. 지속시간 0은 실제 값으로 유지하되 전송률의 분모로 쓸 수 없어 해당 비율만 결측으로 둔다. 음수·무한값·해석 불가 문자는 결측으로 처리한다. 결측 대체·로그 변환·표준화·범주 인코딩은 외부 train에서만 학습한다.
 
-NF와 X는 이미 공개된 CSV를 확보했고, CIC는 연구자 미러의 SAR Parquet만 받았다. 새 실험 데이터를 직접 수집하거나 악성코드를 실행하지 않았다. Farm-Flow는 원본 ZIP의 CSV/PCAP을 확보해 이전에 일부 PCAP을 NFStream으로 재추출했다. VAST는 별도 센서 고장·공격 연구 후보로 확보했으나 현재 외부 HIDS 학습본에 섞지 않았다.
+필수 관측은 알려진 프로토콜, 유효 지속시간, 양방향 패킷·IP 바이트다. 패킷 수 합이 0이거나 IP 바이트가 패킷 수×20보다 작은 등 일관성이 없으면 추론을 보류한다. 선택적 페이로드 결측이나 지속시간 0의 전송률 결측만 학습 자료의 통계로 대체한다. 없는 관측을 정상/0으로 만들지 않는다.
 
-출처: NF [UQ](https://doi.org/10.48610/38a2d07), X [공개 원본](https://github.com/Alhawawreh/X-IIoTID), CIC [공식 설명](https://www.unb.ca/cic/datasets/ynu-iot-2026.html)·[실제 미러](https://www.kaggle.com/datasets/yuvrajsingh333/cic-ynu-iotmal-dataset-2026). 상세 단위·제외 이유·Farm 호환 과정은 FEATURE_COMPATIBILITY.md를 따른다. 원본은 재현용으로 남기고 교체된 가공본과 팀 배포 ZIP은 삭제한다.
+X Conn_state는 실제로 0/1인데 ToN conn_state는 13종 Zeek 상태다. 대응 변환이 확인되지 않아 제외했다. X의 SYN/ACK·FIN/RST 불리언도 ToN의 요약 상태만으로 정확히 복원했다고 주장하지 않는다. IP·원시 포트 번호·정답·기존 IDS 경고·호스트 지표는 NIDS 입력에서 제외한다. 서비스 그룹은 지름길 학습 위험이 있어 이를 뺀 **12개 입력**도 외부 검증에서 비교한다. 최종 NIDS는 인코딩 전 의미 있는 입력을 10개 이상 유지한다.
 
-## 왜 네 용도로 나누나
+### HIDS: CIC SAR → X, 공통 입력 18개
 
-train은 모델과 결측 대체·정규화 통계를 배운다. model_validation은 같은 외부 원본 안에서 모델·설정·내부 앙상블·점수 변환을 고른다. X fusion_validation은 이미 고정된 두 IDS의 최종 가중치와 임계값만 선택한다. test는 그 모든 선택 후 한 번 확인하는 자료다. X를 개별 모델 학습·선택에 쓰면 외부 학습 평가라는 목적이 바뀐다.
+사용자 CPU(usr+guest), 시스템 CPU(sys+irq+soft), I/O 대기, 유휴 비율, 초당 읽기·쓰기 요청, 1분 부하 평균, 초당 task 생성·문맥 전환의 **9종 지표×10초 평균·표준편차**다. 외부 1초 관측 10개가 같은 프로그램에서 연속된 경우만 집계하며 표준편차는 ddof=0이다. nice는 외부에서 항상 0이라 제외했고, 메모리·tps·로그 항목은 정의 또는 외부 관측이 맞지 않아 제외했다.
 
-NF는 공통 입력 패턴이 두 개발 구간을 넘지 않도록 분리했다. CIC는 동일 프로그램 Hash를 묶고 구간 간 동일 입력을 제거했다. X는 먼저 시각·호스트 자원 반복 관측을 묶고 대표 사례를 뽑은 뒤 그룹을 분리했다. 검증과 시험 양쪽에서 NIDS5 또는 HIDS18 입력이 반복되는 시험 사례는 둘의 짝 전체를 제거했다. 따라서 최종 시험은 전체 X의 원래 클래스 분포를 대표하지 않으며 희귀 유형이 빠질 수 있다.
+HIDS 입력·학습 표는 이전 SAR18 버전과 같다. NIDS 변경 때문에 HIDS를 무조건 다시 학습할 필요는 없지만, 기존 모델의 실제 입력·학습 출처를 확인하고 새 실험 버전의 출처 파일·X 출력은 다시 맞춰야 한다. 과거 모델을 그대로 새 모델이라고 표시하지 않는다.
 
-X 원본 820,834행 중 시각/자원 값이 부적합한 1,653행을 제외했다. 라벨을 보지 않고 구간·자원별 대표 43,200개를 만든 뒤 검증·시험 후보를 각 21,600개로 나누고, 시험 후보 중 반복 17,651짝을 제거해 3,949짝이 남았다. 상세 클래스 수는 manifest.json에 있다. 시험 공격은 538개이며 일부 유형이 없거나 매우 적다. 클래스별 성능을 과장하지 않는다.
+두 자료의 SAR 버전·구간 시작·표준편차 방식이 완전히 같다는 보장은 없다. 더구나 CIC의 악성코드 실행 정답과 X의 공격 사건 정답은 의미가 다르다. 공통 입력을 만들었다는 사실과 실제 탐지 성능은 구분한다. 고장 진단용 라벨로 바꾸어 부르지 않는다.
 
-외부 NF 학습 입력과 X 공통5 입력은 검증 1,149행·시험 8행이 정확히 같다. 출처가 다르다는 사실만으로 입력이 새롭다고 주장하지 않는다. HIDS에서는 이 정확 일치가 0행이다. 최종 결과에 이 수와 환경·라벨 차이를 함께 공개한다.
+## 2. 우리가 어떻게 사용했나
 
-## 배포 파일
+NIDS와 HIDS는 서로 다른 외부 원본에서 개발하고, X에서는 같은 사례의 두 관측을 읽는다. 공격 이름이 비슷하다는 이유로 서로 다른 원본의 행을 짝짓지 않는다.
 
-- external_v4_nids_development.zip: A/B용 NF 학습·모델 선택 표, 공통 코드·문서·코랩. X 행 없음.
-- external_v4_hids_development.zip: C/D용 CIC 학습·모델 선택 표와 같은 공통 코드·문서·코랩. X 행 없음.
-- external_v4_x_fusion_validation.zip: 고정된 두 모델에 넣을 X 검증 입력·관측 ID·별도 정답·빈 출력 틀.
-- external_v4_x_final_test.zip: 마지막 평가용 X 시험 자료. 모델/정책 선택에 사용하지 않는다.
+| 용도 | 원본 | 제공 사례 수 | 허용하는 일 |
+|---|---|---:|---|
+| NIDS train / model_validation | ToN Zeek | 63,954 / 30,150 | 모델·전처리 학습 / 모델·설정·내부 앙상블 선택 |
+| HIDS train / model_validation | CIC SAR | 37,472 / 8,621 | 같은 방식으로 HIDS 개발 |
+| 공동 fusion_validation | X | 21,600짝 | 고정한 두 IDS의 가중치·최종 임계값만 선택 |
+| 공동 test | X | 15,375짝 | 모든 선택이 끝난 전체 시스템 평가 |
 
-두 개발 ZIP은 각각 새 폴더에 풀거나 같은 v4 프로젝트에 합쳐도 된다. 같은 공통 파일은 동일하다. X ZIP은 학습 완료 뒤 통합 담당자가 같은 최상위에 푼다. data/external_x_v4 아래 source_nids, source_hids, target_x가 생긴다. 이전 v2/v3 파일과 섞지 않는다.
+ToN은 같은 IP 쌍의 기록이 개발 구간을 넘지 않도록 묶었다. 입력이 같으면서 정상/공격 정답이 충돌하는 패턴과 반복 입력도 제거했다. 원본 미러에 시각·실행 회차가 없어 완전한 회차 분리는 아니다. 모델 선택용에 Ransomware가 없고 Backdoor는 5행뿐이므로 모든 공격 유형을 충분히 검증했다고 주장하지 않는다.
 
-# 서로 다른 데이터의 피처를 어떻게 맞췄는가
+CIC는 같은 프로그램 Hash를 하나의 개발 구간에만 둔다. Unknown 정답, 같은 Hash의 시각 중복, 불완전한 10초 구간을 제외했다. 같은 입력도 구간을 넘지 않게 했다.
 
-같은 이름의 컬럼을 붙이는 것만으로 데이터가 호환되지는 않는다. 실제 측정한 대상·단위·방향·집계 구간이 비교 가능한지 확인하고, 양쪽에서 얻을 수 있는 정보만 남긴다. NIDS와 HIDS끼리 피처를 같게 만들지는 않는다. **각 IDS 안에서 외부 학습 입력과 X 평가 입력을 맞춘다.**
+X는 시각·호스트 자원 반복 관측을 묶고 대표 사례를 선택해 검증·시험으로 나눴다. NIDS13 또는 HIDS18 입력이 검증과 반복되는 시험 사례 6,225짝을 제외해 15,375짝이 남았다. 이 대표 선택·제거 때문에 원본 클래스 비율을 그대로 대표하지 않는다. 시험은 정상 11,339짝·공격 4,036짝이고 일부 유형은 없거나 매우 적다.
 
-## 1. Farm-Flow 원본과 NF-ToN-IoT-v2: 이전 NIDS 호환 실험
+**짝이 있다는 것과 모든 피처가 유효하다는 것은 다르다.** 네트워크 필수 관측이 있는 사례는 검증 17,043 / 시험 12,690짝이다. 나머지 검증 4,557 / 시험 2,685짝은 NIDS가 invalid_input을 반환하고 최종 판단을 보류한다. 전체 사례를 빼고 성능을 부풀리지 말고 처리율·보류율을 함께 보고한다.
 
-Farm-Flow는 공개된 기존 데이터셋이다. 우리가 새 농장 트래픽을 수집한 것이 아니다. 확보한 원본 ZIP에는 CSV 30개와 PCAP 6,985개가 있다. CSV의 101개 컬럼을 NF의 43개로 이름만 바꿀 수 없어, 원본 중 선택한 IPv4 PCAP 22개를 NFStream 6.6.0과 추가 TCP 계산기로 다시 읽었다. **PCAP→플로우 표/CSV**로 재추출한 것이며, CSV를 PCAP으로 복원한 과정이 아니다.
-
-NF-ToN-IoT-v2는 nProbe로 이미 추출되어 배포된 CSV다. 우리는 그 원본 CSV를 사용했다. 원본 nProbe 버전·전체 설정을 재현한 것은 아니므로 NFStream 출력과 완전히 같다고 주장하지 않는다.
-
-| 의미 | NF 컬럼 / Farm 재계산 | 단위·처리 |
-|---|---|---|
-| 통신 종류 | PROTOCOL / IP protocol | IP 프로토콜 번호 |
-| 양방향 통신량 | IN/OUT_BYTES, IN/OUT_PKTS / 방향별 IP 바이트·패킷 수 | 링크 계층 바이트가 아니라 IP 바이트 기준 |
-| 방향별 시간 | DURATION_IN/OUT / 각 방향 첫·마지막 패킷 간 시간 | 밀리초 |
-| 최대 패킷 | MAX_IP_PKT_LEN / IPv4 길이 최댓값 | 바이트 |
-| TCP 상태 | TCP_FLAGS, CLIENT/SERVER_TCP_FLAGS / 누적 비트 OR | 전체·방향별 비트마스크 |
-| 수신 윈도 | TCP_WIN_MAX_IN/OUT / 방향별 TCP window 최댓값 | 원시 16비트 값 |
-
-이렇게 13개를 남겼다. 추출은 IP 바이트 계산(accounting_mode=1), 비활성 60초·활성 120초, IPv4 필터, 터널 해제 없음, 응용 프로토콜 분석 없음으로 고정했다. Farm 방향은 첫 관측 패킷 기준이다. NF 방향 정의가 완전히 같은지는 확인되지 않았다. ARP는 IPv4 과제에서 제외했다.
-
-최소 패킷 길이는 NF의 0 패턴이 실제 IP 최솟값과 맞지 않아 제외했다. 응용 프로토콜·재전송·패킷 크기 구간·DNS/FTP 등은 도구별 정의를 입증하기 어려워 강제로 채우지 않았다. 비유한 값·음수는 결측으로, 방향별 바이트가 패킷 수×20보다 작으면 결측으로 처리하며 결측 대체 통계는 NF 학습 자료에서만 배운다. Farm의 시나리오 라벨은 개별 플로우의 악성을 전부 확인한 정답이 아니므로 해석에 제한이 있다.
-
-**이 13개 프로필은 이전 NF/Farm 호환성 조사다. 현재 X 공동 평가용 5개 입력이나 HIDS 18개 입력과 섞어 사용하지 않는다.** Farm은 현재 배포본에 합쳐 학습하지 않았으며 별도 농업 환경 비교 후보로 남긴다.
-
-## 2. 현재 NIDS: NF → X 공통 5개
-
-| 입력 | NF에서 계산 | X에서 계산 |
-|---|---|---|
-| ip_protocol | PROTOCOL | Protocol을 IP 번호로 변환 |
-| packets_total | IN_PKTS + OUT_PKTS | Scr_pkts + Des_pkts |
-| packet_imbalance | abs(IN_PKTS-OUT_PKTS)/총 패킷 | abs(Scr_pkts-Des_pkts)/총 패킷 |
-| ip_bytes_total | IN_BYTES + OUT_BYTES | Scr_ip_bytes + Des_ip_bytes |
-| ip_byte_imbalance | abs(IN_BYTES-OUT_BYTES)/총 바이트 | abs(Scr_ip_bytes-Des_ip_bytes)/총 바이트 |
-
-불균형 값은 방향 차이의 절댓값을 합으로 나눈 0~1 값이다. 방향이 반대여도 같은 값이며 0이면 양방향 양이 같고 1이면 한 방향뿐이다. 분모가 0인 비율은 결측으로 처리한다. X의 total_bytes는 IP 바이트 합과 별도 필드이므로 중복 합산하지 않는다. IP·포트·TTL·원본 전체 duration·응용 프로토콜처럼 방향/도구/테스트베드 의존이 큰 입력은 이 공통 프로필에 없다. 입력 수를 줄인 만큼 정보 손실도 있어 높은 성능을 미리 보장할 수 없다. 도구별 플로우 경계·방향 차이는 여전히 남는다.
-
-## 3. 현재 HIDS: CIC SAR → X 공통 18개
-
-외부 원본은 [CIC-YNU-IoTMal 2026 공식 소개](https://www.unb.ca/cic/datasets/ynu-iot-2026.html)의 x86 SAR 호스트 자원 표다. 실제 확보 경로는 [연구자 공개 Kaggle 미러](https://www.kaggle.com/datasets/yuvrajsingh333/cic-ynu-iotmal-dataset-2026)다. 529,212행·409컬럼의 Parquet만 받았고 악성 실행 파일은 사용하지 않았다. 파일 SHA-256은 기록했으나 공식 배포 파일과 바이트 단위 동일성을 인증한 것은 아니다.
-
-| 1초 원본 SAR 값 | X 평균·표준편차 컬럼 | 의미 |
-|---|---|---|
-| usr + guest | Avg_user_time / Std_user_time | 사용자 CPU % |
-| sys + irq + soft | Avg_system_time / Std_system_time | 시스템 CPU %; 인터럽트 포함 |
-| iowait | Avg_iowait_time / Std_iowait_time | I/O 대기 CPU % |
-| idle | Avg_ideal_time / Std_ideal_time | 유휴 CPU %; X의 원래 철자 유지 |
-| io-reads.rtps | Avg_rtps / Std_rtps | 초당 읽기 요청 |
-| io-writes.wtps | Avg_wtps / Std_wtps | 초당 쓰기 요청 |
-| ldavg-1 | Avg_ldavg_1 / Std_ldavg_1 | 1분 부하 평균 |
-| proc | Avg_num_Proc/s / Std_num_proc/s | 초당 생성 task 수 |
-| cswch | Avg_num_cswch/s / std_num_cswch/s | 초당 문맥 전환 |
-
-같은 프로그램 Hash에서 1초 간격 관측 10개가 빠짐없이 있는 10초 구간만 평균·표준편차(ddof=0)로 집계했다. 프로그램 경계를 넘어 이어붙이지 않는다. Unknown 20,570행, 같은 Hash에 시각 중복이 있는 5개 프로그램(600행), 불완전/비연속 구간을 제외했다. Hash 단위로 학습/모델 선택을 분리하고 두 쪽의 같은 입력도 제거했다.
-
-nice는 외부 원본에서 항상 0이라 학습할 수 없어 제외했다. 메모리는 계산 정의·장비 용량이 다르고 tps는 discard 포함 여부가 달라 제외했다. 외부에 없는 로그 지표도 제외했다. 그래서 기존 X host30을 그대로 쓰지 않고 **9종 지표×평균·표준편차=18개**를 쓴다.
-
-[sysstat SAR 공식 설명](https://github.com/sysstat/sysstat/blob/master/man/sar.in)에 따라 CPU 하위 항목을 합쳤다. 단, X의 정확한 SAR 버전·명령·구간 시작·표준편차 방식은 확인되지 않았다. 따라서 **비교 가능한 대체 입력**이며 완전 동등한 계측의 재현은 아니다.
-
-더 큰 차이는 정답이다. 외부는 정상 프로그램 실행 대 악성코드 실행, X는 수집자가 연결한 공격 사건 라벨이다. 정상 작업도 CPU가 높을 수 있고 공격 플로우가 항상 호스트 부하를 올리지는 않는다. 이것이 HIDS가 실제 X에서 유용한지 검증해야 하는 이유다. 센서 고장 진단용 데이터로 바꾸어 부르지 않는다.
+외부 ToN 학습 입력과 완전히 같은 X 입력은 검증 326행·시험 9행이며 HIDS는 0행이다. 출처가 다르다는 이유로 모든 시험 입력이 새롭다고 주장하지 않는다. X의 정답은 입력 파일에 섞지 않았다.

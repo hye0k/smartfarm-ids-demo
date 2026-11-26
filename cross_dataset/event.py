@@ -3,11 +3,12 @@ from pathlib import Path
 import argparse,json
 import joblib,numpy as np,pandas as pd
 from backend.output_fusion import final_result
-from cross_dataset.prepare import PROTOCOL,FEATURES,sha,write
+from cross_dataset.prepare import PROTOCOL,sha,write
+from cross_dataset.network import FEATURES,PROFILE as NETWORK_PROFILE,observable
 from cross_dataset.host import HOST_FEATURES,HOST_PROFILE
 from cross_dataset.fusion import validate_provenance
 
-PROFILES={'nids':('nf-x-network5-v1',FEATURES),'hids':(HOST_PROFILE['feature_profile_id'],HOST_FEATURES)}
+PROFILES={'nids':(NETWORK_PROFILE['feature_profile_id'],FEATURES),'hids':(HOST_PROFILE['feature_profile_id'],HOST_FEATURES)}
 
 def paired_case(data,part,event_id):
     """Read only the two input views, never ground truth."""
@@ -22,7 +23,7 @@ def paired_case(data,part,event_id):
         prefix,number=event_id.split(':',1)
         if prefix!='xjoint':raise ValueError('Unknown observation mapping')
         case[modality]={'observation_id':('xn:' if modality=='nids' else 'xh:')+number,
-            'feature_profile_id':profile,'features':{f:(float(row[f].iloc[0]) if pd.notna(row[f].iloc[0]) else None) for f in features}}
+            'feature_profile_id':profile,'features':{f:((str(row[f].iloc[0]) if f in m['profiles'][modality]['categorical'] else float(row[f].iloc[0])) if pd.notna(row[f].iloc[0]) else None) for f in features}}
     return case
 
 def infer(case,nids_run,hids_run,policy):
@@ -44,11 +45,15 @@ def infer(case,nids_run,hids_run,policy):
                 r['status']='invalid_input'
             else:
                 values=branch['features']
-                if any(v is not None and (isinstance(v,bool) or not isinstance(v,(int,float)) or not np.isfinite(v) or v<0) for k,v in values.items() if 'imbalance' not in k) or any(v is not None and (isinstance(v,bool) or not isinstance(v,(int,float)) or not np.isfinite(v) or not 0<=v<=1) for k,v in values.items() if 'imbalance' in k):
+                cats=set(NETWORK_PROFILE['categorical']) if modality=='nids' else set()
+                if any(v is not None and (isinstance(v,bool) or not isinstance(v,(int,float)) or not np.isfinite(v) or v<0) for k,v in values.items() if 'imbalance' not in k and k not in cats) or any(v is not None and (isinstance(v,bool) or not isinstance(v,(int,float)) or not np.isfinite(v) or not 0<=v<=1) for k,v in values.items() if 'imbalance' in k):
                     r['status']='invalid_input'
                 else:
                     try:
-                        pipe=joblib.load(run/'pipeline.joblib');x=pd.DataFrame([{f:values[f] if values[f] is not None else np.nan for f in features}])
+                        x=pd.DataFrame([{f:values[f] if values[f] is not None else np.nan for f in features}])
+                        if modality=='nids' and not observable(x).iloc[0]:
+                            r['status']='invalid_input';evidence[modality]=r;continue
+                        pipe=joblib.load(run/'pipeline.joblib')
                         score=float(pipe.predict_proba(x)[:,list(pipe.classes_).index(1)][0])
                         if not np.isfinite(score) or not 0<=score<=1:raise ValueError('Invalid attack score')
                         r.update(status='ok',attack_score=score)

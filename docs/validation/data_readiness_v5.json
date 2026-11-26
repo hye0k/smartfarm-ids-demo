@@ -1,0 +1,149 @@
+{
+  "protocol_id": "external-train-x-eval-v5",
+  "verified_sources": {
+    "nids": {
+      "train": {
+        "rows": 63954,
+        "normal": 16593,
+        "attack": 47361,
+        "endpoint_groups": 735,
+        "classes": {
+          "normal": 16593,
+          "injection": 14158,
+          "password": 9047,
+          "ddos": 7696,
+          "xss": 6046,
+          "dos": 4093,
+          "scanning": 3413,
+          "backdoor": 1961,
+          "mitm": 603,
+          "ransomware": 344
+        }
+      },
+      "model_validation": {
+        "rows": 30150,
+        "normal": 6509,
+        "attack": 23641,
+        "endpoint_groups": 197,
+        "classes": {
+          "normal": 6509,
+          "password": 6289,
+          "injection": 5581,
+          "ddos": 4796,
+          "dos": 3031,
+          "xss": 2455,
+          "scanning": 1083,
+          "mitm": 401,
+          "backdoor": 5
+        }
+      }
+    },
+    "hids": {
+      "train": {
+        "rows": 37472,
+        "normal": 22604,
+        "attack": 14868,
+        "program_hashes": 3451,
+        "families": {
+          "Benign": 22604,
+          "Mirai": 14238,
+          "DarkNexus": 465,
+          "Generic": 97,
+          "Gafgyt": 68
+        }
+      },
+      "model_validation": {
+        "rows": 8621,
+        "normal": 5335,
+        "attack": 3286,
+        "program_hashes": 792,
+        "families": {
+          "Benign": 5335,
+          "Mirai": 3167,
+          "DarkNexus": 76,
+          "Generic": 32,
+          "Gafgyt": 11
+        }
+      }
+    }
+  },
+  "requested_source_data_ready": true,
+  "hids_external_source_ready": true,
+  "target_checked": true,
+  "frozen_models_provided": false,
+  "fusion_ready": false,
+  "reason": "Data verification does not train/freeze models or select a fusion policy",
+  "paired_evaluation_data_ready": true,
+  "target_splits": {
+    "fusion_validation": {
+      "rows": 21600,
+      "normal": 16956,
+      "attack": 4644,
+      "classes": {
+        "Normal": 16956,
+        "False_data_injection": 1106,
+        "MQTT_cloud_broker_subscription": 842,
+        "Exfiltration": 829,
+        "Modbus_register_reading": 455,
+        "insider_malcious": 327,
+        "Discovering_resources": 309,
+        "C&C": 293,
+        "TCP Relay": 156,
+        "Generic_scanning": 88,
+        "Dictionary": 72,
+        "Reverse_shell": 57,
+        "RDOS": 48,
+        "fuzzing": 29,
+        "MitM": 25,
+        "Scanning_vulnerability": 7,
+        "crypto-ransomware": 1
+      },
+      "groups": 11218
+    },
+    "test": {
+      "rows": 15375,
+      "normal": 11339,
+      "attack": 4036,
+      "classes": {
+        "Normal": 11339,
+        "Exfiltration": 941,
+        "False_data_injection": 762,
+        "MQTT_cloud_broker_subscription": 635,
+        "Modbus_register_reading": 435,
+        "insider_malcious": 266,
+        "Discovering_resources": 248,
+        "C&C": 246,
+        "TCP Relay": 147,
+        "Scanning_vulnerability": 82,
+        "Generic_scanning": 71,
+        "Reverse_shell": 54,
+        "BruteForce": 52,
+        "fuzzing": 51,
+        "Dictionary": 44,
+        "MitM": 2
+      },
+      "groups": 8707
+    }
+  },
+  "source_target_exact_input_overlap_rows": {
+    "fusion_validation": {
+      "nids": 326,
+      "hids": 0
+    },
+    "test": {
+      "nids": 9,
+      "hids": 0
+    }
+  },
+  "nids_observation_support": {
+    "fusion_validation": {
+      "sufficient": 17043,
+      "insufficient": 4557
+    },
+    "test": {
+      "sufficient": 12690,
+      "insufficient": 2685
+    }
+  },
+  "caveat": "Data shapes are comparable proxies; source/target acquisition, labels, workloads, and aggregation details differ"
+}

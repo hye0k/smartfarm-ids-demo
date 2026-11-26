@@ -1,53 +1,47 @@
-# 개발 Contract — 외부 학습·X 공동 평가 v4
+# 개발 Contract — v5
 
-## 1. 실험의 경계
+## 1. 목표·데이터
 
-실험 ID는 `external-train-x-eval-v4`다. NIDS와 HIDS는 **서로 다른 외부 데이터셋으로 학습·개별 모델 선택**하고, **X-IIoTID는 두 IDS의 공동 가중치 검증·최종 시험 전용**으로 사용한다. X로 개별 모델, 전처리 통계, 점수 보정기를 학습하거나 모델·피처·내부 앙상블을 선택하지 않는다.
+하나의 사례 묶음(네트워크 관측+호스트 관측)을 각각 NIDS/HIDS에 넣고 두 공격 점수의 가중합으로 최종 결과 하나를 만든다. 원시 패킷 하나에서 CPU 값을 만들어내는 방식이 아니다. X 배포 행의 연결 관계를 사용하며 원본 로그 정합을 독립 검증한 것은 아니다.
 
-HIDS 외부 개발 자료는 CIC-YNU-IoTMal 2026 x86 SAR이며, X와 비교 가능한 자원 지표 18개로 가공했다. source train 37,472행, model_validation 8,621행을 제공한다. 동일 프로그램 Hash는 분할을 넘지 않는다. 단, 수집 환경·공격 정답의 의미·표준편차 계산 방식이 완전히 같다는 보장은 없다. 이 한계를 명시한 비교용 입력이며, 실제 X 탐지 성능은 모델 고정 후 평가해야 한다.
+실험 버전은 external-train-x-eval-v5다. NIDS는 ToN-IoT Zeek, HIDS는 CIC SAR 외부 train/model_validation으로만 개발한다. X는 공동 fusion_validation/test 전용이다. X로 개별 모델·전처리·점수 보정기를 학습하거나 모델·피처·내부 앙상블을 선택하지 않는다.
 
-모델·라이브러리·저장 형식은 자유다. RF/XGBoost/MLP는 제공 예제일 뿐 역할별 강제가 아니다. 각 IDS 내부 단일 모델 선택/앙상블은 외부 원본의 model_validation에서 정해 IDS당 출력 하나를 고정한다.
+## 2. 입력·모델 선택
 
-## 2. 입력 정합 승인
+NIDS 입력 묶음은 ton-x-zeek13-v1(13개), 제공 HIDS는 cic-x-sar18-v1(18개)다. 모델·라이브러리는 자유다. RF/XGBoost/PyTorch MLP는 예제이며 강제 배정이 아니다. 각 IDS 내부 방식을 해당 외부 model_validation으로 정해 하나로 고정한다.
 
-각 파트는 원본 컬럼→공통 의미→단위→관측 대상→집계 구간→결측 처리의 매핑표를 제출한다. 없는 피처를 0으로 만들어 맞추거나 정답을 보고 입력을 구성하지 않는다. NIDS/HIDS의 피처를 서로 같게 만드는 것이 아니라 **각 IDS의 외부 학습 입력과 X 평가 입력을 각각 맞춘다.**
+NIDS 최종 모델은 인코딩 전 의미 있는 입력 10개 이상을 사용한다. 서비스 제외12 비교는 허용하고 5개 비교 모델은 최종 결합에 넣지 않는다. 선택한 실제 입력 목록을 model_input_features에 기록한다. 원핫 열 수로 10개 조건을 채우지 않는다. 없는 피처를 0으로 채워 맞추지 않는다.
 
-현재 NIDS 프로필은 `nf-x-network5-v1`: ip_protocol, packets_total, packet_imbalance, ip_bytes_total, ip_byte_imbalance. 추출 도구·환경 차이는 남는다. X의 host30은 사용 가능한 목표 관측의 참조 목록이며 HIDS 학습 피처 강제가 아니고 외부 호환성 승인도 아니다.
+필수 네트워크 관측 부족·불가능한 패킷/IP 바이트 관계는 invalid_input이다. 해당 사례를 출력에서 삭제하지 않는다. 유효 지속시간 0은 유지하되 전송률만 결측이다. 선택적 결측 대체·로그 변환·스케일링·인코딩은 외부 train에만 fit한다. 센서 참값·고장 코드·정답·기존 IDS 경고·사례 ID는 모델 입력이 아니다.
 
-## 3. 출력 약속은 유지
+## 3. 두 IDS가 반환할 형식
 
-공통 출력 형식은 `output-fusion-v1`이다. 배치에는 contract_version, evaluation_id, split, modality, system_sha256, records를 넣는다. records는 event_id, observation_id, status, attack_score, attack_type을 담는다. 정확한 JSON Schema는 `contracts/ids_output.schema.json`을 따른다.
+output-fusion-v1을 유지한다. 배치는 contract_version, evaluation_id, split, modality, system_sha256, records를 갖는다. 각 records는 event_id, observation_id, status, attack_score, attack_type이다. 정확한 형식은 contracts/ids_output.schema.json을 따른다.
 
-- split은 X의 fusion_validation 또는 test다. evaluation_id는 새 X 평가 manifest의 지문으로 만든 `external-x:...`다. 기존 `x-joint:...` 결과는 재사용하지 않는다.
-- status는 ok/unavailable/invalid_input/error다. ok의 점수는 0~1 유한 실수이며 클수록 공격 의심이다. 확률 모델은 1-P(Normal)을 사용한다. 점수 변환은 외부 개발 자료로만 고정한다.
-- 실패/입력 부재는 점수·유형 모두 null이다. 정상/0으로 바꾸지 않는다.
-- 공격 유형은 선택 사항이며 서로 다른 이름 체계를 강제 통일하지 않는다. 제공 v4 이진 기준 모델은 유형을 출력하지 않는다. 최종 가중합으로 새 유형·센서 고장을 추론하지 않는다.
-- 같은 X 배포 행의 두 관측과 같은 event_id를 연결한다. 다른 데이터셋 행을 공격 이름으로 짝짓지 않는다.
+- 같은 X 사례는 같은 event_id를 사용한다. NIDS 관측은 xn:, HIDS 관측은 xh:로 구분한다.
+- status는 ok / unavailable / invalid_input / error다. ok의 attack_score는 0~1 유한 실수이며 클수록 공격 의심이다. 예제는 1-P(Normal)이다.
+- ok가 아니면 점수와 유형은 null이다. 실패를 정상/0으로 바꾸지 않는다.
+- attack_type은 선택 항목이고 제공 이진 예제는 null이다. 가중합으로 새로운 유형이나 고장을 추론하지 않는다.
+- evaluation_id는 새 X manifest 해시의 external-x:...다. 이전 배포 결과와 섞지 않는다.
 
-## 4. 학습 출처 증빙 추가
+## 4. 출처·버전 고정
 
-출력 JSON에 임의 필드를 추가하지 않고 **별도 `system_provenance.json`**을 제출한다. 최소 항목은 protocol_id, modality, training_datasets, preprocessing_fit_datasets, individual_model_selection_datasets, target_used_for_model_fit=false, target_used_for_model_selection=false, feature_profile_id, feature_mapping_sha256, feature_alignment_status, technical_check_only=false, 모델/설정/데이터 버전 근거다.
+별도 system_provenance.json에 실험 버전·modality·학습/전처리/개별 선택 원본·입력 프로필·실제 입력 목록·매핑 지문·모델/설정 지문·technical_check_only를 기록한다. target_used_for_model_fit와 target_used_for_model_selection은 false다. system_sha256은 이 출처 파일의 해시다. 실제 모델·전처리·점수 변환이 바뀌면 지문도 갱신한다.
 
-feature_alignment_status는 매핑 검토를 통과하면 approved_with_exporter_caveat다. pending 상태는 결합 성능 검증을 시작하지 않는다. HIDS 내부 아티팩트 이름은 자유지만 모델·전처리·보정·내부 결합의 전체 지문을 출처 파일에 기록한다. 배치 system_sha256은 이 출처 파일의 SHA-256이다. 모델이 바뀌면 출처 파일·지문도 새로 고정해야 한다.
+feature_alignment_status=approved_with_exporter_caveat는 공개한 도구·집계 차이를 전제로 한 비교 실험 승인이다. 완전한 계측 동등성 인증은 아니다. 다른 HIDS 내부 모델은 같은 출력·출처 약속과 검토된 입력 정합을 충족하는 어댑터를 제출한다. 내부 저장 형식은 자유다.
 
-새 평가 입구는 `cross_dataset.fusion`이다. X 학습/개별 선택 선언, 미승인 매핑, 소규모 점검 모델, 출처 해시 불일치를 거부한다. 이 검사는 정직한 기록과 담당자 검토를 전제로 하며 거짓으로 작성한 학습 이력을 자동 인증하지는 않는다. 일반 `backend.output_fusion`은 저수준 구현이며 새 실험의 출처 검사를 대신하지 않는다.
+cross_dataset.fusion이 출처·매핑·지문과 NIDS 최소 입력 수를 검사한다. 기술 점검 모델, 이전 NF5 최종 모델, X로 개별 학습·선택한 선언은 거부한다. 이 기록 검사는 거짓 학습 이력을 자동 인증하지 않는다.
 
-## 5. X에서 허용하는 선택과 최종 주장
+## 5. 최종 가중 판단
 
-외부에서 각 IDS를 고정한 뒤 X fusion_validation에서 최종 비중·임계값 15후보만 비교한다. NIDS 비중 0/.25/.5/.75/1과 임계값 .3/.5/.7이며 Macro-F1 최대→FAR 최소→공격 Recall 최대→비중 .5 근접→임계값 .5 근접 순서다. test는 모든 설정을 고정한 뒤 평가한다.
+S=wN×scoreN+(1-wN)×scoreH, S>=임계값이면 공격 의심이다. 두 IDS가 다르게 판단해도 별도 OR 최종 판정을 만들지 않는다. 한쪽 입력 부재·실패·짝 불일치는 판단 보류다. 현재는 비중이 0인 쪽도 유효 관측을 요구한다.
 
-최종 점수 S=wN×scoreN+(1-wN)×scoreH이며 S>=임계값이면 공격 의심이다. 한쪽 입력 실패·짝 미확인은 판단 보류다. 비중 0인 쪽도 현재 계약은 유효 관측을 요구한다. OR는 비교 기준이다.
+X fusion_validation에서 NIDS 비중 0/.25/.5/.75/1 × 기준 .3/.5/.7의 15후보를 비교한다. Macro-F1 최대→FAR 최소→공격 Recall 최대→비중 .5 근접→기준 .5 근접 순서로 선택한다. test는 모델·점수 변환·정책을 모두 고정한 뒤 한 번 평가한다. 시험 결과를 보고 선택을 바꾸지 않는다.
 
-X에서 비중을 선택했으므로 최종 통합은 **목표 환경 검증 자료로 정책을 조정한 외부 학습 모델의 결합 평가**다. 완전한 zero-shot 통합이라고 부르지 않는다. X 시험 점수를 보고 개별 모델이나 비중을 바꾸지 않는다.
+단독 NIDS/HIDS·고정 평균·OR 참고·선택한 가중합을 같은 시험 사례에서 비교한다. 전체 사례의 처리율·보류율과 두 IDS가 모두 유효한 동일 사례의 지표를 함께 제시한다. 결합이 항상 낫다고 가정하지 않으며 비중 0/1도 결과로 보고한다. 점수는 실제 사고 확률이 아니고, X에서 정책을 조정하므로 완전한 무조정 외부 평가는 아니다.
 
-## 6. 완료와 인계
+## 6. 실행·인계
 
-NIDS nf-x-network5-v1(5개), HIDS cic-x-sar18-v1(18개)을 제공한다. 매핑 승인은 도구·집계 차이를 공개한 비교 실험을 뜻하며 완전한 계측 동등성 인증은 아니다.
+각 파트는 실행기·모델·전처리·설정·원본/분할/입력 매핑·외부 검증 결과·출처 파일을 인계한다. 제공 한 사례 실행기는 cross_dataset.event이며 joblib 예제 모델을 지원한다. 다른 형식은 같은 뜻의 어댑터를 만든다. 모델 파일은 팀이 만든 신뢰할 수 있는 파일만 읽는다.
 
-각 파트는 외부 학습 기록·입력 매핑·실행기·모델·전처리·설정·출처 지문을 인계한다. 두 IDS 방식이 고정되면 X 검증으로 정책을 선택하고 별도 시험으로 평가한다. 최종 정책·단독/결합 비교·처리율·보류율·유형별 표본 수를 보관한다.
-
-## 하나의 입력 사례
-
-paired-case-v1은 event_id, evaluation_id, split과 nids/hids 관측 두 개를 담는다. 각 관측은 observation_id, feature_profile_id, features를 갖는다. 정답은 입력 묶음에 넣지 않는다. cross_dataset.event.paired_case는 같은 X event_id의 두 입력만 읽는다. cross_dataset.event.infer는 고정 모델·정책의 지문을 검사하고 점수 두 개와 최종 결과 하나를 반환한다. 하나가 없거나 잘못되면 판단 보류다. 다른 IDS의 피처 수를 강제로 맞추지 않는다.
-
-제공 event 실행기는 joblib 예제 모델용이다. 다른 모델·저장 형식을 선택하면 같은 입력/출력 의미로 어댑터를 구현한다. 모델 파일은 팀이 만든 신뢰할 수 있는 파일만 읽는다.
+HIDS 입력과 학습 표는 이전 SAR18과 같다. 기존 모델 재사용은 이전 학습 출처·파일 지문·실제 입력을 검수한 뒤 새 버전 출처 파일·X 출력을 만들어야 한다. 이전 가중 정책·NIDS5 모델은 재사용하지 않는다. 최종 산출물은 정책·시험 결과·단독 비교표·보류/오류 사례·웹 보고서다. 고장 원인 판별·실제 공격 실행·자동 차단은 이번 산출물이 아니다.

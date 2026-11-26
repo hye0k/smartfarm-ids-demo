@@ -1,0 +1,151 @@
+{
+  "technical_check_only": true,
+  "target_used": false,
+  "source_manifest_sha256": "06c9ee494054d5fa1d97ec717aad67ede0d882139bfc25bc8aaaf72207159059",
+  "source_validation_classes": {
+    "normal": 6509,
+    "password": 6289,
+    "injection": 5581,
+    "ddos": 4796,
+    "dos": 3031,
+    "xss": 2455,
+    "scanning": 1083,
+    "mitm": 401,
+    "backdoor": 5
+  },
+  "runs": [
+    {
+      "profile": "five_reference",
+      "logical_inputs": 5,
+      "seconds": 1.7190000000409782,
+      "source_validation": {
+        "total": 30150,
+        "scored": 30150,
+        "abstained": 0,
+        "coverage": 1.0,
+        "macro_f1_scored": 0.8246438755249859,
+        "far_scored": 0.021815947150099862,
+        "attack_recall_scored": 0.8247959054185525,
+        "normal_support_total": 6509,
+        "attack_support_total": 23641,
+        "confusion_scored": {
+          "tp": 19499,
+          "tn": 6367,
+          "fp": 142,
+          "fn": 4142
+        }
+      },
+      "source_validation_repeated_input_rows": 21985
+    },
+    {
+      "profile": "zeek13",
+      "logical_inputs": 13,
+      "seconds": 2.719000000040978,
+      "source_validation": {
+        "total": 30150,
+        "scored": 30150,
+        "abstained": 0,
+        "coverage": 1.0,
+        "macro_f1_scored": 0.8439063810931993,
+        "far_scored": 0.007988938392994315,
+        "attack_recall_scored": 0.842857747134216,
+        "normal_support_total": 6509,
+        "attack_support_total": 23641,
+        "confusion_scored": {
+          "tp": 19926,
+          "tn": 6457,
+          "fp": 52,
+          "fn": 3715
+        }
+      },
+      "source_validation_repeated_input_rows": 0
+    },
+    {
+      "profile": "zeek12_no_service",
+      "logical_inputs": 12,
+      "seconds": 2.4839999999385327,
+      "source_validation": {
+        "total": 30150,
+        "scored": 30150,
+        "abstained": 0,
+        "coverage": 1.0,
+        "macro_f1_scored": 0.8537821805040327,
+        "far_scored": 0.018128744814871717,
+        "attack_recall_scored": 0.8581278287720485,
+        "normal_support_total": 6509,
+        "attack_support_total": 23641,
+        "confusion_scored": {
+          "tp": 20287,
+          "tn": 6391,
+          "fp": 118,
+          "fn": 3354
+        }
+      },
+      "source_validation_repeated_input_rows": 213
+    }
+  ],
+  "common_unseen_source_validation_rows": 8165,
+  "common_unseen_classes": {
+    "ddos": 2846,
+    "xss": 1828,
+    "normal": 1524,
+    "dos": 1163,
+    "injection": 506,
+    "mitm": 159,
+    "password": 113,
+    "scanning": 26
+  },
+  "common_unseen_comparison": {
+    "five_reference": {
+      "total": 8165,
+      "scored": 8165,
+      "abstained": 0,
+      "coverage": 1.0,
+      "macro_f1_scored": 0.5901144501924889,
+      "far_scored": 0.08792650918635171,
+      "attack_recall_scored": 0.5563921096220449,
+      "normal_support_total": 1524,
+      "attack_support_total": 6641,
+      "confusion_scored": {
+        "tp": 3695,
+        "tn": 1390,
+        "fp": 134,
+        "fn": 2946
+      }
+    },
+    "zeek13": {
+      "total": 8165,
+      "scored": 8165,
+      "abstained": 0,
+      "coverage": 1.0,
+      "macro_f1_scored": 0.6378567135128946,
+      "far_scored": 0.02821522309711286,
+      "attack_recall_scored": 0.6039753049239572,
+      "normal_support_total": 1524,
+      "attack_support_total": 6641,
+      "confusion_scored": {
+        "tp": 4011,
+        "tn": 1481,
+        "fp": 43,
+        "fn": 2630
+      }
+    },
+    "zeek12_no_service": {
+      "total": 8165,
+      "scored": 8165,
+      "abstained": 0,
+      "coverage": 1.0,
+      "macro_f1_scored": 0.6221735678837103,
+      "far_scored": 0.07020997375328084,
+      "attack_recall_scored": 0.5967474777894896,
+      "normal_support_total": 1524,
+      "attack_support_total": 6641,
+      "confusion_scored": {
+        "tp": 3963,
+        "tn": 1417,
+        "fp": 107,
+        "fn": 2678
+      }
+    }
+  }
+}

@@ -1,35 +1,54 @@
-# 현재 데이터와 용도 — v4
+## 2. 우리가 어떻게 사용했나
 
-| 담당·용도 | 확보한 원본 | 제공 가공본 | 행 수 |
-|---|---|---|---|
-| A/B NIDS 학습 | NF-ToN-IoT-v2 공개 CSV 16,940,496행 | source_nids 공통5, train / model_validation | 38,084 / 9,556 |
-| C/D HIDS 학습 | CIC-YNU-IoTMal 2026 x86 SAR Parquet 529,212행 | source_hids SAR18, train / model_validation | 37,472 / 8,621 |
-| 두 IDS 가중치·기준 선택 | X-IIoTID 원본 CSV 820,834행 | target_x/fusion_validation의 NIDS5 + HIDS18 동시 관측 | 21,600짝 |
-| 고정 최종 시험 | 같은 X 원본의 분리 구간 | target_x/test의 두 관측 | 3,949짝 |
+NIDS와 HIDS는 서로 다른 외부 원본에서 개발하고, X에서는 같은 사례의 두 관측을 읽는다. 공격 이름이 비슷하다는 이유로 서로 다른 원본의 행을 짝짓지 않는다.
 
-원본이 달라도 각 IDS 안에서 의미·단위·집계 정의를 맞춘다. X의 같은 배포 행에서 두 관측을 꺼내므로 실제 짝이 있다. 서로 다른 데이터셋을 같은 공격 이름으로 짝짓지 않는다.
+| 용도 | 원본 | 제공 사례 수 | 허용하는 일 |
+|---|---|---:|---|
+| NIDS train / model_validation | ToN Zeek | 63,954 / 30,150 | 모델·전처리 학습 / 모델·설정·내부 앙상블 선택 |
+| HIDS train / model_validation | CIC SAR | 37,472 / 8,621 | 같은 방식으로 HIDS 개발 |
+| 공동 fusion_validation | X | 21,600짝 | 고정한 두 IDS의 가중치·최종 임계값만 선택 |
+| 공동 test | X | 15,375짝 | 모든 선택이 끝난 전체 시스템 평가 |
 
-## 무엇을 확보했고 무엇을 만들었나
+ToN은 같은 IP 쌍의 기록이 개발 구간을 넘지 않도록 묶었다. 입력이 같으면서 정상/공격 정답이 충돌하는 패턴과 반복 입력도 제거했다. 원본 미러에 시각·실행 회차가 없어 완전한 회차 분리는 아니다. 모델 선택용에 Ransomware가 없고 Backdoor는 5행뿐이므로 모든 공격 유형을 충분히 검증했다고 주장하지 않는다.
 
-NF와 X는 이미 공개된 CSV를 확보했고, CIC는 연구자 미러의 SAR Parquet만 받았다. 새 실험 데이터를 직접 수집하거나 악성코드를 실행하지 않았다. Farm-Flow는 원본 ZIP의 CSV/PCAP을 확보해 이전에 일부 PCAP을 NFStream으로 재추출했다. VAST는 별도 센서 고장·공격 연구 후보로 확보했으나 현재 외부 HIDS 학습본에 섞지 않았다.
+CIC는 같은 프로그램 Hash를 하나의 개발 구간에만 둔다. Unknown 정답, 같은 Hash의 시각 중복, 불완전한 10초 구간을 제외했다. 같은 입력도 구간을 넘지 않게 했다.
 
-출처: NF [UQ](https://doi.org/10.48610/38a2d07), X [공개 원본](https://github.com/Alhawawreh/X-IIoTID), CIC [공식 설명](https://www.unb.ca/cic/datasets/ynu-iot-2026.html)·[실제 미러](https://www.kaggle.com/datasets/yuvrajsingh333/cic-ynu-iotmal-dataset-2026). 상세 단위·제외 이유·Farm 호환 과정은 FEATURE_COMPATIBILITY.md를 따른다. 원본은 재현용으로 남기고 교체된 가공본과 팀 배포 ZIP은 삭제한다.
+X는 시각·호스트 자원 반복 관측을 묶고 대표 사례를 선택해 검증·시험으로 나눴다. NIDS13 또는 HIDS18 입력이 검증과 반복되는 시험 사례 6,225짝을 제외해 15,375짝이 남았다. 이 대표 선택·제거 때문에 원본 클래스 비율을 그대로 대표하지 않는다. 시험은 정상 11,339짝·공격 4,036짝이고 일부 유형은 없거나 매우 적다.
 
-## 왜 네 용도로 나누나
+**짝이 있다는 것과 모든 피처가 유효하다는 것은 다르다.** 네트워크 필수 관측이 있는 사례는 검증 17,043 / 시험 12,690짝이다. 나머지 검증 4,557 / 시험 2,685짝은 NIDS가 invalid_input을 반환하고 최종 판단을 보류한다. 전체 사례를 빼고 성능을 부풀리지 말고 처리율·보류율을 함께 보고한다.
 
-train은 모델과 결측 대체·정규화 통계를 배운다. model_validation은 같은 외부 원본 안에서 모델·설정·내부 앙상블·점수 변환을 고른다. X fusion_validation은 이미 고정된 두 IDS의 최종 가중치와 임계값만 선택한다. test는 그 모든 선택 후 한 번 확인하는 자료다. X를 개별 모델 학습·선택에 쓰면 외부 학습 평가라는 목적이 바뀐다.
+외부 ToN 학습 입력과 완전히 같은 X 입력은 검증 326행·시험 9행이며 HIDS는 0행이다. 출처가 다르다는 이유로 모든 시험 입력이 새롭다고 주장하지 않는다. X의 정답은 입력 파일에 섞지 않았다.
 
-NF는 공통 입력 패턴이 두 개발 구간을 넘지 않도록 분리했다. CIC는 동일 프로그램 Hash를 묶고 구간 간 동일 입력을 제거했다. X는 먼저 시각·호스트 자원 반복 관측을 묶고 대표 사례를 뽑은 뒤 그룹을 분리했다. 검증과 시험 양쪽에서 NIDS5 또는 HIDS18 입력이 반복되는 시험 사례는 둘의 짝 전체를 제거했다. 따라서 최종 시험은 전체 X의 원래 클래스 분포를 대표하지 않으며 희귀 유형이 빠질 수 있다.
+## 배포 폴더와 파일
 
-X 원본 820,834행 중 시각/자원 값이 부적합한 1,653행을 제외했다. 라벨을 보지 않고 구간·자원별 대표 43,200개를 만든 뒤 검증·시험 후보를 각 21,600개로 나누고, 시험 후보 중 반복 17,651짝을 제거해 3,949짝이 남았다. 상세 클래스 수는 manifest.json에 있다. 시험 공격은 538개이며 일부 유형이 없거나 매우 적다. 클래스별 성능을 과장하지 않는다.
+로컬 현재 데이터는 smartfarm-ids-demo/data/external_x_v5에 있다. 원본을 다시 다운로드하지 않아도 역할별 개발 ZIP으로 시작할 수 있다. 새 v5만 사용하며 이전 NF 5개 입력 ZIP·모델·가중 정책과 섞지 않는다.
 
-외부 NF 학습 입력과 X 공통5 입력은 검증 1,149행·시험 8행이 정확히 같다. 출처가 다르다는 사실만으로 입력이 새롭다고 주장하지 않는다. HIDS에서는 이 정확 일치가 0행이다. 최종 결과에 이 수와 환경·라벨 차이를 함께 공개한다.
+```text
+data/external_x_v5/
+  source_nids/                ToN 학습·모델 선택 표, manifest
+  source_hids/                CIC 학습·모델 선택 표, manifest
+  target_x/
+    fusion_validation/
+      inputs/nids.parquet     같은 사례의 네트워크 13개
+      inputs/hids.parquet     같은 사례의 호스트 18개
+      index.parquet           사례·관측 연결 정보; 모델 입력 아님
+      ground_truth/truth.json 별도 평가 정답
+      output_templates/       정해진 출력 형식의 빈 틀
+    test/                     최종 시험: 같은 구조
+```
 
-## 배포 파일
+source 폴더의 train_inputs.parquet / train_labels.parquet은 학습용, model_validation_inputs.parquet / model_validation_labels.parquet은 모델 선택용이다. row_id·pair_id는 연결 키이며 학습 피처에서 제외한다. 파일 순서를 믿고 붙이지 말고 ID 일치도 검사한다. manifest.json의 입력 순서·원본·파일 지문을 따른다.
 
-- external_v4_nids_development.zip: A/B용 NF 학습·모델 선택 표, 공통 코드·문서·코랩. X 행 없음.
-- external_v4_hids_development.zip: C/D용 CIC 학습·모델 선택 표와 같은 공통 코드·문서·코랩. X 행 없음.
-- external_v4_x_fusion_validation.zip: 고정된 두 모델에 넣을 X 검증 입력·관측 ID·별도 정답·빈 출력 틀.
-- external_v4_x_final_test.zip: 마지막 평가용 X 시험 자료. 모델/정책 선택에 사용하지 않는다.
 
-두 개발 ZIP은 각각 새 폴더에 풀거나 같은 v4 프로젝트에 합쳐도 된다. 같은 공통 파일은 동일하다. X ZIP은 학습 완료 뒤 통합 담당자가 같은 최상위에 푼다. data/external_x_v4 아래 source_nids, source_hids, target_x가 생긴다. 이전 v2/v3 파일과 섞지 않는다.
+
+## 4. 누가 어떤 데이터를 쓰나
+
+| 담당 | 받을 ZIP·쓸 폴더 | 할 일·제출물 |
+|---|---|---|
+| A/B | external_v5_nids_development.zip → source_nids | ToN13으로 자유 모델 개발. 서비스 제외12 비교 가능. 모델·전처리·설정·외부 검증 결과·출처 기록 제출 |
+| C/D | external_v5_hids_development.zip → source_hids | CIC SAR18로 자유 모델 개발. 같은 형식의 실행기·결과·출처 제출 |
+| B/D 통합 | external_v5_x_fusion_validation.zip → target_x/fusion_validation | 두 IDS 방식 고정 후 같은 event_id의 두 점수를 생성하고 비중·임계값 선택 |
+| B/D 최종 시험 | external_v5_x_final_test.zip → target_x/test | 모델·전처리·비중·기준 고정 후 시험. 단독·평균·OR·선택 정책을 같은 사례에서 비교 |
+| A/C 검수 | 각자 원본/분할·결과표 | 입력 의미, 유형별 지원 수, 오류·누락·보류·희귀 유형을 점검 |
+
+모델은 자유다. 같은 IDS의 두 담당자가 외부 model_validation에서 단일 모델 또는 내부 앙상블 하나를 고정한다. X 결과로 개별 모델을 고르거나 보정하지 않는다. 웹은 두 점수·가중치·최종 결과를 연결해 보여주며 자동 차단은 하지 않는다.

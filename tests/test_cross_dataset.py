@@ -6,8 +6,10 @@ from cross_dataset.fusion import validate_provenance,run
 from cross_dataset.prepare import sha,write,PROTOCOL
 from cross_dataset.host import windows,HOST_MAPPING,HOST_FEATURES
 from cross_dataset.event import infer,PROFILES
+from cross_dataset.network import FEATURES as NETWORK_FEATURES,PROFILE as NETWORK_PROFILE
 from sklearn.dummy import DummyClassifier
 import joblib
+from cross_dataset.export import export
 from tests.test_output_fusion import example
 from cross_dataset.train import train
 
@@ -85,8 +87,10 @@ class CrossDatasetTests(unittest.TestCase):
             for modality,constant in [('nids',1),('hids',0)]:
                 d=root/modality;d.mkdir();profile,features=PROFILES[modality]
                 x=pd.DataFrame([{f:1. for f in features}]*2)
+                if modality=='nids':
+                    x['ip_protocol']='tcp';x['dst_port_service']='web';x['src_ip_bytes']=64.;x['dst_ip_bytes']=64.
                 model=DummyClassifier(strategy='constant',constant=constant).fit(x,[0,1]);joblib.dump(model,d/'pipeline.joblib');write(d/'training_config.json',{'fixture':True})
-                pr=self.provenance();pr.update(modality=modality,feature_profile_id=profile,artifact_sha256=sha(d/'pipeline.joblib'),training_config_sha256=sha(d/'training_config.json'))
+                pr=self.provenance();pr.update(modality=modality,feature_profile_id=profile,model_input_features=features,artifact_sha256=sha(d/'pipeline.joblib'),training_config_sha256=sha(d/'training_config.json'))
                 write(d/'system_provenance.json',pr);policy[modality+'_system_sha256']=sha(d/'system_provenance.json')
                 case[modality]={'observation_id':modality+':1','feature_profile_id':profile,'features':x.iloc[0].to_dict()}
             result=infer(case,root/'nids',root/'hids',policy)
@@ -100,7 +104,9 @@ class CrossDatasetTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);npv=root/'n-provenance.json';hpv=root/'h-provenance.json'
             for modality,path in [('nids',npv),('hids',hpv)]:
-                p=self.provenance();p['modality']=modality;write(path,p)
+                p=self.provenance();p['modality']=modality
+                if modality=='nids':p.update(feature_profile_id=NETWORK_PROFILE['feature_profile_id'],model_input_features=NETWORK_FEATURES)
+                write(path,p)
             def batches(split,prefix):
                 n,h,t=example(split,prefix)
                 for b in [n,h,t]:b['evaluation_id']='external-x:fixture-not-real-performance'
@@ -114,5 +120,20 @@ class CrossDatasetTests(unittest.TestCase):
             p=json.loads(hpv.read_text());p['notes']='changed-after-selection';write(hpv,p)
             with self.assertRaisesRegex(ValueError,'provenance hash mismatch'):
                 run('test',*test,npv,hpv,root/'should-not-exist.json',policy)
+    def test_final_nids_cannot_revert_to_five_features(self):
+        p=self.provenance();p.update(modality='nids',feature_profile_id=NETWORK_PROFILE['feature_profile_id'],model_input_features=NETWORK_FEATURES[:5])
+        with self.assertRaisesRegex(ValueError,'at least 10'):
+            validate_provenance(p,{'modality':'nids'})
+    def test_export_reads_no_truth_and_preserves_invalid_observation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);data=root/'target';run=root/'model';(data/'fusion_validation/inputs').mkdir(parents=True);run.mkdir()
+            row={f:1. for f in NETWORK_FEATURES};row.update(ip_protocol='tcp',dst_port_service='web',src_ip_bytes=64.,dst_ip_bytes=64.)
+            x=pd.DataFrame([row,row]);x.insert(0,'pair_id',['xjoint:1','xjoint:2']);x.loc[1,'src_packets']=np.nan
+            path=data/'fusion_validation/inputs/nids.parquet';x.to_parquet(path,index=False)
+            write(data/'manifest.json',{'protocol_id':PROTOCOL,'model_training_permitted':False,'profiles':{'nids':NETWORK_PROFILE},'files':[{'file':'fusion_validation/inputs/nids.parquet','sha256':sha(path)}]})
+            model=DummyClassifier(strategy='prior').fit(pd.DataFrame([row,row]),[0,1]);joblib.dump(model,run/'pipeline.joblib');write(run/'training_config.json',{'fixture':True})
+            p=self.provenance();p.update(modality='nids',feature_profile_id=NETWORK_PROFILE['feature_profile_id'],model_input_features=NETWORK_FEATURES,artifact_sha256=sha(run/'pipeline.joblib'),training_config_sha256=sha(run/'training_config.json'));write(run/'system_provenance.json',p)
+            export(data,run,'fusion_validation',root/'output.json');r=json.loads((root/'output.json').read_text())['records']
+            self.assertEqual([v['status'] for v in r],['ok','invalid_input']);self.assertIsNone(r[1]['attack_score'])
 
 if __name__=='__main__':unittest.main()

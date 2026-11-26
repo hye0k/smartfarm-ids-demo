@@ -4,15 +4,16 @@ import argparse,json
 import pandas as pd
 from cross_dataset.prepare import PROTOCOL,sha,write,fingerprint
 from cross_dataset.host import HOST_SOURCE,HOST_PROFILE,host_hash
+from cross_dataset.network import TON_SOURCE,PROFILE as NETWORK_PROFILE,hashes as network_hash,observable
 
 def check(root,source_only=False,modality='both'):
     requested=['nids','hids'] if modality=='both' else [modality]
     manifests={};source_hashes={}
     for branch in requested:
         source=root/f'source_{branch}';m=json.loads((source/'manifest.json').read_text(encoding='utf-8'))
-        expected='nf-ton-iot-v2' if branch=='nids' else HOST_SOURCE
+        expected=TON_SOURCE if branch=='nids' else HOST_SOURCE
         if m.get('protocol_id')!=PROTOCOL or m.get('source_dataset')!=expected or m.get('target_data_used') is not False:raise ValueError('Wrong external source protocol')
-        if branch=='hids' and m['profile']!=HOST_PROFILE:raise ValueError('Unreviewed HIDS profile')
+        if m['profile']!=(NETWORK_PROFILE if branch=='nids' else HOST_PROFILE):raise ValueError('Unreviewed input profile')
         for record in m['files']:
             path=source/record['file']
             if sha(path)!=record['sha256']:raise ValueError('Source file hash mismatch')
@@ -20,6 +21,7 @@ def check(root,source_only=False,modality='both'):
         a=pd.read_parquet(source/'train_labels.parquet');b=pd.read_parquet(source/'model_validation_labels.parquet')
         if set(a.feature_hash)&set(b.feature_hash):raise ValueError('Source feature reuse')
         if branch=='hids' and set(a.Hash)&set(b.Hash):raise ValueError('HIDS program identity reuse')
+        if branch=='nids' and set(a.endpoint_group)&set(b.endpoint_group):raise ValueError('Source endpoint pair reuse')
         source_hashes[branch]=set(a.feature_hash)|set(b.feature_hash);manifests[branch]=m
     report={'protocol_id':PROTOCOL,'verified_sources':{k:m['splits'] for k,m in manifests.items()},
         'requested_source_data_ready':True,'hids_external_source_ready':True if 'hids' in requested else None,
@@ -38,7 +40,7 @@ def check(root,source_only=False,modality='both'):
         if not n.pair_id.equals(h.pair_id) or not n.pair_id.equals(ix.pair_id) or not n.pair_id.is_unique:raise ValueError('Target pairing mismatch')
         if n.pair_id.tolist()!=[r['event_id'] for r in truth['records']] or ix.target_binary.tolist()!=[r['y_true'] for r in truth['records']]:raise ValueError('Truth identity/labels mismatch')
         if truth['evaluation_id']!='external-x:'+sha(target/'manifest.json'):raise ValueError('Evaluation ID mismatch')
-        hashes={'nids':fingerprint(n),'hids':host_hash(h)}
+        hashes={'nids':network_hash(n),'hids':host_hash(h)}
         seen[part]={'groups':set(ix.target_group_id),'events':set(n.pair_id),**{b:set(v) for b,v in hashes.items()}}
         overlap[part]={b:int(hashes[b].isin(source_hashes[b]).sum()) for b in requested}
         for b in ['nids','hids']:
@@ -47,7 +49,7 @@ def check(root,source_only=False,modality='both'):
     for key in ['groups','events','nids','hids']:
         if seen['fusion_validation'][key]&seen['test'][key]:raise ValueError('Target validation/test reuse: '+key)
     report.update(target_checked=True,paired_evaluation_data_ready=True,target_splits=t['splits'],
-        source_target_exact_input_overlap_rows=overlap,
+        source_target_exact_input_overlap_rows=overlap,nids_observation_support=t['nids_observation_support'],
         caveat='Data shapes are comparable proxies; source/target acquisition, labels, workloads, and aggregation details differ')
     return report
 

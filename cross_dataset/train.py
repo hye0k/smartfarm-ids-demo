@@ -16,11 +16,12 @@ def train(data,role,model,out,epochs=40,smoke=False):
     if role not in ['A','B','C','D']:raise ValueError('Unknown role')
     modality='nids' if role in ['A','B'] else 'hids'
     from cross_dataset.host import HOST_SOURCE,HOST_PROFILE
-    expected_source='nf-ton-iot-v2' if modality=='nids' else HOST_SOURCE
+    from cross_dataset.network import TON_SOURCE,PROFILE as NETWORK_PROFILE
+    expected_source=TON_SOURCE if modality=='nids' else HOST_SOURCE
     m=json.loads((data/'manifest.json').read_text(encoding='utf-8'))
     if m.get('protocol_id')!=PROTOCOL or m.get('source_dataset')!=expected_source or m.get('target_data_used') is not False:
         raise ValueError('Reviewed role-specific external source-only development data required')
-    if modality=='hids' and m['profile']!=HOST_PROFILE:raise ValueError('Reviewed SAR18 input profile required')
+    if m['profile']!=(NETWORK_PROFILE if modality=='nids' else HOST_PROFILE):raise ValueError('Reviewed role-specific input profile required')
     if out.exists():raise FileExistsError('Use a fresh run directory')
     tables={}
     for part in ['train','model_validation']:
@@ -73,7 +74,8 @@ def train(data,role,model,out,epochs=40,smoke=False):
         'source_manifest_sha256':sha(data/'manifest.json'),'artifact_sha256':sha(out/'pipeline.joblib'),
         'training_config_sha256':sha(out/'training_config.json'),'training_source_sha256':sha(Path(__file__)),
         'runtime_versions':{'python':platform.python_version(),'pandas':pd.__version__,'torch':torch.__version__},
-        'feature_profile_id':m['profile']['feature_profile_id'],'feature_mapping_sha256':sha(Path(__file__).with_name('prepare.py' if modality=='nids' else 'host.py')),
+        'feature_profile_id':m['profile']['feature_profile_id'],'model_input_features':m['profile']['features'],
+        'feature_mapping_sha256':sha(Path(__file__).with_name('network.py' if modality=='nids' else 'host.py')),
         'feature_alignment_status':'approved_with_exporter_caveat','technical_check_only':smoke,
         'limitations':m['limitations']+['Binary source baseline; attack_type is not produced']})
     return out

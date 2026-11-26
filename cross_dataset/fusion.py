@@ -14,6 +14,11 @@ def validate_provenance(p,batch):
     if p.get('target_used_for_model_fit') is not False or p.get('target_used_for_model_selection') is not False:raise ValueError('Target model-development use forbidden')
     if p.get('feature_alignment_status')!='approved_with_exporter_caveat':raise ValueError('Input alignment not approved')
     if not re.fullmatch('[a-f0-9]{64}',p.get('feature_mapping_sha256','')):raise ValueError('Reviewed mapping fingerprint required')
+    if batch['modality']=='nids':
+        from cross_dataset.network import FEATURES,PROFILE
+        features=p.get('model_input_features',[])
+        if p.get('feature_profile_id')!=PROFILE['feature_profile_id'] or not isinstance(features,list) or len(features)!=len(set(features)) or not 10<=len(features)<=len(FEATURES) or not set(features).issubset(FEATURES):
+            raise ValueError('NIDS requires at least 10 reviewed logical input features')
     # Metadata declarations require human review; this cannot audit a dishonest training program.
 
 def run(stage,n,h,truth,npv,hpv,out,policy=None):

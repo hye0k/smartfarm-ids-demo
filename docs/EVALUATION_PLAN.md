@@ -11,8 +11,8 @@ HIDS는 외부 CIC SAR18 자료로 개발한다. 상세 입력 정의와 한계�
 제공 NIDS의 예측 명령은 다음과 같다. HIDS는 승인된 매핑과 자체 어댑터로 같은 출력 형식을 만든다. 예측은 X 입력 파일만 읽고 truth를 읽지 않는다.
 
 ```powershell
-python -m cross_dataset.export --data data/external_x_v4/target_x --run runs/NIDS-final --split fusion_validation --out nids-validation.json
-python -m cross_dataset.fusion select --nids nids-validation.json --hids hids-validation.json --truth data/external_x_v4/target_x/fusion_validation/ground_truth/truth.json --nids-provenance runs/NIDS-final/system_provenance.json --hids-provenance runs/HIDS-final/system_provenance.json --out policy.json
+python -m cross_dataset.export --data data/external_x_v5/target_x --run runs/NIDS-final --split fusion_validation --out nids-validation.json
+python -m cross_dataset.fusion select --nids nids-validation.json --hids hids-validation.json --truth data/external_x_v5/target_x/fusion_validation/ground_truth/truth.json --nids-provenance runs/NIDS-final/system_provenance.json --hids-provenance runs/HIDS-final/system_provenance.json --out policy.json
 ```
 
 폴더명은 실제 고정 시스템으로 바꾼다. HIDS의 내부 폴더/모델 파일 형식은 강제하지 않는다. 정책 후보는 비중 0/25/50/75/100%와 임계값 .3/.5/.7의 15개로 유지한다. 검증 Macro-F1 최대→FAR 최소→공격 Recall 최대→.5에 가까운 비중/기준 순으로 선택한다.
@@ -22,13 +22,13 @@ python -m cross_dataset.fusion select --nids nids-validation.json --hids hids-va
 정책을 고정한 후 두 IDS에 X test를 실행해 nids-test.json과 hids-test.json을 만든다. 제공 NIDS는 export의 split을 test로 바꾼다. 같은 시스템 지문을 유지한다.
 
 ```powershell
-python -m cross_dataset.fusion test --nids nids-test.json --hids hids-test.json --truth data/external_x_v4/target_x/test/ground_truth/truth.json --nids-provenance runs/NIDS-final/system_provenance.json --hids-provenance runs/HIDS-final/system_provenance.json --policy policy.json --out result.json
+python -m cross_dataset.fusion test --nids nids-test.json --hids hids-test.json --truth data/external_x_v5/target_x/test/ground_truth/truth.json --nids-provenance runs/NIDS-final/system_provenance.json --hids-provenance runs/HIDS-final/system_provenance.json --policy policy.json --out result.json
 ```
 
 S=wN×scoreN+(1-wN)×scoreH를 고정 기준과 비교해 최종 공격 의심 여부를 낸다. 입력 오류·짝 미확인은 보류다. 현재는 비중0인 쪽도 유효 관측을 요구한다. 개별 유형은 근거이고 최종 고장·공격 유형을 가중합으로 추론하지 않는다.
 
 ## 결과를 어떻게 설명하나
 
-X test 3,949짝에서 단독 NIDS/HIDS, OR 참고, 50:50 평균, 선택 정책을 비교한다. Macro-F1/FAR/공격 Recall과 처리율·보류율, 같은 유효 사례 비교를 함께 본다. 시험 538공격·12유형의 지원 수를 명시하고 표본이 없는 유형의 점수를 만들지 않는다.
+X test 15,375짝에서 단독 NIDS/HIDS, OR 참고, 50:50 평균, 선택 정책을 비교한다. Macro-F1/FAR/공격 Recall과 처리율·보류율, 같은 유효 사례 비교를 함께 본다. 시험 4,036공격·15유형의 지원 수를 명시하고 표본이 없는 유형의 점수를 만들지 않는다.
 
 개별 모델은 외부 학습이지만 최종 정책은 X 검증에서 조정했다. 따라서 완전한 zero-shot 통합이나 스마트팜 현장 성능으로 부르지 않는다. X 시험 결과를 보고 모델·피처·보정을 고치지 않는다. 결합이 나빠지거나 비중0/1이 선택돼도 그대로 보고한다.

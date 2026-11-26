@@ -8,7 +8,7 @@ from joint_ids.prepare import grouped_components
 FEATURES=['ip_protocol','packets_total','packet_imbalance','ip_bytes_total','ip_byte_imbalance']
 PROFILE={'feature_profile_id':'nf-x-network5-v1','features':FEATURES,'categorical':['ip_protocol'],
          'log1p':['packets_total','ip_bytes_total']}
-PROTOCOL='external-train-x-eval-v4'
+PROTOCOL='external-train-x-eval-v5'
 
 def sha(path):
     h=hashlib.sha256()
@@ -85,6 +85,7 @@ def prepare_target(source,out):
     """Rebuild paired target inputs directly from the immutable original X CSV."""
     from joint_ids.profiles import PROFILES,clean_network,EXPECTED_SHA
     from cross_dataset.host import HOST_FEATURES,HOST_PROFILE,host_hash
+    from cross_dataset.network import transform,hashes,PROFILE as NETWORK_PROFILE,observable
     if out.exists():raise FileExistsError(out)
     if sha(source)!=EXPECTED_SHA:raise ValueError('Unreviewed original X version')
     raw=pd.read_csv(source,low_memory=False);cols=PROFILES['hids']['features']
@@ -103,8 +104,8 @@ def prepare_target(source,out):
         'nominal_10s_bucket':frame.bucket,'resource_hash':frame.resource_hash,
         'attack_fine':labels,'target_binary':(labels!='Normal').astype(int),
         'nids_observation_id':['xn:'+str(i) for i in selected],'hids_observation_id':['xh:'+str(i) for i in selected]})
-    net=x_network(n.iloc[selected].reset_index(drop=True));host=h.loc[selected,HOST_FEATURES].reset_index(drop=True)
-    nh=fingerprint(net);hh=host_hash(host)
+    net=transform(raw.iloc[selected].reset_index(drop=True),'x');host=h.loc[selected,HOST_FEATURES].reset_index(drop=True)
+    nh=hashes(net);hh=host_hash(host)
     sizes=pd.Series(groups).value_counts();assignment={};totals=[0,0]
     for group,size in sorted(sizes.items(),key=lambda r:(-r[1],r[0])):
         side=int(totals[1]<totals[0]);assignment[group]=side;totals[side]+=int(size)
@@ -127,10 +128,11 @@ def prepare_target(source,out):
             'classes':{str(k):int(v) for k,v in d.attack_fine.value_counts().items()},'groups':int(d.target_group_id.nunique())}
     for values in [nh,hh]:
         if set(values[parts=='fusion_validation'])&set(values[parts=='test']):raise ValueError('Target input repetition survived')
-    manifest={'protocol_id':PROTOCOL,'dataset_id':'x-target-evaluation-v4','source_dataset':'x-iiotid',
+    manifest={'protocol_id':PROTOCOL,'dataset_id':'x-target-evaluation-v5','source_dataset':'x-iiotid',
         'source_raw_sha256':sha(source),'source_rows':len(raw),'excluded_invalid_resource_or_time_rows':int((~valid).sum()),
         'candidate_representatives':len(idx),'model_training_permitted':False,'individual_model_selection_permitted':False,
-        'profiles':{'nids':PROFILE,'hids':HOST_PROFILE},'splits':stats,'files':files,
+        'profiles':{'nids':NETWORK_PROFILE,'hids':HOST_PROFILE},'splits':stats,'files':files,
+        'nids_observation_support':{p:{'sufficient':int(observable(net.loc[parts==p]).sum()),'insufficient':int((~observable(net.loc[parts==p])).sum())} for p in stats},
         'hids_alignment_status':'approved_with_exporter_caveat','pre_purge_splits':before,
         'test_repeats_removed':{'nids':int(repeat_n.sum()),'hids':int(repeat_h.sum()),'either':int((repeat_n|repeat_h).sum())},
         'split_rule':'original X valid resource24/time connected groups; label-blind first representative per time/resource; whole-group two-way balance; purge either-modality repeated test inputs',
@@ -152,11 +154,12 @@ def prepare_target(source,out):
     return manifest
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--nf-common',type=Path,required=True);p.add_argument('--x-raw',type=Path,required=True);p.add_argument('--host-sar',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--ton-network',type=Path,required=True);p.add_argument('--x-raw',type=Path,required=True);p.add_argument('--host-sar',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
     a=p.parse_args()
-    if a.out.exists():raise FileExistsError('Use a fresh v4 directory')
+    if a.out.exists():raise FileExistsError('Use a fresh v5 directory')
     a.out.mkdir(parents=True)
-    prepare_source(a.nf_common,a.out/'source_nids')
+    from cross_dataset.network import prepare_source as prepare_ton
+    prepare_ton(a.ton_network,a.out/'source_nids')
     from cross_dataset.host import prepare_host
     prepare_host(a.host_sar,a.out/'source_hids')
     prepare_target(a.x_raw,a.out/'target_x')
