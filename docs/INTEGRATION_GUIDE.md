@@ -4,11 +4,11 @@
 
 필수 입력을 실제 관측에서 만들 수 있는지 먼저 확인한다. NIDS NF/Farm13과 현 X CSV는 8개 항목이 맞지 않아 현재 승인 불가다. HIDS는 선택 모델에 따라 확인한다. source 모델링은 가능하지만 지금 통합 가중치를 결정할 수 있다는 뜻은 아니다.
 
-입력 가능성을 통과하면 모델·저장 전처리·변환기·점수 함수를 고정한다. fusion_validation에서 w와 t를 고르고, 별도 test에서 단독 IDS·동일 비중·선택 비중을 비교한다. test 점수로 w를 다시 고르지 않는다. 양쪽 입력이 모두 유효한 같은 사례 범위와 전체 처리 가능 비율을 함께 보고한다.
+입력 가능성을 통과하면 모델·저장 전처리·변환기·점수 함수·사건 집계를 고정한다. 새 `contracts/templates/adapter_acceptance.template.json`의 `pairing_spec`과 `evaluation_spec`을 채운다. fusion_validation에서는 기준IDS의 재현율에서 선언한 허용 감소폭을 뺀 하한을 지키는 후보 중 FAR이 가장 낮은 w와 t를 고른다. 기본 허용 감소폭은0, 공통 입력 처리 비율 하한은1이다. 각IDS의 단독 기준과 근거를 명시하고0.5로 추정하지 않는다. 최종test에서는 정책을 고정해 같은 공통 유효 사례의 성능과 전체 처리 가능 비율을 보고한다.
 
 `python -m team_ids.fusion select --nids N.json --hids H.json --truth truth.json --acceptance acceptance.json --out policy.json`
 
-최종 시험은 같은 명령의 stage를 test로 바꾸고 --policy policy.json을 준다. acceptance에는 양쪽 시스템/변환기 지문과 실제 입력 검수 근거를 적는다. 초깃값의 미승인 상태로는 실행할 수 없다. 고장 진단·최종 공격 유형의 통일·실제 자동 대응은 현재 통합 결과가 아니다.
+최종 시험은 같은 명령의 stage를 test로 바꾸고 --policy policy.json을 준다. acceptance에는 양쪽 시스템/변환기 지문과 실제 입력 검수 근거를 적는다. 초깃값의 미승인 상태로는 실행할 수 없다. 단독과OR참고값도 각IDS의 확정 기준을 사용한다. 개선조건이 충족되지 않거나 단일IDS비중0/1이 최선이면 두IDS결합 효과를 입증했다고 하지 않는다. 고장 진단·최종 공격 유형의 통일·실제 자동 대응은 현재 통합 결과가 아니다. 상세인계·통과검사는 [개발Contract](DEVELOPMENT_CONTRACT.md)를 따른다.
 
 ## 작업 순서와 가중치 확정 시점
 

@@ -1,0 +1,18 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object","additionalProperties":false,
+  "required":["case_unit","target_identifier_rule","time_window_rule","binary_label_definition","nids_aggregation","hids_aggregation","same_event_evidence_reference","split_group_rule","locked_before_fusion_selection","missing_observation_policy"],
+  "properties":{
+    "case_unit":{"type":"string","minLength":1},
+    "target_identifier_rule":{"type":"string","minLength":1},
+    "time_window_rule":{"type":"string","minLength":1},
+    "binary_label_definition":{"type":"string","minLength":1},
+    "nids_aggregation":{"$ref":"#/$defs/aggregation"},
+    "hids_aggregation":{"$ref":"#/$defs/aggregation"},
+    "same_event_evidence_reference":{"type":"string","minLength":1},
+    "split_group_rule":{"type":"string","minLength":1},
+    "locked_before_fusion_selection":{"const":true},
+    "missing_observation_policy":{"const":"abstain"}
+  },
+  "$defs":{"aggregation":{"type":"object","additionalProperties":false,"required":["method","definition_reference"],"properties":{"method":{"enum":["identity","mean","max","custom"]},"definition_reference":{"type":"string","minLength":1}}}}
+}

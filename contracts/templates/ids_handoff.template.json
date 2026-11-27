@@ -1,0 +1,13 @@
+{
+ "release_id":"",
+ "modality":"hids",
+ "output_contract":"output-fusion-v1",
+ "system_sha256":null,
+ "artifacts_sha256":{},
+ "input_description":"INPUTS.md",
+ "dependency_file":"requirements.txt",
+ "run_command":["REPLACE_WITH_YOUR_RUNTIME","predict_entrypoint","--input","{input}","--output","{output}"],
+ "score_definition":"",
+ "individual_threshold":null,
+ "individual_policy_reference":"individual_policy.json"
+}

@@ -1,0 +1,12 @@
+{
+ "case_unit":"",
+ "target_identifier_rule":"",
+ "time_window_rule":"",
+ "binary_label_definition":"",
+ "nids_aggregation":{"method":"identity","definition_reference":""},
+ "hids_aggregation":{"method":"identity","definition_reference":""},
+ "same_event_evidence_reference":"",
+ "split_group_rule":"",
+ "locked_before_fusion_selection":true,
+ "missing_observation_policy":"abstain"
+}

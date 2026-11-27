@@ -1,0 +1,8 @@
+[
+ {"event_id":"smoke:valid","kind":"valid","expected_status":"ok"},
+ {"event_id":"smoke:missing","kind":"missing_required","expected_status":"invalid_input"},
+ {"event_id":"smoke:unit","kind":"invalid_unit","expected_status":"invalid_input"},
+ {"event_id":"smoke:nonfinite","kind":"nonfinite","expected_status":"invalid_input"},
+ {"event_id":"smoke:error","kind":"inference_error","expected_status":"error"},
+ {"event_id":"smoke:absent","kind":"observation_absent","expected_status":"unavailable"}
+]

@@ -1,5 +1,9 @@
 {
   "protocol_id": "team-ids-v7",
+  "contract_revision": "2026-11-27-r2",
+  "fusion_selection_rule": "min_far_at_reference_recall",
+  "individual_thresholds_required": true,
+  "pairing_and_evaluation_spec_required": true,
   "output_contract": "output-fusion-v1",
   "hids_policy": "arbitrary_data_model_and_input; common_output_only; provide execution/input descriptions for later adapters",
   "nids_policy": "NF-ToN-IoT-v2 source development; Farm-Flow external evaluation; comparable NFStream13",

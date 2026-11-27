@@ -1,0 +1,53 @@
+{
+  "evaluation_id": "team-v7-x-reserved:7b9290057ee42e784da3c0d84b781815502c9205c74175c96374e71a5ffd98a0",
+  "model_development_used_target": false,
+  "source_target_separation_reference": null,
+  "nids": {
+    "system_sha256": null,
+    "adapter_sha256": null,
+    "adapter_ready": false,
+    "review_reference": null,
+    "required_input_coverage_reference": null,
+    "structurally_missing_required_features": null
+  },
+  "hids": {
+    "system_sha256": null,
+    "adapter_sha256": null,
+    "adapter_ready": false,
+    "review_reference": null,
+    "required_input_coverage_reference": null,
+    "structurally_missing_required_features": null
+  },
+  "pairing_spec": {
+    "case_unit": "",
+    "target_identifier_rule": "",
+    "time_window_rule": "",
+    "binary_label_definition": "",
+    "nids_aggregation": {
+      "method": "identity",
+      "definition_reference": ""
+    },
+    "hids_aggregation": {
+      "method": "identity",
+      "definition_reference": ""
+    },
+    "same_event_evidence_reference": "",
+    "split_group_rule": "",
+    "locked_before_fusion_selection": true,
+    "missing_observation_policy": "abstain"
+  },
+  "evaluation_spec": {
+    "objective": "min_far_at_reference_recall",
+    "reference_modality": "nids",
+    "individual_thresholds": {
+      "nids": null,
+      "hids": null
+    },
+    "individual_policy_references": {
+      "nids": "",
+      "hids": ""
+    },
+    "recall_drop_tolerance": 0.0,
+    "minimum_common_coverage": 1.0
+  }
+}

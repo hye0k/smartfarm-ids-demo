@@ -3,12 +3,19 @@ from backend.output_fusion import paired,select,evaluate,final_result,check_batc
 from backend.ensemble_outputs import average
 
 
+def evaluation_spec():
+    return {'objective':'min_far_at_reference_recall','reference_modality':'nids',
+            'individual_thresholds':{'nids':.42,'hids':.5},
+            'individual_policy_references':{'nids':'fixture/source-validation-policy','hids':'fixture/source-validation-policy'},
+            'recall_drop_tolerance':0.,'minimum_common_coverage':1.}
+
+
 def example(split='fusion_validation',prefix='v'):
     records=[{'event_id':prefix+str(i),'observation_id':f'{prefix}{i}:nids','status':'ok','attack_score':s,'attack_type':None} for i,s in enumerate([.1,.8,.2,.9])]
     n={'contract_version':'output-fusion-v1','evaluation_id':'reviewed-pairs-1','split':split,'modality':'nids','system_sha256':'a'*64,'records':records}
     h=copy.deepcopy(n);h.update(modality='hids',system_sha256='b'*64)
     for r,s in zip(h['records'],[.2,.1,.3,.8]):r.update(observation_id=r['event_id']+':hids',attack_score=s)
-    truth={'evaluation_id':n['evaluation_id'],'split':split,'pairing_reference':'fixture-only-not-real-evidence',
+    truth={'evaluation_id':n['evaluation_id'],'split':split,'pairing_reference':'fixture-only-not-real-evidence','evaluation_spec':evaluation_spec(),
            'records':[{'event_id':r['event_id'],'y_true':y,'nids_observation_id':r['observation_id'],'hids_observation_id':h['records'][i]['observation_id']} for i,(r,y) in enumerate(zip(records,[0,1,0,1]))]}
     return n,h,truth
 
@@ -49,6 +56,42 @@ class OutputFusionTests(unittest.TestCase):
         for score in [None,float('nan'),float('inf'),-1,1.01]:
             n,h,t=example();h['records'][0]['attack_score']=score
             with self.assertRaises(Exception):check_batch(h)
+    def test_no_implicit_individual_threshold(self):
+        n,h,t=example();del t['evaluation_spec']
+        with self.assertRaisesRegex(ValueError,'no implicit 0.5'):select(n,h,t)
+    def test_standalone_comparison_uses_frozen_cutoff_not_point_five(self):
+        p=select(*example());n,h,t=example('test','t');n['records'][1]['attack_score']=.45
+        r=evaluate(n,h,t,p)
+        self.assertEqual(r['comparison']['nids']['confusion_scored']['tp'],2)
+        self.assertEqual(r['individual_thresholds']['nids'],.42)
+    def test_lower_far_cannot_trade_away_reference_attack_recall(self):
+        n,h,t=example();n['records'][0]['attack_score']=.6
+        p=select(n,h,t)
+        self.assertEqual(p['reference_metrics_common']['attack_recall_scored'],1.)
+        chosen=next(c for c in p['candidates'] if c['weight_nids']==p['weight_nids'] and c['threshold']==p['threshold'])
+        self.assertEqual(chosen['metrics']['attack_recall_scored'],1.)
+        self.assertTrue(any(not c['satisfies_recall_constraint'] for c in p['candidates']))
+    def test_insufficient_common_coverage_cannot_select_weights(self):
+        n,h,t=example();h['records'][0].update(status='invalid_input',attack_score=None)
+        with self.assertRaisesRegex(ValueError,'coverage'):select(n,h,t)
+    def test_changed_evaluation_spec_rejected(self):
+        p=select(*example());p['evaluation_spec']['individual_thresholds']['nids']=.9
+        with self.assertRaisesRegex(ValueError,'specification changed'):evaluate(*example('test','t'),p)
+    def test_selected_policy_does_not_alias_callers_mutable_specification(self):
+        n,h,t=example();p=select(n,h,t);t['evaluation_spec']['individual_thresholds']['nids']=.9
+        self.assertEqual(p['evaluation_spec']['individual_thresholds']['nids'],.42)
+    def test_no_improvement_is_reported_honestly(self):
+        p=select(*example())
+        self.assertFalse(p['validation_operating_goal_met'])
+        self.assertFalse(p['weighted_fusion_improvement_supported'])
+    def test_real_fusion_benefit_in_fixture_requires_lower_far_and_preserved_recall(self):
+        n,h,t=example();n['records'][0]['attack_score']=.6
+        p=select(n,h,t)
+        self.assertTrue(p['validation_operating_goal_met'])
+        self.assertTrue(p['weighted_fusion_improvement_supported'])
+        chosen=next(c for c in p['candidates'] if c['weight_nids']==p['weight_nids'] and c['threshold']==p['threshold'])
+        self.assertLess(chosen['metrics']['far_scored'],p['reference_metrics_common']['far_scored'])
+        self.assertGreaterEqual(chosen['metrics']['attack_recall_scored'],p['reference_metrics_common']['attack_recall_scored'])
 
 
 if __name__=='__main__':unittest.main()

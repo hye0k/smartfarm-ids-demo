@@ -1,0 +1,13 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object","additionalProperties":false,
+  "required":["objective","reference_modality","individual_thresholds","individual_policy_references","recall_drop_tolerance","minimum_common_coverage"],
+  "properties":{
+    "objective":{"const":"min_far_at_reference_recall"},
+    "reference_modality":{"enum":["nids","hids"]},
+    "individual_thresholds":{"type":"object","additionalProperties":false,"required":["nids","hids"],"properties":{"nids":{"type":"number","minimum":0,"maximum":1},"hids":{"type":"number","minimum":0,"maximum":1}}},
+    "individual_policy_references":{"type":"object","additionalProperties":false,"required":["nids","hids"],"properties":{"nids":{"type":"string","minLength":1},"hids":{"type":"string","minLength":1}}},
+    "recall_drop_tolerance":{"type":"number","minimum":0,"maximum":1},
+    "minimum_common_coverage":{"type":"number","exclusiveMinimum":0,"maximum":1}
+  }
+}

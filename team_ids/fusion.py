@@ -2,11 +2,14 @@
 from pathlib import Path
 import argparse,json
 from backend.output_fusion import select,evaluate,digest
+from backend.contract_runtime import validate
 
 def approve(nids,hids,truth,acceptance):
     if truth.get('pairing_kind')!='observed':raise ValueError('Actual paired observations required')
     if acceptance.get('evaluation_id')!=truth['evaluation_id']:raise ValueError('Adapter acceptance evaluation mismatch')
     if acceptance.get('model_development_used_target') is not False:raise ValueError('Reserved target cannot develop individual models')
+    validate('pairing_spec',acceptance.get('pairing_spec'))
+    validate('fusion_evaluation_spec',acceptance.get('evaluation_spec'))
     for name,batch in [('nids',nids),('hids',hids)]:
         proof=acceptance.get(name,{})
         if proof.get('system_sha256')!=batch['system_sha256']:raise ValueError('Frozen IDS changed')
@@ -19,7 +22,7 @@ def run(stage,nids,hids,truth,acceptance,policy=None):
     approve(nids,hids,truth,acceptance)
     signature=digest(acceptance)
     if stage=='select':
-        result=select(nids,hids,truth);result['adapter_acceptance_sha256']=signature
+        result=select(nids,hids,truth,acceptance['evaluation_spec']);result['adapter_acceptance_sha256']=signature
         return result
     if not policy or policy.get('adapter_acceptance_sha256')!=signature:raise ValueError('Frozen adapters/acceptance changed')
     return evaluate(nids,hids,truth,policy)

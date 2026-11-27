@@ -1,0 +1,8 @@
+{
+ "objective":"min_far_at_reference_recall",
+ "reference_modality":"nids",
+ "individual_thresholds":{"nids":null,"hids":null},
+ "individual_policy_references":{"nids":"","hids":""},
+ "recall_drop_tolerance":0.0,
+ "minimum_common_coverage":1.0
+}

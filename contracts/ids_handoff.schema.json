@@ -1,0 +1,13 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","additionalProperties":false,
+ "required":["release_id","modality","output_contract","system_sha256","artifacts_sha256","input_description","dependency_file","run_command","score_definition","individual_threshold","individual_policy_reference"],
+ "properties":{
+  "release_id":{"type":"string","minLength":1},"modality":{"enum":["nids","hids"]},"output_contract":{"const":"output-fusion-v1"},
+  "system_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+  "artifacts_sha256":{"type":"object","minProperties":1,"additionalProperties":{"type":"string","pattern":"^[a-f0-9]{64}$"}},
+  "input_description":{"type":"string","minLength":1},"dependency_file":{"type":"string","minLength":1},
+  "run_command":{"type":"array","minItems":1,"items":{"type":"string","minLength":1}},
+  "score_definition":{"type":"string","minLength":1},"individual_threshold":{"type":"number","minimum":0,"maximum":1},
+  "individual_policy_reference":{"type":"string","minLength":1}
+ }
+}
