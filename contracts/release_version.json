@@ -1,0 +1,16 @@
+{
+  "project_protocol": "team-ids-v7",
+  "output_contract": "output-fusion-v1",
+  "documentation_audit_date": "2026-11-27",
+  "source_data_changed": false,
+  "role_assignments_changed": false,
+  "working_branch": "project/joint-v2",
+  "role_branches": [
+    "joint-v2/a-nids",
+    "joint-v2/b-nids",
+    "joint-v2/c-hids",
+    "joint-v2/d-hids"
+  ],
+  "review_pr": "https://github.com/hye0k/smartfarm-ids-demo/pull/2",
+  "default_branch_warning": "main is older at audit time; use explicit current branch links until PR review/merge"
+}

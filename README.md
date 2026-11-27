@@ -16,3 +16,5 @@ NIDS는 nids_development, Farm은 nids_farm_external, HIDS 참고는 hids_option
 - 역할별 할 일은 2026-11-27 개정으로 고정. 사용자 요청 전에는 수정하지 않는다.
 
 [개발 Contract](docs/DEVELOPMENT_CONTRACT.md) · [자료실](docs/DATA_SOURCES.md) · [통합](docs/INTEGRATION_GUIDE.md)
+
+현재 프로젝트 규약은 team-ids-v7, 출력 규약은 output-fusion-v1입니다. [버전 점검](docs/VERSION_AUDIT.md)을 확인하세요. 기본 main은 이전 버전이므로 [현재 공유 브랜치](https://github.com/hye0k/smartfarm-ids-demo/tree/project/joint-v2)를 사용합니다.

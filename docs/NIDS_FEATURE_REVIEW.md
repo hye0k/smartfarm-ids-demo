@@ -1,4 +1,4 @@
-> 이전 v5의 ToN13/X 제한 피처 검토 기록이다. 현재 독립 NF32 개발·공동 평가 준비 상태와 구분한다.
+> 이전 v5의 ToN Zeek13/X 검토 기록이다. 이 문서의 원본 변경 결정과 실행 경로는 과거 기록이며 현재 지침이 아니다. 현재 v7은 NF-ToN-IoT-v2/Farm-Flow 공통13 NIDS와 자율 HIDS를 사용한다. 현재 실행은 team_ids, 데이터는 data/team_v7, 준비 상태는 PROJECT_STATUS.md를 따른다.
 
 # NIDS 피처 재검증 — v5
 
