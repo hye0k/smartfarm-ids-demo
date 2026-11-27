@@ -1,0 +1,110 @@
+{
+  "type": "object",
+  "required": [
+    "input_contract",
+    "event_id",
+    "pairing_kind",
+    "observations"
+  ],
+  "properties": {
+    "input_contract": {
+      "const": "shared-case-v1"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pairing_kind": {
+      "enum": [
+        "observed",
+        "synthetic",
+        "unverified"
+      ]
+    },
+    "pairing_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "observations": {
+      "type": "object",
+      "properties": {
+        "nids": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "observation_id",
+            "source_schema",
+            "values"
+          ],
+          "properties": {
+            "observation_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "number",
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "units": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "hids": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "observation_id",
+            "source_schema",
+            "values"
+          ],
+          "properties": {
+            "observation_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "number",
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "units": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

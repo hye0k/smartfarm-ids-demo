@@ -1,34 +1,17 @@
-## 외부 모델을 고정하고 X에서 결합
+# 통합 — 원본 예약 → 모델별 변환 → 가중치 선택 → 최종 시험
 
-HIDS는 외부 CIC SAR18 자료로 개발한다. 상세 입력 정의와 한계는 FEATURE_COMPATIBILITY.md를 따른다.
+각 IDS 완성 후 원본 X 관측을 모델별 변환기로 나눈다. HIDS 입력 형식·모델 파일은 통합 코드가 강제하지 않는다. 두 IDS의 공통 출력만 읽어서 결합한다.
 
-## 1. 출처 증빙과 같은 사례 확인
+필수 입력을 실제 관측에서 만들 수 있는지 먼저 확인한다. NIDS NF/Farm13과 현 X CSV는 8개 항목이 맞지 않아 현재 승인 불가다. HIDS는 선택 모델에 따라 확인한다. source 모델링은 가능하지만 지금 통합 가중치를 결정할 수 있다는 뜻은 아니다.
 
-각 IDS는 `system_provenance.json`과 실행기·출력 JSON을 제출한다. 새 입구 `cross_dataset.fusion`은 X 개별 학습/선택 선언, 미승인 매핑, 기술 점검 모델, 출처 파일 지문 불일치를 거부한다. 실제 X 관측의 같은 event_id를 연결하며 공격 라벨로 다른 원본 행을 붙이지 않는다.
+입력 가능성을 통과하면 모델·저장 전처리·변환기·점수 함수를 고정한다. fusion_validation에서 w와 t를 고르고, 별도 test에서 단독 IDS·동일 비중·선택 비중을 비교한다. test 점수로 w를 다시 고르지 않는다. 양쪽 입력이 모두 유효한 같은 사례 범위와 전체 처리 가능 비율을 함께 보고한다.
 
-## 2. X 검증 예측과 정책 선택
+`python -m team_ids.fusion select --nids N.json --hids H.json --truth truth.json --acceptance acceptance.json --out policy.json`
 
-제공 NIDS의 예측 명령은 다음과 같다. HIDS는 승인된 매핑과 자체 어댑터로 같은 출력 형식을 만든다. 예측은 X 입력 파일만 읽고 truth를 읽지 않는다.
+최종 시험은 같은 명령의 stage를 test로 바꾸고 --policy policy.json을 준다. acceptance에는 양쪽 시스템/변환기 지문과 실제 입력 검수 근거를 적는다. 초깃값의 미승인 상태로는 실행할 수 없다. 고장 진단·최종 공격 유형의 통일·실제 자동 대응은 현재 통합 결과가 아니다.
 
-```powershell
-python -m cross_dataset.export --data data/external_x_v5/target_x --run runs/NIDS-final --split fusion_validation --out nids-validation.json
-python -m cross_dataset.fusion select --nids nids-validation.json --hids hids-validation.json --truth data/external_x_v5/target_x/fusion_validation/ground_truth/truth.json --nids-provenance runs/NIDS-final/system_provenance.json --hids-provenance runs/HIDS-final/system_provenance.json --out policy.json
-```
+## 작업 순서와 가중치 확정 시점
 
-폴더명은 실제 고정 시스템으로 바꾼다. HIDS의 내부 폴더/모델 파일 형식은 강제하지 않는다. 정책 후보는 비중 0/25/50/75/100%와 임계값 .3/.5/.7의 15개로 유지한다. 검증 Macro-F1 최대→FAR 최소→공격 Recall 최대→.5에 가까운 비중/기준 순으로 선택한다.
+각 IDS 개발 → 통합 로직·임시 점수/가중치 동작 테스트 → 각 IDS용 입력 변환기 개발 → 실제 조정용 데이터로 최종 가중치 결정 → 별도 최종 시험 순으로 진행한다.
 
-## 3. 최종 시험
-
-정책을 고정한 후 두 IDS에 X test를 실행해 nids-test.json과 hids-test.json을 만든다. 제공 NIDS는 export의 split을 test로 바꾼다. 같은 시스템 지문을 유지한다.
-
-```powershell
-python -m cross_dataset.fusion test --nids nids-test.json --hids hids-test.json --truth data/external_x_v5/target_x/test/ground_truth/truth.json --nids-provenance runs/NIDS-final/system_provenance.json --hids-provenance runs/HIDS-final/system_provenance.json --policy policy.json --out result.json
-```
-
-S=wN×scoreN+(1-wN)×scoreH를 고정 기준과 비교해 최종 공격 의심 여부를 낸다. 입력 오류·짝 미확인은 보류다. 현재는 비중0인 쪽도 유효 관측을 요구한다. 개별 유형은 근거이고 최종 고장·공격 유형을 가중합으로 추론하지 않는다.
-
-## 결과를 어떻게 설명하나
-
-X test 15,375짝에서 단독 NIDS/HIDS, OR 참고, 50:50 평균, 선택 정책을 비교한다. Macro-F1/FAR/공격 Recall과 처리율·보류율, 같은 유효 사례 비교를 함께 본다. 시험 4,036공격·15유형의 지원 수를 명시하고 표본이 없는 유형의 점수를 만들지 않는다.
-
-개별 모델은 외부 학습이지만 최종 정책은 X 검증에서 조정했다. 따라서 완전한 zero-shot 통합이나 스마트팜 현장 성능으로 부르지 않는다. X 시험 결과를 보고 모델·피처·보정을 고치지 않는다. 결합이 나빠지거나 비중0/1이 선택돼도 그대로 보고한다.
+통합 코드는 모델 완성 전후로 먼저 만들고 임의 점수로 가중합·판단 보류·ID 연결이 제대로 동작하는지 테스트할 수 있다. 이때 0.5 등은 동작 확인용 비중이며 최적 가중치가 아니다. 실제 최종 가중치와 통합 성능은 두 모델과 변환기가 고정되고 같은 사례에서 두 점수가 나온 뒤에만 결정한다. 변환기 구현은 뒤에 해도 입력 공급 가능성은 개발 초기에 확인한다.

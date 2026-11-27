@@ -29,6 +29,17 @@ class HostVersionReuseTests(unittest.TestCase):
             self.assertEqual(new['source_manifest_sha256'],p['source_manifest_sha256'])
             self.assertEqual(new['protocol_id'],PROTOCOL)
             self.assertEqual(new['prior_provenance_sha256'],sha(run/'system_provenance.json'))
+            from independent_ids.reuse_hids import reuse
+            from independent_ids import PROTOCOL as INDEPENDENT_PROTOCOL
+            import shutil
+            v6data=root/'v6data';v6data.mkdir()
+            for f in files:shutil.copyfile(data/f['file'],v6data/f['file'])
+            shutil.copyfile(data/'legacy_v4_manifest.json',v6data/'legacy_v4_manifest.json')
+            shutil.copyfile(data/'manifest.json',v6data/'previous_source_manifest_v5.json')
+            write(v6data/'manifest.json',{**old,'protocol_id':INDEPENDENT_PROTOCOL})
+            reused=reuse(v6data,out,root/'independent-run')
+            self.assertEqual(sha(reused/'pipeline.joblib'),sha(run/'pipeline.joblib'))
+            self.assertFalse(json.loads((reused/'system_provenance.json').read_text())['joint_evaluation_ready'])
             x.loc[0,HOST_PROFILE['features'][0]]=99;x.to_parquet(data/'train_inputs.parquet',index=False)
             with self.assertRaisesRegex(ValueError,'Changed source'):
                 migrate(data,run,root/'bad')

@@ -1,27 +1,18 @@
-# 스마트팜 IDS
+# 스마트팜 IDS — 독립 개발과 가중 최종 판단
 
-하나의 사례에 포함된 네트워크·호스트 관측을 NIDS와 HIDS가 각각 분석하고, 두 공격 점수를 가중합해 최종 결과 하나를 만드는 팀 프로젝트다. 외부 ToN/CIC 자료로 모델을 개발하고 같은 X 사례로 결합을 평가한다.
+# 시작 안내
 
-처음 개발한다면 [처음 읽을 문서](docs/START_HERE.md)부터 시작하세요. 개념 → 데이터 → 내 역할의 실행 순서로 안내합니다. 구상도와 역할표는 [전체 기획](docs/PROJECT_PLAN.md)에 모았습니다.
+자료실의 v7 ZIP을 담당 용도별로 받는다. 참고 학습 코랩은 team_ids/notebooks/IDS_start.ipynb이며 RF·XGBoost·PyTorch MLP 중 예제를 선택할 수 있다. HIDS 팀은 이 예제를 사용하지 않아도 공통 출력만 맞추면 된다.
 
-- [8단계 진행 순서](docs/PROJECT_FLOW.md)
-- [전체 기획](docs/PROJECT_PLAN.md)
-- [전체 구상도·확인할 문제·담당별 통과 기준](docs/ARCHITECTURE.md)
-- [개발 Contract](docs/DEVELOPMENT_CONTRACT.md)
-- [용도별 데이터](docs/DATA_USAGE.md)
-- [모델 개발 시작](docs/MODELING_START.md)
-- [결합·시험](docs/EVALUATION_PLAN.md)
-- [코드 지도](docs/CODE_MAP.md)
+NIDS는 nids_development, Farm은 nids_farm_external, HIDS 참고는 hids_optional 폴더다. X 통합 예약 자료는 개별 개발에 사용하지 않는다. 모델과 저장 전처리·입력 설명을 전달한 뒤 변환 검수에 협력한다. 자세한 사용은 DATA_SOURCES, DEVELOPMENT_CONTRACT, ROLE_ASSIGNMENTS를 따른다.
 
-## 설명과 역할별 가이드
+# 현재 상태
 
-- [문제 인식: 어떤 판단 문제를 해결하려는가](docs/PROBLEM_STATEMENT.md)
-- [도메인 이해: 스마트팜 구조·관측 위치·위협과 한계](docs/DOMAIN_GUIDE.md)
-- [원본 데이터: 확보 범위·가공 과정·현재 용도](docs/DATA_SOURCES.md)
-- [전처리: 입력·정답·반복 통제·유형별 지원 표본](docs/PREPROCESSING_GUIDE.md)
-- 모델링: [A NIDS](docs/ROLE_A_GUIDE.md) · [B NIDS](docs/ROLE_B_GUIDE.md) · [C HIDS](docs/ROLE_C_GUIDE.md) · [D HIDS](docs/ROLE_D_GUIDE.md)
-- [통합 실행·가중치 선택·실패 처리·공정 비교](docs/INTEGRATION_GUIDE.md)
-- [웹 구성·결과 연결·검수 범위](docs/WEB_GUIDE.md)
-- [결과 보고서·지표 해설·예상 질문·한계](docs/RESULT_REPORT_GUIDE.md)
+- NIDS: IoT/Farm 공통13 입력과 독립 학습·개별 시험·외부 Farm 평가 자료 준비.
+- HIDS: 구현·데이터 자유, 공통 출력 준수. CIC SAR18 참고 자료 제공.
+- 통합 자료: X 원본 관측을 조정용21,600 / 최종시험15,375건으로 예약 완료.
+- 미완료: 새 모델 학습, 실제 모델별 변환기 검수, NF/Farm13의 X 부족8개 해결, 통합 비중·기준·성능 검증.
+- 합성 시연은 실제 통합 성능 근거가 아니다.
+- 역할별 할 일은 2026-11-27 개정으로 고정. 사용자 요청 전에는 수정하지 않는다.
 
-이전 실험·옛 기획은 현재 트리에서 제거했습니다. 실제 모델 성능·최종 가중치는 아직 측정 전입니다.
+[개발 Contract](docs/DEVELOPMENT_CONTRACT.md) · [자료실](docs/DATA_SOURCES.md) · [통합](docs/INTEGRATION_GUIDE.md)

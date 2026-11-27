@@ -1,0 +1,17 @@
+{
+  "protocol_id": "team-ids-v7",
+  "output_contract": "output-fusion-v1",
+  "hids_policy": "arbitrary_data_model_and_input; common_output_only; provide execution/input descriptions for later adapters",
+  "nids_policy": "NF-ToN-IoT-v2 source development; Farm-Flow external evaluation; comparable NFStream13",
+  "reserved_integration_dataset": "X-IIoTID original observed columns, label columns separated",
+  "fusion_validation_rows": 21600,
+  "test_rows": 15375,
+  "adapter_implementation_stage": "after individual IDS selection; input feasibility checked early",
+  "source_modeling_ready": true,
+  "reserved_data_ready": true,
+  "joint_input_adapter_ready": false,
+  "fusion_weight_selection_ready": false,
+  "nids_x_unsupported_required_fields": 8,
+  "no_structural_missing_zero_padding": true,
+  "roles_frozen": true
+}

@@ -1,0 +1,113 @@
+{
+  "input_contract": "team-input-v1",
+  "modality": "nids",
+  "feature_profile_id": "nids-nf-farm-ip13-v1",
+  "features": [
+    "PROTOCOL",
+    "IN_BYTES",
+    "IN_PKTS",
+    "OUT_BYTES",
+    "OUT_PKTS",
+    "DURATION_IN",
+    "DURATION_OUT",
+    "MAX_IP_PKT_LEN",
+    "TCP_FLAGS",
+    "CLIENT_TCP_FLAGS",
+    "SERVER_TCP_FLAGS",
+    "TCP_WIN_MAX_IN",
+    "TCP_WIN_MAX_OUT"
+  ],
+  "categorical": [
+    "PROTOCOL"
+  ],
+  "accepted_source_schemas": [
+    "nids-nf-farm-ip13-v1"
+  ],
+  "definitions": {
+    "PROTOCOL": {
+      "dtype": "category",
+      "unit": "category",
+      "required_in_source_schema": true,
+      "missing_value_policy": "reject"
+    },
+    "IN_BYTES": {
+      "dtype": "number",
+      "unit": "bytes",
+      "required_in_source_schema": true,
+      "missing_value_policy": "reject"
+    },
+    "IN_PKTS": {
+      "dtype": "number",
+      "unit": "packets",
+      "required_in_source_schema": true,
+      "missing_value_policy": "reject"
+    },
+    "OUT_BYTES": {
+      "dtype": "number",
+      "unit": "bytes",
+      "required_in_source_schema": true,
+      "missing_value_policy": "reject"
+    },
+    "OUT_PKTS": {
+      "dtype": "number",
+      "unit": "packets",
+      "required_in_source_schema": true,
+      "missing_value_policy": "reject"
+    },
+    "DURATION_IN": {
+      "dtype": "number",
+      "unit": "ms",
+      "required_in_source_schema": true,
+      "missing_value_policy": "reject"
+    },
+    "DURATION_OUT": {
+      "dtype": "number",
+      "unit": "ms",
+      "required_in_source_schema": true,
+      "missing_value_policy": "reject"
+    },
+    "MAX_IP_PKT_LEN": {
+      "dtype": "number",
+      "unit": "bytes",
+      "required_in_source_schema": true,
+      "missing_value_policy": "reject"
+    },
+    "TCP_FLAGS": {
+      "dtype": "number",
+      "unit": "tcp-bitmask",
+      "required_in_source_schema": true,
+      "missing_value_policy": "reject"
+    },
+    "CLIENT_TCP_FLAGS": {
+      "dtype": "number",
+      "unit": "tcp-bitmask",
+      "required_in_source_schema": true,
+      "missing_value_policy": "reject"
+    },
+    "SERVER_TCP_FLAGS": {
+      "dtype": "number",
+      "unit": "tcp-bitmask",
+      "required_in_source_schema": true,
+      "missing_value_policy": "reject"
+    },
+    "TCP_WIN_MAX_IN": {
+      "dtype": "number",
+      "unit": "raw-tcp-window",
+      "required_in_source_schema": true,
+      "missing_value_policy": "reject"
+    },
+    "TCP_WIN_MAX_OUT": {
+      "dtype": "number",
+      "unit": "raw-tcp-window",
+      "required_in_source_schema": true,
+      "missing_value_policy": "reject"
+    }
+  },
+  "validated_optional_missing_features": [],
+  "missing_validation_reference": null,
+  "max_imputed_features": 0,
+  "unit_conversions": {},
+  "scope": "one exported bidirectional flow",
+  "source_only_ready": true,
+  "target_compatibility": "pending_actual_paired_data"
+}

@@ -52,5 +52,7 @@
     "ready": false,
     "blocking_reason": "Actual IDS models and frozen fusion policy not provided"
   },
-  "data_preparation_ready": true
+  "data_preparation_ready": true,
+  "status": "limited_ton13_x_reference_only",
+  "current_project_contract": "project_protocol.json"
 }

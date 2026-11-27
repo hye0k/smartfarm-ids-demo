@@ -1,0 +1,22 @@
+{
+  "profile": "nids-nf-farm-ip13-v1",
+  "conditionally_mappable": [
+    "PROTOCOL",
+    "IN_BYTES",
+    "IN_PKTS",
+    "OUT_BYTES",
+    "OUT_PKTS"
+  ],
+  "unsupported": [
+    "DURATION_IN",
+    "DURATION_OUT",
+    "MAX_IP_PKT_LEN",
+    "TCP_FLAGS",
+    "CLIENT_TCP_FLAGS",
+    "SERVER_TCP_FLAGS",
+    "TCP_WIN_MAX_IN",
+    "TCP_WIN_MAX_OUT"
+  ],
+  "input_adapter_ready": false,
+  "reason": "X Duration is not directional duration; TCP booleans are not flag bitmasks. Windows and maximum IP packet length are unavailable. Do not pad absent fields."
+}

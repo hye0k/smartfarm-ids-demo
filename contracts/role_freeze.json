@@ -1,0 +1,11 @@
+{
+  "frozen_on": "2026-11-27",
+  "change_requires_user_request": true,
+  "files": {
+    "ROLE_A_GUIDE.md": "0e7bfaf87efbd483c0936d2d769f09b588d0be8e56efe18c87de0975e6bda48f",
+    "ROLE_B_GUIDE.md": "1f97102a3cc7b94b4fe21abbea087b721b10ca3fe13fceb7e6b70776c02ba1a0",
+    "ROLE_C_GUIDE.md": "f42dba893fbafbad2c65381f3ef67b7d7ee2e462ea6f7286c55af827e2cb5895",
+    "ROLE_D_GUIDE.md": "74d6ed6dc43da4615f35740531781e675f6b64064ac564c48bffa63b4fb141d0",
+    "ROLE_ASSIGNMENTS.md": "5411e9d891bff561bd7d65e6d27e47436a59183b0e9a74706590197cdd449e4e"
+  }
+}

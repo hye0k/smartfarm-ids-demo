@@ -17,11 +17,19 @@ def train(data,role,model,out,epochs=40,smoke=False):
     modality='nids' if role in ['A','B'] else 'hids'
     from cross_dataset.host import HOST_SOURCE,HOST_PROFILE
     from cross_dataset.network import TON_SOURCE,PROFILE as NETWORK_PROFILE
-    expected_source=TON_SOURCE if modality=='nids' else HOST_SOURCE
     m=json.loads((data/'manifest.json').read_text(encoding='utf-8'))
-    if m.get('protocol_id')!=PROTOCOL or m.get('source_dataset')!=expected_source or m.get('target_data_used') is not False:
+    team=m.get('protocol_id')=='team-ids-v7'
+    independent=m.get('protocol_id')=='independent-ids-v6' or team
+    if independent:
+        from independent_ids.nf import SOURCE as NF_SOURCE,PROFILE as NF_PROFILE
+        if team:
+            from team_ids.network import SOURCE as NF_SOURCE,PROFILE as NF_PROFILE
+    expected_source=(NF_SOURCE if independent else TON_SOURCE) if modality=='nids' else HOST_SOURCE
+    expected_profile=(NF_PROFILE if independent else NETWORK_PROFILE) if modality=='nids' else HOST_PROFILE
+    protocol='team-ids-v7' if team else 'independent-ids-v6' if independent else PROTOCOL
+    if m.get('protocol_id')!=protocol or m.get('source_dataset')!=expected_source or m.get('target_data_used') is not False:
         raise ValueError('Reviewed role-specific external source-only development data required')
-    if m['profile']!=(NETWORK_PROFILE if modality=='nids' else HOST_PROFILE):raise ValueError('Reviewed role-specific input profile required')
+    if m['profile']!=expected_profile:raise ValueError('Reviewed role-specific input profile required')
     if out.exists():raise FileExistsError('Use a fresh run directory')
     tables={}
     for part in ['train','model_validation']:
@@ -61,14 +69,14 @@ def train(data,role,model,out,epochs=40,smoke=False):
     out.mkdir(parents=True);joblib.dump(pipe,out/'pipeline.joblib')
     restored=joblib.load(out/'pipeline.joblib')
     if not np.allclose(scores,restored.predict_proba(v)[:,list(restored.classes_).index(1)]):raise ValueError('Restored source model differs')
-    write(out/'result.json',{'protocol_id':PROTOCOL,'technical_check_only':smoke,'source_model_validation':metrics(list(zip(yv.tolist(),(scores>=.5).tolist()))),
+    write(out/'result.json',{'protocol_id':protocol,'technical_check_only':smoke,'source_model_validation':metrics(list(zip(yv.tolist(),(scores>=.5).tolist()))),
           'target_data_used':False,'source_train_rows':len(y),'source_validation_rows':len(yv),'seconds':time.monotonic()-started,'epoch_history':history})
     config={'model':model,'role':role,'modality':modality,'seed':42,'source_manifest_sha256':sha(data/'manifest.json'),
         'preprocess':'train-only median, specified log1p, standardization, optional one-hot',
         'mlp':{'hidden':[128,64],'dropout':.1,'optimizer':'Adam','learning_rate':.001,'batch_size':256,'max_epochs':2 if smoke else epochs,'patience':6,'selection':'source validation cross entropy'},
         'tree':{'n_estimators':5 if smoke else 200,'max_depth':(5 if smoke else 20) if model=='rf' else (3 if smoke else 6),'n_jobs':2,'learning_rate':.08 if model=='xgb' else None}}
     write(out/'training_config.json',config)
-    write(out/'system_provenance.json',{'protocol_id':PROTOCOL,'modality':modality,'role':role,'algorithm':model,
+    provenance={'protocol_id':protocol,'modality':modality,'role':role,'algorithm':model,
         'training_datasets':[expected_source],'preprocessing_fit_datasets':[expected_source],
         'individual_model_selection_datasets':[expected_source],'target_used_for_model_fit':False,'target_used_for_model_selection':False,
         'source_manifest_sha256':sha(data/'manifest.json'),'artifact_sha256':sha(out/'pipeline.joblib'),
@@ -77,7 +85,15 @@ def train(data,role,model,out,epochs=40,smoke=False):
         'feature_profile_id':m['profile']['feature_profile_id'],'model_input_features':m['profile']['features'],
         'feature_mapping_sha256':sha(Path(__file__).with_name('network.py' if modality=='nids' else 'host.py')),
         'feature_alignment_status':'approved_with_exporter_caveat','technical_check_only':smoke,
-        'limitations':m['limitations']+['Binary source baseline; attack_type is not produced']})
+        'limitations':m['limitations']+['Binary source baseline; attack_type is not produced']}
+    if independent:
+        from independent_ids.inputs import build_spec,validate_spec
+        spec=build_spec(m['profile'],modality);validate_spec(spec);write(out/'input_spec.json',spec)
+        provenance.update(input_spec_sha256=sha(out/'input_spec.json'),
+            adapter_sha256=sha(Path(__file__).parents[1]/'independent_ids/inputs.py'),
+            feature_alignment_status='source_validated_target_pending',joint_evaluation_ready=False)
+        if modality=='nids':provenance['feature_mapping_sha256']=sha(Path(__file__).parents[1]/('team_ids/network.py' if team else 'independent_ids/nf.py'))
+    write(out/'system_provenance.json',provenance)
     return out
 
 if __name__=='__main__':
