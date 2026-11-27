@@ -1,0 +1,49 @@
+{
+  "release_id": "B-MLP-v7-final-20261127",
+  "status": "final_model_frozen_by_user",
+  "date": "2026-11-27",
+  "training_experiment": 6,
+  "decision_policy_experiment": 10,
+  "experiments_reviewed": 15,
+  "threshold": 0.42,
+  "decision_rule": "attack_score >= 0.42",
+  "score_direction": "higher means more suspicious",
+  "fusion_input": "unchanged continuous attack_score; no binarization before fusion",
+  "contract_version": "output-fusion-v1",
+  "feature_profile": "nids-nf-farm-ip13-v1",
+  "raw_features": 13,
+  "encoded_inputs": 17,
+  "architecture": [
+    17,
+    128,
+    64,
+    2
+  ],
+  "validation_only": true,
+  "independent_test_evaluated": false,
+  "source_test_farm_x_used": false,
+  "validation_macro_f1": 0.9465998156875429,
+  "validation_far": 0.10429936305732485,
+  "validation_attack_recall": 0.9846350832266325,
+  "validation_confusion": {
+    "tp": 5383,
+    "tn": 1125,
+    "fp": 131,
+    "fn": 84
+  },
+  "sha256": {
+    "pipeline.joblib": "9460daaf45525d812314358bf2052fe4c811731a4997443892095180a5dcd781",
+    "model_state.pt": "88eadbd30150e39affe3a479142cb7b657140f016c3208dfd0f0c69d42294492",
+    "training_config.json": "16b8609866701874e764031045a622a13b96b78d3135adc19821345abedceeed",
+    "input_spec.json": "8b0b8077022c15f25570c64c2b36d3b60ea7067f222101613ef1896e4d29767c",
+    "system_provenance.json": "d59110f67effef04fe6f021eeab47848442c3387bcf03865f92aacd21fa741ef",
+    "individual_decision_policy.json": "64d73d3d3497c0cd9cf930ab6c2edafc2991d160005407c17d85de5136f9fae7"
+  },
+  "further_tuning": "disabled for this release; new experiments must use a new run and release id",
+  "limitations": [
+    "Reused source validation across 15 rounds; single seed.",
+    "Scanning detection84/127; rare-category estimates unreliable.",
+    "Actual joint-input compatibility and NIDS/HIDS fusion evaluation pending."
+  ],
+  "verified_inference_cpu_threads": 2
+}
