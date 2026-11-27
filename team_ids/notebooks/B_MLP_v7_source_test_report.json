@@ -1,0 +1,81 @@
+{
+  "release_id": "B-MLP-v7-final-20261127",
+  "evaluation_id": "B-source-test-20261127",
+  "split": "source_test",
+  "first_frozen_model_test": true,
+  "threshold": 0.42,
+  "model_sha256": "9460daaf45525d812314358bf2052fe4c811731a4997443892095180a5dcd781",
+  "lock_sha256_at_test": "7f5e944e6adf04d4bb722da5ae92565a224cefbe3d0a9f629eb498948fc83a28",
+  "predictions_before_truth_sha256": "5668c0049e4fb3915628ccda62439fdf4a12c83de142dd7f4f2db8bc0d365a8b",
+  "test_input_sha256": "9818a7a54e1a1706308127525cff9c23c8dba3f4e40553ce48919ae5c5f5d610",
+  "test_labels_sha256": "b770c99f577ce60567dc054d536bc0187173684aa0090b2c6c88b0413b686952",
+  "accuracy": 0.9620934740469524,
+  "roc_auc": 0.9909774275479935,
+  "average_precision": 0.9974470129096086,
+  "total": 9286,
+  "scored": 9286,
+  "abstained": 0,
+  "coverage": 1.0,
+  "macro_f1_scored": 0.9415408300210897,
+  "far_scored": 0.11876606683804627,
+  "attack_recall_scored": 0.9835172319847432,
+  "normal_support_total": 1945,
+  "attack_support_total": 7341,
+  "confusion_scored": {
+    "tp": 7220,
+    "tn": 1714,
+    "fp": 231,
+    "fn": 121
+  },
+  "classification_report": {
+    "Normal": {
+      "precision": 0.9340599455040872,
+      "recall": 0.8812339331619538,
+      "f1-score": 0.9068783068783068,
+      "support": 1945.0
+    },
+    "Attack": {
+      "precision": 0.9689974500067106,
+      "recall": 0.9835172319847432,
+      "f1-score": 0.9762033531638724,
+      "support": 7341.0
+    },
+    "accuracy": 0.9620934740469524,
+    "macro avg": {
+      "precision": 0.9515286977553989,
+      "recall": 0.9323755825733484,
+      "f1-score": 0.9415408300210897,
+      "support": 9286.0
+    },
+    "weighted avg": {
+      "precision": 0.9616796117278389,
+      "recall": 0.9620934740469524,
+      "f1-score": 0.9616828690991055,
+      "support": 9286.0
+    }
+  },
+  "overlap_audit": [
+    {
+      "compared_with": "train",
+      "row_id_overlap": 0,
+      "feature_hash_overlap": 0,
+      "exact_test_input_rows_seen": 0
+    },
+    {
+      "compared_with": "model_validation",
+      "row_id_overlap": 0,
+      "feature_hash_overlap": 0,
+      "exact_test_input_rows_seen": 0
+    }
+  ],
+  "test_used_for_fit_or_selection": false,
+  "model_or_policy_changed": false,
+  "farm_evaluated": false,
+  "x_evaluated": false,
+  "limitations": [
+    "Held-out source split within NF-ToN-IoT-v2; not a different network or host-separated evaluation.",
+    "Curated deduplicated complete unambiguous inputs; original traffic frequencies change.",
+    "Single trained seed; rare-category support must be reported.",
+    "Farm external and paired NIDS/HIDS evaluation remain pending."
+  ]
+}
