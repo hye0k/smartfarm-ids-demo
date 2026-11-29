@@ -1,0 +1,88 @@
+{
+  "scope": "Stage2 hidden-depth source-validation comparison only",
+  "plan": {
+    "experiment": "paired stage2 hidden-depth comparison",
+    "baseline_experiments": [
+      23,
+      24,
+      25
+    ],
+    "new_experiments": [
+      26,
+      27,
+      28
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "only_changed_hyperparameter": "hidden=[128,64] to [128,64,32]",
+    "selection_split": "model_validation",
+    "adoption_rule": "mean final gated ten-class Macro-F1 improves; positive paired gain in at least2/3 seeds; seed42 gain nonnegative; otherwise preserve experiment23 final",
+    "source_test_and_farm_opened": false,
+    "binary_detector_and_threshold": "unchanged frozen binary release and0.42",
+    "A_modified": false
+  },
+  "pairs": [
+    {
+      "seed": 42,
+      "baseline_experiment": 23,
+      "deeper_experiment": 26,
+      "baseline_type_macro_f1": 0.6049532041268917,
+      "deeper_type_macro_f1": 0.5802969060636114,
+      "paired_change_pp": -2.465629806328029,
+      "baseline_best_epoch": 119,
+      "deeper_best_epoch": 84,
+      "baseline_epochs": 134,
+      "deeper_epochs": 99,
+      "binary_metrics_unchanged": true
+    },
+    {
+      "seed": 43,
+      "baseline_experiment": 24,
+      "deeper_experiment": 27,
+      "baseline_type_macro_f1": 0.5719872766285612,
+      "deeper_type_macro_f1": 0.580987743540107,
+      "paired_change_pp": 0.9000466911545768,
+      "baseline_best_epoch": 44,
+      "deeper_best_epoch": 80,
+      "baseline_epochs": 59,
+      "deeper_epochs": 95,
+      "binary_metrics_unchanged": true
+    },
+    {
+      "seed": 44,
+      "baseline_experiment": 25,
+      "deeper_experiment": 28,
+      "baseline_type_macro_f1": 0.5752231705998858,
+      "deeper_type_macro_f1": 0.581214484709091,
+      "paired_change_pp": 0.599131410920517,
+      "baseline_best_epoch": 44,
+      "deeper_best_epoch": 51,
+      "baseline_epochs": 59,
+      "deeper_epochs": 66,
+      "binary_metrics_unchanged": true
+    }
+  ],
+  "baseline_mean": 0.5840545504517796,
+  "deeper_mean": 0.5808330447709364,
+  "mean_change_pp": -0.32215056808431175,
+  "positive_pairs": 2,
+  "baseline_std_population": 0.014836510068580186,
+  "deeper_std_population": 0.000390244730519361,
+  "adopt_deeper": false,
+  "final_experiment_unchanged": 23,
+  "original_models_preserved": true,
+  "source_test_opened": false,
+  "farm_opened": false,
+  "baseline_parameters": 11145,
+  "deeper_parameters": 12937,
+  "parameter_increase_pct": 16.078959174517713,
+  "limitations": [
+    "Three seeds on one repeatedly used validation split do not establish statistical significance.",
+    "Backdoor validation support0, MITM1, Ransomware4.",
+    "Early stopping may pick different epochs; this compares the same training protocol, not equal optimization-step counts.",
+    "A single three-hidden-layer architecture was tested, not every possible deeper MLP."
+  ]
+}
