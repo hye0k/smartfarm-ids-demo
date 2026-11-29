@@ -1,0 +1,240 @@
+{
+  "settings": {
+    "accounting_mode": 1,
+    "idle_timeout": 60,
+    "active_timeout": 120,
+    "statistical_analysis": true,
+    "n_dissections": 0,
+    "n_meters": 1,
+    "bpf_filter": "ip",
+    "decode_tunnels": false,
+    "snapshot_length": 65535
+  },
+  "controlled_cases": {
+    "client_syn_first": {
+      "input_packets": 3,
+      "flows": 1,
+      "records": [
+        {
+          "source_is_known_client": true,
+          "src_port": 50000,
+          "dst_port": 80,
+          "expiration_id": 0,
+          "PROTOCOL": 6,
+          "IN_BYTES": 80,
+          "IN_PKTS": 2,
+          "OUT_BYTES": 40,
+          "OUT_PKTS": 1,
+          "DURATION_IN": 200,
+          "DURATION_OUT": 0,
+          "MIN_IP_PKT_LEN": 40,
+          "MAX_IP_PKT_LEN": 40,
+          "TCP_FLAGS": 18,
+          "CLIENT_TCP_FLAGS": 18,
+          "SERVER_TCP_FLAGS": 18,
+          "TCP_WIN_MAX_IN": 1000,
+          "TCP_WIN_MAX_OUT": 2000
+        }
+      ]
+    },
+    "server_synack_observed_first": {
+      "input_packets": 3,
+      "flows": 1,
+      "records": [
+        {
+          "source_is_known_client": false,
+          "src_port": 80,
+          "dst_port": 50000,
+          "expiration_id": 0,
+          "PROTOCOL": 6,
+          "IN_BYTES": 40,
+          "IN_PKTS": 1,
+          "OUT_BYTES": 80,
+          "OUT_PKTS": 2,
+          "DURATION_IN": 0,
+          "DURATION_OUT": 100,
+          "MIN_IP_PKT_LEN": 40,
+          "MAX_IP_PKT_LEN": 40,
+          "TCP_FLAGS": 18,
+          "CLIENT_TCP_FLAGS": 18,
+          "SERVER_TCP_FLAGS": 18,
+          "TCP_WIN_MAX_IN": 2000,
+          "TCP_WIN_MAX_OUT": 1000
+        }
+      ]
+    },
+    "fin_then_new_connection_same_tuple": {
+      "input_packets": 9,
+      "flows": 1,
+      "records": [
+        {
+          "source_is_known_client": true,
+          "src_port": 50000,
+          "dst_port": 80,
+          "expiration_id": 0,
+          "PROTOCOL": 6,
+          "IN_BYTES": 200,
+          "IN_PKTS": 5,
+          "OUT_BYTES": 160,
+          "OUT_PKTS": 4,
+          "DURATION_IN": 1000,
+          "DURATION_OUT": 1000,
+          "MIN_IP_PKT_LEN": 40,
+          "MAX_IP_PKT_LEN": 40,
+          "TCP_FLAGS": 19,
+          "CLIENT_TCP_FLAGS": 19,
+          "SERVER_TCP_FLAGS": 19,
+          "TCP_WIN_MAX_IN": 1000,
+          "TCP_WIN_MAX_OUT": 2000
+        }
+      ]
+    },
+    "rst_then_new_connection_same_tuple": {
+      "input_packets": 4,
+      "flows": 1,
+      "records": [
+        {
+          "source_is_known_client": true,
+          "src_port": 50000,
+          "dst_port": 80,
+          "expiration_id": 0,
+          "PROTOCOL": 6,
+          "IN_BYTES": 80,
+          "IN_PKTS": 2,
+          "OUT_BYTES": 80,
+          "OUT_PKTS": 2,
+          "DURATION_IN": 1000,
+          "DURATION_OUT": 1000,
+          "MIN_IP_PKT_LEN": 40,
+          "MAX_IP_PKT_LEN": 40,
+          "TCP_FLAGS": 22,
+          "CLIENT_TCP_FLAGS": 2,
+          "SERVER_TCP_FLAGS": 22,
+          "TCP_WIN_MAX_IN": 1000,
+          "TCP_WIN_MAX_OUT": 2000
+        }
+      ]
+    },
+    "idle_gap_reverse_first": {
+      "input_packets": 4,
+      "flows": 2,
+      "records": [
+        {
+          "source_is_known_client": true,
+          "src_port": 50000,
+          "dst_port": 80,
+          "expiration_id": 0,
+          "PROTOCOL": 6,
+          "IN_BYTES": 40,
+          "IN_PKTS": 1,
+          "OUT_BYTES": 40,
+          "OUT_PKTS": 1,
+          "DURATION_IN": 0,
+          "DURATION_OUT": 0,
+          "MIN_IP_PKT_LEN": 40,
+          "MAX_IP_PKT_LEN": 40,
+          "TCP_FLAGS": 18,
+          "CLIENT_TCP_FLAGS": 2,
+          "SERVER_TCP_FLAGS": 18,
+          "TCP_WIN_MAX_IN": 1000,
+          "TCP_WIN_MAX_OUT": 2000
+        },
+        {
+          "source_is_known_client": false,
+          "src_port": 80,
+          "dst_port": 50000,
+          "expiration_id": 0,
+          "PROTOCOL": 6,
+          "IN_BYTES": 40,
+          "IN_PKTS": 1,
+          "OUT_BYTES": 40,
+          "OUT_PKTS": 1,
+          "DURATION_IN": 0,
+          "DURATION_OUT": 0,
+          "MIN_IP_PKT_LEN": 40,
+          "MAX_IP_PKT_LEN": 40,
+          "TCP_FLAGS": 16,
+          "CLIENT_TCP_FLAGS": 16,
+          "SERVER_TCP_FLAGS": 16,
+          "TCP_WIN_MAX_IN": 2000,
+          "TCP_WIN_MAX_OUT": 1000
+        }
+      ]
+    },
+    "active_120s_reverse_first": {
+      "input_packets": 6,
+      "flows": 2,
+      "records": [
+        {
+          "source_is_known_client": true,
+          "src_port": 50000,
+          "dst_port": 80,
+          "expiration_id": 1,
+          "PROTOCOL": 6,
+          "IN_BYTES": 80,
+          "IN_PKTS": 2,
+          "OUT_BYTES": 80,
+          "OUT_PKTS": 2,
+          "DURATION_IN": 60000,
+          "DURATION_OUT": 60000,
+          "MIN_IP_PKT_LEN": 40,
+          "MAX_IP_PKT_LEN": 40,
+          "TCP_FLAGS": 18,
+          "CLIENT_TCP_FLAGS": 18,
+          "SERVER_TCP_FLAGS": 16,
+          "TCP_WIN_MAX_IN": 1000,
+          "TCP_WIN_MAX_OUT": 2000
+        },
+        {
+          "source_is_known_client": false,
+          "src_port": 80,
+          "dst_port": 50000,
+          "expiration_id": 0,
+          "PROTOCOL": 6,
+          "IN_BYTES": 40,
+          "IN_PKTS": 1,
+          "OUT_BYTES": 40,
+          "OUT_PKTS": 1,
+          "DURATION_IN": 0,
+          "DURATION_OUT": 0,
+          "MIN_IP_PKT_LEN": 40,
+          "MAX_IP_PKT_LEN": 40,
+          "TCP_FLAGS": 16,
+          "CLIENT_TCP_FLAGS": 16,
+          "SERVER_TCP_FLAGS": 16,
+          "TCP_WIN_MAX_IN": 2000,
+          "TCP_WIN_MAX_OUT": 1000
+        }
+      ]
+    },
+    "below_idle_gap": {
+      "input_packets": 2,
+      "flows": 1,
+      "records": [
+        {
+          "source_is_known_client": true,
+          "src_port": 50000,
+          "dst_port": 80,
+          "expiration_id": 0,
+          "PROTOCOL": 6,
+          "IN_BYTES": 40,
+          "IN_PKTS": 1,
+          "OUT_BYTES": 40,
+          "OUT_PKTS": 1,
+          "DURATION_IN": 0,
+          "DURATION_OUT": 0,
+          "MIN_IP_PKT_LEN": 40,
+          "MAX_IP_PKT_LEN": 40,
+          "TCP_FLAGS": 18,
+          "CLIENT_TCP_FLAGS": 2,
+          "SERVER_TCP_FLAGS": 18,
+          "TCP_WIN_MAX_IN": 1000,
+          "TCP_WIN_MAX_OUT": 2000
+        }
+      ]
+    }
+  },
+  "nprobe_original_command_available": false,
+  "nprobe_original_binary_comparison_performed": false,
+  "meaning": "Establishes installed NFStream behavior only, not exact NF-ToN-IoT-v2 source exporter equivalence."
+}
