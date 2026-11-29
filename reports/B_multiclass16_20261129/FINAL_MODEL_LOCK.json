@@ -1,0 +1,14 @@
+{
+  "release_id": "B-MLP-v7-multiclass16-20261129",
+  "experiment": 16,
+  "old_binary_model_preserved": true,
+  "sha256": {
+    "pipeline.joblib": "e7edfbe5dd1b7d9b9e2df926badefcb3ddf2da4786660d14fd5521ee5f30f024",
+    "model_state.pt": "288211ed9e38a2822e8a3f841869b3931f943b5280faecadff0d1879f99a6905",
+    "training_config.json": "5d85e68fb15e78350c68ba7316f762b81ef0498d4d5ec37b094d51834209ea6a",
+    "class_mapping.json": "c0b9797040ae520a659972ea6996e980233ab78289cdd96d0055c3c5177788bd",
+    "individual_decision_policy.json": "041ce2aa28d80dbb478a102a65942e9e95848a6e902774e14b2946c67f164163",
+    "input_spec.json": "8b0b8077022c15f25570c64c2b36d3b60ea7067f222101613ef1896e4d29767c",
+    "system_provenance.json": "704fa0c32d06d9641076c490000908d79d3b6f24a685261b1473a8f2813dd844"
+  }
+}

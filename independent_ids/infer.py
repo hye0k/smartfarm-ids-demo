@@ -6,16 +6,20 @@ from independent_ids import PROTOCOL
 from independent_ids.inputs import adapt,validate_spec
 from cross_dataset.prepare import sha,write
 from backend.output_fusion import final_result
+from independent_ids.model_output import model_output
 
 def load_team(run,modality,demo=False):
     run=Path(run);pr=json.loads((run/'system_provenance.json').read_text(encoding='utf-8'));spec=json.loads((run/'input_spec.json').read_text(encoding='utf-8'))
     validate_spec(spec)
-    if pr.get('protocol_id')!=PROTOCOL or pr.get('modality')!=modality or spec['modality']!=modality:raise ValueError('Wrong model/input-spec identity')
+    if pr.get('protocol_id') not in {PROTOCOL,'team-ids-v7'} or pr.get('modality')!=modality or spec['modality']!=modality:raise ValueError('Wrong model/input-spec identity')
     if not demo and pr.get('technical_check_only') is not False:raise ValueError('Technical model is not a completed IDS')
     for key,name in [('artifact_sha256','pipeline.joblib'),('training_config_sha256','training_config.json'),('input_spec_sha256','input_spec.json')]:
         if pr.get(key)!=sha(run/name):raise ValueError('Changed model handoff: '+name)
     if pr.get('adapter_sha256')!=sha(Path(__file__).with_name('inputs.py')):raise ValueError('Changed reference adapter')
     if pr.get('model_input_features')!=spec['features']:raise ValueError('Model/input feature mismatch')
+    if (run/'class_mapping.json').exists():
+        for key,name in [('class_mapping_sha256','class_mapping.json'),('decision_policy_sha256','individual_decision_policy.json')]:
+            if pr.get(key)!=sha(run/name):raise ValueError('Changed multiclass handoff: '+name)
     pipe=joblib.load(run/'pipeline.joblib')
     return spec,pipe,sha(run/'system_provenance.json')
 
@@ -25,9 +29,11 @@ def score_branch(case,run,modality,demo=False):
         'status':a['status'],'attack_score':None,'attack_type':None}
     if a['status']=='ok':
         try:
-            score=float(pipe.predict_proba(a['frame'])[:,list(pipe.classes_).index(1)][0])
+            scores,types=model_output(pipe,a['frame'],run)
+            score=float(scores[0])
             if not np.isfinite(score) or not 0<=score<=1:raise ValueError('Invalid score')
             r['attack_score']=score
+            r['attack_type']=types[0]
         except Exception:
             r['status']='error';a['diagnostics']={'reason':'model_execution_error'}
     return r,a['diagnostics'],system_hash

@@ -1,0 +1,22 @@
+{
+  "experiment": 16,
+  "seed": 42,
+  "architecture": [
+    17,
+    128,
+    64,
+    10
+  ],
+  "dropout": 0.1,
+  "batch_size": 128,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "class_weights": null,
+  "max_epochs": 120,
+  "patience": 6,
+  "selected_epoch": 58,
+  "epochs_completed": 64,
+  "checkpoint": "unweighted model_validation cross entropy",
+  "source_manifest_sha256": "e4f9076a27de95b883f74166b66b6ba8c1ad43fb0208a744b4aaea89881528ba",
+  "training_logic_sha256": "36e99189fe7803090870bd6d0ac9f59f7293323f3793f2542c23725ed8e08c9d"
+}

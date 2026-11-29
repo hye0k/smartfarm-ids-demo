@@ -1,0 +1,17 @@
+{
+  "classes": [
+    "Normal",
+    "backdoor",
+    "ddos",
+    "dos",
+    "injection",
+    "mitm",
+    "password",
+    "ransomware",
+    "scanning",
+    "xss"
+  ],
+  "normal_index": 0,
+  "attack_score": "sum of class probabilities at indices 1 through 9",
+  "attack_type": "highest-scoring attack category when score >= frozen individual threshold; otherwise null"
+}

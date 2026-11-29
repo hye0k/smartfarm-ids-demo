@@ -1,0 +1,6 @@
+{
+  "threshold": 0.48,
+  "selection_split": "model_validation",
+  "objective": "binary Macro-F1; grid 0.05..0.95 step 0.01",
+  "model_sha256": "e7edfbe5dd1b7d9b9e2df926badefcb3ddf2da4786660d14fd5521ee5f30f024"
+}

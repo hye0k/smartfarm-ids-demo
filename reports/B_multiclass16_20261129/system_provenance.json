@@ -1,0 +1,34 @@
+{
+  "protocol_id": "team-ids-v7",
+  "modality": "nids",
+  "role": "B",
+  "algorithm": "pytorch_multiclass_mlp",
+  "technical_check_only": false,
+  "model_input_features": [
+    "PROTOCOL",
+    "IN_BYTES",
+    "IN_PKTS",
+    "OUT_BYTES",
+    "OUT_PKTS",
+    "DURATION_IN",
+    "DURATION_OUT",
+    "MAX_IP_PKT_LEN",
+    "TCP_FLAGS",
+    "CLIENT_TCP_FLAGS",
+    "SERVER_TCP_FLAGS",
+    "TCP_WIN_MAX_IN",
+    "TCP_WIN_MAX_OUT"
+  ],
+  "artifact_sha256": "e7edfbe5dd1b7d9b9e2df926badefcb3ddf2da4786660d14fd5521ee5f30f024",
+  "training_config_sha256": "5d85e68fb15e78350c68ba7316f762b81ef0498d4d5ec37b094d51834209ea6a",
+  "input_spec_sha256": "8b0b8077022c15f25570c64c2b36d3b60ea7067f222101613ef1896e4d29767c",
+  "class_mapping_sha256": "c0b9797040ae520a659972ea6996e980233ab78289cdd96d0055c3c5177788bd",
+  "decision_policy_sha256": "041ce2aa28d80dbb478a102a65942e9e95848a6e902774e14b2946c67f164163",
+  "adapter_sha256": "616ed7ee2cba29f30077f6fc264feebe151f829b3d6774483b9094b93037fc00",
+  "training_datasets": [
+    "nf-ton-iot-v2"
+  ],
+  "target_used_for_model_fit": false,
+  "target_used_for_model_selection": false,
+  "joint_evaluation_ready": false
+}
