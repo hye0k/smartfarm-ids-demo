@@ -1,0 +1,237 @@
+{
+  "protocol_id": "team-ids-v7",
+  "model_id": "nids-model-A-xgb-v1",
+  "modality": "nids",
+  "feature_profile_id": "nids-nf-farm-ip13-v1",
+  "input_granularity": "single_network_flow",
+  "observation_target": "Network flow from an observed network device or communication endpoint",
+  "feature_count": 13,
+  "feature_order": [
+    "PROTOCOL",
+    "IN_BYTES",
+    "IN_PKTS",
+    "OUT_BYTES",
+    "OUT_PKTS",
+    "DURATION_IN",
+    "DURATION_OUT",
+    "MAX_IP_PKT_LEN",
+    "TCP_FLAGS",
+    "CLIENT_TCP_FLAGS",
+    "SERVER_TCP_FLAGS",
+    "TCP_WIN_MAX_IN",
+    "TCP_WIN_MAX_OUT"
+  ],
+  "features": [
+    {
+      "name": "PROTOCOL",
+      "position": 0,
+      "dtype": "categorical_protocol_number",
+      "unit": "IP protocol number",
+      "required": true,
+      "nullable": false
+    },
+    {
+      "name": "IN_BYTES",
+      "position": 1,
+      "dtype": "numeric",
+      "unit": "bytes",
+      "required": true,
+      "nullable": false
+    },
+    {
+      "name": "IN_PKTS",
+      "position": 2,
+      "dtype": "numeric",
+      "unit": "packet_count",
+      "required": true,
+      "nullable": false
+    },
+    {
+      "name": "OUT_BYTES",
+      "position": 3,
+      "dtype": "numeric",
+      "unit": "bytes",
+      "required": true,
+      "nullable": false
+    },
+    {
+      "name": "OUT_PKTS",
+      "position": 4,
+      "dtype": "numeric",
+      "unit": "packet_count",
+      "required": true,
+      "nullable": false
+    },
+    {
+      "name": "DURATION_IN",
+      "position": 5,
+      "dtype": "numeric",
+      "unit": "ms",
+      "required": true,
+      "nullable": false
+    },
+    {
+      "name": "DURATION_OUT",
+      "position": 6,
+      "dtype": "numeric",
+      "unit": "ms",
+      "required": true,
+      "nullable": false
+    },
+    {
+      "name": "MAX_IP_PKT_LEN",
+      "position": 7,
+      "dtype": "numeric",
+      "unit": "bytes",
+      "required": true,
+      "nullable": false
+    },
+    {
+      "name": "TCP_FLAGS",
+      "position": 8,
+      "dtype": "integer_bitmask",
+      "unit": "bitmask",
+      "required": true,
+      "nullable": false
+    },
+    {
+      "name": "CLIENT_TCP_FLAGS",
+      "position": 9,
+      "dtype": "integer_bitmask",
+      "unit": "bitmask",
+      "required": true,
+      "nullable": false
+    },
+    {
+      "name": "SERVER_TCP_FLAGS",
+      "position": 10,
+      "dtype": "integer_bitmask",
+      "unit": "bitmask",
+      "required": true,
+      "nullable": false
+    },
+    {
+      "name": "TCP_WIN_MAX_IN",
+      "position": 11,
+      "dtype": "numeric",
+      "unit": "raw_16bit_window",
+      "required": true,
+      "nullable": false
+    },
+    {
+      "name": "TCP_WIN_MAX_OUT",
+      "position": 12,
+      "dtype": "numeric",
+      "unit": "raw_16bit_window",
+      "required": true,
+      "nullable": false
+    }
+  ],
+  "protocol_policy": {
+    "normalization": "integer_protocol_to_string",
+    "accepted_categories": [
+      "1",
+      "17",
+      "2",
+      "58",
+      "6"
+    ],
+    "unknown_category": "invalid_input"
+  },
+  "numeric_policy": {
+    "finite_required": true,
+    "nonnegative_required": true,
+    "missing_value_imputation": false
+  },
+  "tcp_flag_policy": {
+    "features": [
+      "TCP_FLAGS",
+      "CLIENT_TCP_FLAGS",
+      "SERVER_TCP_FLAGS"
+    ],
+    "minimum": 0,
+    "maximum": 255,
+    "integer_required": true,
+    "upper_boundary_inclusive": true,
+    "nf_above_255_status": "invalid_input",
+    "farm_raw_maximum": 511,
+    "farm_above_511_status": "invalid_input",
+    "farm_conversion": "value & 0xFF",
+    "conversion_policy_status": "team_confirmed_bit_width_alignment",
+    "exact_exporter_equivalence": "unverified"
+  },
+  "direction_policy": "first-observed packet direction in target; source client/orientation policy unverified",
+  "observation_window": {
+    "type": "exporter_defined_flow",
+    "source_exporter_version_known": false,
+    "source_window_policy": "unverified",
+    "farm_extractor": "NFStream 6.6.0 + TCPFields",
+    "farm_settings": {
+      "accounting_mode": 1,
+      "idle_timeout": 60,
+      "active_timeout": 120,
+      "statistical_analysis": true,
+      "n_dissections": 0,
+      "n_meters": 1,
+      "bpf_filter": "ip",
+      "decode_tunnels": false,
+      "snapshot_length": 65535
+    }
+  },
+  "preprocessing": {
+    "protocol_encoding": "one_hot",
+    "numeric_transform": "passthrough",
+    "log1p": false,
+    "standardization": false,
+    "transformed_feature_count": 17
+  },
+  "missing_policy": {
+    "observation_absent": "unavailable",
+    "required_feature_missing": "invalid_input",
+    "invalid_feature_value": "invalid_input",
+    "inference_failure": "error",
+    "zero_fill": false
+  },
+  "upstream_preparation_policy": "Nonfinite/negative -> null; directional bytes <20*packet_count -> null; source-train median imputation only. No absent-column padding.",
+  "compatibility_limitations": [
+    "Collector/segmentation/domain shifts are confounded",
+    "Capture-scenario labels are not verified per-flow maliciousness",
+    "ARP scenarios excluded from IPv4 primary task",
+    "Normal target captures only August and September; October no Normal",
+    "Full research performance not measured by the technical smoke test"
+  ],
+  "integration_compatibility": {
+    "NF": "evaluated",
+    "Farm": "comparable_proxy_only",
+    "X-IIoTID": "not_approved",
+    "same_event_NIDS_HIDS": "not_verified"
+  },
+  "input_spec_version": "model_A_input_v2",
+  "input_profiles": {
+    "default": "nf",
+    "nf": {
+      "description": "Original NF 8-bit input",
+      "tcp_flag_minimum": 0,
+      "tcp_flag_maximum": 255,
+      "flag_conversion": false
+    },
+    "farm": {
+      "description": "Farm 9-bit input adapter",
+      "input_version": "farm_flags_low8_v1",
+      "raw_tcp_flag_minimum": 0,
+      "raw_tcp_flag_maximum": 511,
+      "require_finite": true,
+      "require_integer": true,
+      "conversion": "value & 0xFF",
+      "converted_minimum": 0,
+      "converted_maximum": 255,
+      "original_data_modified": false
+    }
+  },
+  "flag_conversion_limitations": [
+    "Farm adapter must be explicitly selected.",
+    "Bit-width alignment does not guarantee full exporter equivalence.",
+    "Farm metrics use capture-scenario labels.",
+    "No fabricated features or observations."
+  ]
+}

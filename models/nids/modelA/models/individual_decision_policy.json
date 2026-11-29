@@ -1,0 +1,38 @@
+{
+  "model_id": "nids-model-A-xgb-v1",
+  "modality": "nids",
+  "task": "binary_classification",
+  "normal_class": 0,
+  "attack_class": 1,
+  "score_function": "XGBoost predict_proba, positive class 1",
+  "score_range": [
+    0.0,
+    1.0
+  ],
+  "score_direction": "higher_means_more_attack_suspicion",
+  "probability_calibrated": false,
+  "threshold": 0.4964379668235779,
+  "comparison_operator": ">=",
+  "decision_rule": "attack_score >= threshold",
+  "selection_split": "model_validation",
+  "selection_objective": "Minimize FAR subject to recall constraint",
+  "minimum_validation_recall": 0.987012987012987,
+  "validation_metrics": {
+    "threshold": 0.4964379668235779,
+    "accuracy": 0.9788784768704447,
+    "macro_f1": 0.9652421622963024,
+    "attack_precision": 0.987012987012987,
+    "attack_recall": 0.987012987012987,
+    "FAR": 0.05652866242038217,
+    "FNR": 0.012987012987012988,
+    "roc_auc": 0.9964064933899868,
+    "average_precision": 0.9991646507039432,
+    "TN": 1185,
+    "FP": 71,
+    "FN": 71,
+    "TP": 5396
+  },
+  "source_test_retuning": false,
+  "fusion_weight": "not_selected",
+  "fusion_threshold": "not_selected"
+}

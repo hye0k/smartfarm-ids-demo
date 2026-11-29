@@ -1,0 +1,29 @@
+{
+  "evaluation_id": "source-test-attack-type-v1",
+  "split": "source_test",
+  "binary_threshold": 0.4964379668235779,
+  "binary_model_retrained": false,
+  "attack_type_model_retrained": false,
+  "attack_type_classes": [
+    "backdoor",
+    "ddos",
+    "dos",
+    "injection",
+    "mitm",
+    "password",
+    "ransomware",
+    "scanning",
+    "xss"
+  ],
+  "source_test_rows": 9286,
+  "source_test_attack_rows": 7341,
+  "binary_accuracy": 0.9709239715701056,
+  "binary_attack_recall": 0.9859692140035418,
+  "binary_far": 0.08586118251928021,
+  "binary_fnr": 0.014030785996458248,
+  "type_accuracy": 0.8695000681106116,
+  "type_macro_f1": 0.7470294253047816,
+  "type_weighted_f1": 0.8674921133911379,
+  "end_to_end_type_accuracy": 0.8590110339190846,
+  "evaluation_used_for_model_selection": false
+}

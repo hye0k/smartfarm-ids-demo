@@ -1,0 +1,16 @@
+{
+  "python_version": "3.12.7",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "architecture": "AMD64",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "xgboost": "3.4.1",
+    "joblib": "1.4.2",
+    "pyarrow": "21.0.0",
+    "jsonschema": "4.23.0"
+  },
+  "missing_packages": []
+}

@@ -1,0 +1,62 @@
+{
+  "contract_version": "output-fusion-v1",
+  "protocol_id": "team-ids-v7",
+  "contract_revision": "2026-11-30-r3",
+  "modality": "nids",
+  "model_id": "nids-model-A-xgb-v1",
+  "batch_fields": [
+    "contract_version",
+    "evaluation_id",
+    "split",
+    "modality",
+    "system_sha256",
+    "records"
+  ],
+  "record_fields": [
+    "event_id",
+    "observation_id",
+    "status",
+    "attack_score",
+    "attack_type"
+  ],
+  "allowed_status": [
+    "ok",
+    "unavailable",
+    "invalid_input",
+    "error"
+  ],
+  "score_range": [
+    0.0,
+    1.0
+  ],
+  "score_direction": "higher_means_more_attack_suspicion",
+  "score_is_calibrated_probability": false,
+  "attack_type_supported": true,
+  "attack_type_value": "string|null",
+  "non_ok_score": null,
+  "non_ok_attack_type": null,
+  "event_id_unique_within_batch": true,
+  "preserve_failed_records": true,
+  "return_continuous_score": true,
+  "include_standalone_binary_prediction": false,
+  "pairing_policy": "Use provided verified event IDs. Do not fabricate paired host observations.",
+  "allowed_attack_types": [
+    "backdoor",
+    "ddos",
+    "dos",
+    "injection",
+    "mitm",
+    "password",
+    "ransomware",
+    "scanning",
+    "xss"
+  ],
+  "attack_type_model_id": "nids-model-A-attack-type-xgb-v1",
+  "attack_type_decision_rule": "argmax",
+  "attack_type_policy": {
+    "execution_condition": "attack_score >= threshold",
+    "normal_value": null,
+    "attack_value": "predicted_attack_type",
+    "non_ok_value": null
+  }
+}
