@@ -1,0 +1,13 @@
+{
+  "experiment": 30,
+  "target_empirical_named_precision": 0.95,
+  "minimum_type_coverage_among_alerts": 0.5,
+  "minimum_validation_support": 20,
+  "minimum_train_support": 20,
+  "score_grid": "0.50..0.99 step0.01",
+  "margin_grid": "0..0.50 step0.05",
+  "selection": "maximum named coverage meeting precision95% and coverage50%; ties higher precision then simpler lower margin and lower score",
+  "selection_split": "model_validation",
+  "source_test_or_farm_used_for_selection": false,
+  "warning": "Empirical validation target only, not a precision guarantee"
+}

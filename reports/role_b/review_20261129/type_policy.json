@@ -1,0 +1,22 @@
+{
+  "policy_version": "B-type-abstention-v1",
+  "source_model_sha256": "51b7420818b476630541d894691d164c28aa56651ab9a813e91ba24e560c04bb",
+  "selection_split": "model_validation",
+  "target_used_for_selection": false,
+  "attack_threshold": 0.42,
+  "minimum_type_score": 0.85,
+  "minimum_type_margin": 0.0,
+  "allowed_types": [
+    "ddos",
+    "injection",
+    "password",
+    "scanning",
+    "xss"
+  ],
+  "minimum_validation_support": 20,
+  "minimum_train_support": 20,
+  "selection_objective": "maximum named coverage meeting precision95% and coverage50%; ties higher precision then simpler lower margin and lower score",
+  "empirical_precision_target": 0.95,
+  "minimum_alert_type_coverage": 0.5,
+  "selection_plan_sha256": "67bb4c9f11f7457af6769be5f5f38b16280fbcbc57e3e4a04f8d95ad6eed7b74"
+}

@@ -1,0 +1,662 @@
+{
+  "experiment": 31,
+  "scope": "Farm diagnostic only; no training or policy selection",
+  "rows": 832594,
+  "captures": 22,
+  "binary": {
+    "total": 832594,
+    "scored": 832594,
+    "abstained": 0,
+    "coverage": 1.0,
+    "macro_f1_scored": 0.1557011000364523,
+    "far_scored": 0.024143835616438358,
+    "attack_recall_scored": 0.17305510466233004,
+    "normal_support_total": 5840,
+    "attack_support_total": 826754,
+    "normal_abstained": 0,
+    "attack_abstained": 0,
+    "normal_coverage": 1.0,
+    "attack_coverage": 1.0,
+    "confusion_scored": {
+      "tp": 143074,
+      "tn": 5699,
+      "fp": 141,
+      "fn": 683680
+    }
+  },
+  "binary_scores_bitwise_identical": true,
+  "type_alarms": 143215,
+  "types_named": 109183,
+  "type_unknown": 34032,
+  "type_coverage_among_alerts": 0.7623712599937157,
+  "predicted_type_counts": {
+    "scanning": 109114,
+    "password": 54,
+    "ddos": 12,
+    "injection": 3
+  },
+  "type_accuracy": null,
+  "type_accuracy_reason": "Farm has capture-scenario labels, not verified NF nine-type per-flow truth",
+  "input_adapter": {
+    "adapter_version": "farm-tcp-low8-v1",
+    "rule": "validate integer 0..511, then flags & 0xFF; model range 0..255 inclusive",
+    "rows": 832594,
+    "normalized_rows": 1766,
+    "invalid_flag_rows": 0,
+    "fields": {
+      "TCP_FLAGS": {
+        "normalized_values": 1766,
+        "invalid_values": 0
+      },
+      "CLIENT_TCP_FLAGS": {
+        "normalized_values": 1760,
+        "invalid_values": 0
+      },
+      "SERVER_TCP_FLAGS": {
+        "normalized_values": 6,
+        "invalid_values": 0
+      }
+    },
+    "raw_source_modified": false,
+    "invalid_input_rows": 0
+  },
+  "source_data_sha256": "5cdf89c617ea5ae253f917de344920ff9f667e324ed74bf094efbbe2e09d5f7e",
+  "policy_sha256": "fbf976bfbe36da79f8253265b3d27c9ab753ef4cd71c777e72fe93eda7be030d",
+  "group_metrics": [
+    {
+      "grouping": "scenario_label",
+      "group": "BotNet_DDOS",
+      "rows": 68,
+      "attack_recall": 0.11764705882352941,
+      "far": null,
+      "types_named": 2,
+      "typed_fraction_among_alerts": 0.25
+    },
+    {
+      "grouping": "scenario_label",
+      "group": "HTTP_Flood",
+      "rows": 69542,
+      "attack_recall": 0.4032239509936441,
+      "far": null,
+      "types_named": 4667,
+      "typed_fraction_among_alerts": 0.1664348632359759
+    },
+    {
+      "grouping": "scenario_label",
+      "group": "ICMP_Flood",
+      "rows": 59486,
+      "attack_recall": 0.00018491745957031907,
+      "far": null,
+      "types_named": 0,
+      "typed_fraction_among_alerts": 0.0
+    },
+    {
+      "grouping": "scenario_label",
+      "group": "MQTT_Flood",
+      "rows": 178932,
+      "attack_recall": 0.5862282878411911,
+      "far": null,
+      "types_named": 104413,
+      "typed_fraction_among_alerts": 0.995404928738262
+    },
+    {
+      "grouping": "scenario_label",
+      "group": "Normal",
+      "rows": 5840,
+      "attack_recall": null,
+      "far": 0.024143835616438358,
+      "types_named": 0,
+      "typed_fraction_among_alerts": 0.0
+    },
+    {
+      "grouping": "scenario_label",
+      "group": "Port_Scanning",
+      "rows": 189030,
+      "attack_recall": 0.05340422155213458,
+      "far": null,
+      "types_named": 90,
+      "typed_fraction_among_alerts": 0.008915304606240713
+    },
+    {
+      "grouping": "scenario_label",
+      "group": "TCP_Flood",
+      "rows": 147168,
+      "attack_recall": 8.153946510110893e-05,
+      "far": null,
+      "types_named": 5,
+      "typed_fraction_among_alerts": 0.4166666666666667
+    },
+    {
+      "grouping": "scenario_label",
+      "group": "UDP_Flood",
+      "rows": 182528,
+      "attack_recall": 6.574333800841515e-05,
+      "far": null,
+      "types_named": 6,
+      "typed_fraction_among_alerts": 0.5
+    },
+    {
+      "grouping": "month",
+      "group": "08_2022",
+      "rows": 238663,
+      "attack_recall": 0.2281390347671417,
+      "far": 0.040526849037487336,
+      "types_named": 50703,
+      "typed_fraction_among_alerts": 0.9375901475646289
+    },
+    {
+      "grouping": "month",
+      "group": "09_2022",
+      "rows": 198968,
+      "attack_recall": 0.1851493065165913,
+      "far": 0.01577858251422659,
+      "types_named": 25847,
+      "typed_fraction_among_alerts": 0.7143212469599823
+    },
+    {
+      "grouping": "month",
+      "group": "10_2022",
+      "rows": 394963,
+      "attack_recall": 0.13407078637745815,
+      "far": null,
+      "types_named": 32633,
+      "typed_fraction_among_alerts": 0.6162634789341491
+    },
+    {
+      "grouping": "capture_id",
+      "group": "farm:08_2022:BotNet_DDOS:bot_net_original",
+      "rows": 68,
+      "attack_recall": 0.11764705882352941,
+      "far": null,
+      "types_named": 2,
+      "typed_fraction_among_alerts": 0.25
+    },
+    {
+      "grouping": "capture_id",
+      "group": "farm:08_2022:HTTP_Flood:http_flood_node_red_1_original",
+      "rows": 18902,
+      "attack_recall": 0.09893133001798751,
+      "far": null,
+      "types_named": 22,
+      "typed_fraction_among_alerts": 0.011764705882352941
+    },
+    {
+      "grouping": "capture_id",
+      "group": "farm:08_2022:HTTP_Flood:http_flood_node_red_2_original",
+      "rows": 7333,
+      "attack_recall": 0.015546161189144961,
+      "far": null,
+      "types_named": 1,
+      "typed_fraction_among_alerts": 0.008771929824561403
+    },
+    {
+      "grouping": "capture_id",
+      "group": "farm:08_2022:ICMP_Flood:icmp_flood_august_original",
+      "rows": 20,
+      "attack_recall": 0.25,
+      "far": null,
+      "types_named": 0,
+      "typed_fraction_among_alerts": 0.0
+    },
+    {
+      "grouping": "capture_id",
+      "group": "farm:08_2022:MQTT_Flood:mqtt_flood_august_original",
+      "rows": 66045,
+      "attack_recall": 0.7713982890453479,
+      "far": null,
+      "types_named": 50667,
+      "typed_fraction_among_alerts": 0.9945040924882721
+    },
+    {
+      "grouping": "capture_id",
+      "group": "farm:08_2022:Normal:normal_traffic_august_original",
+      "rows": 1974,
+      "attack_recall": null,
+      "far": 0.040526849037487336,
+      "types_named": 0,
+      "typed_fraction_among_alerts": 0.0
+    },
+    {
+      "grouping": "capture_id",
+      "group": "farm:08_2022:Port_Scanning:port_scanning_august_original",
+      "rows": 4696,
+      "attack_recall": 0.2231686541737649,
+      "far": null,
+      "types_named": 11,
+      "typed_fraction_among_alerts": 0.01049618320610687
+    },
+    {
+      "grouping": "capture_id",
+      "group": "farm:08_2022:TCP_Flood:tcp_flood_total_original",
+      "rows": 59185,
+      "attack_recall": 1.6896173016811692e-05,
+      "far": null,
+      "types_named": 0,
+      "typed_fraction_among_alerts": 0.0
+    },
+    {
+      "grouping": "capture_id",
+      "group": "farm:08_2022:UDP_Flood:udp_flood_august_original",
+      "rows": 80440,
+      "attack_recall": 6.215813028344107e-05,
+      "far": null,
+      "types_named": 0,
+      "typed_fraction_among_alerts": 0.0
+    },
+    {
+      "grouping": "capture_id",
+      "group": "farm:09_2022:HTTP_Flood:http_flood_node_red_september_original",
+      "rows": 18857,
+      "attack_recall": 0.635519966060349,
+      "far": null,
+      "types_named": 2280,
+      "typed_fraction_among_alerts": 0.19025367156208278
+    },
+    {
+      "grouping": "capture_id",
+      "group": "farm:09_2022:ICMP_Flood:icmp_flood_september_original",
+      "rows": 24,
+      "attack_recall": 0.08333333333333333,
+      "far": null,
+      "types_named": 0,
+      "typed_fraction_among_alerts": 0.0
+    },
+    {
+      "grouping": "capture_id",
+      "group": "farm:09_2022:MQTT_Flood:mqtt_flooding_september_original",
+      "rows": 52315,
+      "attack_recall": 0.4536175093185511,
+      "far": null,
+      "types_named": 23532,
+      "typed_fraction_among_alerts": 0.9916143441068644
+    },
+    {
+      "grouping": "capture_id",
+      "group": "farm:09_2022:Normal:normal_flow_september_original",
+      "rows": 3866,
+      "attack_recall": null,
+      "far": 0.01577858251422659,
+      "types_named": 0,
+      "typed_fraction_among_alerts": 0.0
+    },
+    {
+      "grouping": "capture_id",
+      "group": "farm:09_2022:Port_Scanning:port_scanning_september_original",
+      "rows": 71475,
+      "attack_recall": 0.005680307799930046,
+      "far": null,
+      "types_named": 35,
+      "typed_fraction_among_alerts": 0.08620689655172414
+    },
+    {
+      "grouping": "capture_id",
+      "group": "farm:09_2022:UDP_Flood:udp_flood_september_original",
+      "rows": 52431,
+      "attack_recall": 0.0,
+      "far": null,
+      "types_named": 0,
+      "typed_fraction_among_alerts": null
+    },
+    {
+      "grouping": "capture_id",
+      "group": "farm:10_2022:HTTP_Flood:http_flood_node-red_original",
+      "rows": 10248,
+      "attack_recall": 0.0006830601092896175,
+      "far": null,
+      "types_named": 0,
+      "typed_fraction_among_alerts": 0.0
+    },
+    {
+      "grouping": "capture_id",
+      "group": "farm:10_2022:HTTP_Flood:http_flood_server_original",
+      "rows": 14202,
+      "attack_recall": 0.9904238839600056,
+      "far": null,
+      "types_named": 2364,
+      "typed_fraction_among_alerts": 0.16806483719607565
+    },
+    {
+      "grouping": "capture_id",
+      "group": "farm:10_2022:ICMP_Flood:icmp_flood_original",
+      "rows": 59442,
+      "attack_recall": 6.729248679384947e-05,
+      "far": null,
+      "types_named": 0,
+      "typed_fraction_among_alerts": 0.0
+    },
+    {
+      "grouping": "capture_id",
+      "group": "farm:10_2022:MQTT_Flood:mqtt_flood_original",
+      "rows": 60572,
+      "attack_recall": 0.4988608598032094,
+      "far": null,
+      "types_named": 30214,
+      "typed_fraction_among_alerts": 0.999900718138796
+    },
+    {
+      "grouping": "capture_id",
+      "group": "farm:10_2022:Port_Scanning:port_scan_original",
+      "rows": 112859,
+      "attack_recall": 0.0765645628616238,
+      "far": null,
+      "types_named": 44,
+      "typed_fraction_among_alerts": 0.005092003240365698
+    },
+    {
+      "grouping": "capture_id",
+      "group": "farm:10_2022:TCP_Flood:tcp_flood_original",
+      "rows": 87983,
+      "attack_recall": 0.00012502415239307594,
+      "far": null,
+      "types_named": 5,
+      "typed_fraction_among_alerts": 0.45454545454545453
+    },
+    {
+      "grouping": "capture_id",
+      "group": "farm:10_2022:UDP_Flood:udp_flood_original",
+      "rows": 49657,
+      "attack_recall": 0.00014096703385222626,
+      "far": null,
+      "types_named": 6,
+      "typed_fraction_among_alerts": 0.8571428571428571
+    }
+  ],
+  "feature_shifts": [
+    {
+      "feature": "IN_BYTES",
+      "train_min": 28.0,
+      "train_median": 754.0,
+      "train_p99": 9816.0,
+      "train_max": 4047524.0,
+      "farm_median": 60.0,
+      "farm_p99": 13772.0,
+      "outside_train_range_pct": 0.00012010655853873556,
+      "outside_train_range_among_missed_pct": 0.00014505808851154444
+    },
+    {
+      "feature": "IN_PKTS",
+      "train_min": 1.0,
+      "train_median": 7.0,
+      "train_p99": 47.0,
+      "train_max": 78599.0,
+      "farm_median": 1.0,
+      "farm_p99": 18.0,
+      "outside_train_range_pct": 0.0003603196756162067,
+      "outside_train_range_among_missed_pct": 0.0004351742655346334
+    },
+    {
+      "feature": "OUT_BYTES",
+      "train_min": 0.0,
+      "train_median": 1076.0,
+      "train_p99": 12815.0,
+      "train_max": 23248337.0,
+      "farm_median": 0.0,
+      "farm_p99": 938.0,
+      "outside_train_range_pct": 0.0,
+      "outside_train_range_among_missed_pct": 0.0
+    },
+    {
+      "feature": "OUT_PKTS",
+      "train_min": 0.0,
+      "train_median": 5.0,
+      "train_p99": 32.0,
+      "train_max": 7268.0,
+      "farm_median": 0.0,
+      "farm_p99": 16.0,
+      "outside_train_range_pct": 0.0003603196756162067,
+      "outside_train_range_among_missed_pct": 0.0004351742655346334
+    },
+    {
+      "feature": "DURATION_IN",
+      "train_min": 0.0,
+      "train_median": 3.0,
+      "train_p99": 953.0,
+      "train_max": 2188.0,
+      "farm_median": 0.0,
+      "farm_p99": 112479.0,
+      "outside_train_range_pct": 43.71530421790212,
+      "outside_train_range_among_missed_pct": 40.50326453228195
+    },
+    {
+      "feature": "DURATION_OUT",
+      "train_min": 0.0,
+      "train_median": 0.0,
+      "train_p99": 916.0,
+      "train_max": 2063.0,
+      "farm_median": 0.0,
+      "farm_p99": 100971.76999999944,
+      "outside_train_range_pct": 11.65309862910374,
+      "outside_train_range_among_missed_pct": 5.635941912939037
+    },
+    {
+      "feature": "MAX_IP_PKT_LEN",
+      "train_min": 28.0,
+      "train_median": 1176.0,
+      "train_p99": 1500.0,
+      "train_max": 43840.0,
+      "farm_median": 40.0,
+      "farm_p99": 612.0,
+      "outside_train_range_pct": 0.0,
+      "outside_train_range_among_missed_pct": 0.0
+    },
+    {
+      "feature": "TCP_FLAGS",
+      "train_min": 0.0,
+      "train_median": 27.0,
+      "train_p99": 31.0,
+      "train_max": 223.0,
+      "farm_median": 2.0,
+      "farm_p99": 31.0,
+      "outside_train_range_pct": 0.0,
+      "outside_train_range_among_missed_pct": 0.0
+    },
+    {
+      "feature": "CLIENT_TCP_FLAGS",
+      "train_min": 0.0,
+      "train_median": 27.0,
+      "train_p99": 31.0,
+      "train_max": 219.0,
+      "farm_median": 2.0,
+      "farm_p99": 31.0,
+      "outside_train_range_pct": 0.0,
+      "outside_train_range_among_missed_pct": 0.0
+    },
+    {
+      "feature": "SERVER_TCP_FLAGS",
+      "train_min": 0.0,
+      "train_median": 27.0,
+      "train_p99": 27.0,
+      "train_max": 91.0,
+      "farm_median": 0.0,
+      "farm_p99": 27.0,
+      "outside_train_range_pct": 0.0,
+      "outside_train_range_among_missed_pct": 0.0
+    },
+    {
+      "feature": "TCP_WIN_MAX_IN",
+      "train_min": 0.0,
+      "train_median": 29200.0,
+      "train_p99": 64240.0,
+      "train_max": 65535.0,
+      "farm_median": 512.0,
+      "farm_p99": 64240.0,
+      "outside_train_range_pct": 0.0,
+      "outside_train_range_among_missed_pct": 0.0
+    },
+    {
+      "feature": "TCP_WIN_MAX_OUT",
+      "train_min": 0.0,
+      "train_median": 28960.0,
+      "train_p99": 65535.0,
+      "train_max": 65535.0,
+      "farm_median": 0.0,
+      "farm_p99": 65160.0,
+      "outside_train_range_pct": 0.0,
+      "outside_train_range_among_missed_pct": 0.0
+    }
+  ],
+  "scenario_protocol_flows": [
+    {
+      "scenario": "BotNet_DDOS",
+      "protocol": "1.0",
+      "flows": 2,
+      "flagged": 0
+    },
+    {
+      "scenario": "BotNet_DDOS",
+      "protocol": "2.0",
+      "flows": 1,
+      "flagged": 0
+    },
+    {
+      "scenario": "BotNet_DDOS",
+      "protocol": "6.0",
+      "flows": 49,
+      "flagged": 8
+    },
+    {
+      "scenario": "BotNet_DDOS",
+      "protocol": "17.0",
+      "flows": 16,
+      "flagged": 0
+    },
+    {
+      "scenario": "HTTP_Flood",
+      "protocol": "1.0",
+      "flows": 2,
+      "flagged": 0
+    },
+    {
+      "scenario": "HTTP_Flood",
+      "protocol": "2.0",
+      "flows": 2,
+      "flagged": 0
+    },
+    {
+      "scenario": "HTTP_Flood",
+      "protocol": "6.0",
+      "flows": 69428,
+      "flagged": 28041
+    },
+    {
+      "scenario": "HTTP_Flood",
+      "protocol": "17.0",
+      "flows": 110,
+      "flagged": 0
+    },
+    {
+      "scenario": "ICMP_Flood",
+      "protocol": "1.0",
+      "flows": 4,
+      "flagged": 0
+    },
+    {
+      "scenario": "ICMP_Flood",
+      "protocol": "6.0",
+      "flows": 59470,
+      "flagged": 11
+    },
+    {
+      "scenario": "ICMP_Flood",
+      "protocol": "17.0",
+      "flows": 12,
+      "flagged": 0
+    },
+    {
+      "scenario": "MQTT_Flood",
+      "protocol": "1.0",
+      "flows": 1,
+      "flagged": 0
+    },
+    {
+      "scenario": "MQTT_Flood",
+      "protocol": "6.0",
+      "flows": 178927,
+      "flagged": 104895
+    },
+    {
+      "scenario": "MQTT_Flood",
+      "protocol": "17.0",
+      "flows": 4,
+      "flagged": 0
+    },
+    {
+      "scenario": "Normal",
+      "protocol": "1.0",
+      "flows": 1,
+      "flagged": 0
+    },
+    {
+      "scenario": "Normal",
+      "protocol": "2.0",
+      "flows": 100,
+      "flagged": 0
+    },
+    {
+      "scenario": "Normal",
+      "protocol": "6.0",
+      "flows": 5199,
+      "flagged": 141
+    },
+    {
+      "scenario": "Normal",
+      "protocol": "17.0",
+      "flows": 540,
+      "flagged": 0
+    },
+    {
+      "scenario": "Port_Scanning",
+      "protocol": "1.0",
+      "flows": 4,
+      "flagged": 0
+    },
+    {
+      "scenario": "Port_Scanning",
+      "protocol": "6.0",
+      "flows": 160405,
+      "flagged": 10095
+    },
+    {
+      "scenario": "Port_Scanning",
+      "protocol": "17.0",
+      "flows": 28621,
+      "flagged": 0
+    },
+    {
+      "scenario": "TCP_Flood",
+      "protocol": "1.0",
+      "flows": 1,
+      "flagged": 0
+    },
+    {
+      "scenario": "TCP_Flood",
+      "protocol": "6.0",
+      "flows": 147156,
+      "flagged": 12
+    },
+    {
+      "scenario": "TCP_Flood",
+      "protocol": "17.0",
+      "flows": 11,
+      "flagged": 0
+    },
+    {
+      "scenario": "UDP_Flood",
+      "protocol": "6.0",
+      "flows": 70,
+      "flagged": 12
+    },
+    {
+      "scenario": "UDP_Flood",
+      "protocol": "17.0",
+      "flows": 182458,
+      "flagged": 0
+    }
+  ],
+  "limitations": [
+    "Feature distribution differences are observed associations, not proven causes.",
+    "NF and Farm exporter direction/flow-splitting equivalence remains unverified.",
+    "Scenario labels may include background flows; these metrics are not verified flow-level attack detection.",
+    "Type abstention cannot recover stage1 false negatives."
+  ]
+}

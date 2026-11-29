@@ -1,0 +1,21 @@
+{
+  "model_experiment": 23,
+  "analysis_through": 31,
+  "validation_error_partition": {
+    "normal_correct": 1125,
+    "normal_false_alarm": 131,
+    "attack_missed_stage1": 84,
+    "attack_wrong_type_stage2": 676,
+    "attack_correct_type": 4707
+  },
+  "validation_named_precision": 0.9500924214417745,
+  "validation_type_coverage": 0.6867972433804861,
+  "source_test_baseline_precision": 0.8283451885652933,
+  "source_test_selected_precision": 0.9468871595330739,
+  "source_test_selected_coverage": 0.689840289893974,
+  "source_test_binary_macro_f1": 0.9415408300210897,
+  "source_test_selective_macro_f1": 0.4400847062923397,
+  "farm_attack_recall": 0.17305510466233004,
+  "unchanged_original_model_hashes": true,
+  "only_B_scope": true
+}

@@ -1,0 +1,11 @@
+{
+  "release_id": "B23-type-policy30-20261129",
+  "underlying_model_experiment": 23,
+  "model_sha256": "51b7420818b476630541d894691d164c28aa56651ab9a813e91ba24e560c04bb",
+  "policy_sha256": "fbf976bfbe36da79f8253265b3d27c9ab753ef4cd71c777e72fe93eda7be030d",
+  "runtime_source_text_sha256": {
+    "nids/b_role/inference.py": "3fb595baa78e9cc9131ab771beb946fab363d5c6ade0c3a58715d108d9b1a32a",
+    "nids/b_role/review.py": "1d3e4c23a5ef9463b8a409a957b5fbdb0bdecef991163cb836ef9c5b02ae66e1"
+  },
+  "binary_model_unchanged": true
+}

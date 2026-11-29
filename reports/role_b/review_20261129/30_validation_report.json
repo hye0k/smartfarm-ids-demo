@@ -1,0 +1,481 @@
+{
+  "experiment": 30,
+  "baseline": {
+    "rows": 6723,
+    "binary": {
+      "total": 6723,
+      "scored": 6723,
+      "abstained": 0,
+      "coverage": 1.0,
+      "macro_f1_scored": 0.9465998156875429,
+      "far_scored": 0.10429936305732485,
+      "attack_recall_scored": 0.9846350832266325,
+      "normal_support_total": 1256,
+      "attack_support_total": 5467,
+      "normal_abstained": 0,
+      "attack_abstained": 0,
+      "normal_coverage": 1.0,
+      "attack_coverage": 1.0,
+      "confusion_scored": {
+        "tp": 5383,
+        "tn": 1125,
+        "fp": 131,
+        "fn": 84
+      }
+    },
+    "flagged_alerts": 5514,
+    "types_named": 5514,
+    "types_unknown": 0,
+    "type_coverage_among_alerts": 1.0,
+    "named_type_precision": 0.8536452665941241,
+    "correct_type_count": 4707,
+    "correct_types_among_all_true_attacks": 0.860984086336199,
+    "types_on_normal_false_alarms": 131,
+    "unknown_on_normal_false_alarms": 0,
+    "macro_f1_known10_with_unknown_as_error": 0.6049532041268917,
+    "per_type": [
+      {
+        "type": "Normal",
+        "support": 1256,
+        "detected_as_attack": 131,
+        "named": 131,
+        "correct_type": 0,
+        "unknown_type": 0,
+        "correct_type_recall": 0.0
+      },
+      {
+        "type": "backdoor",
+        "support": 0,
+        "detected_as_attack": 0,
+        "named": 0,
+        "correct_type": 0,
+        "unknown_type": 0,
+        "correct_type_recall": null
+      },
+      {
+        "type": "ddos",
+        "support": 1805,
+        "detected_as_attack": 1795,
+        "named": 1795,
+        "correct_type": 1757,
+        "unknown_type": 0,
+        "correct_type_recall": 0.9734072022160665
+      },
+      {
+        "type": "dos",
+        "support": 13,
+        "detected_as_attack": 7,
+        "named": 7,
+        "correct_type": 7,
+        "unknown_type": 0,
+        "correct_type_recall": 0.5384615384615384
+      },
+      {
+        "type": "injection",
+        "support": 838,
+        "detected_as_attack": 831,
+        "named": 831,
+        "correct_type": 500,
+        "unknown_type": 0,
+        "correct_type_recall": 0.5966587112171837
+      },
+      {
+        "type": "mitm",
+        "support": 1,
+        "detected_as_attack": 0,
+        "named": 0,
+        "correct_type": 0,
+        "unknown_type": 0,
+        "correct_type_recall": 0.0
+      },
+      {
+        "type": "password",
+        "support": 1084,
+        "detected_as_attack": 1079,
+        "named": 1079,
+        "correct_type": 880,
+        "unknown_type": 0,
+        "correct_type_recall": 0.8118081180811808
+      },
+      {
+        "type": "ransomware",
+        "support": 4,
+        "detected_as_attack": 3,
+        "named": 3,
+        "correct_type": 2,
+        "unknown_type": 0,
+        "correct_type_recall": 0.5
+      },
+      {
+        "type": "scanning",
+        "support": 127,
+        "detected_as_attack": 84,
+        "named": 84,
+        "correct_type": 64,
+        "unknown_type": 0,
+        "correct_type_recall": 0.5039370078740157
+      },
+      {
+        "type": "xss",
+        "support": 1595,
+        "detected_as_attack": 1584,
+        "named": 1584,
+        "correct_type": 1497,
+        "unknown_type": 0,
+        "correct_type_recall": 0.9385579937304075
+      }
+    ],
+    "error_partition": {
+      "normal_correct": 1125,
+      "normal_false_alarm": 131,
+      "attack_missed_stage1": 84,
+      "attack_wrong_type_stage2": 676,
+      "attack_correct_type": 4707
+    },
+    "largest_type_confusions": [
+      {
+        "actual": "password",
+        "predicted": "xss",
+        "rows": 139
+      },
+      {
+        "actual": "injection",
+        "predicted": "xss",
+        "rows": 124
+      },
+      {
+        "actual": "injection",
+        "predicted": "ddos",
+        "rows": 105
+      },
+      {
+        "actual": "injection",
+        "predicted": "password",
+        "rows": 93
+      },
+      {
+        "actual": "xss",
+        "predicted": "password",
+        "rows": 61
+      },
+      {
+        "actual": "password",
+        "predicted": "injection",
+        "rows": 33
+      },
+      {
+        "actual": "ddos",
+        "predicted": "injection",
+        "rows": 25
+      },
+      {
+        "actual": "xss",
+        "predicted": "injection",
+        "rows": 22
+      },
+      {
+        "actual": "password",
+        "predicted": "ddos",
+        "rows": 21
+      },
+      {
+        "actual": "injection",
+        "predicted": "scanning",
+        "rows": 9
+      },
+      {
+        "actual": "scanning",
+        "predicted": "injection",
+        "rows": 8
+      },
+      {
+        "actual": "scanning",
+        "predicted": "password",
+        "rows": 7
+      }
+    ],
+    "type_supports": {
+      "ddos": 1805,
+      "xss": 1595,
+      "Normal": 1256,
+      "password": 1084,
+      "injection": 838,
+      "scanning": 127,
+      "dos": 13,
+      "ransomware": 4,
+      "mitm": 1
+    }
+  },
+  "selected": {
+    "rows": 6723,
+    "binary": {
+      "total": 6723,
+      "scored": 6723,
+      "abstained": 0,
+      "coverage": 1.0,
+      "macro_f1_scored": 0.9465998156875429,
+      "far_scored": 0.10429936305732485,
+      "attack_recall_scored": 0.9846350832266325,
+      "normal_support_total": 1256,
+      "attack_support_total": 5467,
+      "normal_abstained": 0,
+      "attack_abstained": 0,
+      "normal_coverage": 1.0,
+      "attack_coverage": 1.0,
+      "confusion_scored": {
+        "tp": 5383,
+        "tn": 1125,
+        "fp": 131,
+        "fn": 84
+      }
+    },
+    "flagged_alerts": 5514,
+    "types_named": 3787,
+    "types_unknown": 1727,
+    "type_coverage_among_alerts": 0.6867972433804861,
+    "named_type_precision": 0.9500924214417745,
+    "correct_type_count": 3598,
+    "correct_types_among_all_true_attacks": 0.6581306017925737,
+    "types_on_normal_false_alarms": 68,
+    "unknown_on_normal_false_alarms": 63,
+    "macro_f1_known10_with_unknown_as_error": 0.43626731925626955,
+    "per_type": [
+      {
+        "type": "Normal",
+        "support": 1256,
+        "detected_as_attack": 131,
+        "named": 68,
+        "correct_type": 0,
+        "unknown_type": 63,
+        "correct_type_recall": 0.0
+      },
+      {
+        "type": "backdoor",
+        "support": 0,
+        "detected_as_attack": 0,
+        "named": 0,
+        "correct_type": 0,
+        "unknown_type": 0,
+        "correct_type_recall": null
+      },
+      {
+        "type": "ddos",
+        "support": 1805,
+        "detected_as_attack": 1795,
+        "named": 1359,
+        "correct_type": 1351,
+        "unknown_type": 436,
+        "correct_type_recall": 0.7484764542936289
+      },
+      {
+        "type": "dos",
+        "support": 13,
+        "detected_as_attack": 7,
+        "named": 0,
+        "correct_type": 0,
+        "unknown_type": 7,
+        "correct_type_recall": 0.0
+      },
+      {
+        "type": "injection",
+        "support": 838,
+        "detected_as_attack": 831,
+        "named": 428,
+        "correct_type": 360,
+        "unknown_type": 403,
+        "correct_type_recall": 0.4295942720763723
+      },
+      {
+        "type": "mitm",
+        "support": 1,
+        "detected_as_attack": 0,
+        "named": 0,
+        "correct_type": 0,
+        "unknown_type": 0,
+        "correct_type_recall": 0.0
+      },
+      {
+        "type": "password",
+        "support": 1084,
+        "detected_as_attack": 1079,
+        "named": 704,
+        "correct_type": 667,
+        "unknown_type": 375,
+        "correct_type_recall": 0.6153136531365314
+      },
+      {
+        "type": "ransomware",
+        "support": 4,
+        "detected_as_attack": 3,
+        "named": 1,
+        "correct_type": 0,
+        "unknown_type": 2,
+        "correct_type_recall": 0.0
+      },
+      {
+        "type": "scanning",
+        "support": 127,
+        "detected_as_attack": 84,
+        "named": 51,
+        "correct_type": 46,
+        "unknown_type": 33,
+        "correct_type_recall": 0.36220472440944884
+      },
+      {
+        "type": "xss",
+        "support": 1595,
+        "detected_as_attack": 1584,
+        "named": 1176,
+        "correct_type": 1174,
+        "unknown_type": 408,
+        "correct_type_recall": 0.7360501567398119
+      }
+    ]
+  },
+  "train_selected": {
+    "rows": 22401,
+    "binary": {
+      "total": 22401,
+      "scored": 22401,
+      "abstained": 0,
+      "coverage": 1.0,
+      "macro_f1_scored": 0.9506727228165988,
+      "far_scored": 0.09588145565482677,
+      "attack_recall_scored": 0.9848416797664495,
+      "normal_support_total": 4589,
+      "attack_support_total": 17812,
+      "normal_abstained": 0,
+      "attack_abstained": 0,
+      "normal_coverage": 1.0,
+      "attack_coverage": 1.0,
+      "confusion_scored": {
+        "tp": 17542,
+        "tn": 4149,
+        "fp": 440,
+        "fn": 270
+      }
+    },
+    "flagged_alerts": 17982,
+    "types_named": 12696,
+    "types_unknown": 5286,
+    "type_coverage_among_alerts": 0.7060393727060393,
+    "named_type_precision": 0.9585696282293635,
+    "correct_type_count": 12170,
+    "correct_types_among_all_true_attacks": 0.6832472490455872,
+    "types_on_normal_false_alarms": 187,
+    "unknown_on_normal_false_alarms": 253,
+    "macro_f1_known10_with_unknown_as_error": 0.45927371278460605,
+    "per_type": [
+      {
+        "type": "Normal",
+        "support": 4589,
+        "detected_as_attack": 440,
+        "named": 187,
+        "correct_type": 0,
+        "unknown_type": 253,
+        "correct_type_recall": 0.0
+      },
+      {
+        "type": "backdoor",
+        "support": 3,
+        "detected_as_attack": 3,
+        "named": 0,
+        "correct_type": 0,
+        "unknown_type": 3,
+        "correct_type_recall": 0.0
+      },
+      {
+        "type": "ddos",
+        "support": 4617,
+        "detected_as_attack": 4571,
+        "named": 3892,
+        "correct_type": 3876,
+        "unknown_type": 679,
+        "correct_type_recall": 0.8395061728395061
+      },
+      {
+        "type": "dos",
+        "support": 73,
+        "detected_as_attack": 48,
+        "named": 2,
+        "correct_type": 0,
+        "unknown_type": 46,
+        "correct_type_recall": 0.0
+      },
+      {
+        "type": "injection",
+        "support": 2942,
+        "detected_as_attack": 2916,
+        "named": 1634,
+        "correct_type": 1452,
+        "unknown_type": 1282,
+        "correct_type_recall": 0.4935418082936778
+      },
+      {
+        "type": "mitm",
+        "support": 18,
+        "detected_as_attack": 5,
+        "named": 0,
+        "correct_type": 0,
+        "unknown_type": 5,
+        "correct_type_recall": 0.0
+      },
+      {
+        "type": "password",
+        "support": 3540,
+        "detected_as_attack": 3526,
+        "named": 2202,
+        "correct_type": 2079,
+        "unknown_type": 1324,
+        "correct_type_recall": 0.5872881355932204
+      },
+      {
+        "type": "ransomware",
+        "support": 20,
+        "detected_as_attack": 17,
+        "named": 0,
+        "correct_type": 0,
+        "unknown_type": 17,
+        "correct_type_recall": 0.0
+      },
+      {
+        "type": "scanning",
+        "support": 475,
+        "detected_as_attack": 382,
+        "named": 231,
+        "correct_type": 221,
+        "unknown_type": 151,
+        "correct_type_recall": 0.4652631578947368
+      },
+      {
+        "type": "xss",
+        "support": 6124,
+        "detected_as_attack": 6074,
+        "named": 4548,
+        "correct_type": 4542,
+        "unknown_type": 1526,
+        "correct_type_recall": 0.7416721097322012
+      }
+    ]
+  },
+  "grid_best": {
+    "method": "score_margin_supported",
+    "minimum_type_score": 0.85,
+    "minimum_type_margin": 0.0,
+    "named": 3787,
+    "precision": 0.9500924214417745,
+    "coverage": 0.6867972433804861
+  },
+  "excluded_due_to_small_support": [
+    "backdoor",
+    "dos",
+    "mitm",
+    "ransomware"
+  ],
+  "policy_sha256": "fbf976bfbe36da79f8253265b3d27c9ab753ef4cd71c777e72fe93eda7be030d",
+  "limitations": [
+    "Same source validation is reused; no independent guarantee.",
+    "Unknown type remains an attack alarm; no binary detection improvement.",
+    "Validation support20 is a conservative project rule, not a statistical guarantee."
+  ]
+}
