@@ -1,0 +1,9 @@
+{
+  "normalized_unique_farm_inputs": 223934,
+  "source_train_unique_inputs": 22401,
+  "farm_rows_matching_nf_train_input": 1121,
+  "farm_rows_unseen_from_nf_train": 831473,
+  "normal_matching_rows": 6,
+  "attack_scenario_matching_rows": 1115,
+  "note": "64-bit hashes on canonical numeric 13 features after normalization. Shared coarse patterns are not proof of original record leakage."
+}

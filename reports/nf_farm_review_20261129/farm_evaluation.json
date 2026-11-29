@@ -1,0 +1,64 @@
+{
+  "protocol_id": "team-ids-v7",
+  "scope": "NIDS-only external capture-scenario evaluation",
+  "technical_check_only": false,
+  "metrics": {
+    "total": 832594,
+    "scored": 832594,
+    "abstained": 0,
+    "coverage": 1.0,
+    "macro_f1_scored": 0.1557011000364523,
+    "far_scored": 0.024143835616438358,
+    "attack_recall_scored": 0.17305510466233004,
+    "normal_support_total": 5840,
+    "attack_support_total": 826754,
+    "normal_abstained": 0,
+    "attack_abstained": 0,
+    "normal_coverage": 1.0,
+    "attack_coverage": 1.0,
+    "confusion_scored": {
+      "tp": 143074,
+      "tn": 5699,
+      "fp": 141,
+      "fn": 683680
+    }
+  },
+  "model_sha256": "9460daaf45525d812314358bf2052fe4c811731a4997443892095180a5dcd781",
+  "input_support": {
+    "ok": 832594,
+    "invalid_input": 0
+  },
+  "used_for_fit_or_selection": false,
+  "limitations": [
+    "Scenario labels are not per-flow verified attack truth.",
+    "NFStream and nProbe segmentation may differ.",
+    "No host or weighted integration evaluation is performed."
+  ],
+  "threshold": 0.42,
+  "decision_policy_sha256": "64d73d3d3497c0cd9cf930ab6c2edafc2991d160005407c17d85de5136f9fae7",
+  "source_data_sha256": "5cdf89c617ea5ae253f917de344920ff9f667e324ed74bf094efbbe2e09d5f7e",
+  "input_adapter": {
+    "adapter_version": "farm-tcp-low8-v1",
+    "rule": "validate integer 0..511, then flags & 0xFF; model range 0..255 inclusive",
+    "rows": 832594,
+    "normalized_rows": 1766,
+    "invalid_flag_rows": 0,
+    "fields": {
+      "TCP_FLAGS": {
+        "normalized_values": 1766,
+        "invalid_values": 0
+      },
+      "CLIENT_TCP_FLAGS": {
+        "normalized_values": 1760,
+        "invalid_values": 0
+      },
+      "SERVER_TCP_FLAGS": {
+        "normalized_values": 6,
+        "invalid_values": 0
+      }
+    },
+    "raw_source_modified": false,
+    "invalid_input_rows": 0
+  },
+  "input_adapter_sha256": "c75e9b023db23a9b417067de725044e2ab4e226b8a9d39fefa934377e39e34a4"
+}

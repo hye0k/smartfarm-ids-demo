@@ -1,0 +1,165 @@
+{
+  "feature_order": [
+    "PROTOCOL",
+    "IN_BYTES",
+    "IN_PKTS",
+    "OUT_BYTES",
+    "OUT_PKTS",
+    "DURATION_IN",
+    "DURATION_OUT",
+    "MAX_IP_PKT_LEN",
+    "TCP_FLAGS",
+    "CLIENT_TCP_FLAGS",
+    "SERVER_TCP_FLAGS",
+    "TCP_WIN_MAX_IN",
+    "TCP_WIN_MAX_OUT"
+  ],
+  "raw_dimensions": 13,
+  "encoded_dimensions": 17,
+  "farm_encoded_finite": true,
+  "protocol_categories": {
+    "categories": [
+      [
+        "1",
+        "17",
+        "2",
+        "58",
+        "6"
+      ]
+    ]
+  },
+  "farm_unknown_protocol_rows": 0,
+  "source_file_hashes_verified": {
+    "train_inputs.parquet": true,
+    "train_labels.parquet": true,
+    "model_validation_inputs.parquet": true,
+    "model_validation_labels.parquet": true,
+    "source_test_inputs.parquet": true,
+    "source_test_labels.parquet": true
+  },
+  "frozen_model_hashes_verified": {
+    "pipeline.joblib": true,
+    "model_state.pt": true,
+    "training_config.json": true,
+    "input_spec.json": true,
+    "system_provenance.json": true,
+    "individual_decision_policy.json": true
+  },
+  "quality": {
+    "train": {
+      "rows": 22401,
+      "missing_values": 0,
+      "nonfinite_values": 0,
+      "negative_values": 0,
+      "fractional_values": 0,
+      "protocol_counts": {
+        "6": 21151,
+        "17": 1045,
+        "1": 167,
+        "2": 26,
+        "58": 12
+      },
+      "non_tcp_flags": 0,
+      "non_tcp_windows": 0,
+      "tcp_window_over_65535": 0,
+      "flags_or_mismatch": 0,
+      "in_bytes_below_ip_header": 0,
+      "out_bytes_below_ip_header": 0,
+      "zero_reverse_packets_nonzero_duration": 0,
+      "zero_reverse_packets_nonzero_bytes": 0
+    },
+    "model_validation": {
+      "rows": 6723,
+      "missing_values": 0,
+      "nonfinite_values": 0,
+      "negative_values": 0,
+      "fractional_values": 0,
+      "protocol_counts": {
+        "6": 6371,
+        "17": 285,
+        "1": 58,
+        "58": 5,
+        "2": 4
+      },
+      "non_tcp_flags": 0,
+      "non_tcp_windows": 0,
+      "tcp_window_over_65535": 0,
+      "flags_or_mismatch": 0,
+      "in_bytes_below_ip_header": 0,
+      "out_bytes_below_ip_header": 0,
+      "zero_reverse_packets_nonzero_duration": 0,
+      "zero_reverse_packets_nonzero_bytes": 0
+    },
+    "source_test": {
+      "rows": 9286,
+      "missing_values": 0,
+      "nonfinite_values": 0,
+      "negative_values": 0,
+      "fractional_values": 0,
+      "protocol_counts": {
+        "6": 8695,
+        "17": 461,
+        "1": 96,
+        "2": 30,
+        "58": 4
+      },
+      "non_tcp_flags": 0,
+      "non_tcp_windows": 0,
+      "tcp_window_over_65535": 0,
+      "flags_or_mismatch": 0,
+      "in_bytes_below_ip_header": 0,
+      "out_bytes_below_ip_header": 0,
+      "zero_reverse_packets_nonzero_duration": 0,
+      "zero_reverse_packets_nonzero_bytes": 0
+    },
+    "farm": {
+      "rows": 832594,
+      "missing_values": 0,
+      "nonfinite_values": 0,
+      "negative_values": 0,
+      "fractional_values": 0,
+      "protocol_counts": {
+        "6": 620704,
+        "17": 211772,
+        "2": 103,
+        "1": 15
+      },
+      "non_tcp_flags": 0,
+      "non_tcp_windows": 0,
+      "tcp_window_over_65535": 0,
+      "flags_or_mismatch": 0,
+      "in_bytes_below_ip_header": 0,
+      "out_bytes_below_ip_header": 0,
+      "zero_reverse_packets_nonzero_duration": 0,
+      "zero_reverse_packets_nonzero_bytes": 0
+    }
+  },
+  "source_test_reproduced": {
+    "total": 9286,
+    "scored": 9286,
+    "abstained": 0,
+    "coverage": 1.0,
+    "macro_f1_scored": 0.9415408300210897,
+    "far_scored": 0.11876606683804627,
+    "attack_recall_scored": 0.9835172319847432,
+    "normal_support_total": 1945,
+    "attack_support_total": 7341,
+    "normal_abstained": 0,
+    "attack_abstained": 0,
+    "normal_coverage": 1.0,
+    "attack_coverage": 1.0,
+    "confusion_scored": {
+      "tp": 7220,
+      "tn": 1714,
+      "fp": 231,
+      "fn": 121
+    }
+  },
+  "flag_correction_diagnostic": {
+    "affected_rows": 1766,
+    "prediction_changes_at_frozen_threshold": 944,
+    "max_score_change": 0.9998037219047546,
+    "scope": "Diagnostic comparison to the incompatible unmasked input only; no model/policy selection."
+  },
+  "scope": "NF/Farm NIDS B audit only; HIDS final models not supplied; no paired integration performance claim."
+}
