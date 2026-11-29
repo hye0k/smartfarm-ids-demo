@@ -1,0 +1,7 @@
+{
+  "threshold": 0.42,
+  "selection_split": "model_validation",
+  "objective": "unchanged experiment10 binary threshold; no stage2 threshold tuning",
+  "model_sha256": "51b7420818b476630541d894691d164c28aa56651ab9a813e91ba24e560c04bb",
+  "original_binary_model_sha256": "9460daaf45525d812314358bf2052fe4c811731a4997443892095180a5dcd781"
+}

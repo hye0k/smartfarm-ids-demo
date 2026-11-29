@@ -1,0 +1,18 @@
+{
+  "output_mode": "two_stage_frozen_binary_v1",
+  "classes": [
+    "Normal",
+    "backdoor",
+    "ddos",
+    "dos",
+    "injection",
+    "mitm",
+    "password",
+    "ransomware",
+    "scanning",
+    "xss"
+  ],
+  "normal_index": 0,
+  "attack_score": "exact frozen binary stage1 attack score; no rescaling",
+  "attack_type": "stage2 argmax among nine attacks only when stage1 score >=0.42"
+}

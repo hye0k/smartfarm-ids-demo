@@ -1,0 +1,86 @@
+[
+  {
+    "experiment": 19,
+    "seed": 42,
+    "selected_epoch": 44,
+    "epochs_completed": 50,
+    "type_macro_f1": 0.5787750933572445,
+    "binary_macro_f1": 0.9465998156875429,
+    "attack_recall": 0.9846350832266325,
+    "far": 0.10429936305732485,
+    "purpose": "candidate",
+    "change": "User requested a two-stage B. Preserve frozen binary detector and threshold0.42; train a separate attack-only9-class MLP with unweighted CE as the two-stage baseline."
+  },
+  {
+    "experiment": 20,
+    "seed": 42,
+    "selected_epoch": 43,
+    "epochs_completed": 49,
+    "type_macro_f1": 0.5689454541177877,
+    "binary_macro_f1": 0.9465998156875429,
+    "attack_recall": 0.9846350832266325,
+    "far": 0.10429936305732485,
+    "purpose": "candidate",
+    "change": "19 restores frozen binary detection but minority attack-type separation remains weak. Apply capped square-root frequency weights only to stage2; stage1 scores and0.42 cutoff remain bitwise identical."
+  },
+  {
+    "experiment": 21,
+    "seed": 42,
+    "selected_epoch": 49,
+    "epochs_completed": 64,
+    "type_macro_f1": 0.6044071840045018,
+    "binary_macro_f1": 0.9465998156875429,
+    "attack_recall": 0.9846350832266325,
+    "far": 0.10429936305732485,
+    "purpose": "candidate",
+    "change": "20 minority weighting did not improve final gated type F1. Return to19 unweighted loss; select checkpoint by actual end-to-end gated type Macro-F1 and allow15 stale epochs so a minority-class plateau does not stop training prematurely. This is a bundled checkpoint/patience experiment."
+  },
+  {
+    "experiment": 22,
+    "seed": 42,
+    "selected_epoch": 26,
+    "epochs_completed": 41,
+    "type_macro_f1": 0.5987678356095149,
+    "binary_macro_f1": 0.9465998156875429,
+    "attack_recall": 0.9846350832266325,
+    "far": 0.10429936305732485,
+    "purpose": "candidate",
+    "change": "21 checkpoint alignment improved final type Macro-F1 but ordinal TCP mask values hide individual flag meanings. Append24 observed flag bits from the3 existing masks to stage2 only (17+24=41 inputs), keeping stage1 and21 training settings unchanged."
+  },
+  {
+    "experiment": 23,
+    "seed": 42,
+    "selected_epoch": 119,
+    "epochs_completed": 134,
+    "type_macro_f1": 0.6049532041268917,
+    "binary_macro_f1": 0.9465998156875429,
+    "attack_recall": 0.9846350832266325,
+    "far": 0.10429936305732485,
+    "purpose": "candidate",
+    "change": "22 explicit TCP bits did not beat21 on validation. Return to best experiment21 and halve stage2 learning rate, with max160 epochs to allow slower learning. Keep original binary detector fixed."
+  },
+  {
+    "experiment": 24,
+    "seed": 43,
+    "selected_epoch": 44,
+    "epochs_completed": 59,
+    "type_macro_f1": 0.5719872766285612,
+    "binary_macro_f1": 0.9465998156875429,
+    "attack_recall": 0.9846350832266325,
+    "far": 0.10429936305732485,
+    "purpose": "stability_only",
+    "change": "Stability repeat of selected experiment23 with seed43; not eligible to replace the seed42 release. Binary detector stays frozen."
+  },
+  {
+    "experiment": 25,
+    "seed": 44,
+    "selected_epoch": 44,
+    "epochs_completed": 59,
+    "type_macro_f1": 0.5752231705998858,
+    "binary_macro_f1": 0.9465998156875429,
+    "attack_recall": 0.9846350832266325,
+    "far": 0.10429936305732485,
+    "purpose": "stability_only",
+    "change": "Stability repeat of selected experiment23 with seed44; not eligible to replace the seed42 release. Binary detector stays frozen."
+  }
+]

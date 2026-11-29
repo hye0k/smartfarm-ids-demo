@@ -1,0 +1,48 @@
+{
+  "seed": 42,
+  "hidden": [
+    128,
+    64
+  ],
+  "dropout": 0.1,
+  "learning_rate": 0.0005,
+  "weight_power": 0.0,
+  "weight_cap": 10.0,
+  "optimizer": "Adam",
+  "weight_decay": 0.0,
+  "checkpoint": "type_macro_f1",
+  "patience": 15,
+  "max_epochs": 160,
+  "batch_size": 128,
+  "experiment": 23,
+  "flag_bits": false,
+  "reason": "22 explicit TCP bits did not beat21 on validation. Return to best experiment21 and halve stage2 learning rate, with max160 epochs to allow slower learning. Keep original binary detector fixed.",
+  "architecture": [
+    17,
+    128,
+    64,
+    9
+  ],
+  "binary_release": "B-MLP-v7-final-20261127",
+  "binary_sha256": "9460daaf45525d812314358bf2052fe4c811731a4997443892095180a5dcd781",
+  "binary_threshold": 0.42,
+  "class_weights": null,
+  "train_counts": [
+    3,
+    4617,
+    73,
+    2942,
+    18,
+    3540,
+    20,
+    475,
+    6124
+  ],
+  "selected_epoch": 119,
+  "epochs_completed": 134,
+  "type_train_rows": 17812,
+  "type_validation_attack_rows": 5467,
+  "source_manifest_sha256": "e4f9076a27de95b883f74166b66b6ba8c1ad43fb0208a744b4aaea89881528ba",
+  "training_logic_sha256": "cc286dc4dfc0974212c089cbdc8f2dbd5e086b790d6bd29bd931fed2431f9ff2",
+  "preprocessing": "frozen stage1 train-only transform; append24 observed flag bits only if flag_bits=true"
+}

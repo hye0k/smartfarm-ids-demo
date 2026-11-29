@@ -1,0 +1,224 @@
+{
+  "binary": {
+    "total": 9286,
+    "scored": 9286,
+    "abstained": 0,
+    "coverage": 1.0,
+    "macro_f1_scored": 0.9415408300210897,
+    "far_scored": 0.11876606683804627,
+    "attack_recall_scored": 0.9835172319847432,
+    "normal_support_total": 1945,
+    "attack_support_total": 7341,
+    "normal_abstained": 0,
+    "attack_abstained": 0,
+    "normal_coverage": 1.0,
+    "attack_coverage": 1.0,
+    "confusion_scored": {
+      "tp": 7220,
+      "tn": 1714,
+      "fp": 231,
+      "fn": 121
+    }
+  },
+  "type_macro_f1_all10": 0.5829153587321112,
+  "type_report": {
+    "Normal": {
+      "precision": 0.9340599455040872,
+      "recall": 0.8812339331619538,
+      "f1-score": 0.9068783068783068,
+      "support": 1945.0
+    },
+    "backdoor": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "ddos": {
+      "precision": 0.9316675165731769,
+      "recall": 0.9625922023182297,
+      "f1-score": 0.9468774293858513,
+      "support": 1898.0
+    },
+    "dos": {
+      "precision": 1.0,
+      "recall": 0.5882352941176471,
+      "f1-score": 0.7407407407407407,
+      "support": 17.0
+    },
+    "injection": {
+      "precision": 0.7891156462585034,
+      "recall": 0.6250962278675904,
+      "f1-score": 0.697594501718213,
+      "support": 1299.0
+    },
+    "mitm": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 10.0
+    },
+    "password": {
+      "precision": 0.8012861736334406,
+      "recall": 0.8012861736334406,
+      "f1-score": 0.8012861736334406,
+      "support": 1555.0
+    },
+    "ransomware": {
+      "precision": 0.5,
+      "recall": 0.375,
+      "f1-score": 0.42857142857142855,
+      "support": 8.0
+    },
+    "scanning": {
+      "precision": 0.3925233644859813,
+      "recall": 0.5060240963855421,
+      "f1-score": 0.4421052631578947,
+      "support": 166.0
+    },
+    "xss": {
+      "precision": 0.8183856502242153,
+      "recall": 0.9174696271470465,
+      "f1-score": 0.865099743235236,
+      "support": 2387.0
+    },
+    "accuracy": 0.849235408141288,
+    "macro avg": {
+      "precision": 0.6167038296679405,
+      "recall": 0.5656937554631452,
+      "f1-score": 0.5829153587321112,
+      "support": 9286.0
+    },
+    "weighted avg": {
+      "precision": 0.850286257865713,
+      "recall": 0.849235408141288,
+      "f1-score": 0.8472572313582267,
+      "support": 9286.0
+    }
+  },
+  "confusion": [
+    [
+      1714,
+      0,
+      18,
+      0,
+      37,
+      0,
+      25,
+      1,
+      109,
+      41
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      20,
+      0,
+      1827,
+      0,
+      34,
+      0,
+      4,
+      1,
+      9,
+      3
+    ],
+    [
+      5,
+      0,
+      2,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      18,
+      0,
+      95,
+      0,
+      812,
+      0,
+      146,
+      0,
+      2,
+      226
+    ],
+    [
+      8,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      11,
+      0,
+      14,
+      0,
+      64,
+      0,
+      1246,
+      0,
+      9,
+      211
+    ],
+    [
+      4,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    [
+      43,
+      0,
+      1,
+      0,
+      22,
+      0,
+      11,
+      0,
+      84,
+      5
+    ],
+    [
+      12,
+      0,
+      2,
+      0,
+      59,
+      0,
+      123,
+      0,
+      1,
+      2190
+    ]
+  ],
+  "binary_scores_bitwise_identical": true,
+  "scope": "Previously exposed NF source-test split; post-selection diagnosis",
+  "used_for_model_selection": false
+}

@@ -6,11 +6,12 @@ from independent_ids import PROTOCOL
 from independent_ids.inputs import adapt,validate_spec
 from cross_dataset.prepare import sha,write
 from backend.output_fusion import final_result
-from independent_ids.model_output import model_output
+from independent_ids.model_output import model_output,verify_runtime_sources
 
 def load_team(run,modality,demo=False):
     run=Path(run);pr=json.loads((run/'system_provenance.json').read_text(encoding='utf-8'));spec=json.loads((run/'input_spec.json').read_text(encoding='utf-8'))
     validate_spec(spec)
+    verify_runtime_sources(pr)
     if pr.get('protocol_id') not in {PROTOCOL,'team-ids-v7'} or pr.get('modality')!=modality or spec['modality']!=modality:raise ValueError('Wrong model/input-spec identity')
     if not demo and pr.get('technical_check_only') is not False:raise ValueError('Technical model is not a completed IDS')
     for key,name in [('artifact_sha256','pipeline.joblib'),('training_config_sha256','training_config.json'),('input_spec_sha256','input_spec.json')]:

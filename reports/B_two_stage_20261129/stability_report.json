@@ -1,0 +1,16 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "validation_type_macro_f1": [
+    0.6049532041268917,
+    0.5719872766285612,
+    0.5752231705998858
+  ],
+  "mean": 0.5840545504517796,
+  "std_population": 0.014836510068580186,
+  "selected_seed_unchanged": 42,
+  "used_to_choose_lucky_seed": false
+}

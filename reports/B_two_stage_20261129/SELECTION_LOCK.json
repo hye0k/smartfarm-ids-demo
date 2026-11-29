@@ -1,0 +1,18 @@
+{
+  "release_id": "B-MLP-v7-two-stage-20261129",
+  "selected_experiment": 23,
+  "seed": 42,
+  "model_sha256": "51b7420818b476630541d894691d164c28aa56651ab9a813e91ba24e560c04bb",
+  "selection_split": "model_validation",
+  "selection_plan_sha256": "5cc6a3a35a0dc78ef5d1aa3102ece8d99cf9130d1536434a14f27e415fb8be59",
+  "selection_rule": "highest final gated ten-class validation Macro-F1; ties lower attack-validation CE then earlier experiment",
+  "candidate_result_sha256": {
+    "19": "011c0234239e740ca09c74eece57efc81d2aec16c39cd10e561ca6293f0027df",
+    "20": "9cec6a6d82f27df0536dfd8a5dccc333a374a42909faf2e7018472869e0f9d0a",
+    "21": "7d22176289221609c7fd6bad849a7f3b494cd67a9acc7ed96f79144488365bba",
+    "22": "1efbc4e05ceb764d5aae4ac00fde9ca2f7be62e79f66439bd97db40e874a34fb",
+    "23": "a18bba60fc1cd0af023824e76d9e92c336e1db451aef66943fd3f6423f9d9bc3"
+  },
+  "source_test_or_farm_used_for_selection": false,
+  "stability_seeds_do_not_reselect": true
+}

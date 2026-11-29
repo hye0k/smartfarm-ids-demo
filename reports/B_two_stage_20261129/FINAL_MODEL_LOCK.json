@@ -1,0 +1,19 @@
+{
+  "release_id": "B-MLP-v7-two-stage-20261129",
+  "selected_experiment": 23,
+  "source_test_used_for_selection": false,
+  "farm_used_for_selection": false,
+  "original_binary_release_unchanged": true,
+  "experiment16_preserved": true,
+  "artifacts_sha256": {
+    "pipeline.joblib": "51b7420818b476630541d894691d164c28aa56651ab9a813e91ba24e560c04bb",
+    "binary_pipeline.joblib": "9460daaf45525d812314358bf2052fe4c811731a4997443892095180a5dcd781",
+    "type_pipeline.joblib": "4c26eb95ac40c85b131cffd3066e2f3c0c81e0f5ada068e9a450aab0dd18ac1b",
+    "type_model_state.pt": "4aa0e26783c3b955ba4cdda280dfa092692aa3c39a73ad1dabf8f100bca6df68",
+    "input_spec.json": "8b0b8077022c15f25570c64c2b36d3b60ea7067f222101613ef1896e4d29767c",
+    "class_mapping.json": "189f84011b30bcb032f384449079b06ef7de864d7dc8683d2708e8390d5d7e74",
+    "training_config.json": "3a9c541fd7deae11de0cd86ae99c3fdc067731d8eaafe04bbd8ce6347356d453",
+    "individual_decision_policy.json": "d53e621550af031488083cca5dc1d33b48934b668b433858359ad50493c10ecf",
+    "system_provenance.json": "5b4294e8d6748fc1ed6c643290ae438c2afc59e86c71a2fdfb3f7759bb54d88b"
+  }
+}

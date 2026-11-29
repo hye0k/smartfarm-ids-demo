@@ -1,0 +1,17 @@
+{
+  "architecture": "frozen binary stage1 + attack-only stage2",
+  "selection_split": "model_validation",
+  "primary": "highest end-to-end gated ten-class Macro-F1; ties lower validation attack-only CE, then earlier experiment",
+  "binary_score_requirement": "bitwise identical to frozen binary release; threshold0.42 unchanged",
+  "candidate_experiments": [
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "stability_repeats": "selected configuration seeds43 and44, not candidate selection",
+  "source_test_or_farm_used_for_selection": false,
+  "A_modified": false,
+  "replaces": "single-stage selection_plan17-18 due to user request for two-stage B"
+}

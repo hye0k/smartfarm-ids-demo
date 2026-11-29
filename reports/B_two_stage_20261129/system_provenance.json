@@ -1,0 +1,46 @@
+{
+  "protocol_id": "team-ids-v7",
+  "modality": "nids",
+  "role": "B",
+  "algorithm": "pytorch_two_stage_mlp",
+  "technical_check_only": false,
+  "model_input_features": [
+    "PROTOCOL",
+    "IN_BYTES",
+    "IN_PKTS",
+    "OUT_BYTES",
+    "OUT_PKTS",
+    "DURATION_IN",
+    "DURATION_OUT",
+    "MAX_IP_PKT_LEN",
+    "TCP_FLAGS",
+    "CLIENT_TCP_FLAGS",
+    "SERVER_TCP_FLAGS",
+    "TCP_WIN_MAX_IN",
+    "TCP_WIN_MAX_OUT"
+  ],
+  "artifact_sha256": "51b7420818b476630541d894691d164c28aa56651ab9a813e91ba24e560c04bb",
+  "training_config_sha256": "3a9c541fd7deae11de0cd86ae99c3fdc067731d8eaafe04bbd8ce6347356d453",
+  "input_spec_sha256": "8b0b8077022c15f25570c64c2b36d3b60ea7067f222101613ef1896e4d29767c",
+  "class_mapping_sha256": "189f84011b30bcb032f384449079b06ef7de864d7dc8683d2708e8390d5d7e74",
+  "decision_policy_sha256": "d53e621550af031488083cca5dc1d33b48934b668b433858359ad50493c10ecf",
+  "adapter_sha256": "616ed7ee2cba29f30077f6fc264feebe151f829b3d6774483b9094b93037fc00",
+  "binary_artifact_sha256": "9460daaf45525d812314358bf2052fe4c811731a4997443892095180a5dcd781",
+  "training_datasets": [
+    "nf-ton-iot-v2"
+  ],
+  "target_used_for_model_fit": false,
+  "target_used_for_model_selection": false,
+  "joint_evaluation_ready": false,
+  "release_id": "B-MLP-v7-two-stage-20261129",
+  "runtime_versions": {
+    "python": "3.12.14",
+    "torch": "2.15.0+cpu",
+    "pandas": "3.1.1"
+  },
+  "runtime_source_text_sha256": {
+    "nids/two_stage_mlp.py": "587dff35033c792725538974fbba741aba182b38ea9add7dae66162ee7b58c32",
+    "nids/pytorch_mlp.py": "9c36ab7384277dde25e0f7247b7796adb737962db3b4ce74213670989d8d89a9",
+    "independent_ids/model_output.py": "549afccd65fc9920620d23c186d08e2877d102ef1aaaa9f98ee206d4df003459"
+  }
+}

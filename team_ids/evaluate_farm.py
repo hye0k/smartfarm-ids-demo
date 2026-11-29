@@ -6,11 +6,12 @@ from team_ids.network import FEATURES
 from team_ids.farm_inputs import prepare_farm_inputs
 from cross_dataset.prepare import sha,write
 from backend.output_fusion import metrics
-from independent_ids.model_output import model_output
+from independent_ids.model_output import model_output,verify_runtime_sources
 
 def evaluate(run,data,out,technical=False):
     if out.exists():raise FileExistsError(out)
     p=json.loads((run/'system_provenance.json').read_text(encoding='utf-8'))
+    verify_runtime_sources(p)
     if p.get('protocol_id')!='team-ids-v7' or p.get('modality')!='nids' or p.get('model_input_features')!=FEATURES:raise ValueError('Current NF/Farm13 NIDS required')
     if not technical and p.get('technical_check_only') is not False:raise ValueError('Use completed model for research evaluation')
     if p['artifact_sha256']!=sha(run/'pipeline.joblib'):raise ValueError('Changed model')
