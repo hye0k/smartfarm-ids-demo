@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse,json
 import joblib,numpy as np,pandas as pd
 from team_ids.network import FEATURES
+from team_ids.farm_inputs import prepare_farm_inputs
 from cross_dataset.prepare import sha,write
 from backend.output_fusion import metrics
 
@@ -14,17 +15,25 @@ def evaluate(run,data,out,technical=False):
     if p['artifact_sha256']!=sha(run/'pipeline.joblib'):raise ValueError('Changed model')
     m=json.loads((data/'manifest.json').read_text(encoding='utf-8'))
     if sha(data/'farm_external.parquet')!=m['file_sha256']:raise ValueError('Changed external data')
-    d=pd.read_parquet(data/'farm_external.parquet');x=d[FEATURES].copy()
-    good=np.isfinite(x.to_numpy(float)).all(axis=1)&(x.to_numpy(float)>=0).all(axis=1)
-    x['PROTOCOL']=x.PROTOCOL.map(lambda v:str(int(v)))
+    policy_path=run/'individual_decision_policy.json'
+    if not policy_path.exists():raise ValueError('Frozen individual_decision_policy.json required; no implicit 0.5 threshold')
+    policy=json.loads(policy_path.read_text(encoding='utf-8'))
+    threshold=policy.get('threshold')
+    if isinstance(threshold,bool) or not isinstance(threshold,(int,float)) or not np.isfinite(threshold) or not 0<=threshold<=1:raise ValueError('Invalid frozen decision threshold')
+    if policy.get('model_sha256')!=p['artifact_sha256']:raise ValueError('Decision policy does not match model')
+    d=pd.read_parquet(data/'farm_external.parquet');x,valid,input_audit=prepare_farm_inputs(d)
+    good=valid.to_numpy()
     pipe=joblib.load(run/'pipeline.joblib');scores=np.full(len(d),np.nan)
     for start in range(0,len(d),20000):
         ids=np.flatnonzero(good[start:start+20000])+start
         if len(ids):scores[ids]=pipe.predict_proba(x.iloc[ids])[:,list(pipe.classes_).index(1)]
-    if not np.isfinite(scores[good]).all():raise ValueError('Invalid output score')
-    rows=[(int(y),bool(s>=.5) if ok else None) for y,s,ok in zip(d.target_binary,scores,good)]
+    if not (np.isfinite(scores[good])&(scores[good]>=0)&(scores[good]<=1)).all():raise ValueError('Invalid output score')
+    rows=[(int(y),bool(s>=threshold) if ok else None) for y,s,ok in zip(d.target_binary,scores,good)]
     report={'protocol_id':'team-ids-v7','scope':'NIDS-only external capture-scenario evaluation','technical_check_only':technical,'metrics':metrics(rows),'model_sha256':p['artifact_sha256'],'input_support':{'ok':int(good.sum()),'invalid_input':int((~good).sum())},'used_for_fit_or_selection':False,'limitations':['Scenario labels are not per-flow verified attack truth.','NFStream and nProbe segmentation may differ.','No host or weighted integration evaluation is performed.']}
-    out.mkdir();write(out/'report.json',report)
+    report.update(threshold=threshold,decision_policy_sha256=sha(policy_path),
+                  source_data_sha256=m['file_sha256'],input_adapter=input_audit,
+                  input_adapter_sha256=sha(Path(__file__).with_name('farm_inputs.py')))
+    out.mkdir(parents=True);write(out/'report.json',report)
     pd.DataFrame({'row_id':d.row_id,'status':np.where(good,'ok','invalid_input'),'attack_score':scores}).to_parquet(out/'outputs.parquet',index=False)
     return report
 
