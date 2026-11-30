@@ -48,7 +48,7 @@ Flow 한 행의13개 피처를 전처리해17차원으로 만든다.1단계 MLP1
 | 로컬 `NIDS_B_유형보류_정책` | 유형 보류 기준·실행 예시·정책 잠금 |
 | `nids/b_role/inference.py` | B 전용 유형 보류 출력 실행 |
 | `nids/b_role/review.py` | 오류 분석·검증 기준 선택·Farm 진단 재현 |
-| `team_ids/notebooks/B_role_review_final.ipynb` | 이번 분석을 공부할 수 있는 최종 노트북 |
+| `team_ids/notebooks/B_experiment_results.ipynb` | 01~42회차 결과·설정·해석 통합본. 학습 코드 제외 |
 | `reports/role_b/review_20261129` | 행별 자료를 제외한 집계 보고서·그래프 |
 
 기존 공통 실행기는23회차의 기본 출력을 유지한다. **유형 보류 기능을 사용하려면 아래B 전용 명령을 사용한다.** 출력 계약은기존 `output-fusion-v1`과 같다. 모듈 내부 구현과 정책 변경으로 시스템 식별자는 달라진다.
@@ -60,6 +60,8 @@ python -m nids.b_role.inference --cases ../NIDS_B_유형보류_정책/example_ca
 ```
 
 ## 5. 같은 목적의 회차 묶음
+
+개별 실험 노트북과 중복 결과 노트북은 통합본으로 교체했다. 로컬 `NIDS_B_실험`에는 코랩 실행 노트북, `B_MLP_data.zip`, `B_실험결과_통합.ipynb`, `README.md`만 남겼다. 실행 코드와 결과 보고를 구분하며 확정 모델은 변경하지 않았다.
 
 | 회차 | 목적과 결론 |
 | --- | --- |
