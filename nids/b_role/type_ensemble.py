@@ -154,13 +154,24 @@ def run_batch(cases,model,evaluation_id,split='demo'):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    for key in ['package','cases','out']:p.add_argument('--'+key,type=Path,required=True)
+    for key in ['package','out']:p.add_argument('--'+key,type=Path,required=True)
+    inputs=p.add_mutually_exclusive_group(required=True)
+    inputs.add_argument('--cases',type=Path);inputs.add_argument('--input',type=Path)
+    p.add_argument('--column-map',type=Path);p.add_argument('--units',type=Path);p.add_argument('--confirm-csv-units',action='store_true')
     p.add_argument('--evaluation-id',required=True);p.add_argument('--split',choices=['demo','fusion_validation','test'],default='demo')
     p.add_argument('--input-profile',choices=['nf','farm'],default='nf');p.add_argument('--diagnostics-out',type=Path)
     args=p.parse_args();torch.set_num_threads(2)
     model=TypeEnsemble(args.package,args.input_profile)
-    cases=[json.loads(s) for s in args.cases.read_text(encoding='utf-8').splitlines() if s.strip()]
-    batch,detail=run_batch(cases,model,args.evaluation_id,args.split)
+    if args.input:
+        from nids.b_role.input_adapter import read_input,predict_input
+        config=lambda path:json.loads(path.read_text(encoding='utf-8')) if path else None
+        batch,detail=predict_input(read_input(args.input),model,args.evaluation_id,args.split,
+            config(args.column_map),config(args.units),args.confirm_csv_units)
+        from backend.output_fusion import check_batch
+        check_batch(batch)
+    else:
+        cases=[json.loads(s) for s in args.cases.read_text(encoding='utf-8').splitlines() if s.strip()]
+        batch,detail=run_batch(cases,model,args.evaluation_id,args.split)
     for path,value in [(args.out,batch),(args.diagnostics_out,detail)]:
         if path:
             path.parent.mkdir(parents=True,exist_ok=True)

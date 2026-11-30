@@ -1,0 +1,15 @@
+{
+  "rows": 64,
+  "renaming_verified": true,
+  "seconds_to_ms_verified": true,
+  "protocol_names_verified": true,
+  "scores_match_direct_model": true,
+  "types_match_direct_model": true,
+  "source_event_ids_preserved": true,
+  "target_columns_not_used": true,
+  "shared_case_json_verified": true,
+  "missing_eight_features_rejected": true,
+  "zero_filling": false,
+  "model_system_sha256": "3048ddc5bd58e7481db7e935ff0d58c8e1876da7b976deecab240cf88beb513b",
+  "external_system_sha256": "702c03a7f4e914be17305fe62a0768570e73a2b6dee1ad2b4702d76aec2eb488"
+}

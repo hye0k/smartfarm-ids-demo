@@ -17,7 +17,7 @@
 
 | 파일 | 용도 |
 | --- | --- |
-| `B_단일파일_전체실행.ipynb` | 코랩에서 모두 실행. 코드 셀 6개, 재학습 없음 |
+| `B_단일파일_전체실행.ipynb` | 코랩에서 모두 실행. 코드 셀 7개, 재학습 없음 |
 | `B_MLP_data.zip` | 모델·전처리·NF 개발 표본. 압축 해제하지 않고 노트북 실행 중 선택 |
 | `B_실험결과_통합.ipynb` | 로컬의 01~42회차 결과·설정·해석. 학습 코드 제외 |
 | `README.md` | 로컬 실행 안내 |
@@ -34,11 +34,23 @@ python -m nids.b_role.type_ensemble --package ../NIDS_B_실험/B_MLP_data.zip --
 
 출력의 `attack_score`는 A의 연속 점수다. 정상에서는 `attack_type=null`, 공격에서는 추정 유형 이름을 반환한다. `invalid_input`, `unavailable`, `error` 상태에서는 점수·유형 모두 null이다. 유형 확률은 실제 사고 확률로 보정된 값이 아니다.
 
+## 외부 CSV·JSON 연결
+
+노트북의 **3-1 외부 입력 변환**에서 `RUN_EXTERNAL=True`로 켠다. 컬럼 이름은 `COLUMN_MAP`, 단위는 `INPUT_UNITS`로 명시하며, 나머지 CSV 단위가 맞는지 확인하고 `CONFIRM_CSV_UNITS=True`로 설정한다. 프로토콜 이름을 번호로, 방향별 지속시간 초를 밀리초로 변환할 수 있다. 원본·추출 방향의 의미를 자동 검증하거나 없는 관측을 생성하지 않는다.
+
+이미 13개 이름·의미·단위가 맞는 CSV는 다음처럼 실행한다. 이름이나 단위가 다르면 JSON 설정 파일을 `--column-map mapping.json --units units.json`으로 추가한다.
+
+```powershell
+python -m nids.b_role.type_ensemble --package ../NIDS_B_실험/B_MLP_data.zip --input traffic.csv --confirm-csv-units --evaluation-id preview-01 --out predictions.json --diagnostics-out conversion.json
+```
+
+`--input`은 CSV·shared-case JSON/JSONL을 읽는다. 기존 `--cases` JSONL 실행도 유지한다. 결과에는 처리하지 못한 행과 부족한 필드를 남긴다. X 계열 자료에서 8개 필수 관측이 없다면 변환만으로 보완되지 않는다. 모델·가중치는 변경하지 않았다.
+
 ## 확인한 결과
 
 기존 NF 시험 9,286행에서 정상+공격 9종 정확도 **87.29%**, Weighted-F1 **87.15%**, 10종 Macro-F1 **62.72%**, 정확한 공격 유형 **6,328건**이다. A 단독보다 정확한 유형은 22건 늘었고 전체 정확도·Weighted-F1은 소폭 높아졌다. Macro-F1은 62.79→62.72%로 소폭 낮아 모든 유형의 균형 성능 향상을 주장하지 않는다.
 
-A의 이진 공격 재현율 **98.60%**, FAR **8.59%**는 그대로다. 모델 복원 전후와 기존 연구 코드의 점수·이진 판단·유형을 대조했고, 25개 관련 테스트 및 공통 출력·손상 ZIP 거부·CLI 검수를 통과했다. 별도 폴더의 새 Jupyter 커널에서 노트북 6개 코드 셀을 모두 실행했다. 실제 Google Colab 서버에서 직접 검증한 것은 아니다.
+A의 이진 공격 재현율 **98.60%**, FAR **8.59%**는 그대로다. 모델 복원 전후와 기존 연구 코드의 점수·이진 판단·유형을 대조했고, 35개 관련 테스트 및 공통 출력·손상 ZIP 거부·CLI 검수를 통과했다. 별도 폴더의 새 Jupyter 커널에서 노트북 7개 코드 셀을 모두 실행했다. 실제 Google Colab 서버에서 직접 검증한 것은 아니다.
 
 ## 완료와 남은 일
 

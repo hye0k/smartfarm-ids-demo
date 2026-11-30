@@ -1,5 +1,5 @@
 {
-  "code_cells": 6,
+  "code_cells": 7,
   "errors": 0,
   "project_files_required": false,
   "required_inputs": [
@@ -8,5 +8,6 @@
   ],
   "same_source_test_metrics": true,
   "common_output_valid": true,
+  "external_input_enabled": false,
   "warning": "Verified with a fresh local Jupyter kernel, not a live Google Colab server."
 }

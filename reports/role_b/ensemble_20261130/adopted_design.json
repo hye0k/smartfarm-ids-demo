@@ -22,7 +22,9 @@
   "B_old_type_abstention_policy_reusable": false,
   "note": "User chose this prototype after reviewing existing test results. No fresh independent-test improvement or rare-class superiority is claimed.",
   "runtime": "nids.b_role.type_ensemble",
-  "runtime_system_sha256": "92368eb7e0df84c76a0a6f1feac1f179e0a8f9e8331391856174b9b561bac952",
+  "runtime_system_sha256": "3048ddc5bd58e7481db7e935ff0d58c8e1876da7b976deecab240cf88beb513b",
   "model_package_sha256": "db8dff9aba74524e971ca398116e1296d0ddd198180f2e91126f80704286ed6f",
-  "validation_scope": "CLI and fresh local Jupyter kernel; actual Colab server and web/HIDS integration separate"
+  "validation_scope": "CLI and fresh local Jupyter kernel; actual Colab server and web/HIDS integration separate",
+  "input_adapter": "nids.b_role.input_adapter",
+  "external_preview_system_sha256": "702c03a7f4e914be17305fe62a0768570e73a2b6dee1ad2b4702d76aec2eb488"
 }
