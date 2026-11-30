@@ -1,0 +1,12 @@
+{
+  "code_cells": 6,
+  "errors": 0,
+  "project_files_required": false,
+  "required_inputs": [
+    "B_단일파일_전체실행.ipynb",
+    "B_MLP_data.zip"
+  ],
+  "same_source_test_metrics": true,
+  "common_output_valid": true,
+  "warning": "Verified with a fresh local Jupyter kernel, not a live Google Colab server."
+}

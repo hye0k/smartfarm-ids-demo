@@ -1,6 +1,6 @@
 {
   "design_id": "A-binary_AB-type80-20-v1",
-  "status": "design_selected_runtime_not_yet_integrated",
+  "status": "runtime_and_colab_verified_web_and_HIDS_integration_separate",
   "binary_score_source": "A",
   "binary_threshold": 0.4964379668235779,
   "type_fusion": "0.8 * A_conditional_type_probabilities + 0.2 * B_conditional_type_probabilities",
@@ -20,5 +20,8 @@
     "binary_attack_recall"
   ],
   "B_old_type_abstention_policy_reusable": false,
-  "note": "User chose this prototype after reviewing existing test results. No fresh independent-test improvement or rare-class superiority is claimed."
+  "note": "User chose this prototype after reviewing existing test results. No fresh independent-test improvement or rare-class superiority is claimed.",
+  "runtime": "nids.b_role.type_ensemble",
+  "runtime_system_sha256": "92368eb7e0df84c76a0a6f1feac1f179e0a8f9e8331391856174b9b561bac952",
+  "model_package_sha256": "db8dff9aba74524e971ca398116e1296d0ddd198180f2e91126f80704286ed6f"
 }

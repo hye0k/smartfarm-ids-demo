@@ -1,0 +1,24 @@
+{
+  "model_validation": {
+    "rows": 6723,
+    "normal_attack_accuracy": 0.9788784768704447,
+    "exact_ten_class_accuracy": 0.8884426595269969,
+    "weighted_f1": 0.8857996294040806,
+    "ten_class_macro_f1": 0.650385265410416,
+    "correct_attack_types": 4788,
+    "A_score_max_absolute_difference": 0.0,
+    "A_decisions_unchanged": true,
+    "type_predictions_match_research": true
+  },
+  "source_test": {
+    "rows": 9286,
+    "normal_attack_accuracy": 0.9709239715701056,
+    "exact_ten_class_accuracy": 0.8729269868619427,
+    "weighted_f1": 0.871472988903965,
+    "ten_class_macro_f1": 0.627239361910466,
+    "correct_attack_types": 6328,
+    "A_score_max_absolute_difference": 0.0,
+    "A_decisions_unchanged": true,
+    "type_predictions_match_research": true
+  }
+}

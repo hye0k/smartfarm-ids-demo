@@ -1,0 +1,28 @@
+{
+  "package_id": "A-binary_AB-type80-20-v1",
+  "files": {
+    "preprocessor.json": "54f62b21dd08a8c1c5b5fbdbcf3395d5a913979c6f527e66d684bac46740e574",
+    "class_names.json": "d3e955cbacb5d0ace2efc9dfd2719476ea96c3ee0ac603e61f2ba7660a58aa9e",
+    "input_spec.json": "8b0b8077022c15f25570c64c2b36d3b60ea7067f222101613ef1896e4d29767c",
+    "type_weights.npz": "178a324738424fdf28d5048badbdfc409acbe8dacd32cb052f65c6c2814da58c",
+    "A_preprocessor.json": "da9a17db2b2a3b1f70c1479dec59b411ca1100e1931f4e1441e28a822f8ae9a7",
+    "A_binary.ubj": "7610e34f33ad6aec2e09a3c31bc3c850db9af66c10ac57c0669aa3a4c5a1d75e",
+    "A_type.ubj": "086bf021ed3156a35b3c7402b9cbc365d224afb6cf10c0bf35ea87bd5010ad1e",
+    "ensemble_policy.json": "287706df88fbca7f0f75f163c667369397b47247fbba6c76d1f3f1f4fc886e31"
+  },
+  "source_A_commit": "7c1e7fe",
+  "source_A_binary_sha256": "6e3f5d82dc5909f1d4323678d2ca3d9d468ae84bec84bcbd7bb9dc87d859cf98",
+  "source_A_type_sha256": "f9f9a4fb5e28bd422444c19199bffc7ea9a16ec9fa353164bb4bb67e521afea3",
+  "source_B_release_sha256": "51b7420818b476630541d894691d164c28aa56651ab9a813e91ba24e560c04bb",
+  "data_files": {
+    "data/train_inputs.csv": "6ce84a351904fc8b2841686e66dd377aa4961443bbf3f86bb62e899055634bca",
+    "data/train_labels.csv": "25a8222256fef666f37c74fe151a5cddddef90a070ca8bc820a26890c161eb61",
+    "data/model_validation_inputs.csv": "ef6af13fa5efd88e1092f65109ccfd548b3164b09ccb8e6e996d34d33ef13bf7",
+    "data/model_validation_labels.csv": "4d16738e38f49252be2ba6b6972383bd8c0da68a247122959c3eb0c412954892",
+    "data/source_test_inputs.csv": "84b269d7ffc5e7655e7252d3a7cab4bdbf2415d1574bbcdf87f558e43e273fa3",
+    "data/source_test_labels.csv": "cf5c8c94b363571fe3991a302f59c2b98f8e8f3e07268d5cf9f160279b0ea7f6"
+  },
+  "trained_model_changed": false,
+  "format": "XGBoost native UBJ, JSON preprocessing, NumPy B type weights; no pickle",
+  "data_scope": "existing NF development partitions only; no Farm or full original dataset"
+}
