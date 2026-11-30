@@ -1,0 +1,190 @@
+{
+  "A": {
+    "overall_exact_accuracy": 0.8705578289898772,
+    "weighted_f1": 0.8692752473963592,
+    "macro_f1": 0.6278837679861019,
+    "correct_types": 6306,
+    "exact_type_recall_all_attacks": 0.8590110339190846,
+    "conditional_type_accuracy_detected_true_attacks": 0.8712351478308925,
+    "binary_accuracy": 0.9709239715701056,
+    "attack_precision": 0.9774476704929101,
+    "attack_recall": 0.9859692140035418,
+    "FAR": 0.08586118251928021,
+    "per_class": [
+      {
+        "class": "Normal",
+        "support": 1945,
+        "correct": 1778,
+        "precision": 0.9452418926103137,
+        "recall": 0.9141388174807198,
+        "f1": 0.9294302143230528
+      },
+      {
+        "class": "backdoor",
+        "support": 1,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "class": "ddos",
+        "support": 1898,
+        "correct": 1823,
+        "precision": 0.9514613778705637,
+        "recall": 0.9604847207586934,
+        "f1": 0.955951756685894
+      },
+      {
+        "class": "dos",
+        "support": 17,
+        "correct": 10,
+        "precision": 0.6666666666666666,
+        "recall": 0.5882352941176471,
+        "f1": 0.625
+      },
+      {
+        "class": "injection",
+        "support": 1299,
+        "correct": 892,
+        "precision": 0.8236380424746076,
+        "recall": 0.6866820631254812,
+        "f1": 0.7489504617968094
+      },
+      {
+        "class": "mitm",
+        "support": 10,
+        "correct": 2,
+        "precision": 0.4,
+        "recall": 0.2,
+        "f1": 0.26666666666666666
+      },
+      {
+        "class": "password",
+        "support": 1555,
+        "correct": 1287,
+        "precision": 0.8074027603513174,
+        "recall": 0.827652733118971,
+        "f1": 0.8174023499523657
+      },
+      {
+        "class": "ransomware",
+        "support": 8,
+        "correct": 3,
+        "precision": 1.0,
+        "recall": 0.375,
+        "f1": 0.5454545454545454
+      },
+      {
+        "class": "scanning",
+        "support": 166,
+        "correct": 89,
+        "precision": 0.483695652173913,
+        "recall": 0.536144578313253,
+        "f1": 0.5085714285714285
+      },
+      {
+        "class": "xss",
+        "support": 2387,
+        "correct": 2200,
+        "precision": 0.8445297504798465,
+        "recall": 0.9216589861751152,
+        "f1": 0.8814102564102564
+      }
+    ]
+  },
+  "41": {
+    "overall_exact_accuracy": 0.8729269868619427,
+    "weighted_f1": 0.871472988903965,
+    "macro_f1": 0.627239361910466,
+    "correct_types": 6328,
+    "exact_type_recall_all_attacks": 0.8620079008309495,
+    "conditional_type_accuracy_detected_true_attacks": 0.874274661508704,
+    "binary_accuracy": 0.9709239715701056,
+    "attack_precision": 0.9774476704929101,
+    "attack_recall": 0.9859692140035418,
+    "FAR": 0.08586118251928021,
+    "per_class": [
+      {
+        "class": "Normal",
+        "support": 1945,
+        "correct": 1778,
+        "precision": 0.9452418926103137,
+        "recall": 0.9141388174807198,
+        "f1": 0.9294302143230528
+      },
+      {
+        "class": "backdoor",
+        "support": 1,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "class": "ddos",
+        "support": 1898,
+        "correct": 1834,
+        "precision": 0.9507516848107828,
+        "recall": 0.9662802950474183,
+        "f1": 0.9584530964201725
+      },
+      {
+        "class": "dos",
+        "support": 17,
+        "correct": 10,
+        "precision": 0.625,
+        "recall": 0.5882352941176471,
+        "f1": 0.6060606060606061
+      },
+      {
+        "class": "injection",
+        "support": 1299,
+        "correct": 888,
+        "precision": 0.8449096098953378,
+        "recall": 0.6836027713625866,
+        "f1": 0.7557446808510638
+      },
+      {
+        "class": "mitm",
+        "support": 10,
+        "correct": 2,
+        "precision": 0.4,
+        "recall": 0.2,
+        "f1": 0.26666666666666666
+      },
+      {
+        "class": "password",
+        "support": 1555,
+        "correct": 1294,
+        "precision": 0.8117942283563363,
+        "recall": 0.8321543408360128,
+        "f1": 0.8218482057796126
+      },
+      {
+        "class": "ransomware",
+        "support": 8,
+        "correct": 3,
+        "precision": 1.0,
+        "recall": 0.375,
+        "f1": 0.5454545454545454
+      },
+      {
+        "class": "scanning",
+        "support": 166,
+        "correct": 89,
+        "precision": 0.4810810810810811,
+        "recall": 0.536144578313253,
+        "f1": 0.5071225071225072
+      },
+      {
+        "class": "xss",
+        "support": 2387,
+        "correct": 2208,
+        "precision": 0.8421052631578947,
+        "recall": 0.9250104733975701,
+        "f1": 0.8816130964264324
+      }
+    ]
+  }
+}

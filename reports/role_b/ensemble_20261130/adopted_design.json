@@ -1,0 +1,24 @@
+{
+  "design_id": "A-binary_AB-type80-20-v1",
+  "status": "design_selected_runtime_not_yet_integrated",
+  "binary_score_source": "A",
+  "binary_threshold": 0.4964379668235779,
+  "type_fusion": "0.8 * A_conditional_type_probabilities + 0.2 * B_conditional_type_probabilities",
+  "type_decision": "align nine type labels by name; argmax only for A attack decisions; otherwise null",
+  "A_base_model_unchanged": true,
+  "B_base_model_unchanged": true,
+  "weight_source": "experiment41 original model_validation ten-class Macro-F1 winner; no new weight tuning",
+  "reporting_focus": [
+    "end_to_end_ten_class_accuracy",
+    "weighted_f1",
+    "correct_attack_type_count"
+  ],
+  "also_report": [
+    "ten_class_macro_f1",
+    "per_class_recall",
+    "binary_FAR",
+    "binary_attack_recall"
+  ],
+  "B_old_type_abstention_policy_reusable": false,
+  "note": "User chose this prototype after reviewing existing test results. No fresh independent-test improvement or rare-class superiority is claimed."
+}
