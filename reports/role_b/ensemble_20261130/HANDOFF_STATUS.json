@@ -1,0 +1,27 @@
+{
+  "nids_prototype_complete": true,
+  "ready_for_web_and_hids_integration": true,
+  "A_B_models_retrained": false,
+  "binary_source": "A",
+  "type_weights": {
+    "A": 0.8,
+    "B": 0.2
+  },
+  "common_contract": "output-fusion-v1",
+  "input_profile": "nids-nf-farm-ip13-v1",
+  "logical_features": 13,
+  "related_tests_passed": 25,
+  "fresh_local_notebook_code_cells_executed": 6,
+  "actual_google_colab_server_tested": false,
+  "web_service_connected": false,
+  "same_event_hids_integration_validated": false,
+  "new_independent_or_real_farm_validation_completed": false,
+  "bundle_file": "NIDS_A80_B20_코랩_실행묶음.zip",
+  "bundle_sha256": "bb312d43fdc5b0c28d7ee65c9d6c44540b7af226c6314b9d319145a9c396cc58",
+  "pending_work": [
+    "Run the two delivered files once on the intended Google Colab account.",
+    "Connect the NIDS runner to the demo website.",
+    "Validate same-event HIDS inputs and select NIDS/HIDS fusion policy separately.",
+    "Evaluate new independent or actual farm traffic before deployment claims."
+  ]
+}
