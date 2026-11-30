@@ -1,0 +1,22 @@
+{
+  "experiments": {
+    "37": "raw-score logistic OOF",
+    "38": "logit-score logistic OOF",
+    "39": "interaction logistic OOF",
+    "40": "shallow score-only XGBoost OOF with A-only ablation"
+  },
+  "folds": 5,
+  "seed": 20261130,
+  "C_grid": [
+    0.1,
+    1.0
+  ],
+  "recall_floor": 0.987012987012987,
+  "selection": "minimum pooled OOF FP subject to A recall floor; ties higher TP, then unchanged A",
+  "base_models": "unchanged A and original B",
+  "labels_used": "original model_validation only",
+  "explanation": "Every meta OOF score is from a combiner not fit on that row or its feature_hash group. Base B had prior validation selection, so this is not full nested CV of the original development.",
+  "prior_test_known": true,
+  "test_for_selection": false,
+  "farm_for_selection": false
+}

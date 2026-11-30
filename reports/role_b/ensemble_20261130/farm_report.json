@@ -1,0 +1,63 @@
+{
+  "metrics": {
+    "A": {
+      "TN": 5464,
+      "FP": 376,
+      "FN": 512584,
+      "TP": 314170,
+      "recall": 0.38000420923273426,
+      "FAR": 0.06438356164383562,
+      "macro_f1": 0.285703520733956,
+      "AUROC": 0.48545644973454694,
+      "threshold": 0.4964379668235779
+    },
+    "B": {
+      "TN": 5699,
+      "FP": 141,
+      "FN": 683680,
+      "TP": 143074,
+      "recall": 0.17305510466233004,
+      "FAR": 0.024143835616438358,
+      "macro_f1": 0.1557011000364523,
+      "AUROC": 0.7207495650136407,
+      "threshold": 0.42
+    },
+    "selected": {
+      "TN": 5464,
+      "FP": 376,
+      "FN": 512584,
+      "TP": 314170,
+      "recall": 0.38000420923273426,
+      "FAR": 0.06438356164383562,
+      "macro_f1": 0.285703520733956,
+      "AUROC": 0.48545644973454694,
+      "threshold": 0.4964379668235779
+    }
+  },
+  "selected_experiment": 0,
+  "adapter": {
+    "adapter_version": "farm-tcp-low8-v1",
+    "rule": "validate integer 0..511, then flags & 0xFF; model range 0..255 inclusive",
+    "rows": 832594,
+    "normalized_rows": 1766,
+    "invalid_flag_rows": 0,
+    "fields": {
+      "TCP_FLAGS": {
+        "normalized_values": 1766,
+        "invalid_values": 0
+      },
+      "CLIENT_TCP_FLAGS": {
+        "normalized_values": 1760,
+        "invalid_values": 0
+      },
+      "SERVER_TCP_FLAGS": {
+        "normalized_values": 6,
+        "invalid_values": 0
+      }
+    },
+    "raw_source_modified": false,
+    "invalid_input_rows": 0
+  },
+  "used_for_selection": false,
+  "labels": "scenario based; exporter equivalence not established"
+}

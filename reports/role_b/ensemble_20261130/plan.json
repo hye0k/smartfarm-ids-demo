@@ -1,0 +1,32 @@
+{
+  "experiments": {
+    "32": "Platt-calibrated weighted A/B",
+    "33": "regularized nonlinear logistic stacking",
+    "34": "B normal-weight3, compact MLP",
+    "35": "B focal loss gamma2 normal-weight2",
+    "36": "B observed TCP bits, normal-weight2"
+  },
+  "fusion_fit_rows": 3361,
+  "fusion_selection_rows": 3362,
+  "split_seed": 20261130,
+  "split_method": "StratifiedGroupKFold2; feature_hash groups do not cross",
+  "B_training_split": "train only",
+  "B_checkpoint_split": "fusion_fit half of original model_validation",
+  "fusion_fit_split": "fusion_fit only",
+  "policy_selection_split": "fusion_selection only",
+  "objective": "minimum selection FP subject to A original selection recall floor; ties higher TP then simpler method",
+  "recall_floor": 0.9857351865398684,
+  "weights_A": "0..1 step .05",
+  "stacking_C": [
+    0.1,
+    1.0
+  ],
+  "max_B_epochs": 80,
+  "B_patience": 10,
+  "seed": 42,
+  "A_model_sha256": "6e3f5d82dc5909f1d4323678d2ca3d9d468ae84bec84bcbd7bb9dc87d859cf98",
+  "B_original_sha256": "51b7420818b476630541d894691d164c28aa56651ab9a813e91ba24e560c04bb",
+  "source_data_manifest_sha256": "e4f9076a27de95b883f74166b66b6ba8c1ad43fb0208a744b4aaea89881528ba",
+  "test_or_farm_for_selection": false,
+  "warning": "Original validation has been used in earlier work; subdivision is not a newly untouched holdout. No fresh independent test exists."
+}

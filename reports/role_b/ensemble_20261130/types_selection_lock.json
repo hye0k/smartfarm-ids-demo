@@ -1,0 +1,26 @@
+{
+  "winner": {
+    "experiment": 41,
+    "weight_A": 0.8,
+    "type_macro_f1_all10": 0.650385265410416
+  },
+  "options": [
+    {
+      "experiment": 0,
+      "weight_A": 1.0,
+      "type_macro_f1_all10": 0.6467592658621907
+    },
+    {
+      "experiment": 41,
+      "weight_A": 0.8,
+      "type_macro_f1_all10": 0.650385265410416
+    },
+    {
+      "experiment": 42,
+      "weight_A": 0.95,
+      "type_macro_f1_all10": 0.6483271856582261
+    }
+  ],
+  "plan_sha256": "c42061d404df091264478ead9304b8d6d47c54c55c1c0c77f4fc7f1254fc6b35",
+  "test_used_for_selection": false
+}

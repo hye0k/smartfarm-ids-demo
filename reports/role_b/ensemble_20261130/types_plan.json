@@ -1,0 +1,17 @@
+{
+  "experiments": {
+    "41": "A binary + arithmetic conditional type fusion",
+    "42": "A binary + geometric conditional type fusion"
+  },
+  "weights_A": "0..1 step .05",
+  "selection": "maximum validation end-to-end ten-class Macro-F1; tie A-only then larger A weight",
+  "stage1": "unchanged A threshold and score",
+  "stage2": "A/B conditional attack-type probabilities aligned by label name",
+  "old_B_type_abstention_policy_used": false,
+  "test_or_farm_for_selection": false,
+  "warnings": [
+    "Same repeatedly used model_validation; not new independent validation.",
+    "Validation has no Backdoor examples; rare-class uncertainty persists.",
+    "No inference-time use of true attack labels."
+  ]
+}
