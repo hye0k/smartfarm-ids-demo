@@ -1,17 +1,30 @@
-# 통합 — 원본 예약 → 모델별 변환 → 가중치 선택 → 최종 시험
+# 병렬 실행과 통합 관측 연결
 
-각 IDS 완성 후 원본 X 관측을 모델별 변환기로 나눈다. HIDS 입력 형식·모델 파일은 통합 코드가 강제하지 않는다. 두 IDS의 공통 출력만 읽어서 결합한다.
+기준: `parallel-observation-system-v1` / 개별 IDS 출력: `output-fusion-v1` / 관측 보고서: `parallel-observation-v1`.
 
-필수 입력을 실제 관측에서 만들 수 있는지 먼저 확인한다. NIDS NF/Farm13과 현 X CSV는 8개 항목이 맞지 않아 현재 승인 불가다. HIDS는 선택 모델에 따라 확인한다. source 모델링은 가능하지만 지금 통합 가중치를 결정할 수 있다는 뜻은 아니다.
+NIDS와 HIDS는 **별도 입력·별도 추론·별도 판정**을 수행하고 하나의 실행기·웹·보고서에서 관측한다. 점수 결합, OR 최종 판정, 통합 우선순위 점수는 계산하지 않는다.
 
-입력 가능성을 통과하면 모델·저장 전처리·변환기·점수 함수·사건 집계를 고정한다. 새 `contracts/templates/adapter_acceptance.template.json`의 `pairing_spec`과 `evaluation_spec`을 채운다. fusion_validation에서는 기준IDS의 재현율에서 선언한 허용 감소폭을 뺀 하한을 지키는 후보 중 FAR이 가장 낮은 w와 t를 고른다. 기본 허용 감소폭은0, 공통 입력 처리 비율 하한은1이다. 각IDS의 단독 기준과 근거를 명시하고0.5로 추정하지 않는다. 최종test에서는 정책을 고정해 같은 공통 유효 사례의 성능과 전체 처리 가능 비율을 보고한다.
+## 실제 실행 순서
 
-`python -m team_ids.fusion select --nids N.json --hids H.json --truth truth.json --acceptance acceptance.json --out policy.json`
+1. 각 모델팀의 고정 실행기·입력 명세·개별 정책·예제·평가 결과를 받는다.
+2. 각 IDS가 자신의 원본 관측을 읽도록 변환한다. 두 입력의 피처를 같게 만들지 않는다.
+3. `contracts/templates/parallel_run.example.json`을 복사하고 실제 명령 배열, 입력 파일, 작업 폴더, 시간 제한, 개별 기준·근거·모델 해시·출처·대상·구간을 채운다.
+4. `python -m backend.parallel_observation --config run.json --out runs/observation.json`으로 두 추론 명령을 병렬 실행한다. 명령은 shell 없이 실행되며 임시 출력 파일을 사용해 이전 실행 결과가 섞이지 않게 한다.
+5. 각 경로는 출력 스키마·개별 정책·모델 해시를 검사한다. 한쪽 시간 초과·오류·관측 없음은 그 경로에 기록하고 다른 경로의 결과는 보존한다.
+6. `python -m joint_ids.serve --result runs/observation.json --port 8765`로 로컬 웹에 연결하거나 배포 웹의 결과 불러오기로 같은 JSON을 읽는다.
 
-최종 시험은 같은 명령의 stage를 test로 바꾸고 --policy policy.json을 준다. acceptance에는 양쪽 시스템/변환기 지문과 실제 입력 검수 근거를 적는다. 초깃값의 미승인 상태로는 실행할 수 없다. 단독과OR참고값도 각IDS의 확정 기준을 사용한다. 개선조건이 충족되지 않거나 단일IDS비중0/1이 최선이면 두IDS결합 효과를 입증했다고 하지 않는다. 고장 진단·최종 공격 유형의 통일·실제 자동 대응은 현재 통합 결과가 아니다. 상세인계·통과검사는 [개발Contract](DEVELOPMENT_CONTRACT.md)를 따른다.
+명령은 팀원이 제공하고 검토한 추론 명령을 사용한다. 스크립트를 임의로 찾아 실행하거나 입력 값으로 명령을 만들지 않는다. 템플릿의 YOUR_ENTRYPOINT와 해시는 실제 값으로 채우기 전에는 실행용이 아니다.
 
-## 작업 순서와 가중치 확정 시점
+## 저장된 결과를 먼저 연결하는 경우
 
-각 IDS 개발 → 통합 로직·임시 점수/가중치 동작 테스트 → 각 IDS용 입력 변환기 개발 → 실제 조정용 데이터로 최종 가중치 결정 → 별도 최종 시험 순으로 진행한다.
+```powershell
+python -m backend.parallel_observation --nids N.json --nids-policy NP.json --hids H.json --hids-policy HP.json --out runs/observation.json
+```
 
-통합 코드는 모델 완성 전후로 먼저 만들고 임의 점수로 가중합·판단 보류·ID 연결이 제대로 동작하는지 테스트할 수 있다. 이때 0.5 등은 동작 확인용 비중이며 최적 가중치가 아니다. 실제 최종 가중치와 통합 성능은 두 모델과 변환기가 고정되고 같은 사례에서 두 점수가 나온 뒤에만 결정한다. 변환기 구현은 뒤에 해도 입력 공급 가능성은 개발 초기에 확인한다.
+한쪽 파일과 정책만 제공해도 된다. 이는 `saved_outputs`이며 두 모델의 동시 실행 증거가 아니다. 서로 다른 자료는 출처·사례 ID·대상·시간을 따로 표시하며 동일 사건 관계를 주장하지 않는다. 실제 같은 대상·구간 관계를 표시하려면 별도의 원본 근거가 필요하다.
+
+## 검증
+
+각 IDS의 탐지 성능은 각자의 시험 자료로 평가한다. 시스템 검사는 두 명령이 동시에 시작되는지, 한쪽 오류·시간 초과가 다른 결과를 지우지 않는지, 보고서가 원본 점수·유형·출처·개별 기준과 일치하는지 확인한다. 현재 테스트는 제어된 예제 실행기이며 HIDS 실제 모델 전달 후 실모델 병렬 실행을 확인해야 한다.
+
+동일 사건 가중 결합과 X-IIoTID 피처 부족은 후속 연구 한계다. 기존 `team_ids.fusion` 코드는 이전 연구용으로 보존하고 새 서비스 경로는 호출하지 않는다.

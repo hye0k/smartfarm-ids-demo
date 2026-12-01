@@ -1,23 +1,28 @@
-# 스마트팜 IDS — 독립 개발과 가중 최종 판단
+# 스마트팜 병렬 통합 관측 시스템 — NIDS·HIDS 개별 관측과 운영 안내
 
-# 시작 안내
+스마트팜의 센서·제어기·게이트웨이·관리 서버 구조를 기준으로 네트워크와 호스트의 보안 관측 위치를 설계하고, 각 IDS의 결과와 추가 확인 항목을 한 화면과 보고서로 제공한다.
 
-자료실의 v7 ZIP을 담당 용도별로 받는다. 참고 학습 코랩은 team_ids/notebooks/IDS_start.ipynb이며 RF·XGBoost·PyTorch MLP 중 예제를 선택할 수 있다. HIDS 팀은 이 예제를 사용하지 않아도 공통 출력만 맞추면 된다.
+**현재 목표는 두 IDS의 결과를 각각 제공하는 서비스다. 두 점수를 가중 결합한 최종 판정은 이번 필수 범위에서 제외하고 향후 검증 과제로 둔다.**
 
-NIDS는 nids_development, Farm은 nids_farm_external, HIDS 참고는 hids_optional 폴더다. X 통합 예약 자료는 개별 개발에 사용하지 않는다. 모델과 저장 전처리·입력 설명을 전달한 뒤 변환 검수에 협력한다. 자세한 사용은 DATA_SOURCES, DEVELOPMENT_CONTRACT, ROLE_ASSIGNMENTS를 따른다.
+## 개발과 검증
 
-# 현재 상태
+- NIDS: NF-ToN-IoT-v2 기반 개발 및 Farm-Flow 외부 평가. A의 이진 판정 + A80/B20 유형 결합은 유지한다.
+- HIDS: 팀이 선택한 호스트 자료·모델로 개별 개발·검증하고 지원하는 장비와 관측 범위를 명시한다.
+- 웹: 두 결과를 출처·대상·시간·처리 상태와 함께 별도로 표시한다. 입력이 없는 쪽은 관측 없음으로 표시한다.
+- 검증: 각 IDS의 개별 성능, 입력 변환, 서비스의 결과 표시·보고서 연결을 검증한다. 동일 사건의 공통 시험 자료는 현재 완료 조건이 아니다.
+- 스마트팜 전용의 의미: 농장 구성도, 관측 위치, 운영 상황별 확인 안내를 설계한다는 뜻이다. 두 IDS의 스마트팜 현장 효과를 검증했다는 뜻은 아니다.
 
-- NIDS: IoT/Farm 공통13 입력과 독립 학습·개별 시험·외부 Farm 평가 자료 준비.
-- HIDS: 구현·데이터 자유, 공통 출력 준수. CIC SAR18 참고 자료 제공.
-- 통합 자료: X 원본 관측을 조정용21,600 / 최종시험15,375건으로 예약 완료.
-- 개별 모델 진행은 각 역할 페이지를 따른다. B는 별도 역할 브랜치에서 모델 확정·source_test 시험을 마쳤다.
-- 미완료: 실제 모델별 변환기 검수, NF/Farm13의 X 부족8개 해결, 통합 비중·기준·성능 검증.
-- 합성 시연은 실제 통합 성능 근거가 아니다.
-- 역할별 할 일은 2026-11-27 개정으로 고정. 사용자 요청 전에는 수정하지 않는다.
+기존 역할·모델·학습 분할·원본 데이터는 유지한다. 병렬 실행기 `backend.parallel_observation`과 개별 결과 웹을 구현했다. 실제 HIDS 전달물과 두 실제 모델의 동시 연동 완료는 별도 확인한다. 가상 예시·저장 출력 재생·실제 병렬 명령 실행을 구분한다.
 
-[개발 Contract](docs/DEVELOPMENT_CONTRACT.md) · [자료실](docs/DATA_SOURCES.md) · [통합](docs/INTEGRATION_GUIDE.md)
+[전체 설계](docs/SERVICE_DESIGN.md) · [문제 인식](docs/PROBLEM_STATEMENT.md) · [개발 Contract](docs/DEVELOPMENT_CONTRACT.md) · [데이터](docs/DATA_SOURCES.md) · [서비스 연결](docs/INTEGRATION_GUIDE.md) · [역할 B 결과](docs/role_b/README.md)
 
-Contract 개정 `2026-11-27-r2`: [팀원 인계 안내](docs/TEAM_HANDOFF.md)와 [작성 템플릿](contracts/templates)을 사용한다. 각 IDS의 단독 기준을 명시하고, 기준 IDS의 공격 재현율을 유지하는 후보 중 FAR을 최소화한다. 출력 형식·역할·모델 선택 자유는 유지한다. 기존 데이터 ZIP은 그대로 사용하되 옛 통합 승인 양식은 새 템플릿으로 보완한다.
+이전 가중 통합 기획은 `docs/archive/weighted_fusion_before_service_20261201/`에 보존했다. 공통 출력 이름 `output-fusion-v1`은 기존 실행기 호환을 위해 유지하며 점수 결합을 의무화하지 않는다.
 
-현재 프로젝트 규약은 team-ids-v7, 출력 규약은 output-fusion-v1입니다. [버전 점검](docs/VERSION_AUDIT.md)을 확인하세요. 기본 main은 이전 버전이므로 [현재 공유 브랜치](https://github.com/hye0k/smartfarm-ids-demo/tree/project/joint-v2)를 사용합니다.
+## 실행
+
+```powershell
+python -m backend.parallel_observation --config my_run.json --out runs/observation.json
+python -m joint_ids.serve --result runs/observation.json --port 8765
+```
+
+설정은 `contracts/templates/parallel_run.example.json`을 복사해 실제 명령·입력·정책·시스템 해시를 채운다. 모델을 브라우저에서 실행하지 않는다. HIDS가 아직 없으면 null로 두고 NIDS 결과를 먼저 연결할 수 있다.

@@ -19,10 +19,10 @@
   "bundle_file": "NIDS_A80_B20_코랩_실행묶음.zip",
   "bundle_sha256": "3a42a219a824bd0981c127463f6ed0199d935acac1df341a2f3067cb8223bf3d",
   "pending_work": [
-    "Run the two delivered files once on the intended Google Colab account.",
-    "Connect the NIDS runner to the demo website.",
-    "Validate same-event HIDS inputs and select NIDS/HIDS fusion policy separately.",
-    "Evaluate new independent or actual farm traffic before deployment claims."
+    "Run delivered notebook once on intended Google Colab account.",
+    "Call fixed NIDS and delivered HIDS commands through backend.parallel_observation and verify individual report fields.",
+    "Validate each model input adapter and individual fixed policy independently.",
+    "Evaluate new independent or actual farm traffic before field deployment claims."
   ],
   "external_input_adapter_implemented": true,
   "supported_external_inputs": [
@@ -31,5 +31,7 @@
     "shared-case-v1 JSONL"
   ],
   "reserved_joint_dataset_missing_features_resolved": false,
-  "missing_source_features_zero_filled": false
+  "missing_source_features_zero_filled": false,
+  "current_service_scope": "parallel-observation-system-v1",
+  "same_event_weighted_fusion": "deferred research; not current completion requirement"
 }

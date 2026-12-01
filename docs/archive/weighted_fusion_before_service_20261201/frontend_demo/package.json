@@ -1,0 +1,8 @@
+{
+  "name": "smartfarm-ids-demo-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/output.test.js && node tests/scenarios.test.js"
+  }
+}

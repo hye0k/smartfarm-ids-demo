@@ -1,0 +1,17 @@
+{
+  "nids": {
+    "command": ["python", "YOUR_NIDS_ENTRYPOINT.py", "--input", "{input}", "--output", "{output}"],
+    "cwd": ".",
+    "input": "nids_input.csv",
+    "timeout_seconds": 120,
+    "policy": {
+      "threshold": 0.4964379668235779,
+      "threshold_reference": "A binary fixed policy; fill actual version reference",
+      "system_sha256": "REPLACE_WITH_ACTUAL_NIDS_SYSTEM_SHA256",
+      "source": "REPLACE_WITH_ACTUAL_SOURCE",
+      "target": "unconfirmed",
+      "window": "unconfirmed"
+    }
+  },
+  "hids": null
+}
