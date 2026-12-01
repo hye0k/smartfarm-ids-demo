@@ -2,7 +2,7 @@ export const VERSION='parallel-observation-v1';
 const states=['ok','unavailable','invalid_input','error'];
 const finiteScore=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=1;
 export function validateParallelReport(value){
- if(!value||value.contract_version!==VERSION||typeof value.demo_only!=='boolean'||value.pairing!=='not_asserted')throw Error('病렬 관측 보고서 형식이 아닙니다.'.replace('病','병'));
+ if(!value||value.contract_version!==VERSION||typeof value.demo_only!=='boolean'||value.pairing!=='not_asserted')throw Error('병렬 관측 보고서 형식이 아닙니다.');
  if(['combined_score','weights','final_results','final_label','attack_detected'].some(k=>k in value))throw Error('가중 최종 판정은 지원하지 않습니다.');
  if(typeof value.run_id!=='string'||!value.run_id||typeof value.created_at!=='string'||!['saved_outputs','parallel_commands','illustrative'].includes(value.execution_mode))throw Error('실행 정보가 올바르지 않습니다.');
  if(!Array.isArray(value.channels)||value.channels.length!==2||new Set(value.channels.map(c=>c.modality)).size!==2)throw Error('NIDS와 HIDS 관측 경로가 필요합니다.');

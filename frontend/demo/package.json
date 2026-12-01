@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/parallel.test.js"
+    "test": "node tests/parallel.test.js && node tests/device-scenarios.test.js"
   }
 }
