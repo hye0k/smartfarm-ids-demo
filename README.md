@@ -1,28 +1,43 @@
-# 스마트팜 병렬 통합 관측 시스템 — NIDS·HIDS 개별 관측과 운영 안내
+# 온실지킴 · 스마트팜 통합 관측 시스템
 
-스마트팜의 센서·제어기·게이트웨이·관리 서버 구조를 기준으로 네트워크와 호스트의 보안 관측 위치를 설계하고, 각 IDS의 결과와 추가 확인 항목을 한 화면과 보고서로 제공한다.
+NIDS와 HIDS를 병렬 실행하고 **각자의 판정·유형·입력 상태를 한 화면과 보고서로 제공**한다. 점수 가중합이나 하나의 최종 공격 판정은 만들지 않는다.
 
-**현재 목표는 두 IDS의 결과를 각각 제공하는 서비스다. 두 점수를 가중 결합한 최종 판정은 이번 필수 범위에서 제외하고 향후 검증 과제로 둔다.**
+```text
+네트워크 기록 → NIDS 입력·추론 → 네트워크 관측 ┐
+                                                ├→ 통합 관측 화면·보고서
+호스트 기록   → HIDS 입력·추론 → 호스트 관측   ┘
+```
 
-## 개발과 검증
+## 처음 읽는 순서
 
-- NIDS: NF-ToN-IoT-v2 기반 개발 및 Farm-Flow 외부 평가. A의 이진 판정 + A80/B20 유형 결합은 유지한다.
-- HIDS: 팀이 선택한 호스트 자료·모델로 개별 개발·검증하고 지원하는 장비와 관측 범위를 명시한다.
-- 웹: 두 결과를 출처·대상·시간·처리 상태와 함께 별도로 표시한다. 입력이 없는 쪽은 관측 없음으로 표시한다.
-- 검증: 각 IDS의 개별 성능, 입력 변환, 서비스의 결과 표시·보고서 연결을 검증한다. 동일 사건의 공통 시험 자료는 현재 완료 조건이 아니다.
-- 스마트팜 전용의 의미: 농장 구성도, 관측 위치, 운영 상황별 확인 안내를 설계한다는 뜻이다. 두 IDS의 스마트팜 현장 효과를 검증했다는 뜻은 아니다.
+1. [전체 기획](docs/SERVICE_DESIGN.md): 문제·구성·검증 범위.
+2. [데이터 안내](docs/DATA_SOURCES.md): 원본·가공·용도·한계.
+3. [개발 Contract](docs/DEVELOPMENT_CONTRACT.md): 팀원이 전달할 입력·출력·실행 방법.
+4. [역할과 할 일](docs/ROLE_ASSIGNMENTS.md) → [병렬 실행 가이드](docs/INTEGRATION_GUIDE.md).
 
-기존 역할·모델·학습 분할·원본 데이터는 유지한다. 병렬 실행기 `backend.parallel_observation`과 개별 결과 웹을 구현했다. 실제 HIDS 전달물과 두 실제 모델의 동시 연동 완료는 별도 확인한다. 가상 예시·저장 출력 재생·실제 병렬 명령 실행을 구분한다.
+| 현재 상태 | 내용 |
+| --- | --- |
+| NIDS | A 이진 탐지 + 유형 A80/B20 확정. 기존 NF 시험·Farm 외부 평가 보존 |
+| 병렬 실행기·웹 | 예제 기반 동시 실행·실패 격리·개별 표시·보고서 검사 완료 |
+| HIDS 실제 연동 | 전달물·개별 정책을 받은 뒤 두 실모델 병렬 실행 확인 필요 |
 
-[전체 설계](docs/SERVICE_DESIGN.md) · [문제 인식](docs/PROBLEM_STATEMENT.md) · [개발 Contract](docs/DEVELOPMENT_CONTRACT.md) · [데이터](docs/DATA_SOURCES.md) · [서비스 연결](docs/INTEGRATION_GUIDE.md) · [역할 B 결과](docs/role_b/README.md)
-
-이전 가중 통합 기획은 `docs/archive/weighted_fusion_before_service_20261201/`에 보존했다. 공통 출력 이름 `output-fusion-v1`은 기존 실행기 호환을 위해 유지하며 점수 결합을 의무화하지 않는다.
+[전체 진행 상태](docs/STATUS.md) · [문서 목차](docs/README.md) · [역할 B 최종 실행 안내](docs/role_b/README.md)
 
 ## 실행
+
+프로젝트 최상위와 준비된 Python 환경에서 실행한다. [설정 예제](contracts/templates/parallel_run.example.json)의 명령·입력·개별 정책·해시는 실제 값으로 채운다.
 
 ```powershell
 python -m backend.parallel_observation --config my_run.json --out runs/observation.json
 python -m joint_ids.serve --result runs/observation.json --port 8765
 ```
 
-설정은 `contracts/templates/parallel_run.example.json`을 복사해 실제 명령·입력·정책·시스템 해시를 채운다. 모델을 브라우저에서 실행하지 않는다. HIDS가 아직 없으면 null로 두고 NIDS 결과를 먼저 연결할 수 있다.
+한쪽이 없거나 실패해도 다른 유효 결과는 유지한다. 저장 결과 불러오기와 실제 명령 병렬 실행을 구분한다. 모델·데이터 분할은 이번 정리에서 변경하지 않았다.
+
+## 팀 링크
+
+- [노션 프로젝트](https://www.notion.so/41eb67a952c4817f9112fc5305cf780b)
+- [통합 관측 데모](https://smartfarm-ids-lab-demo.sinhyeog68.chatgpt.site) — 소유자 비공개
+- 현재 공통 브랜치: `project/joint-v2`. 이전 배포본·옛 문서는 [기록 안내](docs/archive/README.md)에서 구분한다.
+
+스마트팜 전용은 관측 배치·구성도·확인 안내의 설계 대상이다. 두 모델의 현장 효과, 동일 사건 점수 결합, 자동 차단·고장 원인 진단을 입증했다는 뜻은 아니다.

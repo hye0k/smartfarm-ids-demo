@@ -1,5 +1,9 @@
-# 시작 안내
+# 코랩 실행 안내
 
-자료실의 v7 ZIP을 담당 용도별로 받는다. 참고 학습 코랩은 team_ids/notebooks/IDS_start.ipynb이며 RF·XGBoost·PyTorch MLP 중 예제를 선택할 수 있다. HIDS 팀은 이 예제를 사용하지 않아도 공통 출력만 맞추면 된다.
+NIDS 최종 실행은 [역할 B 안내](role_b/README.md)에 있는 노트북과 모델 ZIP을 함께 사용한다.
 
-NIDS는 nids_development, Farm은 nids_farm_external, HIDS 참고는 hids_optional 폴더다. X 통합 예약 자료는 개별 개발에 사용하지 않는다. 모델과 저장 전처리·입력 설명을 전달한 뒤 변환 검수에 협력한다. 자세한 사용은 DATA_SOURCES, DEVELOPMENT_CONTRACT, ROLE_ASSIGNMENTS를 따른다.
+- 실행 노트북: `team_ids/notebooks/B_type_ensemble_run.ipynb`.
+- 실험 결과 읽기: `team_ids/notebooks/B_experiment_results.ipynb`.
+- 두 파일 묶음·외부 입력 설정·의존성·재현 범위는 역할 B 안내를 따른다.
+
+이 실행 노트북은 확정 모델을 복원하는 경로다. 기획 변경 때문에 모델을 다시 학습하지 않는다. 로컬 새 커널에서 실행한 기록과 실제 Google Colab 계정 실행은 구분한다. HIDS는 팀이 제공한 실행 환경·명령을 사용한다.

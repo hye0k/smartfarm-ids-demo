@@ -1,0 +1,51 @@
+{
+  "checked_date": "2026-12-01",
+  "scope": "NIDS only; HIDS unchanged",
+  "data_modified": false,
+  "source_links": {
+    "nf_ton_iot_v2": {
+      "description": "https://staff.itee.uq.edu.au/marius/NIDS_datasets/",
+      "doi": "https://doi.org/10.48610/38a2d07",
+      "download": "https://rdm.uq.edu.au/files/a4ad7080-ef9c-11ed-a964-b70596e96ad5"
+    },
+    "farm_flow": {
+      "publisher": "https://github.com/ipleiria-ciic/ia-iot-security/tree/master/Smart%20Farms",
+      "original_archive": "https://zenodo.org/records/10964648",
+      "pcap_inventory": "https://github.com/ipleiria-ciic/ia-iot-security/blob/master/Smart%20Farms/Captures/Datasets.md"
+    }
+  },
+  "prepared_datasets": [
+    {
+      "path": "data/team_v7/nids_development",
+      "source": "nf-ton-iot-v2",
+      "manifest": "data/team_v7/nids_development/manifest.json",
+      "splits": {
+        "train": {
+          "rows": 22401,
+          "normal": 4589,
+          "attack": 17812
+        },
+        "model_validation": {
+          "rows": 6723,
+          "normal": 1256,
+          "attack": 5467
+        },
+        "source_test": {
+          "rows": 9286,
+          "normal": 1945,
+          "attack": 7341
+        }
+      },
+      "rows": null,
+      "used_for_fit": true
+    },
+    {
+      "path": "data/team_v7/nids_farm_external",
+      "source": "farm-flow",
+      "manifest": "data/team_v7/nids_farm_external/manifest.json",
+      "splits": null,
+      "rows": 832594,
+      "used_for_fit": false
+    }
+  ]
+}
