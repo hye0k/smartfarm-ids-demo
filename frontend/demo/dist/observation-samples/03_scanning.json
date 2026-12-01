@@ -1,0 +1,32 @@
+{
+  "input_contract": "single-observation-v1",
+  "observation_id": "synthetic:03_scanning",
+  "device_id": "SF-SRV-01",
+  "observed_at": "2026-12-01T12:00:00+09:00",
+  "profile": "nf",
+  "synthetic": true,
+  "scenario": "서비스 탐색의 단일 SYN",
+  "nids": {
+    "PROTOCOL": 6,
+    "IN_BYTES": 60,
+    "IN_PKTS": 1,
+    "OUT_BYTES": 0,
+    "OUT_PKTS": 0,
+    "DURATION_IN": 0,
+    "DURATION_OUT": 0,
+    "MAX_IP_PKT_LEN": 60,
+    "TCP_FLAGS": 2,
+    "CLIENT_TCP_FLAGS": 2,
+    "SERVER_TCP_FLAGS": 0,
+    "TCP_WIN_MAX_IN": 1024,
+    "TCP_WIN_MAX_OUT": 0
+  },
+  "hids": null,
+  "target": {
+    "target_binary": 1,
+    "attack_fine": "scanning",
+    "label_scope": "synthetic_scenario_assumption",
+    "empirically_verified": false
+  },
+  "note": "Fictional numeric example. Attack content/whole scenario is not reproduced or verified by these features."
+}

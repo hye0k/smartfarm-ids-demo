@@ -1,0 +1,32 @@
+{
+  "input_contract": "single-observation-v1",
+  "observation_id": "synthetic:02_ddos",
+  "device_id": "SF-GW-01",
+  "observed_at": "2026-12-01T12:00:00+09:00",
+  "profile": "nf",
+  "synthetic": true,
+  "scenario": "DDoS 가정의 SYN 집중",
+  "nids": {
+    "PROTOCOL": 6,
+    "IN_BYTES": 600000,
+    "IN_PKTS": 10000,
+    "OUT_BYTES": 0,
+    "OUT_PKTS": 0,
+    "DURATION_IN": 1000,
+    "DURATION_OUT": 0,
+    "MAX_IP_PKT_LEN": 60,
+    "TCP_FLAGS": 2,
+    "CLIENT_TCP_FLAGS": 2,
+    "SERVER_TCP_FLAGS": 0,
+    "TCP_WIN_MAX_IN": 64240,
+    "TCP_WIN_MAX_OUT": 0
+  },
+  "hids": null,
+  "target": {
+    "target_binary": 1,
+    "attack_fine": "ddos",
+    "label_scope": "synthetic_scenario_assumption",
+    "empirically_verified": false
+  },
+  "note": "Fictional numeric example. Attack content/whole scenario is not reproduced or verified by these features."
+}

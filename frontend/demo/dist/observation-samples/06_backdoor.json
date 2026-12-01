@@ -1,0 +1,32 @@
+{
+  "input_contract": "single-observation-v1",
+  "observation_id": "synthetic:06_backdoor",
+  "device_id": "SF-GW-01",
+  "observed_at": "2026-12-01T12:00:00+09:00",
+  "profile": "nf",
+  "synthetic": true,
+  "scenario": "원격 연결 시나리오",
+  "nids": {
+    "PROTOCOL": 6,
+    "IN_BYTES": 6500,
+    "IN_PKTS": 60,
+    "OUT_BYTES": 19000,
+    "OUT_PKTS": 90,
+    "DURATION_IN": 12000,
+    "DURATION_OUT": 11900,
+    "MAX_IP_PKT_LEN": 1000,
+    "TCP_FLAGS": 27,
+    "CLIENT_TCP_FLAGS": 27,
+    "SERVER_TCP_FLAGS": 27,
+    "TCP_WIN_MAX_IN": 29200,
+    "TCP_WIN_MAX_OUT": 28960
+  },
+  "hids": null,
+  "target": {
+    "target_binary": 1,
+    "attack_fine": "backdoor",
+    "label_scope": "synthetic_scenario_assumption",
+    "empirically_verified": false
+  },
+  "note": "Fictional numeric example. Attack content/whole scenario is not reproduced or verified by these features."
+}

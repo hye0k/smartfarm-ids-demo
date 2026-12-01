@@ -31,3 +31,6 @@ runs/
 private/
 tools/
 *.log
+
+# Generated frozen model weights; export locally from the team model package.
+/frontend/demo/dist/model/frozen-nids.json

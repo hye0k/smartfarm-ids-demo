@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createMonitor,nidsState,monitoringSections} from '../dist/monitoring.js';
+import {parseObservationFile,observationRow} from '../dist/single-observation.js';
+const sample=JSON.parse(readFileSync(new URL('../dist/observation-samples/07_injection.json',import.meta.url)));
+const result=(id,device,time,score,status='ok')=>({observation:{...sample,observation_id:id,device_id:device,observed_at:time},records:[{status,attack_score:score,attack_type:score>=.5?'injection':null}],threshold:.5,received_at:'2026-12-01T12:00:00Z'});
+const m=createMonitor(3),a=result('a','SF-SRV-01','2026-12-01T10:00:00Z',.9),b=result('b','SF-TEMP-01','2026-12-01T10:01:00Z',.1);
+assert.equal(m.add(a),true);m.add(b);assert.equal(Object.keys(m.snapshot().latest).length,2);assert.equal(nidsState(m.snapshot().latest.server),'alert');
+assert.equal(m.add({...a,records:[{status:'ok',attack_score:.1}]}),false);assert.equal(nidsState(m.snapshot().latest.server),'alert');
+m.add(result('old','SF-SRV-01','2026-12-01T09:00:00Z',.1));assert.equal(m.snapshot().latest.server.observation.observation_id,'a');
+const copy=m.snapshot();copy.records[0].records[0].attack_score=0;assert.equal(m.snapshot().records[0].records[0].attack_score,.9);
+assert.match(JSON.stringify(monitoringSections(m.snapshot())),/자동 로그 수집은 연결되지/);assert.equal(m.snapshot().hids_model_connected,false);
+m.add(result('new','SF-SRV-01','2026-12-01T11:00:00Z',.2));assert.equal(m.snapshot().records.length,3);assert.equal(m.snapshot().latest.server.observation.observation_id,'new');
+const host={...sample,nids:null,hids:{metrics:{cpu_pct:21}},profile:null};assert.deepEqual(parseObservationFile(JSON.stringify(host)),host);assert.throws(()=>observationRow(host),/네트워크 관측/);
+assert.throws(()=>parseObservationFile(JSON.stringify({...host,hids:null})),/관측이 필요/);
+assert.equal(nidsState(result('absent','SF-TEMP-01','2026-12-01T10:00:00Z',null,'unavailable')),'unknown');
+m.reset();assert.equal(m.snapshot().records.length,0);assert.equal(Object.keys(m.snapshot().latest).length,0);
+console.log('PASS monitoring history, latest device state, duplicate exclusion, out-of-order observations, bounded memory, snapshot isolation and host-only input');

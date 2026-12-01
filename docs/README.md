@@ -13,6 +13,9 @@
 | 7 | [현재 상태](STATUS.md) | 완료·미완료·다음 작업 |
 | 8 | [코드 위치](CODE_MAP.md) | 실행기·웹·모델·검사 위치 |
 
+- [모니터링 프로그램·관측 전달 계약](MONITORING_PROGRAM.md): 수동 전달에서 자동 수집으로의 연결, 장치 상태·이력·보고서 규칙.
+- [웹 NIDS 실제 실행 안내](NIDS_WEB_INFERENCE.md).
+
 ## 모델 개발과 근거
 
 - [역할 B 최종 실행·결과](role_b/README.md), [앙상블 실험 32~42](role_b/ENSEMBLE_20261130.md).

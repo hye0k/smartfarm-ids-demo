@@ -1,0 +1,32 @@
+{
+  "input_contract": "single-observation-v1",
+  "observation_id": "synthetic:10_ransomware",
+  "device_id": "SF-SRV-01",
+  "observed_at": "2026-12-01T12:00:00+09:00",
+  "profile": "nf",
+  "synthetic": true,
+  "scenario": "악성코드 관련 통신 시나리오",
+  "nids": {
+    "PROTOCOL": 6,
+    "IN_BYTES": 90000,
+    "IN_PKTS": 100,
+    "OUT_BYTES": 12000,
+    "OUT_PKTS": 70,
+    "DURATION_IN": 4000,
+    "DURATION_OUT": 3900,
+    "MAX_IP_PKT_LEN": 1500,
+    "TCP_FLAGS": 27,
+    "CLIENT_TCP_FLAGS": 27,
+    "SERVER_TCP_FLAGS": 27,
+    "TCP_WIN_MAX_IN": 64240,
+    "TCP_WIN_MAX_OUT": 65535
+  },
+  "hids": null,
+  "target": {
+    "target_binary": 1,
+    "attack_fine": "ransomware",
+    "label_scope": "synthetic_scenario_assumption",
+    "empirically_verified": false
+  },
+  "note": "Fictional numeric example. Attack content/whole scenario is not reproduced or verified by these features."
+}

@@ -34,5 +34,8 @@ export function buildDeviceDemo(device,id){
  if(unsupported){nids={...nids,level:'unsupported',title:'현재 입력으로 직접 판별 불가',evidence:s.signs};hids={...hids,level:'unsupported',title:'원인 판별 정보가 별도로 필요',status:'unsupported'};}
  if(s.kind==='missing')hids={...hids,level:'unavailable',title:'호스트 관측 없음',status:'unavailable'};
  if(s.kind==='error')hids={...hids,level:'error',title:'호스트 분석 실행 오류',status:'error'};
+ nids.title=d.name+' · '+s.title;
+ nids.location=d.name+' 통신이 지나는 스위치 수집 지점';
+ if(host)hids.evidence=d.name+'에서 '+s.title+' 상황과 내부 자원·프로세스 기록을 대조합니다. 지원 피처는 HIDS 전달 후 확정합니다.';
  return {contract_version:'device-scenario-demo-v1',demo_only:true,model_execution:false,device_id:device,device_name:d.name,scenario_id:s.id,scenario_title:s.title,category:s.category,story:s.story,nids,hids,attack_label:s.label??null,limitation:s.limit,highlight_nids:!unsupported&&s.kind!=='host',highlight_hids:host&&['trained','limited','host','normal'].includes(s.kind),evidence_note:s.label?'NF 학습 라벨에 포함된 범주입니다. 이 장치·시나리오의 실공격 탐지 성공을 뜻하지 않습니다.':'관측 설계·지원 범위를 설명하는 예시입니다.'};
 }

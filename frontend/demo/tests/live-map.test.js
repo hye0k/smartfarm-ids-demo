@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {summarizeLiveNIDS} from '../dist/live-map.js';
+const base={contract_version:'nids-browser-run-v1',execution_mode:'browser_live_inference',threshold:.5,records:[{status:'ok',attack_score:.7,attack_type:'password'},{status:'ok',attack_score:.2,attack_type:null}]};
+const alert=summarizeLiveNIDS(base,'temperature');assert.equal(alert.mode,'alert');assert.equal(alert.alarms,1);assert.equal(alert.no_alarm,1);assert.equal(alert.verified_device_identity,false);assert.deepEqual(alert.attack_types,['password']);
+assert.equal(summarizeLiveNIDS({...base,records:[{status:'ok',attack_score:.5,attack_type:'ddos'}]},'server').mode,'alert');
+assert.equal(summarizeLiveNIDS({...base,records:[{status:'ok',attack_score:.2,attack_type:null,target_binary:1}]},'server').mode,'no_alarm');
+assert.equal(summarizeLiveNIDS({...base,records:[{status:'invalid_input',attack_score:null}]},'gateway').mode,'unavailable');
+assert.equal(summarizeLiveNIDS({...base,records:[...base.records,{status:'invalid_input',attack_score:null}]},'gateway').invalid,1);
+assert.throws(()=>summarizeLiveNIDS(base,''));assert.throws(()=>summarizeLiveNIDS(base,'unknown'));
+assert.throws(()=>summarizeLiveNIDS({...base,records:[{status:'ok',attack_score:NaN}]},'server'));
+assert.equal(summarizeLiveNIDS(base,'server').max_score,summarizeLiveNIDS(base,'temperature').max_score);
+console.log('PASS manual device binding, alarm/clear/invalid states, threshold boundary, labels ignored and unchanged model scores');

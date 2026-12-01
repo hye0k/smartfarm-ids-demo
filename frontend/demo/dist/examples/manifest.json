@@ -1,0 +1,714 @@
+{
+  "source": "Farm-Flow",
+  "source_url": "https://zenodo.org/records/10964648",
+  "prepared_source": "data/team_v7/nids_farm_external/farm_external.parquet",
+  "prepared_sha256": "5cdf89c617ea5ae253f917de344920ff9f667e324ed74bf094efbbe2e09d5f7e",
+  "selection": "40 Normal rows and 10 per attack scenario, pandas sample random_state=42; no selection by prediction.",
+  "label_scope": "Capture scenario metadata; not verified per-flow ground truth.",
+  "limitation": "NFStream reconstruction and nProbe training data have different direction/flow segmentation.",
+  "inputs": "13 observed features only; row_id is metadata, reference labels are not model inputs.",
+  "entries": [
+    {
+      "id": "nids_example",
+      "path": "examples/nids_example.csv",
+      "rows": 110,
+      "sha256": "1f4e4359fc16e3cbe013f6223f2b5410e5329efca34a00a7d4ff5d38690b9902",
+      "scenario_counts": {
+        "Normal": 40,
+        "MQTT_Flood": 10,
+        "Port_Scanning": 10,
+        "ICMP_Flood": 10,
+        "BotNet_DDOS": 10,
+        "TCP_Flood": 10,
+        "HTTP_Flood": 10,
+        "UDP_Flood": 10
+      }
+    },
+    {
+      "id": "farm_normal",
+      "path": "examples/farm_normal.csv",
+      "rows": 40,
+      "sha256": "36aa0ad270303ac014ebf3f03007c3c40dd12de21139ba58fad05eebe98651a2",
+      "scenario_counts": {
+        "Normal": 40
+      }
+    },
+    {
+      "id": "farm_attack",
+      "path": "examples/farm_attack.csv",
+      "rows": 70,
+      "sha256": "587414c95acc06ddc55de8163e3df10e85e72b54e40991e987a7226c305beec2",
+      "scenario_counts": {
+        "BotNet_DDOS": 10,
+        "HTTP_Flood": 10,
+        "ICMP_Flood": 10,
+        "MQTT_Flood": 10,
+        "Port_Scanning": 10,
+        "TCP_Flood": 10,
+        "UDP_Flood": 10
+      }
+    }
+  ],
+  "reference": [
+    {
+      "row_id": "farm:10_2022:MQTT_Flood:mqtt_flood_original:flow:36037",
+      "target_binary": 1,
+      "scenario_label": "MQTT_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:Normal:normal_traffic_august_original:flow:1514",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:365",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Port_Scanning:port_scanning_september_original:flow:70393",
+      "target_binary": 1,
+      "scenario_label": "Port_Scanning",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:ICMP_Flood:icmp_flood_original:flow:18836",
+      "target_binary": 1,
+      "scenario_label": "ICMP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:ICMP_Flood:icmp_flood_original:flow:12260",
+      "target_binary": 1,
+      "scenario_label": "ICMP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:425",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:BotNet_DDOS:bot_net_original:flow:41",
+      "target_binary": 1,
+      "scenario_label": "BotNet_DDOS",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:TCP_Flood:tcp_flood_original:flow:53521",
+      "target_binary": 1,
+      "scenario_label": "TCP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:Normal:normal_traffic_august_original:flow:1383",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:MQTT_Flood:mqtt_flood_original:flow:13222",
+      "target_binary": 1,
+      "scenario_label": "MQTT_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:Port_Scanning:port_scan_original:flow:31829",
+      "target_binary": 1,
+      "scenario_label": "Port_Scanning",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:2608",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:Port_Scanning:port_scan_original:flow:8836",
+      "target_binary": 1,
+      "scenario_label": "Port_Scanning",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:2667",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:MQTT_Flood:mqtt_flood_august_original:flow:9331",
+      "target_binary": 1,
+      "scenario_label": "MQTT_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:HTTP_Flood:http_flood_server_original:flow:11993",
+      "target_binary": 1,
+      "scenario_label": "HTTP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:MQTT_Flood:mqtt_flood_august_original:flow:859",
+      "target_binary": 1,
+      "scenario_label": "MQTT_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:UDP_Flood:udp_flood_september_original:flow:51548",
+      "target_binary": 1,
+      "scenario_label": "UDP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:BotNet_DDOS:bot_net_original:flow:4",
+      "target_binary": 1,
+      "scenario_label": "BotNet_DDOS",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:690",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:Normal:normal_traffic_august_original:flow:696",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:ICMP_Flood:icmp_flood_original:flow:27160",
+      "target_binary": 1,
+      "scenario_label": "ICMP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:Normal:normal_traffic_august_original:flow:1533",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:2587",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:535",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:BotNet_DDOS:bot_net_original:flow:5",
+      "target_binary": 1,
+      "scenario_label": "BotNet_DDOS",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:MQTT_Flood:mqtt_flooding_september_original:flow:13193",
+      "target_binary": 1,
+      "scenario_label": "MQTT_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:Normal:normal_traffic_august_original:flow:1268",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:BotNet_DDOS:bot_net_original:flow:28",
+      "target_binary": 1,
+      "scenario_label": "BotNet_DDOS",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Port_Scanning:port_scanning_september_original:flow:50156",
+      "target_binary": 1,
+      "scenario_label": "Port_Scanning",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:TCP_Flood:tcp_flood_original:flow:53241",
+      "target_binary": 1,
+      "scenario_label": "TCP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:Normal:normal_traffic_august_original:flow:1501",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:2170",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:HTTP_Flood:http_flood_node_red_september_original:flow:17851",
+      "target_binary": 1,
+      "scenario_label": "HTTP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:ICMP_Flood:icmp_flood_original:flow:31129",
+      "target_binary": 1,
+      "scenario_label": "ICMP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:3143",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:BotNet_DDOS:bot_net_original:flow:46",
+      "target_binary": 1,
+      "scenario_label": "BotNet_DDOS",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:Normal:normal_traffic_august_original:flow:1047",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:HTTP_Flood:http_flood_server_original:flow:9717",
+      "target_binary": 1,
+      "scenario_label": "HTTP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:ICMP_Flood:icmp_flood_original:flow:32064",
+      "target_binary": 1,
+      "scenario_label": "ICMP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:2829",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:Normal:normal_traffic_august_original:flow:156",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:3368",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:UDP_Flood:udp_flood_original:flow:9021",
+      "target_binary": 1,
+      "scenario_label": "UDP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:1156",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:ICMP_Flood:icmp_flood_original:flow:15957",
+      "target_binary": 1,
+      "scenario_label": "ICMP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:1981",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:BotNet_DDOS:bot_net_original:flow:9",
+      "target_binary": 1,
+      "scenario_label": "BotNet_DDOS",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:ICMP_Flood:icmp_flood_original:flow:38960",
+      "target_binary": 1,
+      "scenario_label": "ICMP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:MQTT_Flood:mqtt_flood_original:flow:57709",
+      "target_binary": 1,
+      "scenario_label": "MQTT_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:Normal:normal_traffic_august_original:flow:1073",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:340",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:Port_Scanning:port_scan_original:flow:14494",
+      "target_binary": 1,
+      "scenario_label": "Port_Scanning",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:TCP_Flood:tcp_flood_total_original:flow:31388",
+      "target_binary": 1,
+      "scenario_label": "TCP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:Normal:normal_traffic_august_original:flow:1623",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:560",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:UDP_Flood:udp_flood_september_original:flow:21235",
+      "target_binary": 1,
+      "scenario_label": "UDP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:BotNet_DDOS:bot_net_original:flow:12",
+      "target_binary": 1,
+      "scenario_label": "BotNet_DDOS",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:Normal:normal_traffic_august_original:flow:1760",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:MQTT_Flood:mqtt_flooding_september_original:flow:25257",
+      "target_binary": 1,
+      "scenario_label": "MQTT_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:440",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:1748",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:251",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:Normal:normal_traffic_august_original:flow:221",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:Port_Scanning:port_scan_original:flow:15083",
+      "target_binary": 1,
+      "scenario_label": "Port_Scanning",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:2702",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:UDP_Flood:udp_flood_august_original:flow:10713",
+      "target_binary": 1,
+      "scenario_label": "UDP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:TCP_Flood:tcp_flood_total_original:flow:7880",
+      "target_binary": 1,
+      "scenario_label": "TCP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:TCP_Flood:tcp_flood_original:flow:26229",
+      "target_binary": 1,
+      "scenario_label": "TCP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:HTTP_Flood:http_flood_server_original:flow:72",
+      "target_binary": 1,
+      "scenario_label": "HTTP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:HTTP_Flood:http_flood_node_red_1_original:flow:13274",
+      "target_binary": 1,
+      "scenario_label": "HTTP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:TCP_Flood:tcp_flood_original:flow:10148",
+      "target_binary": 1,
+      "scenario_label": "TCP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:BotNet_DDOS:bot_net_original:flow:58",
+      "target_binary": 1,
+      "scenario_label": "BotNet_DDOS",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:Port_Scanning:port_scan_original:flow:11811",
+      "target_binary": 1,
+      "scenario_label": "Port_Scanning",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:ICMP_Flood:icmp_flood_original:flow:43854",
+      "target_binary": 1,
+      "scenario_label": "ICMP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:UDP_Flood:udp_flood_original:flow:5227",
+      "target_binary": 1,
+      "scenario_label": "UDP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:UDP_Flood:udp_flood_august_original:flow:72111",
+      "target_binary": 1,
+      "scenario_label": "UDP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:BotNet_DDOS:bot_net_original:flow:16",
+      "target_binary": 1,
+      "scenario_label": "BotNet_DDOS",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:HTTP_Flood:http_flood_node_red_september_original:flow:9890",
+      "target_binary": 1,
+      "scenario_label": "HTTP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:BotNet_DDOS:bot_net_original:flow:61",
+      "target_binary": 1,
+      "scenario_label": "BotNet_DDOS",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:TCP_Flood:tcp_flood_total_original:flow:36757",
+      "target_binary": 1,
+      "scenario_label": "TCP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:HTTP_Flood:http_flood_node_red_2_original:flow:6067",
+      "target_binary": 1,
+      "scenario_label": "HTTP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:MQTT_Flood:mqtt_flooding_september_original:flow:39172",
+      "target_binary": 1,
+      "scenario_label": "MQTT_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:1229",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:UDP_Flood:udp_flood_september_original:flow:32667",
+      "target_binary": 1,
+      "scenario_label": "UDP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:HTTP_Flood:http_flood_node_red_1_original:flow:10179",
+      "target_binary": 1,
+      "scenario_label": "HTTP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:ICMP_Flood:icmp_flood_original:flow:37179",
+      "target_binary": 1,
+      "scenario_label": "ICMP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:UDP_Flood:udp_flood_original:flow:18289",
+      "target_binary": 1,
+      "scenario_label": "UDP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:435",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:1852",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:TCP_Flood:tcp_flood_original:flow:24026",
+      "target_binary": 1,
+      "scenario_label": "TCP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:Normal:normal_traffic_august_original:flow:177",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:HTTP_Flood:http_flood_server_original:flow:11283",
+      "target_binary": 1,
+      "scenario_label": "HTTP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:3526",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:Normal:normal_traffic_august_original:flow:167",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:2400",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:Port_Scanning:port_scan_original:flow:21158",
+      "target_binary": 1,
+      "scenario_label": "Port_Scanning",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:TCP_Flood:tcp_flood_total_original:flow:29509",
+      "target_binary": 1,
+      "scenario_label": "TCP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:MQTT_Flood:mqtt_flood_original:flow:43007",
+      "target_binary": 1,
+      "scenario_label": "MQTT_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Port_Scanning:port_scanning_september_original:flow:6406",
+      "target_binary": 1,
+      "scenario_label": "Port_Scanning",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Port_Scanning:port_scanning_september_original:flow:21531",
+      "target_binary": 1,
+      "scenario_label": "Port_Scanning",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:UDP_Flood:udp_flood_september_original:flow:9123",
+      "target_binary": 1,
+      "scenario_label": "UDP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:Normal:normal_traffic_august_original:flow:1498",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:ICMP_Flood:icmp_flood_original:flow:4945",
+      "target_binary": 1,
+      "scenario_label": "ICMP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:MQTT_Flood:mqtt_flood_august_original:flow:35549",
+      "target_binary": 1,
+      "scenario_label": "MQTT_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:09_2022:Normal:normal_flow_september_original:flow:1637",
+      "target_binary": 0,
+      "scenario_label": "Normal",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:10_2022:TCP_Flood:tcp_flood_original:flow:8006",
+      "target_binary": 1,
+      "scenario_label": "TCP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:HTTP_Flood:http_flood_node_red_1_original:flow:4026",
+      "target_binary": 1,
+      "scenario_label": "HTTP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    },
+    {
+      "row_id": "farm:08_2022:UDP_Flood:udp_flood_august_original:flow:9475",
+      "target_binary": 1,
+      "scenario_label": "UDP_Flood",
+      "label_scope": "capture_scenario_not_verified_per_flow"
+    }
+  ]
+}

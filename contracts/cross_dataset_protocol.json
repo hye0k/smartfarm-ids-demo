@@ -1,58 +1,8 @@
 {
-  "protocol_id": "external-train-x-eval-v5",
-  "model_training": {
-    "target_x_allowed": false,
-    "nids_source": "ton-iot-zeek-network",
-    "nids_profile": "ton-x-zeek13-v1",
-    "nids_features": 13,
-    "nids_minimum_logical_model_inputs": 10,
-    "nids_optional_no_service_ablation_features": 12,
-    "nids_prepared_rows": {
-      "train": 63954,
-      "model_validation": 30150
-    },
-    "hids_source": "cic-ynu-iotmal-2026-x86-sar",
-    "hids_profile": "cic-x-sar18-v1",
-    "hids_features": 18,
-    "hids_prepared_rows": {
-      "train": 37472,
-      "model_validation": 8621
-    }
-  },
-  "target_evaluation": {
-    "dataset": "x-iiotid",
-    "allowed_splits": [
-      "fusion_validation",
-      "test"
-    ],
-    "model_fit_allowed": false,
-    "individual_model_selection_allowed": false,
-    "fusion_validation_rows": 21600,
-    "test_rows": 15375,
-    "nids_features": 13,
-    "hids_features": 18,
-    "nids_observation_support": {
-      "fusion_validation": {
-        "sufficient": 17043,
-        "insufficient": 4557
-      },
-      "test": {
-        "sufficient": 12690,
-        "insufficient": 2685
-      }
-    },
-    "test_repeated_either_modality_removed": 6225
-  },
-  "fusion": {
-    "output_contract": "output-fusion-v1",
-    "paired_input_contract": "paired-case-v1",
-    "provenance_sidecar_required": true,
-    "entry_point": "cross_dataset.fusion",
-    "policy_selection_domain": "X-IIoTID fusion_validation",
-    "ready": false,
-    "blocking_reason": "Actual IDS models and frozen fusion policy not provided"
-  },
-  "data_preparation_ready": true,
-  "status": "limited_ton13_x_reference_only",
-  "current_project_contract": "project_protocol.json"
+  "protocol_id": "retired-cross-dataset-reference",
+  "status": "retired",
+  "current_project_contract": "project_protocol.json",
+  "hids_development_specification": null,
+  "active_inference_path": false,
+  "reason": "Current product preserves separate IDS observations; no common dataset or fused policy required"
 }

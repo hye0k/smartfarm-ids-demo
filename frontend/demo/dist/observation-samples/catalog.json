@@ -1,0 +1,72 @@
+[
+  {
+    "name": "정상 양방향 전송",
+    "file": "01_normal.json",
+    "sha256": "1d85984840ba4aa68356df3df0af9da4a3a7b3b19286a2dbb0f09554f6dd1f56",
+    "target": "Normal",
+    "device_id": "SF-TEMP-01"
+  },
+  {
+    "name": "DDoS 가정의 SYN 집중",
+    "file": "02_ddos.json",
+    "sha256": "9f4306569e693201f0a7153af780ef4287d0be6039c578c09d8355c2760f27a3",
+    "target": "ddos",
+    "device_id": "SF-GW-01"
+  },
+  {
+    "name": "서비스 탐색의 단일 SYN",
+    "file": "03_scanning.json",
+    "sha256": "748a0cbc78f9fa47d82f573efa4872b975083d29f604a2112d1e3567aee220a4",
+    "target": "scanning",
+    "device_id": "SF-SRV-01"
+  },
+  {
+    "name": "단일 서비스 부하 시나리오",
+    "file": "04_dos.json",
+    "sha256": "c69b8ff8eb197d3e0fe057cbca402616786379a235eecd192ee363b20907c6de",
+    "target": "dos",
+    "device_id": "SF-WATER-01"
+  },
+  {
+    "name": "인증 시도 시나리오의 한 연결",
+    "file": "05_password.json",
+    "sha256": "4c8f49c6528fab0fc02344b82c1faaf08e68de0f111f2110c088593b0b9a4c00",
+    "target": "password",
+    "device_id": "SF-SRV-01"
+  },
+  {
+    "name": "원격 연결 시나리오",
+    "file": "06_backdoor.json",
+    "sha256": "4865e132352aa2e44ab856165edeb9d132fee03d95e69858044620c85dbfcbdf",
+    "target": "backdoor",
+    "device_id": "SF-GW-01"
+  },
+  {
+    "name": "입력 공격 시나리오의 관련 통신",
+    "file": "07_injection.json",
+    "sha256": "5b187ecfca452e4928731bb7fb77c4f8cdeb04ae08f34b981d8e4ee5d308b940",
+    "target": "injection",
+    "device_id": "SF-SRV-01"
+  },
+  {
+    "name": "스크립트 공격 시나리오의 관련 통신",
+    "file": "08_xss.json",
+    "sha256": "2a60b0cdff2d10ec5b82f1ea349d06effd11ecfd5406c4f1eeef74406c91e8d5",
+    "target": "xss",
+    "device_id": "SF-SRV-01"
+  },
+  {
+    "name": "중간 경로 변조를 가정한 통신",
+    "file": "09_mitm.json",
+    "sha256": "b7424e594c121b6fbea9482d1d6d7769aa8b1c93ccf6fc1a1cf139643a625255",
+    "target": "mitm",
+    "device_id": "SF-SW-01"
+  },
+  {
+    "name": "악성코드 관련 통신 시나리오",
+    "file": "10_ransomware.json",
+    "sha256": "504f54439df32dc0ffece7cecccb71764f0d6b89f6cf1d94c6b92fbb78594ff5",
+    "target": "ransomware",
+    "device_id": "SF-SRV-01"
+  }
+]
