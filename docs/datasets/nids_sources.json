@@ -1,6 +1,6 @@
 {
   "checked_date": "2026-12-01",
-  "scope": "NIDS only; HIDS unchanged",
+  "scope": "NIDS preserved datasets; label-conditioned cleaning and repeated-test limitations documented",
   "data_modified": false,
   "source_links": {
     "nf_ton_iot_v2": {
@@ -47,5 +47,6 @@
       "rows": 832594,
       "used_for_fit": false
     }
-  ]
+  ],
+  "evaluation_limitations": "docs/NIDS_EVALUATION_LIMITATIONS.md"
 }
