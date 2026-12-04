@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-04",
+  "scope": "Pre-handoff common system readiness, not actual HIDS validation",
+  "nids_actual_run": {
+    "states": {
+      "nids": "completed",
+      "hids": "unavailable"
+    },
+    "records": 110,
+    "source": "frozen role A",
+    "model_changed": false
+  },
+  "model_only_export": {
+    "original_training_parquet_read": false,
+    "artifact_sha256": "3cf8b76019999e776598b2e6dabb4fdec73bb1ecbdc5ec502fd75a67723e4688",
+    "unchanged_artifact": true
+  },
+  "static_delivery_tests": 3,
+  "mock_report_cases": [
+    "different_verdicts",
+    "hids_held",
+    "hids_missing",
+    "hids_error"
+  ],
+  "browser": {
+    "mock_cards_verified": true,
+    "mock_pdf_success_message_verified": true,
+    "stale_selected_id_fixed": true,
+    "actual_hids_model_executed": false
+  },
+  "web_test_groups": 14,
+  "harness_groups": 13,
+  "hids_model_received": false,
+  "remaining": [
+    "Actual HIDS files, environment and command",
+    "Real input/device/time compatibility",
+    "Actual model-to-web/PDF output comparison",
+    "Final English presentation"
+  ],
+  "public_site_deployed": false
+}

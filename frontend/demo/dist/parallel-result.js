@@ -25,3 +25,19 @@ export function validateParallelReport(value){
  }
  return value;
 }
+
+// Shared text for the dialog and its PDF; never derive a combined verdict.
+export function parallelReportSections(value){
+ validateParallelReport(value);
+ const verdicts={attack_suspected:'공격 의심',no_attack_alarm:'현재 공격 경보 없음',no_judgment:'판단 불가'};
+ return [
+  {title:'보고서 범위',paragraphs:[value.demo_only?'연결 점검용 가상 결과입니다. HIDS 실모델 실행·탐지 성능을 입증하지 않습니다.':'제공된 개별 실행 결과입니다. 출처·실행 이력은 별도 확인이 필요합니다.',`실행 ${value.execution_mode} / ID ${value.run_id} / 생성 ${value.created_at}`,'두 결과는 각각의 관측입니다. 같은 사건 연결과 가중 최종 판정을 만들지 않습니다.']},
+  ...value.channels.map(c=>({title:c.modality.toUpperCase()+' 개별 결과',paragraphs:c.state!=='completed'?[`경로 상태 ${c.state} / ${c.message}`,'분석 결과가 없으므로 정상·안전으로 판단하지 않습니다.']:[
+   `출처 ${c.policy.source} / 대상 ${c.policy.target} / 구간 ${c.policy.window}`,
+   `개별 기준 ${c.policy.threshold} / 선정 근거 ${c.policy.threshold_reference}`,
+   `시스템 식별자 ${c.batch.system_sha256} / 평가 ${c.batch.evaluation_id} / 용도 ${c.batch.split}`,
+   ...c.observations.map(r=>`${r.event_id} | 관측 ${r.observation_id} | ${verdicts[r.individual_verdict]} | 상태 ${r.status} | 점수 ${r.attack_score??'없음'} | 추정 유형 ${r.attack_type??'미제공'}`)
+  ]})),
+  {title:'다음 확인과 한계',paragraphs:['공격 의심은 해당 장치의 정상 작업·원본 로그와 대조하세요. 오류·미관측은 입력과 실행 환경을 확인하세요. 경보 없음도 안전 확정이 아닙니다.','점수는 실제 사고 확률이 아니며 두 IDS 점수의 크기를 직접 비교하지 않습니다. 유형 미제공은 유형을 식별하지 못했다는 뜻입니다.','원인 판별·자동 차단·피해 감소는 검증하지 않았습니다. 장치·시각 연결표가 없으면 구성도 위치나 인과관계를 자동 지정하지 않습니다.']}
+ ];
+}

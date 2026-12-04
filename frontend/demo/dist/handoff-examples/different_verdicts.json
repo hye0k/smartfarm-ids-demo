@@ -1,0 +1,89 @@
+{
+  "contract_version": "parallel-observation-v1",
+  "run_id": "62f72cf7-dd98-4579-970a-8ab0cf9df84e",
+  "created_at": "2026-12-04T10:58:31.711686+00:00",
+  "execution_mode": "illustrative",
+  "demo_only": true,
+  "pairing": "not_asserted",
+  "scope": "Separate IDS observations; no combined attack verdict or probability.",
+  "channels": [
+    {
+      "modality": "nids",
+      "state": "completed",
+      "message": "Individual inference output",
+      "policy": {
+        "threshold": 0.5,
+        "threshold_reference": "MOCK threshold; no tuning or accuracy claim",
+        "system_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "source": "MOCK generated output, no actual model",
+        "target": "unconfirmed",
+        "window": "unconfirmed"
+      },
+      "batch": {
+        "contract_version": "output-fusion-v1",
+        "evaluation_id": "MOCK:nids",
+        "split": "demo",
+        "modality": "nids",
+        "system_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "records": [
+          {
+            "event_id": "MOCK:nids:1",
+            "observation_id": "MOCK:nids:obs",
+            "status": "ok",
+            "attack_score": 0.8,
+            "attack_type": null
+          }
+        ]
+      },
+      "observations": [
+        {
+          "event_id": "MOCK:nids:1",
+          "observation_id": "MOCK:nids:obs",
+          "status": "ok",
+          "attack_score": 0.8,
+          "attack_type": null,
+          "individual_verdict": "attack_suspected"
+        }
+      ]
+    },
+    {
+      "modality": "hids",
+      "state": "completed",
+      "message": "Individual inference output",
+      "policy": {
+        "threshold": 0.5,
+        "threshold_reference": "MOCK threshold; no tuning or accuracy claim",
+        "system_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "source": "MOCK generated output, no actual model",
+        "target": "unconfirmed",
+        "window": "unconfirmed"
+      },
+      "batch": {
+        "contract_version": "output-fusion-v1",
+        "evaluation_id": "MOCK:hids",
+        "split": "demo",
+        "modality": "hids",
+        "system_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "records": [
+          {
+            "event_id": "MOCK:hids:1",
+            "observation_id": "MOCK:hids:obs",
+            "status": "ok",
+            "attack_score": 0.2,
+            "attack_type": null
+          }
+        ]
+      },
+      "observations": [
+        {
+          "event_id": "MOCK:hids:1",
+          "observation_id": "MOCK:hids:obs",
+          "status": "ok",
+          "attack_score": 0.2,
+          "attack_type": null,
+          "individual_verdict": "no_attack_alarm"
+        }
+      ]
+    }
+  ]
+}

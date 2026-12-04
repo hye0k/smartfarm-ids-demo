@@ -1,6 +1,6 @@
 import {DEVICES} from './devices.js';
 import {scenariosForDevice,buildDeviceDemo} from './device-scenarios.js';
-import {validateParallelReport} from './parallel-result.js';
+import {validateParallelReport,parallelReportSections} from './parallel-result.js';
 import {replayForScenario,replayOutcome} from './model-replay.js';
 import {summarizeLiveNIDS} from './live-map.js';
 import {attachMapWiring} from './map-wiring.js';
@@ -73,8 +73,10 @@ function resultCard(c){
 function showReportData(value){
  $('#model-demo').hidden=true;
  validateParallelReport(value);current={kind:'report',value};clearMap();$('#empty-state').hidden=true;$('#file-status').hidden=true;$('#report-button').disabled=false;$('#result-mode').textContent=value.demo_only?'가상 점수 재생':'저장된 실행 결과';$('#coverage-cards').replaceChildren(...value.channels.map(resultCard));
+ $('#selected-record-label').textContent='실행 ID: '+value.run_id;
  const note=$('#coverage-note');note.hidden=false;note.replaceChildren(el('strong','불러온 관측 보고서'),el('p','같은 사건 관계는 자동 추정하지 않습니다. 출처와 개별 기준을 각각 확인하세요. 지도에 감염 장비를 자동 지정하지 않습니다.'));
  banner('개별 실행 결과를 불러왔습니다',value.execution_mode+' · '+value.run_id);
+ $('#results').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
 }
 function showLiveResult(r){
  const summary=summarizeLiveNIDS(r,r.display_binding?.device_id);current={kind:'live',value:r};clearMap();paintMonitoredDevices();
@@ -131,8 +133,7 @@ $('#report-button').addEventListener('click',()=>{
  }else if(current.kind==='live'){
   renderLiveReport(p,current.value);
  }else{
-  const r=current.value;p.append(el('p',r.demo_only?'가상 점수 재생 보고서':'저장된 개별 실행 결과 보고서'),el('p','실행: '+r.execution_mode+' · '+r.run_id));
-  for(const c of r.channels){const s=el('section',undefined,'report-block');s.append(el('h3',c.modality.toUpperCase()),el('p','상태: '+c.state));if(c.state==='completed'){s.append(el('p','출처: '+c.policy.source+' / 대상: '+c.policy.target+' / 구간: '+c.policy.window),el('p','개별 기준: '+c.policy.threshold));for(const row of c.observations)s.append(el('p',`${row.event_id} · ${row.observation_id} · ${verdicts[row.individual_verdict]} · 점수 ${row.attack_score??'없음'} · 유형 ${row.attack_type??'미제공'} · 상태 ${row.status}`));}else s.append(el('p',c.message));p.append(s);}
+  for(const section of parallelReportSections(current.value)){const box=el('section',undefined,'report-block');box.append(el('h3',section.title));for(const text of section.paragraphs)box.append(el('p',text));p.append(box);}
  }
  if(current.kind!=='live')p.append(el('p','자동 공격·차단·센서 고장 원인 진단은 수행하지 않습니다. 두 IDS 점수는 합산하지 않습니다.'));$('#report-dialog').showModal();
 });

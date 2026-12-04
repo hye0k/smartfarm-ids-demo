@@ -33,3 +33,7 @@ python -m nids.a_role.runtime --package data/runtime/role_a_nids.zip --input fro
 - A 패키지 SHA-256: `f4cdf1e644e87c42e505fe4b7c1df63fb477e38414ae05251a04c048b22167e0`
 - 브라우저 모델 SHA-256: `3cf8b76019999e776598b2e6dabb4fdec73bb1ecbdc5ec502fd75a67723e4688`
 - NF Python 모델 시스템 SHA-256: `60b8b0a7ee983cae2c58f854dc0f6c5f1549f2f219cb76e386419d76f05c79d4`
+
+## 원본 데이터 없이 웹 실행 준비
+
+A ZIP만 받은 팀원은 `python scripts/export_browser_nids.py --package data/runtime/role_a_nids.zip --model-only`로 브라우저 모델을 만든다. NF/Farm 원본 Parquet를 읽거나 예제를 다시 뽑지 않는다. 이후 로컬 화면을 실행한다. [인계 전 준비 안내](PRE_HIDS_READINESS.md)를 참고한다.

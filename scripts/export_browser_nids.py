@@ -1,4 +1,4 @@
-"""Export frozen trees/MLP parameters plus traceable CSV examples; never fit models."""
+"""Export frozen A trees, optionally with traceable CSV examples; never fit models."""
 import argparse, hashlib, json, sys
 from pathlib import Path
 import numpy as np
@@ -16,7 +16,9 @@ def booster(b):
         groups=raw['tree_info'],trees=[{k:t[k] for k in ['left_children','right_children','split_indices','split_conditions','default_left']} for t in raw['trees']])
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--package',type=Path,required=True);args=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--package',type=Path,required=True)
+    p.add_argument('--model-only',action='store_true',help='Build browser model without reading original training/test data or replacing examples')
+    args=p.parse_args()
     m=RoleANIDS(args.package)
     target=ROOT/'frontend/demo/dist';assets=target/'model';assets.mkdir(exist_ok=True)
     artifact=dict(version='browser-nids-a-v1',package_sha256=digest(args.package),python_system_sha256=m.system_sha256,
@@ -24,8 +26,11 @@ def main():
         a_binary=booster(m.a_binary),a_type=booster(m.a_type),
         binary_source='A',type_source='A')
     artifact_path=assets/'frozen-nids.json';artifact_path.write_text(json.dumps(artifact,separators=(',',':'),allow_nan=False),encoding='utf-8')
-    manifest=dict(version='browser-nids-a-v1',artifact_sha256=digest(artifact_path),artifact='model/frozen-nids.json',package_sha256=artifact['package_sha256'],python_system_sha256=m.system_sha256,features=m.features,threshold=m.threshold)
-    (assets/'manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
+    manifest=dict(version='browser-nids-a-v1',artifact_sha256=digest(artifact_path),artifact='model/frozen-nids.json',package_sha256=artifact['package_sha256'],python_system_sha256=m.system_sha256,features=m.features,threshold=m.threshold,binary_source='A',type_source='A',B_included=False)
+    (assets/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
+    if args.model_only:
+        print(json.dumps(dict(artifact_bytes=artifact_path.stat().st_size,artifact_sha256=manifest['artifact_sha256'],model_only=True,data_read=False)))
+        return
     folder=ROOT/'data/team_v7';farm_path=folder/'nids_farm_external/farm_external.parquet';farm=pd.read_parquet(farm_path)
     # Source metadata alone chooses examples. No inspection of predictions during selection.
     normal=farm[farm.target_binary.eq(0)].sample(n=40,random_state=42)
