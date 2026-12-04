@@ -7,8 +7,9 @@
 | 각 IDS 출력 스키마 | `contracts/ids_output.schema.json` | 기존 `output-fusion-v1` 유지 |
 | 로컬 결과 API·웹 뷰어 | `joint_ids/serve.py` | `python -m joint_ids.serve` |
 | 현재 웹 | `frontend/demo/dist/index.html`, `device-app.js`, `device-scenarios.js`, `device-demo.css`, `parallel-result.js` | 장치별 시나리오·관측 지점·하단 개별 결과·보고서 |
-| NIDS 최종 실행기 | `nids/b_role/type_ensemble.py` | A 이진 판정 + 유형 A80/B20 |
-| NIDS 휴대형 실행 | `team_ids/notebooks/B_type_ensemble_run.ipynb` | [실행 안내](role_b/README.md) |
+| NIDS 최종 실행기 | `nids/a_role/runtime.py` | A 이진 판정 + A 공격 유형 |
+| NIDS 운영 안내 | `docs/NIDS_ROLE_A.md` | A 전용 패키지와 Python 명령 |
+| B·앙상블 연구 실행 | `team_ids/notebooks/B_type_ensemble_run.ipynb` | 운영용이 아닌 과거 연구 재현 |
 | 모델 실험 결과 | `team_ids/notebooks/B_experiment_results.ipynb`, `reports/role_b/` | 기록·해석용 |
 | 연결 검사 | `tests/test_parallel_observation.py`, `frontend/demo/tests/parallel.test.js`, `frontend/demo/tests/device-scenarios.test.js` | 병렬·실패 격리·보고서·장치별 지원 범위 검증 |
 

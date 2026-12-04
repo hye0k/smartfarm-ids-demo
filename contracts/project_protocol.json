@@ -14,6 +14,6 @@
   "individual_thresholds_required": true,
   "combined_verdict_enabled": false,
   "no_structural_missing_zero_padding": true,
-  "nids_policy": "frozen A binary; type A80/B20; NF development and Farm external evaluation",
+  "nids_policy": "frozen A binary and A type only; B/ensemble/experiment43 research-only; NF/Farm inputs unchanged",
   "roles_frozen": true
 }

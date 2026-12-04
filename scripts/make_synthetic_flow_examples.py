@@ -4,10 +4,10 @@ from pathlib import Path
 import pandas as pd
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from nids.b_role.type_ensemble import TypeEnsemble
+from nids.a_role.runtime import RoleANIDS
 
 out=ROOT.parent/'output/NIDS_가상_단일플로우';out.mkdir(exist_ok=True)
-model=TypeEnsemble(ROOT.parent/'NIDS_B_실험/B_MLP_data.zip','nf')
+model=RoleANIDS(ROOT/'data/runtime/role_a_nids.zip','nf')
 definitions=[
  ('normal',0,'Normal','정상 파일 전송을 가정한 양방향 TCP 플로우',
   [6,300000,220,18000,150,1000,980,1500,27,27,27,64240,65535]),

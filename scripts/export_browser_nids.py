@@ -3,10 +3,9 @@ import argparse, hashlib, json, sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
-import torch
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from nids.b_role.type_ensemble import TypeEnsemble
+from nids.a_role.runtime import RoleANIDS
 
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def booster(b):
@@ -18,15 +17,14 @@ def booster(b):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--package',type=Path,required=True);args=p.parse_args()
-    torch.set_num_threads(2);m=TypeEnsemble(args.package)
+    m=RoleANIDS(args.package)
     target=ROOT/'frontend/demo/dist';assets=target/'model';assets.mkdir(exist_ok=True)
-    artifact=dict(version='browser-nids-v1',package_sha256=digest(args.package),python_system_sha256=m.system_sha256,
-        threshold=m.threshold,features=m.features,classes=m.classes,a_order=m.a_order,a_pre=m.a_pre,b_pre=m.b_pre,
+    artifact=dict(version='browser-nids-a-v1',package_sha256=digest(args.package),python_system_sha256=m.system_sha256,
+        threshold=m.threshold,features=m.features,classes=m.classes,a_order=m.a_order,a_pre=m.a_pre,
         a_binary=booster(m.a_binary),a_type=booster(m.a_type),
-        b_layers=[dict(weight=layer.weight.detach().numpy().tolist(),bias=layer.bias.detach().numpy().tolist()) for layer in m.b_type.layers if isinstance(layer,torch.nn.Linear)],
-        binary_source='A',type_weights={'A':.8,'B':.2})
+        binary_source='A',type_source='A')
     artifact_path=assets/'frozen-nids.json';artifact_path.write_text(json.dumps(artifact,separators=(',',':'),allow_nan=False),encoding='utf-8')
-    manifest=dict(version='browser-nids-v1',artifact_sha256=digest(artifact_path),artifact='model/frozen-nids.json',package_sha256=artifact['package_sha256'],python_system_sha256=m.system_sha256,features=m.features,threshold=m.threshold)
+    manifest=dict(version='browser-nids-a-v1',artifact_sha256=digest(artifact_path),artifact='model/frozen-nids.json',package_sha256=artifact['package_sha256'],python_system_sha256=m.system_sha256,features=m.features,threshold=m.threshold)
     (assets/'manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
     folder=ROOT/'data/team_v7';farm_path=folder/'nids_farm_external/farm_external.parquet';farm=pd.read_parquet(farm_path)
     # Source metadata alone chooses examples. No inspection of predictions during selection.
@@ -54,7 +52,7 @@ def main():
     ff=farm.groupby('scenario_label',group_keys=False).sample(n=100,replace=True,random_state=13).drop_duplicates('row_id')
     vectors=[]
     for profile,frame in [('nf',nf),('farm',ff)]:
-        model=m if profile=='nf' else TypeEnsemble(args.package,'farm')
+        model=m if profile=='nf' else RoleANIDS(args.package,'farm')
         output=model.predict_frame(frame[m.features].reset_index(drop=True))
         for row,pred in zip(frame.to_dict('records'),output.to_dict('records')):
             vectors.append(dict(profile=profile,inputs={k:float(row[k]) for k in m.features},expected=pred))

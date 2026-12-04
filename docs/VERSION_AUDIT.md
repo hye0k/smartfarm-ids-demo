@@ -1,7 +1,9 @@
+> **2026-12-04 운영 기준:** NIDS는 A 단독. B·앙상블은 연구 기록. [현재 실행 안내](NIDS_ROLE_A.md)
+
 # 현재 기준 — 2026-12-01 병렬 통합 관측
 
 서비스: parallel-observation-system-v1 / 개별 IDS 출력: output-fusion-v1 / 웹 보고서: parallel-observation-v1.
-NIDS 내부 A80/B20 유형 정책·기존 모델·데이터 분할은 유지한다. 새 병렬 실행기·개별 관측 웹과 개정 기획·Contract를 공통 project/joint-v2에 반영한다. 이전 가중 통합 점검은 아래의 역사적 기록이며 현재 완료 조건이 아니다.
+NIDS A 단독 운영 정책·기존 모델·데이터 분할은 유지한다. 새 병렬 실행기·개별 관측 웹과 개정 기획·Contract를 공통 project/joint-v2에 반영한다. 이전 가중 통합 점검은 아래의 역사적 기록이며 현재 완료 조건이 아니다.
 
 ---
 

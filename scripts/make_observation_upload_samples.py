@@ -3,9 +3,9 @@ from pathlib import Path
 import json,zipfile,hashlib,sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from nids.b_role.type_ensemble import TypeEnsemble
+from nids.a_role.runtime import RoleANIDS
 import pandas as pd
-model=TypeEnsemble(ROOT.parent/'NIDS_B_실험/B_MLP_data.zip')
+model=RoleANIDS(ROOT/'data/runtime/role_a_nids.zip')
 specs=[
  ('01_normal','정상 양방향 전송','Normal','SF-TEMP-01',[6,300000,220,18000,150,1000,980,1500,27,27,27,64240,65535]),
  ('02_ddos','DDoS 가정의 SYN 집중','ddos','SF-GW-01',[6,600000,10000,0,0,1000,0,60,2,2,0,64240,0]),

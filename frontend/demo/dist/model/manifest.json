@@ -1,9 +1,9 @@
 {
-  "version": "browser-nids-v1",
-  "artifact_sha256": "f2253c6aeb390c2a8feea17218c08da23ef28b4daec2921433c3d178fa38f516",
+  "version": "browser-nids-a-v1",
+  "artifact_sha256": "3cf8b76019999e776598b2e6dabb4fdec73bb1ecbdc5ec502fd75a67723e4688",
   "artifact": "model/frozen-nids.json",
-  "package_sha256": "db8dff9aba74524e971ca398116e1296d0ddd198180f2e91126f80704286ed6f",
-  "python_system_sha256": "3048ddc5bd58e7481db7e935ff0d58c8e1876da7b976deecab240cf88beb513b",
+  "package_sha256": "f4cdf1e644e87c42e505fe4b7c1df63fb477e38414ae05251a04c048b22167e0",
+  "python_system_sha256": "60b8b0a7ee983cae2c58f854dc0f6c5f1549f2f219cb76e386419d76f05c79d4",
   "features": [
     "PROTOCOL",
     "IN_BYTES",
@@ -19,5 +19,8 @@
     "TCP_WIN_MAX_IN",
     "TCP_WIN_MAX_OUT"
   ],
-  "threshold": 0.4964379668235779
+  "threshold": 0.4964379668235779,
+  "binary_source": "A",
+  "type_source": "A",
+  "B_included": false
 }

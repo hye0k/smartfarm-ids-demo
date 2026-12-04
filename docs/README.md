@@ -1,3 +1,5 @@
+> 현재 NIDS 서비스는 [A 단독 실행](NIDS_ROLE_A.md)이다. B·앙상블 결과는 연구용으로 남긴다.
+
 # 문서 목차
 
 현재 기준: `parallel-observation-system-v1`. 아래 문서를 현재 안내로 사용한다.
@@ -18,8 +20,8 @@
 
 ## 모델 개발과 근거
 
-- [역할 B 최종 실행·결과](role_b/README.md), [앙상블 실험 32~42](role_b/ENSEMBLE_20261130.md).
+- [역할 B 연구 기록](role_b/README.md), [앙상블 실험 32~42](role_b/ENSEMBLE_20261130.md).
 - [NF/Farm 피처·외부 평가 검토](NF_FARM_REVIEW_20261129.md), [방향·플로우 분할 한계](DIRECTION_FLOW_SPLIT_CHECK.md), [TCP 플래그 검토](FARM_TCP_FLAGS.md).
-- [개별 모델 인계](TEAM_HANDOFF.md), [코랩 실행](COLAB_GUIDE.md).
+- [개별 모델 인계](TEAM_HANDOFF.md), [B 연구 코랩 기록](COLAB_GUIDE.md).
 
 과거 문서명으로 연결된 링크는 현재 정본을 안내하는 짧은 페이지로 유지한다. 같은 설명을 여러 문서에서 따로 수정하지 않는다. [이전 기획·평가 기록](archive/README.md)은 현재 요구 사항과 구분한다.

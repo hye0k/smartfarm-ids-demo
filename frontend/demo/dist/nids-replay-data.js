@@ -4,14 +4,11 @@ export const NIDS_REPLAY = {
   "split": "source_test",
   "selection": "First lexicographic row_id in each ground-truth label/protocol group; no selection by prediction.",
   "inference": "Frozen model executed offline; browser replays saved results, no browser inference.",
-  "package_sha256": "db8dff9aba74524e971ca398116e1296d0ddd198180f2e91126f80704286ed6f",
-  "system_sha256": "3048ddc5bd58e7481db7e935ff0d58c8e1876da7b976deecab240cf88beb513b",
+  "package_sha256": "f4cdf1e644e87c42e505fe4b7c1df63fb477e38414ae05251a04c048b22167e0",
+  "system_sha256": "60b8b0a7ee983cae2c58f854dc0f6c5f1549f2f219cb76e386419d76f05c79d4",
   "threshold": 0.4964379668235779,
   "binary_source": "A",
-  "type_weights": {
-    "A": 0.8,
-    "B": 0.2
-  },
+  "type_source": "A",
   "features": [
     "PROTOCOL",
     "IN_BYTES",

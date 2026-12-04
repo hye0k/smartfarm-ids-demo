@@ -1,4 +1,4 @@
-// Inference only: frozen A trees + B MLP, with the original preprocessing and policy.
+// Service inference: unchanged role A trees and preprocessing only. B is research-only.
 const f=Math.fround;
 export function parseCSV(text,maxRows=1000){
  if(typeof text!=='string'||text.length>2*1024*1024)throw Error('2MB 이하 CSV를 사용하세요.');
@@ -29,7 +29,7 @@ function treesPredict(model,x){
 }
 export class BrowserNIDS{
  constructor(model){
-  if(model.version!=='browser-nids-v1'||model.binary_source!=='A'||model.type_weights.A!==.8||model.type_weights.B!==.2||model.features.length!==13||model.b_layers.length!==3)throw Error('지원하지 않는 모델입니다.');
+  if(model.version!=='browser-nids-a-v1'||model.binary_source!=='A'||model.type_source!=='A'||model.features.length!==13||model.b_layers||model.b_pre||model.type_weights)throw Error('지원하지 않는 모델입니다.');
   this.model=model;this.features=model.features;this.threshold=model.threshold;
  }
  prepare(row,profile){
@@ -40,15 +40,10 @@ export class BrowserNIDS{
   x.PROTOCOL=String(x.PROTOCOL);return {x,converted};
  }
  aTransform(x,kind){return this.model.a_pre[kind].flatMap(block=>block.kind==='onehot'?block.categories.map(c=>Number(x[block.columns[0]]===c)):block.columns.map(c=>x[c]));}
- bPredict(x){
-  const p=this.model.b_pre;let v=['logs','plain'].flatMap(key=>p[key].columns.map((name,i)=>f(((key==='logs'?Math.log1p(x[name]):x[name])-p[key].mean[i])/p[key].scale[i])));
-  v.push(...p.categories.categories[0].map(c=>Number(x.PROTOCOL===c)));
-  this.model.b_layers.forEach((layer,index)=>{v=layer.weight.map((weights,i)=>{let sum=0;for(let j=0;j<v.length;j++)sum=f(sum+f(weights[j]*v[j]));sum=f(sum+layer.bias[i]);return index<2?Math.max(0,sum):sum;});});return softmax(v);
- }
  predict(row,profile='nf'){
   try{
    const {x,converted}=this.prepare(row,profile),score=treesPredict(this.model.a_binary,this.aTransform(x,'binary'))[0];let type=null;
-   if(score>=this.threshold){const a=treesPredict(this.model.a_type,this.aTransform(x,'type')),b=this.bPredict(x),q=this.model.a_order.map((ai,i)=>.8*a[ai]+.2*b[i]);type=this.model.classes[q.indexOf(Math.max(...q))];}
+   if(score>=this.threshold){const a=treesPredict(this.model.a_type,this.aTransform(x,'type')),q=this.model.a_order.map(ai=>a[ai]);type=this.model.classes[q.indexOf(Math.max(...q))];}
    return {status:'ok',attack_score:score,attack_type:type,converted_flags:converted};
   }catch(error){return {status:'invalid_input',attack_score:null,attack_type:null,reason:error.message,converted_flags:[]};}
  }

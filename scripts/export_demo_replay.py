@@ -2,19 +2,17 @@
 from pathlib import Path
 import argparse, hashlib, json, sys
 import pandas as pd
-import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from nids.b_role.type_ensemble import TypeEnsemble
+from nids.a_role.runtime import RoleANIDS
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--package', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
     args = p.parse_args()
-    torch.set_num_threads(2)
-    model = TypeEnsemble(args.package)
+    model = RoleANIDS(args.package)
     folder = ROOT / 'data/team_v7/nids_development'
     inputs = pd.read_parquet(folder / 'source_test_inputs.parquet')
     labels = pd.read_parquet(folder / 'source_test_labels.parquet')
@@ -34,7 +32,7 @@ def main():
         selection='First lexicographic row_id in each ground-truth label/protocol group; no selection by prediction.',
         inference='Frozen model executed offline; browser replays saved results, no browser inference.',
         package_sha256=hashlib.sha256(args.package.read_bytes()).hexdigest(), system_sha256=model.system_sha256,
-        threshold=model.threshold, binary_source='A', type_weights={'A':.8,'B':.2}, features=model.features,
+        threshold=model.threshold, binary_source='A', type_source='A', features=model.features,
         source_hashes={name:hashlib.sha256((folder/name).read_bytes()).hexdigest() for name in ['source_test_inputs.parquet','source_test_labels.parquet']}, samples=rows)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text('export const NIDS_REPLAY = '+json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+';\n',encoding='utf-8')

@@ -1,5 +1,7 @@
 # 데이터 수집 — 원본·가공·현재 사용 위치
 
+현재 운영 모델은 **역할 A 단독**이며 B는 연구 기록이다. [A 실행 안내](NIDS_ROLE_A.md).
+
 현재 NIDS는 **NF 개발 자료로 모델을 만들고, Farm 외부 자료로 다른 환경의 성능을 확인**한다. 새 병렬 관측 구조 때문에 기존 모델이나 데이터를 다시 가공하지 않는다. HIDS 공통 데이터 배포·개발 안내는 제거하고 인계 대기 상태로 둔다. NIDS 데이터·분할은 유지한다.
 
 ## 평가 해석 보완 — 2026-12-01
@@ -22,7 +24,7 @@ Farm의 공개 가공 CSV를 그대로 NF 입력으로 바꾼 것이 아니다. 
 | 폴더·파일 | 내용 | 사용하는 때 |
 | --- | --- | --- |
 | `data/team_v7/nids_development/train_inputs.parquet`, `train_labels.parquet` | 22,401행 | 전처리 학습과 NIDS 모델 학습 |
-| `data/team_v7/nids_development/model_validation_inputs.parquet`, `model_validation_labels.parquet` | 6,723행 | 모델·개별 기준·내부 앙상블 선택 |
+| `data/team_v7/nids_development/model_validation_inputs.parquet`, `model_validation_labels.parquet` | 6,723행 | 모델·개별 기준 선택 (내부 앙상블은 과거 연구) |
 | `data/team_v7/nids_development/source_test_inputs.parquet`, `source_test_labels.parquet` | 9,286행 | 고정 모델 시험. 이미 평가한 결과를 보존 |
 | `data/team_v7/nids_farm_external/farm_external.parquet` | 832,594행 | 고정 NIDS의 외부 평가. 학습·기준 튜닝에 섞지 않음 |
 | 각 폴더의 `manifest.json` | 입력 정의·분할·파일 해시·출처 | 파일과 버전·용도 확인 |
@@ -43,7 +45,7 @@ Farm의 공개 가공 CSV를 그대로 NF 입력으로 바꾼 것이 아니다. 
 | 분할 | 같은 입력 지문이 학습·검증·source 시험에 겹치지 않게 정리. 호스트 분리를 보장하는 방식은 아님 | train/model_validation/source_test 입력·정답과 분할 기록 |
 | Farm 재추출 | 공개 PCAP에서 NFStream 6.6.0과 TCP 헤더 코드로 피처 계산. IPv4 주평가 22개 원본 사용, ARP 3개 제외 | farm_capture_manifest.csv, farm_capture_audit.json, feature_contract.json |
 | 의미·단위 맞춤 | IP 계층 바이트, 방향별 ms 지속시간, TCP 플래그 OR 비트마스크, 방향별 raw TCP window 최대값 사용 | NF_FARM_REVIEW_20261129.md와 추출 계약 |
-| 모델 입력 | train에서 정한 인코딩·로그·표준화를 저장해 검증·시험·Farm에 그대로 적용 | 각 고정 실행기의 저장 전처리 |
+| 모델 입력 | A 학습 때 저장한 인코딩을 그대로 적용. B 로그·표준화는 연구 기록 | 각 고정 실행기의 저장 전처리 |
 
 13개 피처는 `PROTOCOL`, `IN_BYTES`, `IN_PKTS`, `OUT_BYTES`, `OUT_PKTS`, `DURATION_IN`, `DURATION_OUT`, `MAX_IP_PKT_LEN`, `TCP_FLAGS`, `CLIENT_TCP_FLAGS`, `SERVER_TCP_FLAGS`, `TCP_WIN_MAX_IN`, `TCP_WIN_MAX_OUT`이다. IP·포트 식별자와 이상 전체 지속시간은 기본 입력에서 제외한다.
 

@@ -19,12 +19,12 @@ NIDS와 HIDS를 병렬 실행하고 **각자의 판정·유형·입력 상태를
 
 | 현재 상태 | 내용 |
 | --- | --- |
-| NIDS | A 이진 탐지 + 유형 A80/B20 확정. 기존 NF 시험·Farm 외부 평가 보존 |
+| NIDS | A 이진 탐지 + A 공격 유형 확정. 기존 NF 시험·Farm 외부 평가 보존 |
 | 웹 시제품 | 수동 JSON·고정 NIDS 실제 추론·장치별 최근 관측·최근100건 이력·개별/세션 보고서·PDF |
 | 병렬 실행기 | 예제 기반 동시 실행·실패 격리 검사. 실제 HIDS 연결은 별도 |
 | HIDS 실제 연동 | 전달물·개별 정책을 받은 뒤 두 실모델 병렬 실행 확인 필요 |
 
-[전체 진행 상태](docs/STATUS.md) · [문서 목차](docs/README.md) · [역할 B 최종 실행 안내](docs/role_b/README.md)
+[전체 진행 상태](docs/STATUS.md) · [문서 목차](docs/README.md) · [NIDS A 운영 안내](docs/NIDS_ROLE_A.md) · [B 연구 기록](docs/role_b/README.md)
 
 ## 실행
 

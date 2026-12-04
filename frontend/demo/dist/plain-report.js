@@ -11,6 +11,7 @@ export function liveReportSections(result){
  const add=(title,paragraphs,tone='neutral',technical=false)=>sections.push({title,paragraphs,tone,technical});
  add('핵심 요약',[`${device}에 연결된 네트워크 관측 1건을 분석한 결과: ${verdict}.`,!ok?(row.status==='unavailable'?'네트워크 관측이 없어 NIDS를 실행하지 않았습니다. 호스트 관측은 HIDS 모델 연결 후 별도로 분석해야 합니다.':'입력에 문제가 있어 정상·공격을 판정하지 않았습니다. 누락·형식·범위를 확인한 뒤 다시 분석하세요.'):alarm?`공격과 관련된 통신 패턴으로 분류됐습니다. 추정 유형은 ${displayType(row.attack_type)}입니다. 실제 공격 내용이나 장비 감염이 확인됐다는 뜻은 아닙니다.`:'이 관측에서는 모델의 경보 기준을 넘지 않았습니다. 장치가 안전하거나 공격이 없다는 확정 판정은 아닙니다.'],alarm?'alert':ok?'clear':'warning');
  add('어느 관측을 확인했나',[`장치: ${device} (${obs.device_id??'미제공'}) / 관측 시간: ${obs.observed_at??'미제공'}`,`관측 ID: ${obs.observation_id??row.row_id} / 파일: ${result.filename??'파일명 미제공'}`]);
+ if(obs.source?.dataset)add('데이터 출처와 시각',[`파일 기재 출처: ${obs.source.dataset} / 캡처: ${obs.source.capture_id??'미제공'} / 원본 행: ${obs.source.row_id??'미제공'}.`,`플로우 시작: ${obs.observed_at} / 종료: ${obs.source.flow_end_at??'미제공'}. PCAP 재추출 기록 시각이며 현장 시계 정확도를 별도 검증한 것은 아닙니다.`,obs.display_binding_note??'장치 ID의 실제 신원은 별도 확인해야 합니다.',`참고 시나리오 라벨: ${obs.reference_label?.scenario??'미제공'}. 캡처 시나리오 기준이며 개별 플로우의 악성 여부가 확인됐다는 뜻은 아닙니다.`]);
  add('관측 전달과 모니터링',[`전달 방식: ${result.delivery_mode==='manual'?'수동 파일 전달':'미제공'} / 수신 시간: ${result.received_at??'미제공'}.`,'현재 웹은 모니터링 프로그램 시제품입니다. 자동 로그 수집은 연결 전이며, 이후 수집기가 같은 관측 형식으로 전달하도록 설계합니다.']);
  const target=obs.target,hasTarget=target&&typeof target==='object'&&!Array.isArray(target);
  if(hasTarget){const expectedBinary=target.target_binary,actualBinary=ok?Number(alarm):null;const mismatch=ok&&((expectedBinary===0||expectedBinary===1)&&expectedBinary!==actualBinary||alarm&&target.attack_fine&&target.attack_fine!==row.attack_type);
@@ -26,6 +27,7 @@ export function liveReportSections(result){
   alarm?(definitions[row.attack_type]??'공격 유형의 추정 결과입니다. 실제 공격 내용을 확인하려면 추가 기록이 필요합니다.'):'공격 경보가 없으므로 2단계 공격 유형 분류는 실행하지 않았습니다.'
  ]:[`입력 처리 상태: ${row.status}. ${row.reason??'분석에 필요한 유효한 값을 확보하지 못했습니다.'}`]);
  add('호스트 내부 분석 · HIDS',[obs.hids?'호스트 입력은 있으나 현재 HIDS 실행 모델이 연결되지 않아 내부 상태를 분석하지 않았습니다.':'이번 파일에는 CPU·프로세스 등 호스트 내부 관측이 없어 HIDS를 실행하지 않았습니다.','미실행은 정상 판정이 아닙니다. 네트워크 결과만으로 장치 내부의 악성 프로그램 실행 여부를 판단하지 못합니다.']);
+ add('설비 상태 분석',[obs.equipment?'설비 기록은 있으나 설비 상태 모델이 연결되지 않아 분석하지 않았습니다.':'이번 관측에는 수위·펌프 등 설비 상태 기록이 없습니다.','미관측·미실행은 설비 정상 판정이 아닙니다. 호스트 보안과 설비 상태는 각각 분석합니다.']);
  const x=obs.nids??{},protocol={6:'TCP',17:'UDP',1:'ICMP',2:'IGMP',58:'ICMPv6'}[Number(x.PROTOCOL)]??'기타';
  if(obs.nids)add('실제로 확인한 통신 수치',[
   `통신 종류: ${protocol} (프로토콜 번호 ${number(x.PROTOCOL)}). 정방향: ${number(x.IN_BYTES)}바이트·${number(x.IN_PKTS)}패킷·${number(x.DURATION_IN)}ms.`,

@@ -3,7 +3,8 @@ import {NIDS_REPLAY} from '../dist/nids-replay-data.js';
 import {replayForScenario,replayOutcome} from '../dist/model-replay.js';
 import {buildDeviceDemo} from '../dist/device-scenarios.js';
 assert.equal(NIDS_REPLAY.binary_source,'A');
-assert.deepEqual(NIDS_REPLAY.type_weights,{A:.8,B:.2});
+assert.equal(NIDS_REPLAY.type_source,'A');
+assert.equal(NIDS_REPLAY.type_weights,undefined);
 assert.equal(NIDS_REPLAY.features.length,13);
 assert.match(NIDS_REPLAY.package_sha256,/^[a-f0-9]{64}$/);
 for(const s of NIDS_REPLAY.samples){

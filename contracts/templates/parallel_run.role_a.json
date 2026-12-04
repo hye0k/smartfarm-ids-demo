@@ -1,0 +1,30 @@
+{
+  "nids": {
+    "command": [
+      "../.venv_smartfarm/Scripts/python.exe",
+      "-m",
+      "nids.a_role.runtime",
+      "--package",
+      "data/runtime/role_a_nids.zip",
+      "--input",
+      "{input}",
+      "--out",
+      "{output}",
+      "--input-profile",
+      "farm",
+      "--confirm-csv-units"
+    ],
+    "cwd": "../..",
+    "input": "../../frontend/demo/dist/examples/nids_example.csv",
+    "timeout_seconds": 120,
+    "policy": {
+      "threshold": 0.4964379668235779,
+      "threshold_reference": "A frozen original threshold; service policy 2026-12-04",
+      "system_sha256": "57f6f5843de08847dbee386b528d7017eac63fc227291bea994516ac07e57b6f",
+      "source": "Farm-Flow replay via unchanged A model",
+      "target": "unconfirmed",
+      "window": "unconfirmed"
+    }
+  },
+  "hids": null
+}

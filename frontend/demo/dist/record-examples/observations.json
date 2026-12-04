@@ -1,0 +1,326 @@
+{
+  "input_contract": "observation-batch-v1",
+  "synthetic": true,
+  "observations": [
+    {
+      "input_contract": "single-observation-v1",
+      "observation_id": "record-demo:01",
+      "device_id": "SF-TEMP-01",
+      "observed_at": "2026-12-03T10:00:00+09:00",
+      "profile": "nf",
+      "synthetic": true,
+      "scenario": "정상 양방향 전송",
+      "nids": {
+        "PROTOCOL": 6,
+        "IN_BYTES": 300000,
+        "IN_PKTS": 220,
+        "OUT_BYTES": 18000,
+        "OUT_PKTS": 150,
+        "DURATION_IN": 1000,
+        "DURATION_OUT": 980,
+        "MAX_IP_PKT_LEN": 1500,
+        "TCP_FLAGS": 27,
+        "CLIENT_TCP_FLAGS": 27,
+        "SERVER_TCP_FLAGS": 27,
+        "TCP_WIN_MAX_IN": 64240,
+        "TCP_WIN_MAX_OUT": 65535
+      },
+      "hids": null,
+      "target": {
+        "target_binary": 0,
+        "attack_fine": "Normal",
+        "label_scope": "synthetic_scenario_assumption",
+        "empirically_verified": false
+      },
+      "note": "Fictional numeric example. Attack content/whole scenario is not reproduced or verified by these features."
+    },
+    {
+      "input_contract": "single-observation-v1",
+      "observation_id": "record-demo:02",
+      "device_id": "SF-GW-01",
+      "observed_at": "2026-12-03T10:01:00+09:00",
+      "profile": "nf",
+      "synthetic": true,
+      "scenario": "DDoS 가정의 SYN 집중",
+      "nids": {
+        "PROTOCOL": 6,
+        "IN_BYTES": 600000,
+        "IN_PKTS": 10000,
+        "OUT_BYTES": 0,
+        "OUT_PKTS": 0,
+        "DURATION_IN": 1000,
+        "DURATION_OUT": 0,
+        "MAX_IP_PKT_LEN": 60,
+        "TCP_FLAGS": 2,
+        "CLIENT_TCP_FLAGS": 2,
+        "SERVER_TCP_FLAGS": 0,
+        "TCP_WIN_MAX_IN": 64240,
+        "TCP_WIN_MAX_OUT": 0
+      },
+      "hids": null,
+      "target": {
+        "target_binary": 1,
+        "attack_fine": "ddos",
+        "label_scope": "synthetic_scenario_assumption",
+        "empirically_verified": false
+      },
+      "note": "Fictional numeric example. Attack content/whole scenario is not reproduced or verified by these features."
+    },
+    {
+      "input_contract": "single-observation-v1",
+      "observation_id": "record-demo:03",
+      "device_id": "SF-SRV-01",
+      "observed_at": "2026-12-03T10:02:00+09:00",
+      "profile": "nf",
+      "synthetic": true,
+      "scenario": "서비스 탐색의 단일 SYN",
+      "nids": {
+        "PROTOCOL": 6,
+        "IN_BYTES": 60,
+        "IN_PKTS": 1,
+        "OUT_BYTES": 0,
+        "OUT_PKTS": 0,
+        "DURATION_IN": 0,
+        "DURATION_OUT": 0,
+        "MAX_IP_PKT_LEN": 60,
+        "TCP_FLAGS": 2,
+        "CLIENT_TCP_FLAGS": 2,
+        "SERVER_TCP_FLAGS": 0,
+        "TCP_WIN_MAX_IN": 1024,
+        "TCP_WIN_MAX_OUT": 0
+      },
+      "hids": null,
+      "target": {
+        "target_binary": 1,
+        "attack_fine": "scanning",
+        "label_scope": "synthetic_scenario_assumption",
+        "empirically_verified": false
+      },
+      "note": "Fictional numeric example. Attack content/whole scenario is not reproduced or verified by these features."
+    },
+    {
+      "input_contract": "single-observation-v1",
+      "observation_id": "record-demo:04",
+      "device_id": "SF-WATER-01",
+      "observed_at": "2026-12-03T10:03:00+09:00",
+      "profile": "nf",
+      "synthetic": true,
+      "scenario": "단일 서비스 부하 시나리오",
+      "nids": {
+        "PROTOCOL": 17,
+        "IN_BYTES": 120000,
+        "IN_PKTS": 2000,
+        "OUT_BYTES": 6000,
+        "OUT_PKTS": 100,
+        "DURATION_IN": 1000,
+        "DURATION_OUT": 900,
+        "MAX_IP_PKT_LEN": 60,
+        "TCP_FLAGS": 0,
+        "CLIENT_TCP_FLAGS": 0,
+        "SERVER_TCP_FLAGS": 0,
+        "TCP_WIN_MAX_IN": 0,
+        "TCP_WIN_MAX_OUT": 0
+      },
+      "hids": null,
+      "target": {
+        "target_binary": 1,
+        "attack_fine": "dos",
+        "label_scope": "synthetic_scenario_assumption",
+        "empirically_verified": false
+      },
+      "note": "Fictional numeric example. Attack content/whole scenario is not reproduced or verified by these features."
+    },
+    {
+      "input_contract": "single-observation-v1",
+      "observation_id": "record-demo:05",
+      "device_id": "SF-SRV-01",
+      "observed_at": "2026-12-03T10:04:00+09:00",
+      "profile": "nf",
+      "synthetic": true,
+      "scenario": "인증 시도 시나리오의 한 연결",
+      "nids": {
+        "PROTOCOL": 6,
+        "IN_BYTES": 1800,
+        "IN_PKTS": 20,
+        "OUT_BYTES": 2400,
+        "OUT_PKTS": 24,
+        "DURATION_IN": 1500,
+        "DURATION_OUT": 1400,
+        "MAX_IP_PKT_LEN": 300,
+        "TCP_FLAGS": 27,
+        "CLIENT_TCP_FLAGS": 27,
+        "SERVER_TCP_FLAGS": 27,
+        "TCP_WIN_MAX_IN": 64240,
+        "TCP_WIN_MAX_OUT": 65535
+      },
+      "hids": null,
+      "target": {
+        "target_binary": 1,
+        "attack_fine": "password",
+        "label_scope": "synthetic_scenario_assumption",
+        "empirically_verified": false
+      },
+      "note": "Fictional numeric example. Attack content/whole scenario is not reproduced or verified by these features."
+    },
+    {
+      "input_contract": "single-observation-v1",
+      "observation_id": "record-demo:06",
+      "device_id": "SF-GW-01",
+      "observed_at": "2026-12-03T10:05:00+09:00",
+      "profile": "nf",
+      "synthetic": true,
+      "scenario": "원격 연결 시나리오",
+      "nids": {
+        "PROTOCOL": 6,
+        "IN_BYTES": 6500,
+        "IN_PKTS": 60,
+        "OUT_BYTES": 19000,
+        "OUT_PKTS": 90,
+        "DURATION_IN": 12000,
+        "DURATION_OUT": 11900,
+        "MAX_IP_PKT_LEN": 1000,
+        "TCP_FLAGS": 27,
+        "CLIENT_TCP_FLAGS": 27,
+        "SERVER_TCP_FLAGS": 27,
+        "TCP_WIN_MAX_IN": 29200,
+        "TCP_WIN_MAX_OUT": 28960
+      },
+      "hids": null,
+      "target": {
+        "target_binary": 1,
+        "attack_fine": "backdoor",
+        "label_scope": "synthetic_scenario_assumption",
+        "empirically_verified": false
+      },
+      "note": "Fictional numeric example. Attack content/whole scenario is not reproduced or verified by these features."
+    },
+    {
+      "input_contract": "single-observation-v1",
+      "observation_id": "record-demo:07",
+      "device_id": "SF-SRV-01",
+      "observed_at": "2026-12-03T10:06:00+09:00",
+      "profile": "nf",
+      "synthetic": true,
+      "scenario": "입력 공격 시나리오의 관련 통신",
+      "nids": {
+        "PROTOCOL": 6,
+        "IN_BYTES": 4000,
+        "IN_PKTS": 10,
+        "OUT_BYTES": 8000,
+        "OUT_PKTS": 12,
+        "DURATION_IN": 120,
+        "DURATION_OUT": 110,
+        "MAX_IP_PKT_LEN": 1500,
+        "TCP_FLAGS": 27,
+        "CLIENT_TCP_FLAGS": 27,
+        "SERVER_TCP_FLAGS": 27,
+        "TCP_WIN_MAX_IN": 29200,
+        "TCP_WIN_MAX_OUT": 28960
+      },
+      "hids": null,
+      "target": {
+        "target_binary": 1,
+        "attack_fine": "injection",
+        "label_scope": "synthetic_scenario_assumption",
+        "empirically_verified": false
+      },
+      "note": "Fictional numeric example. Attack content/whole scenario is not reproduced or verified by these features."
+    },
+    {
+      "input_contract": "single-observation-v1",
+      "observation_id": "record-demo:08",
+      "device_id": "SF-SRV-01",
+      "observed_at": "2026-12-03T10:07:00+09:00",
+      "profile": "nf",
+      "synthetic": true,
+      "scenario": "스크립트 공격 시나리오의 관련 통신",
+      "nids": {
+        "PROTOCOL": 6,
+        "IN_BYTES": 2500,
+        "IN_PKTS": 8,
+        "OUT_BYTES": 6000,
+        "OUT_PKTS": 10,
+        "DURATION_IN": 80,
+        "DURATION_OUT": 70,
+        "MAX_IP_PKT_LEN": 1500,
+        "TCP_FLAGS": 27,
+        "CLIENT_TCP_FLAGS": 27,
+        "SERVER_TCP_FLAGS": 27,
+        "TCP_WIN_MAX_IN": 29200,
+        "TCP_WIN_MAX_OUT": 28960
+      },
+      "hids": null,
+      "target": {
+        "target_binary": 1,
+        "attack_fine": "xss",
+        "label_scope": "synthetic_scenario_assumption",
+        "empirically_verified": false
+      },
+      "note": "Fictional numeric example. Attack content/whole scenario is not reproduced or verified by these features."
+    },
+    {
+      "input_contract": "single-observation-v1",
+      "observation_id": "record-demo:09",
+      "device_id": "SF-SW-01",
+      "observed_at": "2026-12-03T10:08:00+09:00",
+      "profile": "nf",
+      "synthetic": true,
+      "scenario": "중간 경로 변조를 가정한 통신",
+      "nids": {
+        "PROTOCOL": 6,
+        "IN_BYTES": 5200,
+        "IN_PKTS": 30,
+        "OUT_BYTES": 6100,
+        "OUT_PKTS": 32,
+        "DURATION_IN": 600,
+        "DURATION_OUT": 580,
+        "MAX_IP_PKT_LEN": 1000,
+        "TCP_FLAGS": 27,
+        "CLIENT_TCP_FLAGS": 27,
+        "SERVER_TCP_FLAGS": 27,
+        "TCP_WIN_MAX_IN": 64240,
+        "TCP_WIN_MAX_OUT": 65535
+      },
+      "hids": null,
+      "target": {
+        "target_binary": 1,
+        "attack_fine": "mitm",
+        "label_scope": "synthetic_scenario_assumption",
+        "empirically_verified": false
+      },
+      "note": "Fictional numeric example. Attack content/whole scenario is not reproduced or verified by these features."
+    },
+    {
+      "input_contract": "single-observation-v1",
+      "observation_id": "record-demo:10",
+      "device_id": "SF-SRV-01",
+      "observed_at": "2026-12-03T10:09:00+09:00",
+      "profile": "nf",
+      "synthetic": true,
+      "scenario": "악성코드 관련 통신 시나리오",
+      "nids": {
+        "PROTOCOL": 6,
+        "IN_BYTES": 90000,
+        "IN_PKTS": 100,
+        "OUT_BYTES": 12000,
+        "OUT_PKTS": 70,
+        "DURATION_IN": 4000,
+        "DURATION_OUT": 3900,
+        "MAX_IP_PKT_LEN": 1500,
+        "TCP_FLAGS": 27,
+        "CLIENT_TCP_FLAGS": 27,
+        "SERVER_TCP_FLAGS": 27,
+        "TCP_WIN_MAX_IN": 64240,
+        "TCP_WIN_MAX_OUT": 65535
+      },
+      "hids": null,
+      "target": {
+        "target_binary": 1,
+        "attack_fine": "ransomware",
+        "label_scope": "synthetic_scenario_assumption",
+        "empirically_verified": false
+      },
+      "note": "Fictional numeric example. Attack content/whole scenario is not reproduced or verified by these features."
+    }
+  ]
+}

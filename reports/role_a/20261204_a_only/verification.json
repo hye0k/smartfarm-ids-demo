@@ -1,0 +1,67 @@
+{
+  "B_in_browser_asset": false,
+  "A_binary_unchanged_on_farm100": true,
+  "records": 100,
+  "type_changes_vs_old_ensemble": 0,
+  "summary": {
+    "count": 100,
+    "alerts": 39,
+    "clear": 61,
+    "held": 0,
+    "devices": 1,
+    "first": "2022-08-19T17:25:02.562+00:00",
+    "last": "2022-10-09T13:52:50.622+00:00",
+    "synthetic": 0
+  },
+  "parity": {
+    "rows": 10043,
+    "max_score_error": 1.7881393432617188e-07,
+    "type_mismatches": 0,
+    "verdict_mismatches": 0,
+    "status_mismatches": 0
+  },
+  "model": {
+    "version": "browser-nids-a-v1",
+    "artifact_sha256": "3cf8b76019999e776598b2e6dabb4fdec73bb1ecbdc5ec502fd75a67723e4688",
+    "artifact": "model/frozen-nids.json",
+    "package_sha256": "f4cdf1e644e87c42e505fe4b7c1df63fb477e38414ae05251a04c048b22167e0",
+    "python_system_sha256": "60b8b0a7ee983cae2c58f854dc0f6c5f1549f2f219cb76e386419d76f05c79d4",
+    "features": [
+      "PROTOCOL",
+      "IN_BYTES",
+      "IN_PKTS",
+      "OUT_BYTES",
+      "OUT_PKTS",
+      "DURATION_IN",
+      "DURATION_OUT",
+      "MAX_IP_PKT_LEN",
+      "TCP_FLAGS",
+      "CLIENT_TCP_FLAGS",
+      "SERVER_TCP_FLAGS",
+      "TCP_WIN_MAX_IN",
+      "TCP_WIN_MAX_OUT"
+    ],
+    "threshold": 0.4964379668235779,
+    "binary_source": "A",
+    "type_source": "A",
+    "B_included": false
+  },
+  "original_A_files_byte_identical": true,
+  "original_A_threshold_unchanged": true,
+  "A_file_sha256": {
+    "A_binary.ubj": "7610e34f33ad6aec2e09a3c31bc3c850db9af66c10ac57c0669aa3a4c5a1d75e",
+    "A_type.ubj": "086bf021ed3156a35b3c7402b9cbc365d224afb6cf10c0bf35ea87bd5010ad1e",
+    "A_preprocessor.json": "da9a17db2b2a3b1f70c1479dec59b411ca1100e1931f4e1441e28a822f8ae9a7",
+    "input_spec.json": "8b0b8077022c15f25570c64c2b36d3b60ea7067f222101613ef1896e4d29767c",
+    "class_names.json": "d3e955cbacb5d0ace2efc9dfd2719476ea96c3ee0ac603e61f2ba7660a58aa9e"
+  },
+  "browser_verified": true,
+  "browser_note": "Chrome local Farm100 actual worker inference 39/61; report visibly states binary/type A only; no HIDS/equipment inference",
+  "parallel_states": {
+    "nids": "completed",
+    "hids": "unavailable"
+  },
+  "python_cli_rows": 110,
+  "web_test_groups": 13,
+  "harness_groups": 12
+}

@@ -1,0 +1,111 @@
+{
+  "input_contract": "observation-batch-v1",
+  "synthetic": true,
+  "observations": [
+    {
+      "input_contract": "single-observation-v1",
+      "observation_id": "synthetic:log-preview:1",
+      "device_id": "SF-GW-01",
+      "observed_at": "2026-12-03T10:00:00+09:00",
+      "profile": null,
+      "synthetic": true,
+      "time_source": "synthetic_demo",
+      "nids": null,
+      "hids": {
+        "example_only": true,
+        "event_type": "authentication",
+        "login_result": "failure",
+        "cpu_pct": 25,
+        "message": "직접 작성한 가상 로그입니다. 실제 수집 또는 탐지 결과가 아닙니다."
+      },
+      "equipment": null
+    },
+    {
+      "input_contract": "single-observation-v1",
+      "observation_id": "synthetic:log-preview:2",
+      "device_id": "SF-WATER-01",
+      "observed_at": "2026-12-03T10:01:00+09:00",
+      "profile": null,
+      "synthetic": true,
+      "time_source": "synthetic_demo",
+      "nids": null,
+      "hids": null,
+      "equipment": {
+        "example_only": true,
+        "soil_moisture_pct": 41,
+        "pump_state": "off",
+        "message": "직접 작성한 가상 설비 기록입니다. 실제 수집 또는 탐지 결과가 아닙니다."
+      }
+    },
+    {
+      "input_contract": "single-observation-v1",
+      "observation_id": "synthetic:log-preview:3",
+      "device_id": "SF-GW-01",
+      "observed_at": "2026-12-03T10:02:00+09:00",
+      "profile": null,
+      "synthetic": true,
+      "time_source": "synthetic_demo",
+      "nids": null,
+      "hids": {
+        "example_only": true,
+        "event_type": "resource_snapshot",
+        "login_result": null,
+        "cpu_pct": 27,
+        "message": "직접 작성한 가상 로그입니다. 실제 수집 또는 탐지 결과가 아닙니다."
+      },
+      "equipment": null
+    },
+    {
+      "input_contract": "single-observation-v1",
+      "observation_id": "synthetic:log-preview:4",
+      "device_id": "SF-WATER-01",
+      "observed_at": "2026-12-03T10:03:00+09:00",
+      "profile": null,
+      "synthetic": true,
+      "time_source": "synthetic_demo",
+      "nids": null,
+      "hids": null,
+      "equipment": {
+        "example_only": true,
+        "soil_moisture_pct": 43,
+        "pump_state": "on",
+        "message": "직접 작성한 가상 설비 기록입니다. 실제 수집 또는 탐지 결과가 아닙니다."
+      }
+    },
+    {
+      "input_contract": "single-observation-v1",
+      "observation_id": "synthetic:log-preview:5",
+      "device_id": "SF-GW-01",
+      "observed_at": "2026-12-03T10:04:00+09:00",
+      "profile": null,
+      "synthetic": true,
+      "time_source": "synthetic_demo",
+      "nids": null,
+      "hids": {
+        "example_only": true,
+        "event_type": "resource_snapshot",
+        "login_result": null,
+        "cpu_pct": 29,
+        "message": "직접 작성한 가상 로그입니다. 실제 수집 또는 탐지 결과가 아닙니다."
+      },
+      "equipment": null
+    },
+    {
+      "input_contract": "single-observation-v1",
+      "observation_id": "synthetic:log-preview:6",
+      "device_id": "SF-WATER-01",
+      "observed_at": "2026-12-03T10:05:00+09:00",
+      "profile": null,
+      "synthetic": true,
+      "time_source": "synthetic_demo",
+      "nids": null,
+      "hids": null,
+      "equipment": {
+        "example_only": true,
+        "soil_moisture_pct": 45,
+        "pump_state": "off",
+        "message": "직접 작성한 가상 설비 기록입니다. 실제 수집 또는 탐지 결과가 아닙니다."
+      }
+    }
+  ]
+}
