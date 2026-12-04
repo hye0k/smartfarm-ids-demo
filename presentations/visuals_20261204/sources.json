@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-04",
+  "page_id": "page_b72117afcd2c8191b85370ab84b32471",
+  "language": "Korean review draft; final submission English",
+  "slide_count": 12,
+  "image_elements": 10,
+  "assets": [
+    {
+      "file": "greenhouse.png",
+      "source_url": "https://daedongagtech.com/business/smart_farming",
+      "meaning": "External greenhouse photo, not project site",
+      "sha256": "37d32e970cb774f00a24244ce36562af1341f812ca15fb453aec6fdac9ab9db6"
+    },
+    {
+      "file": "sensor_greenhouse.jpg",
+      "source_url": "https://novaciencia.es/smartagrihubs-tencologia-invernaderos/",
+      "meaning": "External sensor installation photo, not project equipment",
+      "sha256": "f89b360193acc96b376dbcde6aa20c1d3109d5abb797695095f758035f750cc8"
+    },
+    {
+      "file": "news_etnews.jpg",
+      "source_url": "https://www.etnews.com/20241122000108",
+      "meaning": "Article headline/date screenshot, 2024-11-25",
+      "sha256": "b86c995ddc60e4f972d2bf194166c20d7244dcd446b7e7e8bc03031c6bf30246"
+    },
+    {
+      "file": "news_swiss_headline.png",
+      "source_url": "https://api.swissmilk.ch/wp-content/uploads/2019/05/betriebsfuehrung-datensicherung-artikel-schweizer-bauer-10-8-2024-de.pdf",
+      "meaning": "Page1 headline excerpt only",
+      "sha256": "bee879c0d78edc6a926bc6a2f8b9eb8cab1ffff7626a5adb1559ed2667b8ece4"
+    },
+    {
+      "file": "news_swiss_farm.png",
+      "source_url": "https://api.swissmilk.ch/wp-content/uploads/2019/05/betriebsfuehrung-datensicherung-artikel-schweizer-bauer-10-8-2024-de.pdf",
+      "meaning": "Page1 farm photograph excerpt only",
+      "sha256": "48c408d18a7c6ab14e23a9ecad1182177ec3896552ecda5fa1d818aaa0a4ca28"
+    },
+    {
+      "file": "web_topology.jpg",
+      "source_url": "http://127.0.0.1:8766/",
+      "meaning": "Own web capture: architecture, HIDS collection is design-only",
+      "sha256": "950bbe6d41dc3f60e163b0d038a85d2f2190572d1f97212f6c105a5ba8188907"
+    },
+    {
+      "file": "web_host_equipment_logs.jpg",
+      "source_url": "http://127.0.0.1:8766/",
+      "meaning": "Own web capture: SIX SYNTHETIC LOGS; not actual HIDS inference",
+      "sha256": "10b583cb46cf8edd8586a5f2736a0d9a484a14f023ff9ff84bbe42eebdbcb09a"
+    },
+    {
+      "file": "web_intake.jpg",
+      "source_url": "http://127.0.0.1:8766/",
+      "meaning": "Own web capture: manual input UI",
+      "sha256": "a096d8eac01c9831c68cbfbbfe6c7bc086b1bf48d782a1a3e9e843ab5a611b99"
+    },
+    {
+      "file": "web_score_distribution.jpg",
+      "source_url": "http://127.0.0.1:8766/",
+      "meaning": "Own web capture: actual frozen A Farm100 inference, 39 alerts/61 clear/0 held, not accuracy",
+      "sha256": "0157c4625797b8aaf6829cce8968be7c752114097c0233fd56bd101049a7595c"
+    },
+    {
+      "file": "web_report.jpg",
+      "source_url": "http://127.0.0.1:8766/",
+      "meaning": "Own web capture: actual Farm100 report/PDF UI",
+      "sha256": "98775620e65f7de42df17eac8c9b7bc8fb188a6b8a1150e868395bb83cf38b7c"
+    }
+  ],
+  "notes": "External photos are explanatory. Host/equipment screenshot is synthetic and unanalyzed. No new training, threshold tuning or HIDS model connection."
+}
