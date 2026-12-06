@@ -1,0 +1,13 @@
+{
+  "rows": 100,
+  "source": "existing fixed real Farm100 sample",
+  "alerts": 39,
+  "clear": 61,
+  "held": 0,
+  "raw_vs_service_max_score_error": 0.0,
+  "status_mismatches": 0,
+  "type_mismatches": 0,
+  "threshold_unchanged": true,
+  "new_generalization_test": false,
+  "training": false
+}

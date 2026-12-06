@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-06",
+  "repository": "hye0k/smartfarm-ids-demo",
+  "network_fetch_succeeded": true,
+  "branches": [
+    {
+      "ref": "origin/joint-v2/a-nids",
+      "commit": "5d2b766a065d6f8bc00b37fdbe0c305fe0f86022",
+      "artifacts": []
+    },
+    {
+      "ref": "origin/joint-v2/b-nids",
+      "commit": "2336fe49a113ec42b7f37d6432b0dcdf3b772c01",
+      "artifacts": []
+    },
+    {
+      "ref": "origin/joint-v2/c-hids",
+      "commit": "5d2b766a065d6f8bc00b37fdbe0c305fe0f86022",
+      "artifacts": []
+    },
+    {
+      "ref": "origin/joint-v2/d-hids",
+      "commit": "5d2b766a065d6f8bc00b37fdbe0c305fe0f86022",
+      "artifacts": []
+    },
+    {
+      "ref": "origin/main",
+      "commit": "7c1e7fe1de953a0cb68dedb94f1acb8429017d74",
+      "artifacts": [
+        "models/nids/modelA/models/attack_type_model.joblib",
+        "models/nids/modelA/models/model_A_final.joblib"
+      ]
+    },
+    {
+      "ref": "origin/model/a-nids",
+      "commit": "8c5f2e685ff6e4275968a821cb19f8727099af6c",
+      "artifacts": []
+    },
+    {
+      "ref": "origin/model/b-nids",
+      "commit": "1bb1259f067ea5c0f201fcc17cf1015aa0b8a473",
+      "artifacts": []
+    },
+    {
+      "ref": "origin/model/c-hids",
+      "commit": "8c5f2e685ff6e4275968a821cb19f8727099af6c",
+      "artifacts": []
+    },
+    {
+      "ref": "origin/model/d-hids",
+      "commit": "8c5f2e685ff6e4275968a821cb19f8727099af6c",
+      "artifacts": []
+    },
+    {
+      "ref": "origin/project/joint-v2",
+      "commit": "35b06c8174eb92e5ede728e3e4904bb34bc4dfdc",
+      "artifacts": []
+    }
+  ],
+  "files": [
+    {
+      "path": "models/nids/modelA/evaluation/source_test/evaluation_metadata.json",
+      "sha256": "7f778927c6d154f8e50c4a5db3a2a1d9f425d23a59d0b5049a0a1deff889519b",
+      "identical_to_previous_delivery": true
+    },
+    {
+      "path": "models/nids/modelA/evaluation/source_test/source_test_attack_type_confusion_matrix.csv",
+      "sha256": "f9ad7c4617fd78ea48c7ed405121724a62190b5c42a7ea2abd35f695659c64af",
+      "identical_to_previous_delivery": true
+    },
+    {
+      "path": "models/nids/modelA/evaluation/source_test/source_test_attack_type_report.csv",
+      "sha256": "f81eb0ea74d7079d3b8e104531707e4b6f7bfb3b4e2737a14e2fee9954012347",
+      "identical_to_previous_delivery": true
+    },
+    {
+      "path": "models/nids/modelA/evaluation/source_test/source_test_end_to_end_type_recall.csv",
+      "sha256": "dc348ce7a919e1392b7e9dadbe8079ffbc186d300c68596677978a0a2fc9eaf4",
+      "identical_to_previous_delivery": true
+    },
+    {
+      "path": "models/nids/modelA/models/attack_type_model.joblib",
+      "sha256": "f9f9a4fb5e28bd422444c19199bffc7ea9a16ec9fa353164bb4bb67e521afea3",
+      "identical_to_previous_delivery": true
+    },
+    {
+      "path": "models/nids/modelA/models/attack_type_policy.json",
+      "sha256": "5e44808474d0c0fbf8807cb2c2f4b9cb9d1f2c56c01794138c42bf61cb79bf80",
+      "identical_to_previous_delivery": true
+    },
+    {
+      "path": "models/nids/modelA/models/individual_decision_policy.json",
+      "sha256": "3fe595b1b031c138948a1c86312192e0c31ac3c89232f6231fe2710779fb577e",
+      "identical_to_previous_delivery": true
+    },
+    {
+      "path": "models/nids/modelA/models/model_A_final.joblib",
+      "sha256": "6e3f5d82dc5909f1d4323678d2ca3d9d468ae84bec84bcbd7bb9dc87d859cf98",
+      "identical_to_previous_delivery": true
+    },
+    {
+      "path": "models/nids/modelA/models/training_config.json",
+      "sha256": "3851be7dfb3d9653b1a42f75f22fe805bfb50fb2157aa60628c87019c87b4f25",
+      "identical_to_previous_delivery": true
+    },
+    {
+      "path": "models/nids/modelA/requirements.txt",
+      "sha256": "7574f2ec64feaa586bd73eb9599188b4c723d38d37be27ad9b5aa2a0b0eb3363",
+      "identical_to_previous_delivery": true
+    },
+    {
+      "path": "models/nids/modelA/specs/input_spec.json",
+      "sha256": "82b29e6151f543b7297e56c3912490c8c252fc3674b00371962a76733fe01c60",
+      "identical_to_previous_delivery": true
+    },
+    {
+      "path": "models/nids/modelA/specs/output_spec.json",
+      "sha256": "696e247eaca176240bc1451156ef92fa25478b8e7339506823581f8df06cca3c",
+      "identical_to_previous_delivery": true
+    },
+    {
+      "path": "models/nids/modelA/specs/runtime_environment.json",
+      "sha256": "543af0e09ac51f52712bba70f544521e41f60a170c05439ace276e81a412d1c0",
+      "identical_to_previous_delivery": true
+    },
+    {
+      "path": "models/nids/modelA/src/inference.py",
+      "sha256": "95a7a5dc13a9ba1ca830abea068e3cc81068993e337f4e25871960e6d196ddd9",
+      "identical_to_previous_delivery": true
+    },
+    {
+      "path": "models/nids/modelA/src/input_normalization.py",
+      "sha256": "bdba8fd8e1074cf52a1c09af4ac1f7a81f2b17e0df8eab8e5373bb9eec67b31b",
+      "identical_to_previous_delivery": true
+    },
+    {
+      "path": "models/nids/modelA/src/input_validation.py",
+      "sha256": "a09837004ff9299ec037270613ebb980843bf2161440c0cffcccfca7ca6cc9f3",
+      "identical_to_previous_delivery": true
+    },
+    {
+      "path": "models/nids/modelA/src/predict.py",
+      "sha256": "2089e32f98158af175bcf489313def2a76635f2e4dea610d3582c7742406e0e0",
+      "identical_to_previous_delivery": true
+    },
+    {
+      "path": "models/nids/modelA/src/tcp_flag_normalization.py",
+      "sha256": "142ed50d7356ed69894dee937781f3765a9611778b669bf4eca153a7fda7bb34",
+      "identical_to_previous_delivery": true
+    }
+  ],
+  "new_hids_artifact_found": false,
+  "A_delivery_unchanged": true,
+  "model_training": false
+}

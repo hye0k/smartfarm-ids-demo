@@ -1,0 +1,17 @@
+{
+  "contract_version": "parallel-observation-v1",
+  "execution_mode": "parallel_commands",
+  "pairing": "not_asserted",
+  "channels": [
+    {
+      "modality": "nids",
+      "state": "completed",
+      "records": 110
+    },
+    {
+      "modality": "hids",
+      "state": "unavailable",
+      "records": 0
+    }
+  ]
+}
