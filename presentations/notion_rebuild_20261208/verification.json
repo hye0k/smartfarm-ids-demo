@@ -1,7 +1,7 @@
 {
   "page_id": "page_20131add70cc8191a3399101589c15ab",
   "artifactRef": "artifact_external_2e22814e-5931-4367-bfe4-7e09a2474a52",
-  "stateVersion": 5,
+  "stateVersion": 6,
   "slides": 13,
   "all_slides_rendered": true,
   "all_slides_visually_reviewed": true,
@@ -12,5 +12,14 @@
     "HIDS source_README.md team report"
   ],
   "models_changed": false,
-  "public_deployment": false
+  "public_deployment": false,
+  "changed_slides_reviewed": [
+    6,
+    10,
+    12,
+    13
+  ],
+  "limitations_slide": 13,
+  "conclusion_slide": 12,
+  "log_comparison": "illustrative side-by-side logs; analyst compares; no automatic correlation"
 }
