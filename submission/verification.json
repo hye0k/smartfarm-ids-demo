@@ -16,5 +16,7 @@
   "notion_updated": false,
   "public_site_deployed": false,
   "presentation_updated": false,
-  "limits": "Original datasets and Python A ZIP are not included; browser demo is self-contained; received A training search is incomplete."
+  "limits": "Original datasets and Python A ZIP are not included; browser demo is self-contained; received A training search is incomplete.",
+  "committed_archive_web_tests": "All16groups passed after extracting git archive; no ignored model or fixture dependencies",
+  "archive_test_commit": "658def4e999a94b79a2d614f29e9cba7ff4d83e0"
 }
