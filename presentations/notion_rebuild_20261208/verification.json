@@ -1,0 +1,16 @@
+{
+  "page_id": "page_20131add70cc8191a3399101589c15ab",
+  "artifactRef": "artifact_external_2e22814e-5931-4367-bfe4-7e09a2474a52",
+  "stateVersion": 5,
+  "slides": 13,
+  "all_slides_rendered": true,
+  "all_slides_visually_reviewed": true,
+  "topology_native_editable": true,
+  "model_sources": [
+    "role A XGBoost current",
+    "experiment43 results.json separate research",
+    "HIDS source_README.md team report"
+  ],
+  "models_changed": false,
+  "public_deployment": false
+}
