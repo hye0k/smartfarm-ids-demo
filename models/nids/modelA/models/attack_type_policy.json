@@ -1,0 +1,55 @@
+{
+  "model_id": "nids-model-A-attack-type-xgb-v1",
+  "model_type": "XGBoost Multi-class",
+  "model_file": "attack_type_model.joblib",
+  "model_sha256": "f9f9a4fb5e28bd422444c19199bffc7ea9a16ec9fa353164bb4bb67e521afea3",
+  "features": [
+    "PROTOCOL",
+    "IN_BYTES",
+    "IN_PKTS",
+    "OUT_BYTES",
+    "OUT_PKTS",
+    "DURATION_IN",
+    "DURATION_OUT",
+    "MAX_IP_PKT_LEN",
+    "TCP_FLAGS",
+    "CLIENT_TCP_FLAGS",
+    "SERVER_TCP_FLAGS",
+    "TCP_WIN_MAX_IN",
+    "TCP_WIN_MAX_OUT"
+  ],
+  "classes": [
+    "backdoor",
+    "ddos",
+    "dos",
+    "injection",
+    "mitm",
+    "password",
+    "ransomware",
+    "scanning",
+    "xss"
+  ],
+  "class_mapping": {
+    "0": "backdoor",
+    "1": "ddos",
+    "2": "dos",
+    "3": "injection",
+    "4": "mitm",
+    "5": "password",
+    "6": "ransomware",
+    "7": "scanning",
+    "8": "xss"
+  },
+  "objective": "multi:softprob",
+  "decision_rule": "argmax",
+  "training_dataset": "nids_development_train",
+  "validation_dataset": "nids_development_validation",
+  "validation_accuracy": 0.8781781598683007,
+  "validation_macro_f1": 0.8707484236795353,
+  "limitations": [
+    "Backdoor validation support is zero",
+    "Rare attack classes have limited support",
+    "Source Test evaluation pending",
+    "Candidate model, not final approved model"
+  ]
+}
