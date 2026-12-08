@@ -1,0 +1,29 @@
+{
+  "channel": "E2",
+  "model": "lgbm_dynamic",
+  "feature_mode": "dynamic",
+  "threshold": 0.8646740600386619,
+  "validation_target_far": 0.05,
+  "threshold_reference": "selection_lock.json before final test",
+  "score_meaning": "classifier score, not calibrated incident probability",
+  "attack_type": null,
+  "raw_required_fields": [
+    "WaterLevel",
+    "WaterPumpToTank",
+    "WaterPumpFromTank",
+    "WaterTemperature",
+    "Ec",
+    "Tds",
+    "LightIntensity",
+    "Humidity",
+    "Temperature",
+    "HeatIndex",
+    "AirQuality",
+    "SoilHumidity1",
+    "SoilHumidity2",
+    "Light"
+  ],
+  "history_rows_required": 31,
+  "source": "Smart-Farm-IDS.csv",
+  "model_sha256": "8dc470421de4a4f5721aab6372c6a556eb7a47b179db0940750d2c285eff6df0"
+}

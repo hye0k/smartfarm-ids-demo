@@ -1,0 +1,87 @@
+{
+  "version": "independent-hids-20261208",
+  "channels": {
+    "E1": {
+      "file": "E1.json",
+      "sha256": "f8dcf113d9bd6844d43c34af8250758ace474b882882a810b8a97844970a38a1",
+      "model": "lgbm_raw",
+      "threshold": 0.7373761649311246,
+      "required_fields": [
+        "TRUN",
+        "TSLPI",
+        "TSLPU",
+        "POLI",
+        "NICE",
+        "PRI",
+        "RTPR",
+        "CPUNR",
+        "Status",
+        "EXC",
+        "State",
+        "CPU"
+      ],
+      "history_rows": 1,
+      "test": {
+        "rows": 13412,
+        "TN": 4058,
+        "FP": 23,
+        "FN": 3341,
+        "TP": 5990,
+        "accuracy": 0.7491798389501939,
+        "balanced_accuracy": 0.8181551636377606,
+        "precision": 0.9961749542657575,
+        "recall": 0.6419462008359232,
+        "far": 0.0056358735604018625,
+        "macro_f1": 0.7438649253541545,
+        "attack_f1": 0.7807612095933264,
+        "roc_auc": 0.8635512397895043,
+        "average_precision": 0.9403500961588231,
+        "threshold": 0.7373761649311246
+      },
+      "source": "Train_Test_Linux_process.mirror.csv",
+      "limitations": "Dataset-heldout research only; no real farm deployment or causal fault diagnosis."
+    },
+    "E2": {
+      "file": "E2.json",
+      "sha256": "021115472a935b311163e9a142de9a7971c52beab0451bbec0aa16050dd9bbb6",
+      "model": "lgbm_dynamic",
+      "threshold": 0.8646740600386619,
+      "required_fields": [
+        "WaterLevel",
+        "WaterPumpToTank",
+        "WaterPumpFromTank",
+        "WaterTemperature",
+        "Ec",
+        "Tds",
+        "LightIntensity",
+        "Humidity",
+        "Temperature",
+        "HeatIndex",
+        "AirQuality",
+        "SoilHumidity1",
+        "SoilHumidity2",
+        "Light"
+      ],
+      "history_rows": 31,
+      "test": {
+        "rows": 34500,
+        "TN": 30370,
+        "FP": 27,
+        "FN": 3807,
+        "TP": 296,
+        "accuracy": 0.8888695652173914,
+        "balanced_accuracy": 0.5356270446631858,
+        "precision": 0.9164086687306502,
+        "recall": 0.07214233487691933,
+        "far": 0.0008882455505477514,
+        "macro_f1": 0.5371906709216402,
+        "attack_f1": 0.13375508359692725,
+        "roc_auc": 0.760254847840172,
+        "average_precision": 0.48366619399705196,
+        "threshold": 0.8646740600386619
+      },
+      "source": "Smart-Farm-IDS.csv",
+      "limitations": "Dataset-heldout research only; no real farm deployment or causal fault diagnosis."
+    }
+  }
+}

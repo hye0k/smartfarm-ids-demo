@@ -1,0 +1,27 @@
+{
+  "channel": "E1",
+  "model": "lgbm_raw",
+  "feature_mode": "raw",
+  "threshold": 0.7373761649311246,
+  "validation_target_far": 0.05,
+  "threshold_reference": "selection_lock.json before final test",
+  "score_meaning": "classifier score, not calibrated incident probability",
+  "attack_type": null,
+  "raw_required_fields": [
+    "TRUN",
+    "TSLPI",
+    "TSLPU",
+    "POLI",
+    "NICE",
+    "PRI",
+    "RTPR",
+    "CPUNR",
+    "Status",
+    "EXC",
+    "State",
+    "CPU"
+  ],
+  "history_rows_required": 1,
+  "source": "Train_Test_Linux_process.mirror.csv",
+  "model_sha256": "2982af46ab3ae2b0bcbe0989c9c98e90dec5c4b3d0c48e04a073fb695a0c91a3"
+}

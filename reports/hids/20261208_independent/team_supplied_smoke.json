@@ -1,0 +1,27 @@
+{
+  "source_commit": "a395155",
+  "scope": "Full-source execution only; supplied weights saw these sources during development. NOT fair heldout comparison.",
+  "selection_use": false,
+  "channels": {
+    "E1": {
+      "source_rows": 90112,
+      "accuracy_resubstitution": 0.7741810191761364,
+      "precision_resubstitution": 0.9995728321230244,
+      "recall_resubstitution": 0.6617647058823529,
+      "far_resubstitution": 0.0005666666666666667,
+      "alerts": 39797,
+      "auc_resubstitution": 0.8888844698229971,
+      "warning": "Not comparable to LightGBM heldout metrics; no superiority claim."
+    },
+    "E2": {
+      "source_rows": 172800,
+      "accuracy_resubstitution": 0.9889583333333334,
+      "precision_resubstitution": 0.9755099389372482,
+      "recall_resubstitution": 0.9074812666183224,
+      "far_resubstitution": 0.002412769116555308,
+      "alerts": 15394,
+      "auc_resubstitution": 0.9965478606727591,
+      "warning": "Not comparable to LightGBM heldout metrics; no superiority claim."
+    }
+  }
+}

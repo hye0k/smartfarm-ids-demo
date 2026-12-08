@@ -1,3 +1,4 @@
+import {hidsText} from './hids-runtime.js?v=hids-final-v2';
 import {DEVICES} from './devices.js';
 import {scenariosForDevice,buildDeviceDemo} from './device-scenarios.js';
 import {validateParallelReport,parallelReportSections} from './parallel-result.js';
@@ -5,7 +6,7 @@ import {replayForScenario,replayOutcome} from './model-replay.js';
 import {summarizeLiveNIDS} from './live-map.js';
 import {attachMapWiring} from './map-wiring.js';
 import {downloadReportPDF} from './report-pdf.js';
-import {renderLiveReport} from './plain-report.js';
+import {renderLiveReport} from './plain-report.js?v=hids-final-v2';
 import {frameExistingReport} from './report-layout.js';
 import {createMonitor,nidsState,monitoringSections} from './monitoring.js';
 const $=s=>document.querySelector(s);
@@ -86,20 +87,20 @@ function showLiveResult(r){
  if(summary.total>summary.invalid){for(const selector of ['#nids-probe','#edge-nids','#edge-nids-analysis','#edge-'+summary.device_id])$(selector)?.classList.add('active','signal-'+signal);if(summary.device_id==='server')$('#edge-gateway')?.classList.add('active','signal-'+signal);}
  raiseActiveWires();
  const mapStatus=el('div',undefined,'map-run-status '+signal);mapStatus.id='map-status';mapStatus.setAttribute('role','status');mapStatus.append(el('strong',summary.device_name+' · '+text),el('span',`입력 ${summary.total}건 · 보류 ${summary.invalid}건 · 관측의 장치 ID로 연결`));$('#farm-map').append(mapStatus);
- $('#map-caption').textContent='장치 색상은 수신 이력에서 각 장치의 최근 관측입니다. 선택한 과거 관측은 아래 결과에 표시합니다. 경보 없음은 이전 경보 해결을 뜻하지 않습니다. HIDS·자동 수집 미연결.';
+ $('#map-caption').textContent='장치 색상은 수신 이력에서 각 장치의 최근 관측입니다. 선택한 과거 관측은 아래 결과에 표시합니다. 경보 없음은 이전 경보 해결을 뜻하지 않습니다. E1·E2 개별 카드 확인 · 자동 수집 미연결.';
  $('#empty-state').hidden=true;$('#file-status').hidden=true;$('#model-demo').hidden=true;$('#report-button').disabled=false;$('#result-mode').textContent='입력 데이터 실제 분석';
  const nids=el('article',undefined,'coverage-card live-'+signal),top=el('div',undefined,'card-top');top.append(el('h3',r.execution_mode==='browser_live_inference'?'NIDS · 실제 실행 결과':'NIDS · 미실행'),el('span',text,'level-label'));nids.append(top,el('p',summary.device_name+'에 연결한 입력','card-title'));
  const dl=el('dl');kv(dl,'장치 ID',r.observation.device_id);kv(dl,'관측 시간',r.observation.observed_at);kv(dl,'수신 시간',r.received_at??'미제공');kv(dl,'경보 기록',`${summary.alarms} / ${summary.total}건`);kv(dl,'최대 개별 점수',summary.max_score===null?'없음':summary.max_score.toFixed(6));kv(dl,'추정 유형',summary.attack_types.join(', ')||'없음');kv(dl,'개별 기준',r.execution_mode==='browser_live_inference'?r.threshold.toFixed(6):'미실행');kv(dl,'처리 상태',`경보 없음 ${summary.no_alarm}건 · 보류 ${summary.invalid}건`);nids.append(dl);
  const select=el('select');select.setAttribute('aria-label','구성도 NIDS 기록 선택');r.records.forEach((row,i)=>{const option=el('option',row.row_id);option.value=String(i);select.append(option);});nids.append(select);const detail=el('p',undefined,'live-record-detail');nids.append(detail);
  const update=()=>{const row=r.records[select.selectedIndex];detail.textContent=row.status!=='ok'?`${row.row_id} · 판정 보류 · ${row.reason??row.status}`:`${row.row_id} · 점수 ${row.attack_score.toFixed(6)} · ${row.attack_score>=r.threshold?'공격 의심':'경보 없음'} · 추정 유형 ${row.attack_type??'없음'}`;};select.addEventListener('change',update);update();
- const hids=el('article',undefined,'coverage-card pending');hids.append(el('h3','HIDS · 미실행'),el('p',r.observation?.hids?'호스트 입력은 있으나 HIDS 실행 모델이 연결되지 않았습니다.':'호스트 관측 없음 · 이번 관측에는 호스트 지표가 없어 HIDS 점수를 표시하지 않습니다.'));
- const equipment=el('article',undefined,'coverage-card pending');equipment.append(el('h3','설비 상태 · 미실행'),el('p',r.observation?.equipment?'설비 기록은 있으나 설비 상태 모델이 연결되지 않았습니다.':'이번 관측에는 설비 기록이 없습니다. 물리 설비 상태를 정상으로 판단하지 않습니다.'));$('#coverage-cards').replaceChildren(nids,hids,equipment);$('#coverage-note').hidden=false;$('#coverage-note').replaceChildren(el('strong','장치 연결의 의미'),el('p',`입력의 장치 ID를 통해 ${summary.device_name}에 연결했습니다. 장치명·target은 모델 입력에서 제외합니다. 가상 샘플의 위치 정보는 시연용 메타데이터입니다.`));
+ const hids=el('article',undefined,'coverage-card pending');hids.append(el('h3','E1 · 호스트 IDS'),el('p',r.hids_result?hidsText(r.hids_result):r.observation?.hids?'호스트 입력은 있으나 HIDS 실행 모델이 연결되지 않았습니다.':'호스트 관측 없음 · 이번 관측에는 호스트 지표가 없어 HIDS 점수를 표시하지 않습니다.'));
+ const equipment=el('article',undefined,'coverage-card pending');equipment.append(el('h3','E2 · 설비 IDS'),el('p',r.equipment_result?hidsText(r.equipment_result):r.observation?.equipment?'설비 기록은 있으나 설비 상태 모델이 연결되지 않았습니다.':'이번 관측에는 설비 기록이 없습니다. 물리 설비 상태를 정상으로 판단하지 않습니다.'));$('#coverage-cards').replaceChildren(nids,hids,equipment);$('#coverage-note').hidden=false;$('#coverage-note').replaceChildren(el('strong','장치 연결의 의미'),el('p',`입력의 장치 ID를 통해 ${summary.device_name}에 연결했습니다. 장치명·target은 모델 입력에서 제외합니다. 가상 샘플의 위치 정보는 시연용 메타데이터입니다.`));
  banner(summary.device_name+' · '+text,'실제 NIDS 결과를 구성도에 연결했습니다. 빨간색은 모델 경보이며 실제 감염 확정은 아닙니다.');
 }
 function paintMonitoredDevices(){
  const snap=monitor.snapshot();
- for(const [key,r] of Object.entries(snap.latest)){const node=document.querySelector(`[data-device="${key}"]`),state=nidsState(r);node.classList.add('live-'+state);node.querySelector('.target-label')?.remove();node.append(el('span',state==='alert'?'NIDS 경보':state==='clear'?'최근 관측 경보 없음':'NIDS 판단 불가','target-label'));node.title='관측 '+r.observation.observed_at+' / HIDS '+(r.observation.hids?'모델 미연결':'관측 없음');}
- $('#map-caption').textContent='장치별 최근 관측의 NIDS 상태입니다. 미관측 장치는 회색입니다. HIDS 미연결 · 자동 수집 미연결 · 실제 감염/연결 상태를 확정하지 않습니다.';
+ for(const [key,r] of Object.entries(snap.latest)){const node=document.querySelector(`[data-device="${key}"]`),state=nidsState(r);node.classList.add('live-'+state);node.querySelector('.target-label')?.remove();node.append(el('span',state==='alert'?'NIDS 경보':state==='clear'?'최근 관측 경보 없음':'NIDS 판단 불가','target-label'));node.title='관측 '+r.observation.observed_at+' / HIDS '+(r.hids_result?hidsText(r.hids_result):'관측 없음');}
+ $('#map-caption').textContent='장치별 최근 관측의 NIDS 상태입니다. 미관측 장치는 회색입니다. E1·E2 결과는 개별 카드 확인 · 자동 수집 미연결 · 실제 감염/연결 상태를 확정하지 않습니다.';
 }
 function selectMonitoredDevice(key){
  const r=monitor.snapshot().latest[key];if(r){showLiveResult(r);return;}
@@ -109,7 +110,7 @@ function selectMonitoredDevice(key){
 function refreshMonitor(){
  const snap=monitor.snapshot(),alarms=snap.records.filter(r=>nidsState(r)==='alert').length;$('#monitor-count').textContent=`수신 관측 ${snap.records.length}건 · NIDS 경보 ${alarms}건`;$('#monitor-received').textContent=snap.records.length?'최근 수신 '+(snap.records.at(-1).received_at??'미제공'):'아직 수신한 관측이 없습니다';$('#monitor-report').disabled=!snap.records.length;
  const list=$('#monitor-history-list');list.replaceChildren();if(!snap.records.length){list.textContent='수신 이력이 없습니다.';return;}
- for(const r of [...snap.records].reverse()){const b=el('button',undefined,'monitor-event '+nidsState(r));b.type='button';b.append(el('strong',r.observation.device_id+' · '+(nidsState(r)==='alert'?'NIDS 공격 의심':nidsState(r)==='clear'?'NIDS 경보 없음':'NIDS 판단 불가')),el('span',r.observation.observation_id+' / 관측 '+r.observation.observed_at),el('small','HIDS '+(r.observation.hids?'모델 미연결':'관측 없음')+' · '+(r.observation.synthetic?'가상 예제 · 실제 모델 처리':'수동 전달 · 출처 확인 별도')));b.addEventListener('click',()=>showLiveResult(r));list.append(b);}
+ for(const r of [...snap.records].reverse()){const b=el('button',undefined,'monitor-event '+nidsState(r));b.type='button';b.append(el('strong',r.observation.device_id+' · '+(nidsState(r)==='alert'?'NIDS 공격 의심':nidsState(r)==='clear'?'NIDS 경보 없음':'NIDS 판단 불가')),el('span',r.observation.observation_id+' / 관측 '+r.observation.observed_at),el('small','HIDS '+(r.hids_result?hidsText(r.hids_result):'관측 없음')+' · '+(r.observation.synthetic?'가상 예제 · 실제 모델 처리':'수동 전달 · 출처 확인 별도')));b.addEventListener('click',()=>showLiveResult(r));list.append(b);}
 }
 $('#monitor-report').addEventListener('click',()=>{const snap=monitor.snapshot();if(!snap.records.length)return;current={kind:'monitoring',value:snap};$('#report-button').disabled=false;$('#report-button').click();});
 $('#scenario-mode').addEventListener('change',()=>{if(!$('#scenario-mode').checked){clearMap();paintMonitoredDevices();const latest=monitor.snapshot().records.at(-1);if(latest)showLiveResult(latest);}});

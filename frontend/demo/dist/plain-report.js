@@ -1,3 +1,4 @@
+import {hidsText} from './hids-runtime.js?v=hids-final-v2';
 import {DEVICES} from './devices.js';
 import {renderReportDocument} from './report-layout.js';
 const types={Normal:'정상으로 가정',ddos:'DDoS · 분산 서비스 거부',dos:'DoS · 서비스 거부',scanning:'Scanning · 서비스 탐색',password:'Password · 인증 시도 공격',backdoor:'Backdoor · 비인가 원격 접근',injection:'Injection · 입력값 악용',xss:'XSS · 악성 스크립트',mitm:'MITM · 중간 경로 개입',ransomware:'Ransomware · 랜섬웨어 관련 통신'};
@@ -10,9 +11,10 @@ export function liveReportSections(result){
  const ok=row.status==='ok'&&Number.isFinite(row.attack_score),alarm=ok&&row.attack_score>=result.threshold;
  const verdict=!ok?'판정 보류':alarm?'공격 의심 경보':'공격 경보 없음';const sections=[];
  const add=(title,paragraphs,tone='neutral',technical=false)=>sections.push({title,paragraphs,tone,technical});
- add('핵심 요약',[`${device}에 연결된 네트워크 관측 1건을 분석한 결과: ${verdict}.`,!ok?(row.status==='unavailable'?'네트워크 관측이 없어 NIDS를 실행하지 않았습니다. 호스트 관측은 HIDS 모델 연결 후 별도로 분석해야 합니다.':'입력에 문제가 있어 정상·공격을 판정하지 않았습니다. 누락·형식·범위를 확인한 뒤 다시 분석하세요.'):alarm?`공격과 관련된 통신 패턴으로 분류됐습니다. 추정 유형은 ${displayType(row.attack_type)}입니다. 실제 공격 내용이나 장비 감염이 확인됐다는 뜻은 아닙니다.`:'이 관측에서는 모델의 경보 기준을 넘지 않았습니다. 장치가 안전하거나 공격이 없다는 확정 판정은 아닙니다.'],alarm?'alert':ok?'clear':'warning');
+ add('핵심 요약',[`${device}에 연결된 네트워크 관측 1건을 분석한 결과: ${verdict}.`,!ok?(row.status==='unavailable'?'네트워크 관측이 없어 NIDS를 실행하지 않았습니다. 호스트·설비 결과는 각각의 분석 항목에서 확인하세요.':'입력에 문제가 있어 정상·공격을 판정하지 않았습니다. 누락·형식·범위를 확인한 뒤 다시 분석하세요.'):alarm?`공격과 관련된 통신 패턴으로 분류됐습니다. 추정 유형은 ${displayType(row.attack_type)}입니다. 실제 공격 내용이나 장비 감염이 확인됐다는 뜻은 아닙니다.`:'이 관측에서는 모델의 경보 기준을 넘지 않았습니다. 장치가 안전하거나 공격이 없다는 확정 판정은 아닙니다.'],alarm?'alert':ok?'clear':'warning');
  add('어느 관측을 확인했나',[`장치: ${device} (${obs.device_id??'미제공'}) / 관측 시간: ${obs.observed_at??'미제공'}`,`관측 ID: ${obs.observation_id??row.row_id} / 파일: ${result.filename??'파일명 미제공'}`]);
- if(obs.source?.dataset)add('데이터 출처와 시각',[`파일 기재 출처: ${obs.source.dataset} / 캡처: ${obs.source.capture_id??'미제공'} / 원본 행: ${obs.source.row_id??'미제공'}.`,`플로우 시작: ${obs.observed_at} / 종료: ${obs.source.flow_end_at??'미제공'}. PCAP 재추출 기록 시각이며 현장 시계 정확도를 별도 검증한 것은 아닙니다.`,obs.display_binding_note??'장치 ID의 실제 신원은 별도 확인해야 합니다.',`참고 시나리오 라벨: ${obs.reference_label?.scenario??'미제공'}. 캡처 시나리오 기준이며 개별 플로우의 악성 여부가 확인됐다는 뜻은 아닙니다.`]);
+ if(obs.source?.dataset&&obs.time_source!=='illustrative_index_not_source_time')add('데이터 출처와 시각',[`파일 기재 출처: ${obs.source.dataset} / 캡처: ${obs.source.capture_id??'미제공'} / 원본 행: ${obs.source.row_id??'미제공'}.`,`플로우 시작: ${obs.observed_at} / 종료: ${obs.source.flow_end_at??'미제공'}. PCAP 재추출 기록 시각이며 현장 시계 정확도를 별도 검증한 것은 아닙니다.`,obs.display_binding_note??'장치 ID의 실제 신원은 별도 확인해야 합니다.',`참고 시나리오 라벨: ${obs.reference_label?.scenario??'미제공'}. 캡처 시나리오 기준이며 개별 플로우의 악성 여부가 확인됐다는 뜻은 아닙니다.`]);
+ if(obs.time_source==='illustrative_index_not_source_time')add('실제 측정값과 시연 메타데이터',[`원본: ${obs.source?.dataset} / 행 ${obs.source?.row_id}. 값은 원본 측정값입니다.`,`표시 시각과 장치ID는 시연용입니다. 원본 시각: ${obs.source?.original_timestamp??'미제공'}. 이 시각으로 다른 IDS 경보와 같은 사건이라고 연결하지 않습니다.`]);
  add('관측 전달과 모니터링',[`전달 방식: ${result.delivery_mode==='manual'?'수동 파일 전달':'미제공'} / 수신 시간: ${result.received_at??'미제공'}.`,'현재 웹은 모니터링 프로그램 시제품입니다. 자동 로그 수집은 연결 전이며, 이후 수집기가 같은 관측 형식으로 전달하도록 설계합니다.']);
  const target=obs.target,hasTarget=target&&typeof target==='object'&&!Array.isArray(target);
  if(hasTarget){const expectedBinary=target.target_binary,actualBinary=ok?Number(alarm):null;const mismatch=ok&&((expectedBinary===0||expectedBinary===1)&&expectedBinary!==actualBinary||alarm&&target.attack_fine&&target.attack_fine!==row.attack_type);
@@ -27,8 +29,8 @@ export function liveReportSections(result){
   '이 점수는 모델의 분류 점수이며 실제 공격이 발생했을 확률로 해석하지 않습니다.',
   alarm?(definitions[row.attack_type]??'공격 유형의 추정 결과입니다. 실제 공격 내용을 확인하려면 추가 기록이 필요합니다.'):'공격 경보가 없으므로 2단계 공격 유형 분류는 실행하지 않았습니다.'
  ]:[`입력 처리 상태: ${row.status}. ${row.reason??'분석에 필요한 유효한 값을 확보하지 못했습니다.'}`]);
- add('호스트 내부 분석 · HIDS',[obs.hids?'호스트 입력은 있으나 현재 HIDS 실행 모델이 연결되지 않아 내부 상태를 분석하지 않았습니다.':'이번 파일에는 CPU·프로세스 등 호스트 내부 관측이 없어 HIDS를 실행하지 않았습니다.','미실행은 정상 판정이 아닙니다. 네트워크 결과만으로 장치 내부의 악성 프로그램 실행 여부를 판단하지 못합니다.']);
- add('설비 상태 분석',[obs.equipment?'설비 기록은 있으나 설비 상태 모델이 연결되지 않아 분석하지 않았습니다.':'이번 관측에는 수위·펌프 등 설비 상태 기록이 없습니다.','미관측·미실행은 설비 정상 판정이 아닙니다. 호스트 보안과 설비 상태는 각각 분석합니다.']);
+ add('호스트 내부 분석 · HIDS',result.hids_result?[hidsText(result.hids_result), '독립 연구 모델: '+result.hids_result.model+' / 기준 '+result.hids_result.threshold, '프로세스 지표 기반 이진 분류이며 공격 유형·로그인 성공·감염 원인은 판별하지 않습니다.']:[obs.hids?'호스트 입력은 있으나 현재 HIDS 실행 모델이 연결되지 않아 내부 상태를 분석하지 않았습니다.':'이번 파일에는 CPU·프로세스 등 호스트 내부 관측이 없어 HIDS를 실행하지 않았습니다.','미실행은 정상 판정이 아닙니다. 네트워크 결과만으로 장치 내부의 악성 프로그램 실행 여부를 판단하지 못합니다.']);
+ add('설비 상태 분석',result.equipment_result?[hidsText(result.equipment_result), '독립 연구 모델: '+result.equipment_result.model+' / 기준 '+result.equipment_result.threshold, '고정 시험 정확도88.89%, 공격 재현율7.21%. 정상 비중이 커 정확도만으로 성능을 판단하지 않습니다. 고장·공격 원인 구분은 검증하지 않았습니다.']:[obs.equipment?'설비 기록은 있으나 설비 상태 모델이 연결되지 않아 분석하지 않았습니다.':'이번 관측에는 수위·펌프 등 설비 상태 기록이 없습니다.','미관측·미실행은 설비 정상 판정이 아닙니다. 호스트 보안과 설비 상태는 각각 분석합니다.']);
  const x=obs.nids??{},protocol={6:'TCP',17:'UDP',1:'ICMP',2:'IGMP',58:'ICMPv6'}[Number(x.PROTOCOL)]??'기타';
  if(obs.nids)add('실제로 확인한 통신 수치',[
   `통신 종류: ${protocol} (프로토콜 번호 ${number(x.PROTOCOL)}). 정방향: ${number(x.IN_BYTES)}바이트·${number(x.IN_PKTS)}패킷·${number(x.DURATION_IN)}ms.`,
@@ -52,5 +54,5 @@ export function liveReportSections(result){
 }
 export function renderLiveReport(container,result){
  const report=liveReportSections(result),obs=result.observation??{},row=result.records[0];
- renderReportDocument(container,{title:'개별 관측 분석 보고서',subtitle:'네트워크 관측에 대한 모델 결과와 추가 확인 사항',meta:[['분석 대상',report.device],['관측 ID',obs.observation_id??row.row_id],['관측 시각',obs.observed_at],['입력 파일',result.filename??'미제공']],metrics:[['분석 관측','1건'],['NIDS 판정',report.verdict],['호스트 E1','미분석'],['설비 E2','미분석']],sections:report.sections});
+ renderReportDocument(container,{title:'개별 관측 분석 보고서',subtitle:'네트워크 관측에 대한 모델 결과와 추가 확인 사항',meta:[['분석 대상',report.device],['관측 ID',obs.observation_id??row.row_id],['관측 시각',obs.observed_at],['입력 파일',result.filename??'미제공']],metrics:[['분석 관측','1건'],['NIDS 판정',report.verdict],['호스트 E1',result.hids_result?hidsText(result.hids_result):'미분석'],['설비 E2',result.equipment_result?hidsText(result.equipment_result):'미분석']],sections:report.sections});
 }

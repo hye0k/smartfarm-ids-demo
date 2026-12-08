@@ -1,5 +1,5 @@
 import {DEVICES} from './devices.js';
-import {liveReportSections} from './plain-report.js';
+import {liveReportSections} from './plain-report.js?v=hids-final-v2';
 import {FLOW_FIELDS,deviceKey,parseObservationFile} from './single-observation.js';
 const $=s=>document.querySelector(s);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};

@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/parallel.test.js && node tests/device-scenarios.test.js && node tests/model-replay.test.js && node tests/nids-runtime.test.js && node tests/live-map.test.js && node tests/single-observation.test.js && node tests/map-wiring.test.js && node tests/observation-upload.test.js && node tests/report-pdf.test.js && node tests/plain-report.test.js && node tests/monitoring.test.js && node tests/record-analysis.test.js && node tests/record-logs.test.js && node tests/handoff-report.test.js"
+    "test": "node tests/parallel.test.js && node tests/device-scenarios.test.js && node tests/model-replay.test.js && node tests/nids-runtime.test.js && node tests/live-map.test.js && node tests/single-observation.test.js && node tests/map-wiring.test.js && node tests/observation-upload.test.js && node tests/report-pdf.test.js && node tests/plain-report.test.js && node tests/monitoring.test.js && node tests/record-analysis.test.js && node tests/record-logs.test.js && node tests/handoff-report.test.js && node tests/hids-runtime.test.js"
   }
 }

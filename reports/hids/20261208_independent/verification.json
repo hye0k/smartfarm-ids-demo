@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-08",
+  "local_url": "http://127.0.0.1:8766/",
+  "scope": "independent E1/E2 models + simplified three-channel log demonstration",
+  "selected": {
+    "E1": "lgbm_raw",
+    "E2": "lgbm_dynamic"
+  },
+  "heldout_evaluations": 1,
+  "further_tuning": false,
+  "web_tests_groups": 15,
+  "harness_groups": 13,
+  "python_feature_method_check": "PASS",
+  "python_javascript_max_abs_score_error": {
+    "E1": 0,
+    "E2": 1.1102230246251565e-16
+  },
+  "browser_verified": {
+    "default_log_columns": {
+      "NIDS": 20,
+      "E1": 20,
+      "E2": 60
+    },
+    "input_rows": 100,
+    "NIDS_alerts": 3,
+    "E1_scored": 20,
+    "E1_alerts": 19,
+    "E2_scored": 30,
+    "E2_alerts": 0,
+    "E2_context_held": 30,
+    "report_has_individual_channel_summaries_and_table": true,
+    "pdf_status": "saved; actual Downloads file verified11.3MB",
+    "public_deployment": false
+  },
+  "team_package": "a395155 received and separate-environment full-source smoke-tested; not untouched-test comparison",
+  "unchanged": [
+    "NIDS A weights/preprocessing/threshold/test splits",
+    "team model originals",
+    "team role assignments"
+  ],
+  "remaining": [
+    "External farm/host evaluation",
+    "E1 feature duplicate control",
+    "E2 poor attack recall and timestamp uncertainty",
+    "Live collectors and valid simultaneous incident evidence",
+    "Presentation slides still prior research summaries; update separately before final presentation"
+  ]
+}

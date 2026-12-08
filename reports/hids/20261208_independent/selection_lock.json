@@ -1,0 +1,69 @@
+{
+  "plan_sha256": "e85c43e8b60bb1be2701715981617b94a969a312af576ae673f1b7e261b595e3",
+  "channels": {
+    "E1": {
+      "selected": "lgbm_raw",
+      "mode": "raw",
+      "threshold": 0.7373761649311246,
+      "validation_metrics": {
+        "rows": 16563,
+        "TN": 2713,
+        "FP": 119,
+        "FN": 4059,
+        "TP": 9672,
+        "accuracy": 0.7477510112902253,
+        "balanced_accuracy": 0.8311858744101248,
+        "precision": 0.987845981002962,
+        "recall": 0.704391522831549,
+        "far": 0.042019774011299436,
+        "macro_f1": 0.693675988673625,
+        "attack_f1": 0.8223790494005612,
+        "roc_auc": 0.8571958653086936,
+        "average_precision": 0.9688607941607573,
+        "threshold": 0.7373761649311246,
+        "candidate": "lgbm_raw",
+        "mode": "raw",
+        "fit_seconds": 5.432,
+        "transformed_inputs": 23
+      },
+      "baseline": "rf_raw",
+      "baseline_threshold": 0.7481657895278961
+    },
+    "E2": {
+      "selected": "lgbm_dynamic",
+      "mode": "dynamic",
+      "threshold": 0.8646740600386619,
+      "validation_metrics": {
+        "rows": 34500,
+        "TN": 28628,
+        "FP": 1330,
+        "FN": 2488,
+        "TP": 2054,
+        "accuracy": 0.8893333333333333,
+        "balanced_accuracy": 0.7039141014946244,
+        "precision": 0.6069739952718676,
+        "recall": 0.4522236900044033,
+        "far": 0.04439548701515455,
+        "macro_f1": 0.7278899473335942,
+        "attack_f1": 0.5182942215493314,
+        "roc_auc": 0.7177436676428461,
+        "average_precision": 0.48295620194872413,
+        "threshold": 0.8646740600386619,
+        "candidate": "lgbm_dynamic",
+        "mode": "dynamic",
+        "fit_seconds": 8.275,
+        "transformed_inputs": 53
+      },
+      "baseline": "rf_raw",
+      "baseline_threshold": 0.9416265419088719
+    }
+  },
+  "test_scores_seen": false,
+  "validation_amendment_sha256": "6a8ee685e133c3c3f23456ffcad7be15f66b6c8f5430d9db409e672c62c6451a",
+  "allowed_families": [
+    "RF",
+    "XGBoost",
+    "LightGBM"
+  ],
+  "three_family_protocol_sha256": "9b0c67df2bb5706964f9c11b9736ab7a41928018880c4e49a30cbba096668ab0"
+}

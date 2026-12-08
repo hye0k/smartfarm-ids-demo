@@ -1,0 +1,255 @@
+{
+  "note": "Labels are separate from model inputs; E2 first30 are context only.",
+  "rows": [
+    {
+      "original_row": 12,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 15,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 17,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 31,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 41,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 62,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 66,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 73,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 74,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 78,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 86,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 92,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 121,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 133,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 154,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 161,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 162,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 168,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 169,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 184,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 188,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 191,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 192,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 200,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 207,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 209,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 212,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 235,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 241,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 245,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 256,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 260,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 268,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 272,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 280,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 289,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 304,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 337,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 340,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 351,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 368,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 372,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 378,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 390,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 407,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 408,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 422,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 440,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 441,
+      "truth": 1,
+      "context_only": false
+    },
+    {
+      "original_row": 450,
+      "truth": 1,
+      "context_only": false
+    }
+  ]
+}

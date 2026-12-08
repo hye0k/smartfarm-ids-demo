@@ -1,0 +1,46 @@
+{
+  "version": "independent-hids-v2",
+  "seed": 42,
+  "test_access": "only after selection_lock.json exists",
+  "host_split": "CMD-group disjoint 60/20/20 group proportions; GSS seed42 then43; unequal row counts retained",
+  "equipment_split": "original file-order 60/20/20 row blocks; remove first60rows and purge60rows at validation/test starts; absolute timestamp has2discontinuities, no repair",
+  "equipment_features": "raw14 versus raw14 plus past-only differences1/5/30observations, previous30observations median/deviation and actuator changes; seconds not assumed",
+  "amendment": "Before E2 model fitting, raw timestamp audit found a backward date jump and a forward jump. Preserve original order and explicitly weaken chronological interpretation; E1 selection unchanged.",
+  "selection": "validation maximum binary Macro-F1 subject to validation FAR<=5%; tie prefers higher threshold",
+  "threshold_diagnostic": "1% and5% validation FAR targets; achieved test FAR is reported, never readjusted",
+  "features_excluded": [
+    "PID",
+    "CMD as input",
+    "label",
+    "type",
+    "Class",
+    "Timestamp as input",
+    "row index"
+  ],
+  "host_candidates": [
+    "lr_raw",
+    "rf_raw",
+    "et_raw",
+    "xgb_raw",
+    "xgb_group"
+  ],
+  "equipment_candidates": [
+    "lr_raw",
+    "rf_raw",
+    "xgb_raw",
+    "xgb_temporal",
+    "et_temporal"
+  ],
+  "test_baselines": [
+    "train_majority",
+    "rf_raw"
+  ],
+  "target": "binary normal/attack for both; attack_type null; no fault cause classification",
+  "boundaries": "new independent research; team originals/NIDS unchanged; no unrelated-row pairing",
+  "source_caution": "host is third-party mirror; identity with team source unverified; previously inspected public data, not an external new farm",
+  "source_sha256": {
+    "E1": "63a878f944bea1d3347da7335833738d3e616fe3db41157330d3bb0dc3f23f7e",
+    "E2": "ca19bccb1f6429786fbeca3d8397d574337d3f341197487735dd2d7d922cca1e"
+  },
+  "python": "3.12.10"
+}

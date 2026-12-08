@@ -1,0 +1,79 @@
+{
+  "split_rows": {
+    "train": 60137,
+    "validation": 16563,
+    "test": 13412
+  },
+  "split_classes": {
+    "train": [
+      23087,
+      37050
+    ],
+    "validation": [
+      2832,
+      13731
+    ],
+    "test": [
+      4081,
+      9331
+    ]
+  },
+  "split_sha256": {
+    "train": "f44bc2c028fc92c25446a9e94ef695c9895eb90b0a07b6a14fc988f756818563",
+    "validation": "0baf8101a88b5935c15459f6f1481392d188b9263a4566edc2e24073233e0011",
+    "test": "ad93289c9eb52680ff9bb9202a3c48d35d28e45eede640b74bdae2ffafad001a"
+  },
+  "source_fields": [
+    "PID",
+    "TRUN",
+    "TSLPI",
+    "TSLPU",
+    "POLI",
+    "NICE",
+    "PRI",
+    "RTPR",
+    "CPUNR",
+    "Status",
+    "EXC",
+    "State",
+    "CPU",
+    "CMD",
+    "label",
+    "type"
+  ],
+  "raw_inputs": [
+    "TRUN",
+    "TSLPI",
+    "TSLPU",
+    "POLI",
+    "NICE",
+    "PRI",
+    "RTPR",
+    "CPUNR",
+    "Status",
+    "EXC",
+    "State",
+    "CPU"
+  ],
+  "temporal_inputs": [
+    "TRUN",
+    "TSLPI",
+    "TSLPU",
+    "POLI",
+    "NICE",
+    "PRI",
+    "RTPR",
+    "CPUNR",
+    "Status",
+    "EXC",
+    "State",
+    "CPU"
+  ],
+  "group_counts": {
+    "train": 240,
+    "validation": 81,
+    "test": 81
+  },
+  "train_conflicting_feature_groups": 156,
+  "train_row_oracle_accuracy_bound": 0.8780285015880407
+}

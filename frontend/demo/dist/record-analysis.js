@@ -1,4 +1,5 @@
-import {channelLogSections} from './record-logs.js';
+import {channelLogSections} from './record-logs.js?v=hids-final-v2';
+import {hidsSummary} from './hids-runtime.js?v=hids-final-v2';
 import {FLOW_FIELDS, validateObservation} from './single-observation.js';
 import {parseCSV} from './nids-runtime.js';
 
@@ -36,13 +37,20 @@ export function summarizeRecords(results){
 }
 export function analysisReportSections(results,filename,timeRange={}){
  const s=summarizeRecords(results);
+ const e1=hidsSummary(results,'hids'),e2=hidsSummary(results,'equipment');
  return [
-  {title:'분석 요약',paragraphs:[`파일: ${filename} / 총 ${s.count}건 / 장치 ${s.devices}개.`,`NIDS 공격 의심 ${s.alerts}건 / 경보 없음 ${s.clear}건 / 미실행·판정 보류 ${s.held}건.`,`관측 범위: ${s.first??'없음'} ~ ${s.last??'없음'}. 연속 수집이나 이상 지속시간이 확인됐다는 뜻은 아닙니다.`]},
-  {title:'선택한 관측 시간',paragraphs:[`시작 ${timeRange.start??'제한 없음'} / 종료 ${timeRange.end??'제한 없음'}. 시작·종료를 포함한 관측 시각 기준이며, 수신 시각이나 모델의 지속시간이 아닙니다.`,`원본 NF에는 절대 시각이 없습니다. Farm100은 PCAP 재추출 시각을 사용합니다. 가상 예제에 부여한 시각과 구분합니다.`]},
+  {title:'분석 요약',paragraphs:[`파일: ${filename} / 총 ${s.count}건 / 표시 장치 ${s.devices}개.`,`NIDS 공격 의심 ${s.alerts}건 / 경보 없음 ${s.clear}건 / 미실행·판정 보류 ${s.held}건 (네트워크 입력 없는 기록 포함).`,`E1 호스트: 입력 ${e1.provided}건 / 분석 ${e1.scored}건 / 공격 의심 ${e1.alerts}건 / 입력 중 보류 ${e1.held}건.`,`E2 설비: 입력 ${e2.provided}건 / 분석 ${e2.scored}건 / 공격 의심 ${e2.alerts}건 / 입력 중 보류 ${e2.held}건.`,`관측 범위: ${s.first??'없음'} ~ ${s.last??'없음'}. 연속 수집이나 이상 지속시간이 확인됐다는 뜻은 아닙니다.`]},
+  {title:'선택한 관측 시간',paragraphs:['세 채널 묶음 예시는 서로 다른 출처의 개별 기록입니다. NIDS의 PCAP 시각과 E1·E2의 표시용 시각을 같은 사건의 시간축으로 연결하지 않습니다.',`시작 ${timeRange.start??'제한 없음'} / 종료 ${timeRange.end??'제한 없음'}. 시작·종료를 포함한 관측 시각 기준이며, 수신 시각이나 모델의 지속시간이 아닙니다.`,`원본 NF에는 절대 시각이 없습니다. Farm100은 PCAP 재추출 시각을 사용합니다. 가상 예제에 부여한 시각과 구분합니다.`]},
   {title:'원본 출처와 참조 라벨',paragraphs:[`파일에 Farm-Flow 재추출 출처를 기재한 기록 ${results.filter(r=>r.observation.source?.dataset==='Farm-Flow NFStream re-extraction').length}건. 기본 Farm100은 고정 난수로 선별했으며 예측을 보고 행을 고르지 않았습니다.`,`장치 ID SF-GW-01은 구성도 표시용 매핑일 수 있으며 실제 장치 신원 확인이 아닙니다. 참조 라벨은 캡처 시나리오 기준입니다. 선택 자료의 참조 정상 ${results.filter(r=>r.observation.reference_label?.binary===0).length}건·공격 ${results.filter(r=>r.observation.reference_label?.binary===1).length}건입니다. 100건 재생으로 독립 성능이나 오탐률을 주장하지 않습니다.`]},
-  {title:'현재 분석 범위',paragraphs:['고정된 NIDS가 입력 피처를 실제 계산합니다. 이진 판정과 공격 유형은 역할 A 모델만 사용합니다. A의 모델·전처리·기준은 유지하며 B는 연구 기록으로 보관합니다.','호스트 HIDS와 설비 모델은 아직 연결되지 않았습니다. 해당 기록이 있어도 미분석으로 표시하며 정상으로 대체하지 않습니다. 자동 로그 수집은 연결 전입니다.',`가상으로 표시된 기록 ${s.synthetic}건. 다른 기록도 수집 출처와 장치 신원이 검증됐다는 뜻은 아닙니다. target·파일명·장치 ID는 탐지 입력에서 제외합니다.`]},
+  {title:'현재 분석 범위',paragraphs:['네트워크 입력이 있는 기록은 고정된 NIDS가 입력 피처를 실제 계산합니다. 이진 판정과 공격 유형은 역할 A 모델만 사용합니다. A의 모델·전처리·기준은 유지하며 B는 연구 기록으로 보관합니다.',results.some(r=>r.hids_result||r.equipment_result)?'독립 개발한 LightGBM E1·E2를 실행합니다. E1은 프로세스 12개 입력, E2는 센서·구동기 14개와 과거 30개 관측을 사용합니다. 입력 부족은 보류하며 자동 수집은 연결 전입니다.':'호스트 HIDS와 설비 모델은 아직 연결되지 않았습니다. 해당 기록이 있어도 미분석으로 표시하며 정상으로 대체하지 않습니다. 자동 로그 수집은 연결 전입니다.',`가상으로 표시된 기록 ${s.synthetic}건. 다른 기록도 수집 출처와 장치 신원이 검증됐다는 뜻은 아닙니다. target·파일명·장치 ID는 탐지 입력에서 제외합니다.`]},
   {title:'관측별 결과',paragraphs:[...results].sort((a,b)=>Date.parse(a.observation.observed_at)-Date.parse(b.observation.observed_at)).map(r=>{const row=r.records[0],state=recordState(r);return `${r.observation.observed_at} | ${r.observation.device_id} | ${r.observation.observation_id} | ${state==='alert'?'공격 의심':state==='clear'?'경보 없음':'미실행·보류'} | 점수 ${row.attack_score?.toFixed(6)??'없음'} | 추정 유형 ${row.attack_type??'없음'} | 참조 시나리오 ${r.observation.reference_label?.scenario??r.observation.target?.attack_fine??'미제공'}${row.reason?' | '+row.reason:''}`;})},
   ...channelLogSections(results),
+  ...(results.some(r=>r.hids_result||r.equipment_result)?[{title:'연결한 독립 HIDS의 시험 성능과 한계',paragraphs:[
+   'E1 LightGBM: 시험13412건, 정확도74.92%, 정밀도99.62%, 공격 재현율64.19%. CMD 그룹을 분리했지만 시험 입력의95.44%는 학습에도 같은 피처 조합이 존재합니다. 새로운 장치·환경의 성능으로 일반화하지 않습니다.',
+   'E2 LightGBM: 시험34500건, 정확도88.89%, 정밀도91.64%, 공격 재현율7.21%. 전부 정상으로 예측해도 정확도88.11%인 시험 구간입니다. 공격 누락이 많으므로 단독 운영 탐지기로 충분하지 않습니다.',
+   'E2는 원본 시각에 두 번의 불연속이 있어 파일 순서와 과거 관측 개수로 계산했습니다. 정상/공격 이진 라벨만 사용하며 고장 원인·공격 유형은 구분하지 않습니다.',
+   '향후 별도 장치·수집 회차에서 평가하고, 정상 운전 범위와 공격 구간의 차이를 확인해야 합니다. 동시 수집 자료 확보 전에는 세 채널의 인과관계나 결합 효과를 주장하지 않습니다.'
+  ]}]:[]),
   {title:'점검 안내',paragraphs:['공격 의심 기록은 해당 시각의 접속·서비스·원본 통신을 정상 작업 기록과 대조하세요. 유형은 통신 수치 기반 추정으로 실제 공격 내용이나 장치 감염의 확인이 아닙니다.','미실행·보류 기록은 필수 피처·단위·지원 범위를 확인하세요. 경보 없음은 안전 확정이 아닙니다. 관측하지 않은 로그인·설정 변경·설비 고장을 추정해 채우지 않습니다.']},
   {title:'해석의 한계',paragraphs:['점수는 실제 사고 확률이 아닙니다. 한 파일의 경보 건수는 탐지 정확도나 오탐률이 아닙니다. 연속 점을 선으로 연결하거나 빈 시간대를 정상으로 간주하지 않습니다.','호스트·설비·네트워크 기록의 인과관계나 공격 원인 판별은 검증하지 않았습니다. 장치 ID는 입력 메타데이터이며 구성도는 점검 위치를 찾기 위한 보조 정보입니다.','파일은 브라우저에서 처리합니다. 결과는 현재 탭에만 남으므로 새로고침 전 JSON 또는 PDF로 저장하세요.']}
  ];

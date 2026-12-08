@@ -1,9 +1,10 @@
 import {DEVICES} from './devices.js';
 import {deviceKey} from './single-observation.js';
-import {parseRecordFile,recordState,summarizeRecords,analysisReportSections} from './record-analysis.js';
-import {kstInputToISO,filterObservationTime,channelLogs,observationTimeLabel} from './record-logs.js';
+import {parseRecordFile,recordState,summarizeRecords,analysisReportSections} from './record-analysis.js?v=hids-final-v2';
+import {kstInputToISO,filterObservationTime,channelLogs,observationTimeLabel} from './record-logs.js?v=hids-final-v2';
 import {downloadReportPDF} from './report-pdf.js';
 import {renderReportDocument} from './report-layout.js';
+import {analyzeHIDS,hidsText,hidsSummary} from './hids-runtime.js?v=hids-final-v2';
 const $=s=>document.querySelector(s);
 const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const stateText={alert:'공격 의심',clear:'경보 없음',held:'미실행·보류'};
@@ -17,12 +18,12 @@ function load(text,name){
  input=[];$('#live-run').disabled=true;$('#upload-preview').hidden=true;
  try{
   input=parseRecordFile(text,name);filename=name;
-  const p=$('#upload-preview');p.replaceChildren(make('h3',name));p.hidden=false;
+  const p=$('#upload-preview');p.replaceChildren(make('h3',name));p.hidden=true;
   p.append(make('p',`${input.length}건 · 장치 ${new Set(input.map(o=>o.device_id)).size}개 · 네트워크 ${input.filter(o=>o.nids).length}건 · 호스트 ${input.filter(o=>o.hids).length}건 · 설비 ${input.filter(o=>o.equipment).length}건`));
-  p.append(make('p','NIDS만 현재 실행 가능합니다. 호스트·설비 기록은 모델 연결 전까지 미분석입니다. 파일 변경 후에도 이전 분석 결과는 남으며, 결과마다 파일명이 표시됩니다.','analysis-note'));
+  p.append(make('p','NIDS A·호스트 E1·설비 E2를 개별 실행합니다. E2는 같은 장치·수집열의 연속 31개 관측이 필요하며 앞 30개는 보류합니다. 파일 순서가 수집 순서여야 합니다. 점수를 합치거나 사건을 자동 연결하지 않습니다.','analysis-note'));
   const d=make('details'),s=make('summary','입력 메타데이터 확인');d.append(s);
   const table=make('table',undefined,'input-table');for(const o of input){const tr=make('tr');tr.append(make('td',o.observed_at),make('td',o.device_id),make('td',o.observation_id),make('td',observationTimeLabel(o)));table.append(tr);}d.append(table);p.append(d);
-  status('입력 확인 완료. 기록 분석을 시작하세요.');
+  renderDemoLogs(input);status('예시 로그 준비 완료 · 로그 분석을 누르세요.');
  }catch(e){status(e.message,true);}controls();
 }
 $('#observation-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file||busy)return;try{if(file.size>2*1024*1024)throw Error('2MB 이하 파일을 사용하세요.');load(await file.text(),file.name);}catch(err){input=[];$('#upload-preview').hidden=true;status(err.message,true);controls();}finally{e.target.value='';}});
@@ -47,10 +48,11 @@ function predict(observation){
 async function analyzeLoaded(){
  if(busy||!input.length)return;busy=true;controls();const batch=structuredClone(input),source=filename,started=performance.now(),next=[];
  let errorCount=0;
+ const channels=await analyzeHIDS(batch);
  for(let i=0;i<batch.length;i++){
   const o=batch[i];status(`실제 모델 분석 중 · ${i+1}/${batch.length}건`);const received=new Date().toISOString(),start=performance.now();
   let result;try{result=await predict(o);}catch(e){errorCount++;result={contract_version:'nids-browser-run-v1',execution_mode:'execution_error',threshold:0,records:[{row_id:o.observation_id,status:'error',attack_score:null,attack_type:null,reason:e.message}]};}
-  const r={...result,observation:o,filename:source,delivery_mode:'manual',received_at:received,input_sha256:await hash(JSON.stringify(o)),elapsed_ms:performance.now()-start,display_binding:{device_id:deviceKey(o.device_id),binding_source:'observation_metadata',verified_device_identity:false}};next.push(r);
+  const r={...result,hids_result:channels.hids[i],equipment_result:channels.equipment[i],observation:o,filename:source,delivery_mode:'manual',received_at:received,input_sha256:await hash(JSON.stringify(o)),elapsed_ms:performance.now()-start,display_binding:{device_id:deviceKey(o.device_id),binding_source:'observation_metadata',verified_device_identity:false}};next.push(r);
  }
  results=next;filter='all';selected=null;timeRange={start:null,end:null};$('#time-start').value='';$('#time-end').value='';busy=false;$('#live-results').replaceChildren();render();controls();
  for(const r of results)window.dispatchEvent(new CustomEvent('nids-live-result',{detail:r}));
@@ -77,20 +79,20 @@ function chart(list){
 }
 function render(){
  const list=visibleResults(),s=summarizeRecords(list);$('#analysis-board').hidden=!results.length;$('#analysis-file').textContent=results[0]?.filename??'';$('#analysis-period').textContent=`선택 ${s.count}/${results.length}건 · 관측 범위 ${s.first??"없음"} ~ ${s.last??"없음"} · 장치 ${s.devices}개 · 가상 표시 ${s.synthetic}건`;
- const metrics=$('#analysis-summary');metrics.replaceChildren();for(const [value,label,cls] of [[s.count,'분석 요청',''],[s.alerts,'NIDS 공격 의심','alert'],[s.clear,'NIDS 경보 없음',''],[s.held,'NIDS 미실행·보류','held']]){const box=make('div',undefined,cls);box.append(make('strong',String(value)),make('span',label));metrics.append(box);}chart(list);renderRows();renderLogs(list);$('#time-status').textContent=`현재 시간 선택: ${timeRange.start??'처음부터'} ~ ${timeRange.end??'끝까지'} · ${list.length}건. 보고서·JSON도 이 시간대로 저장합니다.`;for(const n of document.querySelectorAll('#analysis-report,#analysis-json,#live-download'))n.disabled=busy||!list.length;
+ const metrics=$('#analysis-summary');metrics.replaceChildren();for(const [value,label,cls] of [[s.count,'분석 요청',''],[s.alerts,'NIDS 공격 의심','alert'],[s.clear,'NIDS 경보 없음',''],[s.held,'NIDS 미실행·보류','held']]){const box=make('div',undefined,cls);box.append(make('strong',String(value)),make('span',label));metrics.append(box);}for(const [key,label] of [['hids','E1 호스트'],['equipment','E2 설비']]){const v=hidsSummary(list,key),box=make('div');box.append(make('strong',String(v.alerts)),make('span',label+' 공격 의심 · 분석 '+v.scored+'/'+v.provided+'건'));metrics.append(box);}chart(list);renderRows();renderLogs(list);$('#time-status').textContent=`현재 시간 선택: ${timeRange.start??'처음부터'} ~ ${timeRange.end??'끝까지'} · ${list.length}건. 보고서·JSON도 이 시간대로 저장합니다.`;for(const n of document.querySelectorAll('#analysis-report,#analysis-json,#live-download'))n.disabled=busy||!list.length;
 }
 function renderRows(){
  const root=$('#analysis-rows');root.replaceChildren();for(const r of [...visibleResults()].sort((a,b)=>Date.parse(a.observation.observed_at)-Date.parse(b.observation.observed_at))){const state=recordState(r);if(filter!=='all'&&filter!==state)continue;const o=r.observation,row=r.records[0],tr=make('tr');tr.dataset.key=o.observation_id+'|'+o.device_id;tr.classList.toggle('active',tr.dataset.key===selected);
-  tr.append(make('td',o.observed_at),make('td',DEVICES[deviceKey(o.device_id)].name));const td=make('td'),badge=make('span',stateText[state],'state-badge '+state);td.append(badge);tr.append(td,make('td',row.attack_score?.toFixed(4)??'—'),make('td',row.attack_type??'—'),make('td',o.reference_label?.scenario??o.target?.attack_fine??'미제공'),make('td',o.hids?'입력 있음·모델 미연결':'입력 없음'),make('td',o.equipment?'입력 있음·모델 미연결':'입력 없음'));const action=make('td'),b=make('button',o.observation_id);b.type='button';b.addEventListener('click',()=>{select(r);$('#results').scrollIntoView({behavior:'smooth',block:'start'});});action.append(b);tr.append(action);root.append(tr);
+  tr.append(make('td',o.observed_at),make('td',DEVICES[deviceKey(o.device_id)].name));const td=make('td'),badge=make('span',stateText[state],'state-badge '+state);td.append(badge);tr.append(td,make('td',row.attack_score?.toFixed(4)??'—'),make('td',row.attack_type??'—'),make('td',o.reference_label?.scenario??o.target?.attack_fine??'미제공'),make('td',hidsText(r.hids_result)),make('td',hidsText(r.equipment_result)));const action=make('td'),b=make('button',o.observation_id);b.type='button';b.addEventListener('click',()=>{select(r);$('#results').scrollIntoView({behavior:'smooth',block:'start'});});action.append(b);tr.append(action);root.append(tr);
  }if(!root.children.length){const tr=make('tr'),td=make('td','해당하는 기록이 없습니다.');td.colSpan=9;tr.append(td);root.append(tr);}for(const b of document.querySelectorAll('[data-record-filter]'))b.setAttribute('aria-pressed',String(b.dataset.recordFilter===filter));
 }
 for(const b of document.querySelectorAll('[data-record-filter]'))b.addEventListener('click',()=>{filter=b.dataset.recordFilter;renderRows();});
-function exportValue(){return {contract_version:'record-analysis-session-v1',filename:results[0]?.filename,time_selection:timeRange,total_file_records:results.length,summary:summarizeRecords(visibleResults()),model_policy:'binary A; attack type A; B research-only',hids_model_connected:false,equipment_model_connected:false,records:visibleResults()};}
+function exportValue(){return {contract_version:'record-analysis-session-v1',filename:results[0]?.filename,time_selection:timeRange,total_file_records:results.length,summary:summarizeRecords(visibleResults()),model_policy:'binary A; attack type A; B research-only',hids_model_connected:true,equipment_model_connected:true,records:visibleResults()};}
 for(const id of ['#live-download','#analysis-json'])$(id).addEventListener('click',()=>{if(results.length)save(exportValue(),'smartfarm-record-analysis.json');});
 $('#analysis-report').addEventListener('click',()=>{
  const list=visibleResults();if(!list.length)return;const s=summarizeRecords(list);
- const sections=analysisReportSections(list,results[0].filename,timeRange).map(section=>section.title!=='관측별 결과'?section:{title:section.title,paragraphs:['시간순으로 정렬한 개별 결과입니다. 경보 건수는 정확도나 실제 사고 건수가 아닙니다.'],table:{columns:['관측 시각 / ID','장치','NIDS 판정','점수','추정 유형','참조 시나리오'],weights:[2.5,1.2,1.3,1,1.1,1.4],rows:[...list].sort((a,b)=>Date.parse(a.observation.observed_at)-Date.parse(b.observation.observed_at)).map(r=>[r.observation.observed_at+'\n'+r.observation.observation_id,r.observation.device_id,stateText[recordState(r)]+(r.records[0].reason?'\n'+r.records[0].reason:''),r.records[0].attack_score?.toFixed(6)??'—',r.records[0].attack_type??'—',r.observation.reference_label?.scenario??r.observation.target?.attack_fine??'미제공'])}});
- renderReportDocument($('#analysis-report-content'),{title:'관측 기록 분석 보고서',subtitle:'선택한 기록과 시간 범위에 대한 분석 결과',meta:[['입력 파일',results[0].filename],['관측 장치',s.devices+'개'],['관측 시작',s.first??'없음'],['관측 종료',s.last??'없음']],metrics:[['분석 요청',s.count+'건'],['공격 의심',s.alerts+'건'],['경보 없음',s.clear+'건'],['미실행·보류',s.held+'건']],sections});
+ const sections=analysisReportSections(list,results[0].filename,timeRange).map(section=>section.title!=='관측별 결과'?section:{title:section.title,paragraphs:['시간순으로 정렬한 개별 결과입니다. 경보 건수는 정확도나 실제 사고 건수가 아닙니다.'],table:{columns:['관측 시각 / ID','장치','NIDS 판정','점수','추정 유형','참조 시나리오','E1 호스트','E2 설비'],weights:[2.2,1,1.1,.8,.9,1,1.4,1.4],rows:[...list].sort((a,b)=>Date.parse(a.observation.observed_at)-Date.parse(b.observation.observed_at)).map(r=>[r.observation.observed_at+'\n'+r.observation.observation_id,r.observation.device_id,stateText[recordState(r)]+(r.records[0].reason?'\n'+r.records[0].reason:''),r.records[0].attack_score?.toFixed(6)??'—',r.records[0].attack_type??'—',r.observation.reference_label?.scenario??r.observation.target?.attack_fine??'미제공',hidsText(r.hids_result),hidsText(r.equipment_result)])}});
+ renderReportDocument($('#analysis-report-content'),{title:'관측 기록 분석 보고서',subtitle:'선택한 기록과 시간 범위에 대한 분석 결과',meta:[['입력 파일',results[0].filename],['관측 장치',s.devices+'개'],['관측 시작',s.first??'없음'],['관측 종료',s.last??'없음']],metrics:[['분석 요청',s.count+'건'],['NIDS 경보',s.alerts+'건'],['E1 경보',hidsSummary(list,'hids').alerts+'건'],['E2 경보',hidsSummary(list,'equipment').alerts+'건']],sections});
  $('#analysis-report-status').textContent='';$('#analysis-report-dialog').showModal();
 });
 $('#analysis-report-close').addEventListener('click',()=>$('#analysis-report-dialog').close());
@@ -103,7 +105,7 @@ function renderLogs(list){
  for(const [key,prefix] of [['hids','host'],['equipment','equipment']]){
   const logs=channelLogs(list,key),root=$('#'+prefix+'-log-list');root.replaceChildren();$('#'+prefix+'-log-count').textContent=`선택 시간대 ${logs.length}건 · 기록 원문 조회`;
   if(!logs.length){root.append(make('p','선택한 시간대에 제공된 기록이 없습니다. 정상 판정이 아닙니다.','channel-empty'));continue;}
-  for(const log of logs){const d=make('details',undefined,'input-log-entry'),summary=make('summary',log.observed_at+' · '+log.device_id);summary.append(make('span',log.observation_id+' · '+log.time_source,'log-origin'));d.append(summary,make('p','입력 기록 · 모델 미연결·미분석. 아래 값은 제공된 원문이며 탐지 결과가 아닙니다.'),make('pre',JSON.stringify(log.payload,null,2)));root.append(d);}
+  for(const log of logs){const d=make('details',undefined,'input-log-entry'),summary=make('summary',log.observed_at+' · '+log.device_id);summary.append(make('span',log.observation_id+' · '+log.time_source,'log-origin'));d.append(summary,make('p',log.inference?hidsText(log.inference)+' · 모델 '+log.inference.model+' · 기준 '+log.inference.threshold:'모델 미연결·미분석'),make('pre',JSON.stringify(log.payload,null,2)));root.append(d);}
  }
 }
 function updateTime(range){
@@ -115,4 +117,23 @@ $('#time-clear').addEventListener('click',()=>{$('#time-start').value='';$('#tim
 $('#load-log-demo').addEventListener('click',async()=>{if(busy)return;try{const r=await fetch('record-examples/log-preview.json');if(!r.ok)throw Error('가상 로그 예제를 불러올 수 없습니다.');load(await r.text(),'log-preview.json');}catch(e){status(e.message,true);}});
 async function loadFarm(autoRun=false){if(busy)return;try{const r=await fetch('record-examples/farm100.json');if(!r.ok)throw Error('Farm 실제 관측 파일을 불러올 수 없습니다.');const text=await r.text();const m=await fetch('record-examples/farm100-selection.json');if(!m.ok||await hash(text)!==(await m.json()).sample_sha256)throw Error('Farm100 파일 해시 검증 실패');load(text,'farm100.json');if(autoRun&&input.length)await analyzeLoaded();}catch(e){status(e.message,true);}}
 $('#load-farm').addEventListener('click',()=>loadFarm());
-loadFarm(true);
+// Default demo starts with separate-source logs; no inference before the user starts.
+
+
+for(const channel of ['e1','e2'])document.querySelector('#load-'+channel)?.addEventListener('click',async()=>{
+ if(busy)return;try{const r=await fetch('record-examples/'+channel+'-heldout.json');if(!r.ok)throw Error('HIDS 예제 로드 실패');load(await r.text(),channel+'-heldout.json');}catch(e){status(e.message,true);}
+});
+
+async function loadThree(){
+ if(busy)return;try{const r=await fetch('record-examples/three-channel-logs.json',{cache:'no-store'});if(!r.ok)throw Error('예시 로그 로드 실패');load(await r.text(),'three-channel-logs.json');}catch(e){status(e.message,true);}
+}
+document.querySelector('#load-three')?.addEventListener('click',loadThree);
+function renderDemoLogs(observations){
+ const root=document.querySelector('#demo-raw-logs');if(!root)return;root.replaceChildren();
+ for(const [key,title] of [['nids','NIDS · 네트워크 통신'],['hids','E1 · 호스트 내부'],['equipment','E2 · 설비 상태']]){
+  const records=observations.filter(o=>o[key]);const box=make('article',undefined,'demo-log-column');box.append(make('h3',title),make('p',records.length+'개 예시 기록'));const scroll=make('div',undefined,'demo-log-scroll');
+  for(const o of records){const entry=make('div',undefined,'demo-log-record');entry.append(make('strong',o.observation_id),make('small',o.observed_at),make('pre',JSON.stringify(o[key],null,2)));scroll.append(entry);}
+  box.append(scroll);root.append(box);
+ }
+}
+loadThree();

@@ -1,3 +1,9 @@
+# 현재 HIDS 연결 상태 — 2026-12-08
+
+E1·E2 독립 LightGBM을 로컬 웹에 연결했다. [최종 결과·한계·입력 가이드](../reports/hids/20261208_independent/README.md)를 현재 기준으로 사용한다. NIDS A와 팀 원본은 유지했다. 아래는 모델 수령 전의 이전 기록이며 현재 미연결 상태를 뜻하지 않는다.
+
+---
+
 # HIDS 연구 반영과 실행 연결 준비
 
 공유 기획: https://paper-feverfew-dff.notion.site/42d57053e7dc802ba1eaf1f14061d879

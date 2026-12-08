@@ -1,4 +1,5 @@
 // Time selection is presentation-only; timestamps never enter the frozen model.
+import {hidsText} from './hids-runtime.js?v=hids-final-v2';
 export function kstInputToISO(value){
  if(!value)return null;
  if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test(value))throw Error('시작·종료 시각을 확인하세요.');
@@ -16,11 +17,11 @@ export function observationTimeLabel(o){
 }
 export function channelLogs(results,channel){
  if(!['hids','equipment'].includes(channel))throw Error('지원하지 않는 로그 종류');
- return results.filter(r=>r.observation[channel]!=null).sort((a,b)=>Date.parse(a.observation.observed_at)-Date.parse(b.observation.observed_at)).map(r=>({observation_id:r.observation.observation_id,device_id:r.observation.device_id,observed_at:r.observation.observed_at,time_source:observationTimeLabel(r.observation),synthetic:r.observation.synthetic===true,payload:r.observation[channel],inference_state:'model_not_connected'}));
+ return results.filter(r=>r.observation[channel]!=null).sort((a,b)=>Date.parse(a.observation.observed_at)-Date.parse(b.observation.observed_at)).map(r=>({observation_id:r.observation.observation_id,device_id:r.observation.device_id,observed_at:r.observation.observed_at,time_source:observationTimeLabel(r.observation),synthetic:r.observation.synthetic===true,payload:r.observation[channel],inference:r[channel+'_result'],inference_state:r[channel+'_result']?.status??'model_not_connected'}));
 }
 export function channelLogSections(results){
  return [['hids','호스트 HIDS 입력 로그'],['equipment','설비 상태 입력 로그']].map(([key,title])=>{
   const logs=channelLogs(results,key);
-  return {title,paragraphs:logs.length?logs.map(r=>`${r.observed_at} | ${r.device_id} | ${r.observation_id} | ${r.time_source} | 모델 미연결·미분석 | 입력: ${JSON.stringify(r.payload).length>2000?JSON.stringify(r.payload).slice(0,2000)+'… (보고서에서 축약, 전체는 JSON 저장)':JSON.stringify(r.payload)}`):['선택한 시간대에 제공된 기록이 없습니다. 정상 판정이 아닙니다.']};
+  return {title,paragraphs:logs.length?logs.map(r=>`${r.observed_at} | ${r.device_id} | ${r.observation_id} | ${r.time_source} | ${r.inference?hidsText(r.inference):'모델 미연결·미분석'} | 입력: ${JSON.stringify(r.payload).length>2000?JSON.stringify(r.payload).slice(0,2000)+'… (보고서에서 축약, 전체는 JSON 저장)':JSON.stringify(r.payload)}`):['선택한 시간대에 제공된 기록이 없습니다. 정상 판정이 아닙니다.']};
  });
 }

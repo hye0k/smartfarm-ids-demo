@@ -1,0 +1,505 @@
+{
+  "note": "Labels are separate from model inputs; E2 first30 are context only.",
+  "rows": [
+    {
+      "original_row": 138270,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138271,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138272,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138273,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138274,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138275,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138276,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138277,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138278,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138279,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138280,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138281,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138282,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138283,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138284,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138285,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138286,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138287,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138288,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138289,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138290,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138291,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138292,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138293,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138294,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138295,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138296,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138297,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138298,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138299,
+      "truth": 0,
+      "context_only": true
+    },
+    {
+      "original_row": 138300,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138301,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138302,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138303,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138304,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138305,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138306,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138307,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138308,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138309,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138310,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138311,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138312,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138313,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138314,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138315,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138316,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138317,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138318,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138319,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138320,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138321,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138322,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138323,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138324,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138325,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138326,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138327,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138328,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138329,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138330,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138331,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138332,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138333,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138334,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138335,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138336,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138337,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138338,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138339,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138340,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138341,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138342,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138343,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138344,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138345,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138346,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138347,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138348,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138349,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138350,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138351,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138352,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138353,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138354,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138355,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138356,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138357,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138358,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138359,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138360,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138361,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138362,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138363,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138364,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138365,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138366,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138367,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138368,
+      "truth": 0,
+      "context_only": false
+    },
+    {
+      "original_row": 138369,
+      "truth": 0,
+      "context_only": false
+    }
+  ]
+}

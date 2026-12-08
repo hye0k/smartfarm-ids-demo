@@ -1,0 +1,17 @@
+{
+  "allowed_families": [
+    "RF",
+    "XGBoost",
+    "LightGBM"
+  ],
+  "maximum_families": 3,
+  "reason": "User explicitly limited final candidates to these three families before held-out scoring.",
+  "prior_lr_extra_trees": "Historical exploratory fits excluded from final selection and deployment.",
+  "selection": "Validation binary Macro-F1 under validation FAR <=5%; ROC-AUC tie-break. XGBoost representation selected using validation only.",
+  "deployment": "Best validation model per channel regardless of accuracy80%; report true held-out metrics and limits.",
+  "test_accessed": false,
+  "lightgbm_modes": {
+    "E1": "raw",
+    "E2": "dynamic"
+  }
+}
