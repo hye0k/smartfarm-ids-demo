@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-08",
+  "branch": "add-mugeonkyungmin-results",
+  "commit": "339e7c9",
+  "source_sha256": "b40e83267b84307fa8116e0c6e1ec5e104fb3deafa5547ca54e61bc7afebecb5",
+  "evidence_kind": "team_reported_not_reproduced",
+  "host_runtime_connected": false,
+  "equipment_runtime_connected": false,
+  "delivery_pending_confirmed_by_user": true
+}

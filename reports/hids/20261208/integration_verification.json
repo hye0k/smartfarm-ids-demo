@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-08",
+  "source_commit": "339e7c9",
+  "source_kind": "team-reported-summary",
+  "models_received": false,
+  "runtime_connected": {
+    "nids": true,
+    "host": false,
+    "equipment": false
+  },
+  "browser_verified": true,
+  "browser_farm100": {
+    "alerts": 39,
+    "clear": 61,
+    "held": 0
+  },
+  "browser_research_table_verified": true,
+  "python_environment_repaired": true,
+  "model_or_preprocessing_changed": false,
+  "deck_state_version": 18,
+  "changed_slides_individually_rendered_and_reviewed": [
+    1,
+    5,
+    6,
+    7,
+    9,
+    10,
+    12
+  ],
+  "full_render_retry": "viewer flush timed out; reviewed changed renders and retained unchanged slide renders",
+  "public_site_deployed": false
+}
