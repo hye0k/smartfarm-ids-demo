@@ -141,3 +141,12 @@ smartfarm-ids-demo/
 - **Smart-Farm-IDS:** [저자 데이터 저장소](https://github.com/kadirileri/Smart-Farm-IDS) · [스마트팜 설비 피처 선택 논문](https://doi.org/10.1177/18761364251359885)
 
 대용량 원본은 배포처에서 확보합니다. 출처·이용 조건·가공 근거는 [참고자료](COMMON/docs/REFERENCES.md)에 정리했습니다.
+
+## IDS 상세 설명
+
+각 모델이 무엇을 입력받고 어떻게 판정하는지는 다음 문서에서 확인합니다. 데이터 출처·전처리·분할·모델 설정·성능·한계·웹 연결 과정을 함께 정리했습니다.
+
+- [NIDS: 네트워크 플로우 13개 입력과 NF→Farm 추가 학습](NIDS/docs/MODEL.md)
+- [E1 호스트 HIDS: Linux 프로세스 12개 입력](HIDS/docs/E1_HOST.md)
+- [E2 설비 HIDS: 센서·구동기 14개 입력과 과거 변화](HIDS/docs/E2_EQUIPMENT.md)
+- [E1·E2 역할과 결과 비교](HIDS/README.md)
