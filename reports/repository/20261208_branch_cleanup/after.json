@@ -1,0 +1,17 @@
+{
+  "final_branch": "main",
+  "verified_commit": "d6f2501974809210b71705c4efe546ce67faa411",
+  "deleted_branches": [
+    "add-mugeonkyungmin-results",
+    "joint-v2/a-nids",
+    "joint-v2/b-nids",
+    "joint-v2/c-hids",
+    "joint-v2/d-hids",
+    "model/a-nids",
+    "model/b-nids",
+    "model/c-hids",
+    "model/d-hids",
+    "project/joint-v2"
+  ],
+  "archive_tags_verified": 11
+}
