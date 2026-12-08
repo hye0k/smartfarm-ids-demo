@@ -1,0 +1,22 @@
+{
+  "scope": "deliberately selected fictional UI coverage; not empirical evaluation",
+  "models_changed": false,
+  "embedded_predictions": false,
+  "counts": {
+    "NIDS": {
+      "alert": 8,
+      "clear": 8,
+      "held": 4
+    },
+    "E1": {
+      "alert": 8,
+      "clear": 8,
+      "held": 4
+    },
+    "E2": {
+      "alert": 17,
+      "clear": 13,
+      "held": 30
+    }
+  }
+}

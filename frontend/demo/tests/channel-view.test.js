@@ -12,3 +12,24 @@ assert.deepEqual(channelResults(all,'equipment','held'),[warmup]);assert.deepEqu
 assert.equal(channelThreshold(both,'hids'),.7);assert.equal(channelResults(all,'nids','held').length,0,'host-only rows must not inflate NIDS held count');
 assert.equal(channelResults(all,'equipment','clear').length,0);assert.throws(()=>channelState(both,'unknown'));
 console.log('PASS IDS-specific input scope, conflicting verdicts, threshold boundaries and warmup/state filtering');
+
+// Default fictional logs exercise all states through the unchanged real models.
+const {readFileSync}=await import('node:fs');
+const {BrowserNIDS}=await import('../dist/nids-runtime.js');
+const {observationRow}=await import('../dist/single-observation.js');
+const {inferHIDSBatch}=await import('../dist/hids-runtime.js');
+const {parseRecordFile}=await import('../dist/record-analysis.js');
+const read=p=>JSON.parse(readFileSync(new URL('../dist/'+p,import.meta.url),'utf8'));
+const demo=read('record-examples/demo-logs.json');
+const observations=parseRecordFile(JSON.stringify(demo),'demo.json');
+assert.equal(observations.length,100);
+assert.ok(observations.every(o=>o.synthetic&&o.source.kind==='authored_synthetic'&&!('target' in o)&&!('attack_score' in o)));
+for(const [key,channel,expected] of [['nids','NIDS',{alert:8,clear:8,held:4}],['hids','E1',{alert:8,clear:8,held:4}],['equipment','E2',{alert:17,clear:13,held:30}]]){
+ const rows=observations.filter(o=>o[key]!=null),model=read(key==='nids'?'model/frozen-nids.json':`hids-models/${channel}.json`);
+ const runtime=key==='nids'?new BrowserNIDS(model):null;
+ const predictions=runtime?rows.map(o=>runtime.predict(observationRow(o),o.profile)):inferHIDSBatch(rows,channel,model);
+ const threshold=runtime?runtime.threshold:model.policy.threshold;
+ const counts={alert:0,clear:0,held:0};for(const p of predictions){counts[p.status!=='ok'?'held':p.attack_score>=threshold?'alert':'clear']++;if(p.status!=='ok')assert.equal(p.attack_score,null);}
+ assert.deepEqual(counts,expected);
+}
+console.log('PASS default authored logs cover alert/clear/held using actual frozen models, no embedded target or scores');

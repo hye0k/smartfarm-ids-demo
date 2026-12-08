@@ -1,6 +1,6 @@
 {
   "input_contract": "observation-batch-v1",
-  "description": "All values are authored fiction. No empirical targets or model outputs are embedded.",
+  "description": "Authored fictional inputs intentionally selected for UI state coverage with fixed models. Not an evaluation sample; no truth labels or predictions embedded.",
   "observations": [
     {
       "input_contract": "single-observation-v1",
@@ -11,19 +11,19 @@
       "time_source": "synthetic_demo_clock",
       "profile": "nf",
       "nids": {
-        "PROTOCOL": 17,
-        "IN_BYTES": 128,
-        "IN_PKTS": 2,
-        "OUT_BYTES": 80,
-        "OUT_PKTS": 2,
-        "DURATION_IN": 120,
-        "DURATION_OUT": 80,
-        "MAX_IP_PKT_LEN": 512,
-        "TCP_FLAGS": 0,
-        "CLIENT_TCP_FLAGS": 0,
-        "SERVER_TCP_FLAGS": 0,
-        "TCP_WIN_MAX_IN": 0,
-        "TCP_WIN_MAX_OUT": 0
+        "PROTOCOL": 6,
+        "IN_BYTES": 300000,
+        "IN_PKTS": 220,
+        "OUT_BYTES": 18000,
+        "OUT_PKTS": 150,
+        "DURATION_IN": 1000,
+        "DURATION_OUT": 980,
+        "MAX_IP_PKT_LEN": 1500,
+        "TCP_FLAGS": 27,
+        "CLIENT_TCP_FLAGS": 27,
+        "SERVER_TCP_FLAGS": 27,
+        "TCP_WIN_MAX_IN": 64240,
+        "TCP_WIN_MAX_OUT": 65535
       },
       "hids": null,
       "equipment": null,
@@ -32,7 +32,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-nids"
       },
-      "scenario_note": "가상 주기적 상태 전송",
+      "scenario_note": "가상 통신 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -45,18 +45,18 @@
       "profile": "nf",
       "nids": {
         "PROTOCOL": 6,
-        "IN_BYTES": 192,
-        "IN_PKTS": 3,
-        "OUT_BYTES": 88,
-        "OUT_PKTS": 2,
-        "DURATION_IN": 135,
-        "DURATION_OUT": 88,
-        "MAX_IP_PKT_LEN": 512,
-        "TCP_FLAGS": 24,
-        "CLIENT_TCP_FLAGS": 24,
-        "SERVER_TCP_FLAGS": 24,
-        "TCP_WIN_MAX_IN": 8192,
-        "TCP_WIN_MAX_OUT": 8192
+        "IN_BYTES": 600000,
+        "IN_PKTS": 10000,
+        "OUT_BYTES": 0,
+        "OUT_PKTS": 0,
+        "DURATION_IN": 1000,
+        "DURATION_OUT": 0,
+        "MAX_IP_PKT_LEN": 60,
+        "TCP_FLAGS": 2,
+        "CLIENT_TCP_FLAGS": 2,
+        "SERVER_TCP_FLAGS": 0,
+        "TCP_WIN_MAX_IN": 64240,
+        "TCP_WIN_MAX_OUT": 0
       },
       "hids": null,
       "equipment": null,
@@ -65,7 +65,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-nids"
       },
-      "scenario_note": "가상 주기적 상태 전송",
+      "scenario_note": "가상 통신 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -77,47 +77,14 @@
       "time_source": "synthetic_demo_clock",
       "profile": "nf",
       "nids": {
-        "PROTOCOL": 6,
-        "IN_BYTES": 256,
-        "IN_PKTS": 4,
-        "OUT_BYTES": 96,
-        "OUT_PKTS": 2,
-        "DURATION_IN": 150,
-        "DURATION_OUT": 96,
-        "MAX_IP_PKT_LEN": 512,
-        "TCP_FLAGS": 24,
-        "CLIENT_TCP_FLAGS": 24,
-        "SERVER_TCP_FLAGS": 24,
-        "TCP_WIN_MAX_IN": 8192,
-        "TCP_WIN_MAX_OUT": 8192
-      },
-      "hids": null,
-      "equipment": null,
-      "source": {
-        "dataset": "가상 스마트팜 데모 로그",
-        "kind": "authored_synthetic",
-        "sequence_id": "fictional-nids"
-      },
-      "scenario_note": "가상 주기적 상태 전송",
-      "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
-    },
-    {
-      "input_contract": "single-observation-v1",
-      "observation_id": "demo:nids:004",
-      "device_id": "SF-SRV-01",
-      "observed_at": "2026-12-08T09:00:03+09:00",
-      "synthetic": true,
-      "time_source": "synthetic_demo_clock",
-      "profile": "nf",
-      "nids": {
         "PROTOCOL": 17,
-        "IN_BYTES": 320,
-        "IN_PKTS": 5,
-        "OUT_BYTES": 104,
-        "OUT_PKTS": 2,
-        "DURATION_IN": 165,
-        "DURATION_OUT": 104,
-        "MAX_IP_PKT_LEN": 512,
+        "IN_BYTES": 120000,
+        "IN_PKTS": 2000,
+        "OUT_BYTES": 6000,
+        "OUT_PKTS": 100,
+        "DURATION_IN": 1000,
+        "DURATION_OUT": 900,
+        "MAX_IP_PKT_LEN": 60,
         "TCP_FLAGS": 0,
         "CLIENT_TCP_FLAGS": 0,
         "SERVER_TCP_FLAGS": 0,
@@ -131,7 +98,40 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-nids"
       },
-      "scenario_note": "가상 주기적 상태 전송",
+      "scenario_note": "가상 통신 관측: 세 상태 시연을 위해 선택한 입력",
+      "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
+    },
+    {
+      "input_contract": "single-observation-v1",
+      "observation_id": "demo:nids:004",
+      "device_id": "SF-SRV-01",
+      "observed_at": "2026-12-08T09:00:03+09:00",
+      "synthetic": true,
+      "time_source": "synthetic_demo_clock",
+      "profile": "nf",
+      "nids": {
+        "PROTOCOL": 6,
+        "IN_BYTES": 1800,
+        "IN_PKTS": 20,
+        "OUT_BYTES": 2400,
+        "OUT_PKTS": 24,
+        "DURATION_IN": 1500,
+        "DURATION_OUT": 1400,
+        "MAX_IP_PKT_LEN": 300,
+        "TCP_FLAGS": 27,
+        "CLIENT_TCP_FLAGS": 27,
+        "SERVER_TCP_FLAGS": 27,
+        "TCP_WIN_MAX_IN": 64240,
+        "TCP_WIN_MAX_OUT": 65535
+      },
+      "hids": null,
+      "equipment": null,
+      "source": {
+        "dataset": "가상 스마트팜 데모 로그",
+        "kind": "authored_synthetic",
+        "sequence_id": "fictional-nids"
+      },
+      "scenario_note": "가상 통신 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -144,18 +144,18 @@
       "profile": "nf",
       "nids": {
         "PROTOCOL": 6,
-        "IN_BYTES": 128,
-        "IN_PKTS": 2,
-        "OUT_BYTES": 112,
-        "OUT_PKTS": 2,
-        "DURATION_IN": 180,
-        "DURATION_OUT": 112,
-        "MAX_IP_PKT_LEN": 512,
-        "TCP_FLAGS": 24,
-        "CLIENT_TCP_FLAGS": 24,
-        "SERVER_TCP_FLAGS": 24,
-        "TCP_WIN_MAX_IN": 8192,
-        "TCP_WIN_MAX_OUT": 8192
+        "IN_BYTES": 5200,
+        "IN_PKTS": 30,
+        "OUT_BYTES": 6100,
+        "OUT_PKTS": 32,
+        "DURATION_IN": 600,
+        "DURATION_OUT": 580,
+        "MAX_IP_PKT_LEN": 1000,
+        "TCP_FLAGS": 27,
+        "CLIENT_TCP_FLAGS": 27,
+        "SERVER_TCP_FLAGS": 27,
+        "TCP_WIN_MAX_IN": 64240,
+        "TCP_WIN_MAX_OUT": 65535
       },
       "hids": null,
       "equipment": null,
@@ -164,7 +164,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-nids"
       },
-      "scenario_note": "가상 주기적 상태 전송",
+      "scenario_note": "가상 통신 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -177,18 +177,18 @@
       "profile": "nf",
       "nids": {
         "PROTOCOL": 6,
-        "IN_BYTES": 192,
-        "IN_PKTS": 3,
-        "OUT_BYTES": 120,
-        "OUT_PKTS": 2,
-        "DURATION_IN": 195,
-        "DURATION_OUT": 120,
-        "MAX_IP_PKT_LEN": 512,
-        "TCP_FLAGS": 24,
-        "CLIENT_TCP_FLAGS": 24,
-        "SERVER_TCP_FLAGS": 24,
-        "TCP_WIN_MAX_IN": 8192,
-        "TCP_WIN_MAX_OUT": 8192
+        "IN_BYTES": 90000,
+        "IN_PKTS": 100,
+        "OUT_BYTES": 12000,
+        "OUT_PKTS": 70,
+        "DURATION_IN": 4000,
+        "DURATION_OUT": 3900,
+        "MAX_IP_PKT_LEN": 1500,
+        "TCP_FLAGS": 27,
+        "CLIENT_TCP_FLAGS": 27,
+        "SERVER_TCP_FLAGS": 27,
+        "TCP_WIN_MAX_IN": 64240,
+        "TCP_WIN_MAX_OUT": 65535
       },
       "hids": null,
       "equipment": null,
@@ -197,7 +197,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-nids"
       },
-      "scenario_note": "가상 주기적 상태 전송",
+      "scenario_note": "가상 통신 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -209,19 +209,19 @@
       "time_source": "synthetic_demo_clock",
       "profile": "nf",
       "nids": {
-        "PROTOCOL": 17,
-        "IN_BYTES": 256,
-        "IN_PKTS": 4,
-        "OUT_BYTES": 128,
-        "OUT_PKTS": 2,
-        "DURATION_IN": 210,
-        "DURATION_OUT": 128,
-        "MAX_IP_PKT_LEN": 512,
-        "TCP_FLAGS": 0,
-        "CLIENT_TCP_FLAGS": 0,
-        "SERVER_TCP_FLAGS": 0,
-        "TCP_WIN_MAX_IN": 0,
-        "TCP_WIN_MAX_OUT": 0
+        "PROTOCOL": 6,
+        "IN_BYTES": 300000,
+        "IN_PKTS": 220,
+        "OUT_BYTES": 18000,
+        "OUT_PKTS": 150,
+        "DURATION_IN": 1000,
+        "DURATION_OUT": 980,
+        "MAX_IP_PKT_LEN": 1500,
+        "TCP_FLAGS": 27,
+        "CLIENT_TCP_FLAGS": 27,
+        "SERVER_TCP_FLAGS": 27,
+        "TCP_WIN_MAX_IN": 64240,
+        "TCP_WIN_MAX_OUT": 65535
       },
       "hids": null,
       "equipment": null,
@@ -230,7 +230,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-nids"
       },
-      "scenario_note": "가상 주기적 상태 전송",
+      "scenario_note": "가상 통신 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -243,18 +243,18 @@
       "profile": "nf",
       "nids": {
         "PROTOCOL": 6,
-        "IN_BYTES": 320,
-        "IN_PKTS": 5,
-        "OUT_BYTES": 136,
-        "OUT_PKTS": 2,
-        "DURATION_IN": 225,
-        "DURATION_OUT": 136,
-        "MAX_IP_PKT_LEN": 512,
-        "TCP_FLAGS": 24,
-        "CLIENT_TCP_FLAGS": 24,
-        "SERVER_TCP_FLAGS": 24,
-        "TCP_WIN_MAX_IN": 8192,
-        "TCP_WIN_MAX_OUT": 8192
+        "IN_BYTES": 600000,
+        "IN_PKTS": 10000,
+        "OUT_BYTES": 0,
+        "OUT_PKTS": 0,
+        "DURATION_IN": 1000,
+        "DURATION_OUT": 0,
+        "MAX_IP_PKT_LEN": 60,
+        "TCP_FLAGS": 2,
+        "CLIENT_TCP_FLAGS": 2,
+        "SERVER_TCP_FLAGS": 0,
+        "TCP_WIN_MAX_IN": 64240,
+        "TCP_WIN_MAX_OUT": 0
       },
       "hids": null,
       "equipment": null,
@@ -263,7 +263,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-nids"
       },
-      "scenario_note": "가상 주기적 상태 전송",
+      "scenario_note": "가상 통신 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -276,18 +276,18 @@
       "profile": "nf",
       "nids": {
         "PROTOCOL": 6,
-        "IN_BYTES": 128,
-        "IN_PKTS": 2,
-        "OUT_BYTES": 144,
-        "OUT_PKTS": 2,
-        "DURATION_IN": 240,
-        "DURATION_OUT": 144,
-        "MAX_IP_PKT_LEN": 512,
-        "TCP_FLAGS": 24,
-        "CLIENT_TCP_FLAGS": 24,
-        "SERVER_TCP_FLAGS": 24,
-        "TCP_WIN_MAX_IN": 8192,
-        "TCP_WIN_MAX_OUT": 8192
+        "IN_BYTES": 60,
+        "IN_PKTS": 1,
+        "OUT_BYTES": 0,
+        "OUT_PKTS": 0,
+        "DURATION_IN": 0,
+        "DURATION_OUT": 0,
+        "MAX_IP_PKT_LEN": 60,
+        "TCP_FLAGS": 2,
+        "CLIENT_TCP_FLAGS": 2,
+        "SERVER_TCP_FLAGS": 0,
+        "TCP_WIN_MAX_IN": 1024,
+        "TCP_WIN_MAX_OUT": 0
       },
       "hids": null,
       "equipment": null,
@@ -296,7 +296,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-nids"
       },
-      "scenario_note": "가상 주기적 상태 전송",
+      "scenario_note": "가상 통신 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -308,19 +308,19 @@
       "time_source": "synthetic_demo_clock",
       "profile": "nf",
       "nids": {
-        "PROTOCOL": 17,
-        "IN_BYTES": 192,
-        "IN_PKTS": 3,
-        "OUT_BYTES": 152,
-        "OUT_PKTS": 2,
-        "DURATION_IN": 255,
-        "DURATION_OUT": 152,
-        "MAX_IP_PKT_LEN": 512,
-        "TCP_FLAGS": 0,
-        "CLIENT_TCP_FLAGS": 0,
-        "SERVER_TCP_FLAGS": 0,
-        "TCP_WIN_MAX_IN": 0,
-        "TCP_WIN_MAX_OUT": 0
+        "PROTOCOL": 6,
+        "IN_BYTES": 6500,
+        "IN_PKTS": 60,
+        "OUT_BYTES": 19000,
+        "OUT_PKTS": 90,
+        "DURATION_IN": 12000,
+        "DURATION_OUT": 11900,
+        "MAX_IP_PKT_LEN": 1000,
+        "TCP_FLAGS": 27,
+        "CLIENT_TCP_FLAGS": 27,
+        "SERVER_TCP_FLAGS": 27,
+        "TCP_WIN_MAX_IN": 29200,
+        "TCP_WIN_MAX_OUT": 28960
       },
       "hids": null,
       "equipment": null,
@@ -329,7 +329,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-nids"
       },
-      "scenario_note": "가상 주기적 상태 전송",
+      "scenario_note": "가상 통신 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -342,18 +342,18 @@
       "profile": "nf",
       "nids": {
         "PROTOCOL": 6,
-        "IN_BYTES": 315000,
-        "IN_PKTS": 350,
-        "OUT_BYTES": 32,
-        "OUT_PKTS": 1,
-        "DURATION_IN": 40,
-        "DURATION_OUT": 0,
-        "MAX_IP_PKT_LEN": 1460,
-        "TCP_FLAGS": 2,
-        "CLIENT_TCP_FLAGS": 2,
-        "SERVER_TCP_FLAGS": 0,
-        "TCP_WIN_MAX_IN": 8192,
-        "TCP_WIN_MAX_OUT": 0
+        "IN_BYTES": 4000,
+        "IN_PKTS": 10,
+        "OUT_BYTES": 8000,
+        "OUT_PKTS": 12,
+        "DURATION_IN": 120,
+        "DURATION_OUT": 110,
+        "MAX_IP_PKT_LEN": 1500,
+        "TCP_FLAGS": 27,
+        "CLIENT_TCP_FLAGS": 27,
+        "SERVER_TCP_FLAGS": 27,
+        "TCP_WIN_MAX_IN": 29200,
+        "TCP_WIN_MAX_OUT": 28960
       },
       "hids": null,
       "equipment": null,
@@ -362,7 +362,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-nids"
       },
-      "scenario_note": "가상 통신량 증가",
+      "scenario_note": "가상 통신 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -375,18 +375,18 @@
       "profile": "nf",
       "nids": {
         "PROTOCOL": 6,
-        "IN_BYTES": 333000,
-        "IN_PKTS": 370,
-        "OUT_BYTES": 32,
-        "OUT_PKTS": 1,
-        "DURATION_IN": 41,
-        "DURATION_OUT": 0,
-        "MAX_IP_PKT_LEN": 1460,
-        "TCP_FLAGS": 2,
-        "CLIENT_TCP_FLAGS": 2,
-        "SERVER_TCP_FLAGS": 0,
-        "TCP_WIN_MAX_IN": 8192,
-        "TCP_WIN_MAX_OUT": 0
+        "IN_BYTES": 2500,
+        "IN_PKTS": 8,
+        "OUT_BYTES": 6000,
+        "OUT_PKTS": 10,
+        "DURATION_IN": 80,
+        "DURATION_OUT": 70,
+        "MAX_IP_PKT_LEN": 1500,
+        "TCP_FLAGS": 27,
+        "CLIENT_TCP_FLAGS": 27,
+        "SERVER_TCP_FLAGS": 27,
+        "TCP_WIN_MAX_IN": 29200,
+        "TCP_WIN_MAX_OUT": 28960
       },
       "hids": null,
       "equipment": null,
@@ -395,7 +395,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-nids"
       },
-      "scenario_note": "가상 통신량 증가",
+      "scenario_note": "가상 통신 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -407,18 +407,18 @@
       "time_source": "synthetic_demo_clock",
       "profile": "nf",
       "nids": {
-        "PROTOCOL": 17,
-        "IN_BYTES": 351000,
-        "IN_PKTS": 390,
-        "OUT_BYTES": 32,
-        "OUT_PKTS": 1,
-        "DURATION_IN": 42,
+        "PROTOCOL": 6,
+        "IN_BYTES": 60,
+        "IN_PKTS": 1,
+        "OUT_BYTES": 0,
+        "OUT_PKTS": 0,
+        "DURATION_IN": 0,
         "DURATION_OUT": 0,
-        "MAX_IP_PKT_LEN": 1460,
-        "TCP_FLAGS": 0,
-        "CLIENT_TCP_FLAGS": 0,
+        "MAX_IP_PKT_LEN": 60,
+        "TCP_FLAGS": 2,
+        "CLIENT_TCP_FLAGS": 2,
         "SERVER_TCP_FLAGS": 0,
-        "TCP_WIN_MAX_IN": 0,
+        "TCP_WIN_MAX_IN": 1024,
         "TCP_WIN_MAX_OUT": 0
       },
       "hids": null,
@@ -428,7 +428,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-nids"
       },
-      "scenario_note": "가상 통신량 증가",
+      "scenario_note": "가상 통신 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -441,18 +441,18 @@
       "profile": "nf",
       "nids": {
         "PROTOCOL": 6,
-        "IN_BYTES": 369000,
-        "IN_PKTS": 410,
-        "OUT_BYTES": 32,
-        "OUT_PKTS": 1,
-        "DURATION_IN": 43,
-        "DURATION_OUT": 0,
-        "MAX_IP_PKT_LEN": 1460,
-        "TCP_FLAGS": 2,
-        "CLIENT_TCP_FLAGS": 2,
-        "SERVER_TCP_FLAGS": 0,
-        "TCP_WIN_MAX_IN": 8192,
-        "TCP_WIN_MAX_OUT": 0
+        "IN_BYTES": 6500,
+        "IN_PKTS": 60,
+        "OUT_BYTES": 19000,
+        "OUT_PKTS": 90,
+        "DURATION_IN": 12000,
+        "DURATION_OUT": 11900,
+        "MAX_IP_PKT_LEN": 1000,
+        "TCP_FLAGS": 27,
+        "CLIENT_TCP_FLAGS": 27,
+        "SERVER_TCP_FLAGS": 27,
+        "TCP_WIN_MAX_IN": 29200,
+        "TCP_WIN_MAX_OUT": 28960
       },
       "hids": null,
       "equipment": null,
@@ -461,7 +461,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-nids"
       },
-      "scenario_note": "가상 통신량 증가",
+      "scenario_note": "가상 통신 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -474,18 +474,18 @@
       "profile": "nf",
       "nids": {
         "PROTOCOL": 6,
-        "IN_BYTES": 387000,
-        "IN_PKTS": 430,
-        "OUT_BYTES": 32,
-        "OUT_PKTS": 1,
-        "DURATION_IN": 44,
-        "DURATION_OUT": 0,
-        "MAX_IP_PKT_LEN": 1460,
-        "TCP_FLAGS": 2,
-        "CLIENT_TCP_FLAGS": 2,
-        "SERVER_TCP_FLAGS": 0,
-        "TCP_WIN_MAX_IN": 8192,
-        "TCP_WIN_MAX_OUT": 0
+        "IN_BYTES": 4000,
+        "IN_PKTS": 10,
+        "OUT_BYTES": 8000,
+        "OUT_PKTS": 12,
+        "DURATION_IN": 120,
+        "DURATION_OUT": 110,
+        "MAX_IP_PKT_LEN": 1500,
+        "TCP_FLAGS": 27,
+        "CLIENT_TCP_FLAGS": 27,
+        "SERVER_TCP_FLAGS": 27,
+        "TCP_WIN_MAX_IN": 29200,
+        "TCP_WIN_MAX_OUT": 28960
       },
       "hids": null,
       "equipment": null,
@@ -494,7 +494,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-nids"
       },
-      "scenario_note": "가상 통신량 증가",
+      "scenario_note": "가상 통신 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -506,19 +506,19 @@
       "time_source": "synthetic_demo_clock",
       "profile": "nf",
       "nids": {
-        "PROTOCOL": 17,
-        "IN_BYTES": 405000,
-        "IN_PKTS": 450,
-        "OUT_BYTES": 32,
-        "OUT_PKTS": 1,
-        "DURATION_IN": 45,
-        "DURATION_OUT": 0,
-        "MAX_IP_PKT_LEN": 1460,
-        "TCP_FLAGS": 0,
-        "CLIENT_TCP_FLAGS": 0,
-        "SERVER_TCP_FLAGS": 0,
-        "TCP_WIN_MAX_IN": 0,
-        "TCP_WIN_MAX_OUT": 0
+        "PROTOCOL": 6,
+        "IN_BYTES": 2500,
+        "IN_PKTS": 8,
+        "OUT_BYTES": 6000,
+        "OUT_PKTS": 10,
+        "DURATION_IN": 80,
+        "DURATION_OUT": 70,
+        "MAX_IP_PKT_LEN": 1500,
+        "TCP_FLAGS": 27,
+        "CLIENT_TCP_FLAGS": 27,
+        "SERVER_TCP_FLAGS": 27,
+        "TCP_WIN_MAX_IN": 29200,
+        "TCP_WIN_MAX_OUT": 28960
       },
       "hids": null,
       "equipment": null,
@@ -527,7 +527,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-nids"
       },
-      "scenario_note": "가상 통신량 증가",
+      "scenario_note": "가상 통신 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -540,17 +540,16 @@
       "profile": "nf",
       "nids": {
         "PROTOCOL": 6,
-        "IN_BYTES": 423000,
-        "IN_PKTS": 470,
-        "OUT_BYTES": 32,
-        "OUT_PKTS": 1,
-        "DURATION_IN": 46,
+        "IN_PKTS": 1,
+        "OUT_BYTES": 0,
+        "OUT_PKTS": 0,
+        "DURATION_IN": 0,
         "DURATION_OUT": 0,
-        "MAX_IP_PKT_LEN": 1460,
+        "MAX_IP_PKT_LEN": 60,
         "TCP_FLAGS": 2,
         "CLIENT_TCP_FLAGS": 2,
         "SERVER_TCP_FLAGS": 0,
-        "TCP_WIN_MAX_IN": 8192,
+        "TCP_WIN_MAX_IN": 1024,
         "TCP_WIN_MAX_OUT": 0
       },
       "hids": null,
@@ -560,7 +559,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-nids"
       },
-      "scenario_note": "가상 통신량 증가",
+      "scenario_note": "가상 수집 오류: 필수 바이트 기록 누락",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -573,18 +572,17 @@
       "profile": "nf",
       "nids": {
         "PROTOCOL": 6,
-        "IN_BYTES": 441000,
-        "IN_PKTS": 490,
-        "OUT_BYTES": 32,
-        "OUT_PKTS": 1,
-        "DURATION_IN": 47,
-        "DURATION_OUT": 0,
-        "MAX_IP_PKT_LEN": 1460,
-        "TCP_FLAGS": 2,
-        "CLIENT_TCP_FLAGS": 2,
-        "SERVER_TCP_FLAGS": 0,
-        "TCP_WIN_MAX_IN": 8192,
-        "TCP_WIN_MAX_OUT": 0
+        "IN_PKTS": 60,
+        "OUT_BYTES": 19000,
+        "OUT_PKTS": 90,
+        "DURATION_IN": 12000,
+        "DURATION_OUT": 11900,
+        "MAX_IP_PKT_LEN": 1000,
+        "TCP_FLAGS": 27,
+        "CLIENT_TCP_FLAGS": 27,
+        "SERVER_TCP_FLAGS": 27,
+        "TCP_WIN_MAX_IN": 29200,
+        "TCP_WIN_MAX_OUT": 28960
       },
       "hids": null,
       "equipment": null,
@@ -593,7 +591,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-nids"
       },
-      "scenario_note": "가상 통신량 증가",
+      "scenario_note": "가상 수집 오류: 필수 바이트 기록 누락",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -605,19 +603,18 @@
       "time_source": "synthetic_demo_clock",
       "profile": "nf",
       "nids": {
-        "PROTOCOL": 17,
-        "IN_BYTES": 459000,
-        "IN_PKTS": 510,
-        "OUT_BYTES": 32,
-        "OUT_PKTS": 1,
-        "DURATION_IN": 48,
-        "DURATION_OUT": 0,
-        "MAX_IP_PKT_LEN": 1460,
-        "TCP_FLAGS": 0,
-        "CLIENT_TCP_FLAGS": 0,
-        "SERVER_TCP_FLAGS": 0,
-        "TCP_WIN_MAX_IN": 0,
-        "TCP_WIN_MAX_OUT": 0
+        "PROTOCOL": 6,
+        "IN_PKTS": 10,
+        "OUT_BYTES": 8000,
+        "OUT_PKTS": 12,
+        "DURATION_IN": 120,
+        "DURATION_OUT": 110,
+        "MAX_IP_PKT_LEN": 1500,
+        "TCP_FLAGS": 27,
+        "CLIENT_TCP_FLAGS": 27,
+        "SERVER_TCP_FLAGS": 27,
+        "TCP_WIN_MAX_IN": 29200,
+        "TCP_WIN_MAX_OUT": 28960
       },
       "hids": null,
       "equipment": null,
@@ -626,7 +623,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-nids"
       },
-      "scenario_note": "가상 통신량 증가",
+      "scenario_note": "가상 수집 오류: 필수 바이트 기록 누락",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -639,18 +636,17 @@
       "profile": "nf",
       "nids": {
         "PROTOCOL": 6,
-        "IN_BYTES": 477000,
-        "IN_PKTS": 530,
-        "OUT_BYTES": 32,
-        "OUT_PKTS": 1,
-        "DURATION_IN": 49,
-        "DURATION_OUT": 0,
-        "MAX_IP_PKT_LEN": 1460,
-        "TCP_FLAGS": 2,
-        "CLIENT_TCP_FLAGS": 2,
-        "SERVER_TCP_FLAGS": 0,
-        "TCP_WIN_MAX_IN": 8192,
-        "TCP_WIN_MAX_OUT": 0
+        "IN_PKTS": 8,
+        "OUT_BYTES": 6000,
+        "OUT_PKTS": 10,
+        "DURATION_IN": 80,
+        "DURATION_OUT": 70,
+        "MAX_IP_PKT_LEN": 1500,
+        "TCP_FLAGS": 27,
+        "CLIENT_TCP_FLAGS": 27,
+        "SERVER_TCP_FLAGS": 27,
+        "TCP_WIN_MAX_IN": 29200,
+        "TCP_WIN_MAX_OUT": 28960
       },
       "hids": null,
       "equipment": null,
@@ -659,7 +655,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-nids"
       },
-      "scenario_note": "가상 통신량 증가",
+      "scenario_note": "가상 수집 오류: 필수 바이트 기록 누락",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -672,18 +668,18 @@
       "profile": "nf",
       "nids": null,
       "hids": {
-        "TRUN": 1,
-        "TSLPI": 2,
+        "TRUN": 0,
+        "TSLPI": 60,
         "TSLPU": 0,
         "POLI": "norm",
         "NICE": 0,
         "PRI": 120,
         "RTPR": 0,
-        "CPUNR": 0,
-        "Status": "0",
+        "CPUNR": 2,
+        "Status": "NE",
         "EXC": 0,
-        "State": "S",
-        "CPU": 0.03
+        "State": "R",
+        "CPU": 0.2
       },
       "equipment": null,
       "source": {
@@ -691,7 +687,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-hids"
       },
-      "scenario_note": "가상 프로세스 상태 수집",
+      "scenario_note": "가상 프로세스 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -705,17 +701,17 @@
       "nids": null,
       "hids": {
         "TRUN": 1,
-        "TSLPI": 2,
+        "TSLPI": 8,
         "TSLPU": 0,
         "POLI": "norm",
-        "NICE": 0,
+        "NICE": 19,
         "PRI": 120,
         "RTPR": 0,
-        "CPUNR": 1,
-        "Status": "0",
+        "CPUNR": 0,
+        "Status": "NS",
         "EXC": 0,
-        "State": "S",
-        "CPU": 0.04
+        "State": "R",
+        "CPU": 0.05
       },
       "equipment": null,
       "source": {
@@ -723,7 +719,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-hids"
       },
-      "scenario_note": "가상 프로세스 상태 수집",
+      "scenario_note": "가상 프로세스 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -737,17 +733,17 @@
       "nids": null,
       "hids": {
         "TRUN": 1,
-        "TSLPI": 2,
+        "TSLPI": 60,
         "TSLPU": 0,
         "POLI": "norm",
-        "NICE": 0,
-        "PRI": 120,
+        "NICE": 19,
+        "PRI": 139,
         "RTPR": 0,
-        "CPUNR": 2,
-        "Status": "0",
+        "CPUNR": 1,
+        "Status": "NE",
         "EXC": 0,
-        "State": "S",
-        "CPU": 0.05
+        "State": "R",
+        "CPU": 0.02
       },
       "equipment": null,
       "source": {
@@ -755,7 +751,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-hids"
       },
-      "scenario_note": "가상 프로세스 상태 수집",
+      "scenario_note": "가상 프로세스 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -768,18 +764,18 @@
       "profile": "nf",
       "nids": null,
       "hids": {
-        "TRUN": 1,
+        "TRUN": 2,
         "TSLPI": 2,
         "TSLPU": 0,
         "POLI": "norm",
-        "NICE": 0,
-        "PRI": 120,
+        "NICE": 19,
+        "PRI": 139,
         "RTPR": 0,
         "CPUNR": 3,
-        "Status": "0",
+        "Status": "NS",
         "EXC": 0,
         "State": "S",
-        "CPU": 0.06
+        "CPU": 0
       },
       "equipment": null,
       "source": {
@@ -787,7 +783,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-hids"
       },
-      "scenario_note": "가상 프로세스 상태 수집",
+      "scenario_note": "가상 프로세스 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -800,18 +796,18 @@
       "profile": "nf",
       "nids": null,
       "hids": {
-        "TRUN": 1,
-        "TSLPI": 2,
+        "TRUN": 0,
+        "TSLPI": 16,
         "TSLPU": 0,
         "POLI": "norm",
         "NICE": 0,
-        "PRI": 120,
+        "PRI": 139,
         "RTPR": 0,
-        "CPUNR": 0,
-        "Status": "0",
+        "CPUNR": 3,
+        "Status": "NE",
         "EXC": 0,
-        "State": "S",
-        "CPU": 0.07
+        "State": "I",
+        "CPU": 0.1
       },
       "equipment": null,
       "source": {
@@ -819,7 +815,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-hids"
       },
-      "scenario_note": "가상 프로세스 상태 수집",
+      "scenario_note": "가상 프로세스 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -832,18 +828,18 @@
       "profile": "nf",
       "nids": null,
       "hids": {
-        "TRUN": 1,
-        "TSLPI": 2,
+        "TRUN": 0,
+        "TSLPI": 8,
         "TSLPU": 0,
         "POLI": "norm",
         "NICE": 0,
-        "PRI": 120,
+        "PRI": 100,
         "RTPR": 0,
-        "CPUNR": 1,
-        "Status": "0",
+        "CPUNR": 2,
+        "Status": "NS",
         "EXC": 0,
-        "State": "S",
-        "CPU": 0.08
+        "State": "Z",
+        "CPU": 1
       },
       "equipment": null,
       "source": {
@@ -851,7 +847,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-hids"
       },
-      "scenario_note": "가상 프로세스 상태 수집",
+      "scenario_note": "가상 프로세스 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -864,18 +860,18 @@
       "profile": "nf",
       "nids": null,
       "hids": {
-        "TRUN": 1,
-        "TSLPI": 2,
+        "TRUN": 0,
+        "TSLPI": 8,
         "TSLPU": 0,
         "POLI": "norm",
         "NICE": 0,
-        "PRI": 120,
+        "PRI": 139,
         "RTPR": 0,
-        "CPUNR": 2,
-        "Status": "0",
+        "CPUNR": 3,
+        "Status": "N",
         "EXC": 0,
         "State": "S",
-        "CPU": 0.09
+        "CPU": 0.01
       },
       "equipment": null,
       "source": {
@@ -883,7 +879,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-hids"
       },
-      "scenario_note": "가상 프로세스 상태 수집",
+      "scenario_note": "가상 프로세스 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -897,17 +893,17 @@
       "nids": null,
       "hids": {
         "TRUN": 1,
-        "TSLPI": 2,
+        "TSLPI": 16,
         "TSLPU": 0,
         "POLI": "norm",
         "NICE": 0,
-        "PRI": 120,
+        "PRI": 100,
         "RTPR": 0,
-        "CPUNR": 3,
-        "Status": "0",
+        "CPUNR": 1,
+        "Status": "N",
         "EXC": 0,
-        "State": "S",
-        "CPU": 0.1
+        "State": "I",
+        "CPU": 0.02
       },
       "equipment": null,
       "source": {
@@ -915,7 +911,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-hids"
       },
-      "scenario_note": "가상 프로세스 상태 수집",
+      "scenario_note": "가상 프로세스 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -928,18 +924,18 @@
       "profile": "nf",
       "nids": null,
       "hids": {
-        "TRUN": 1,
-        "TSLPI": 2,
+        "TRUN": 0,
+        "TSLPI": 1,
         "TSLPU": 0,
         "POLI": "norm",
         "NICE": 0,
-        "PRI": 120,
+        "PRI": 139,
         "RTPR": 0,
-        "CPUNR": 0,
+        "CPUNR": 3,
         "Status": "0",
         "EXC": 0,
-        "State": "S",
-        "CPU": 0.11
+        "State": "R",
+        "CPU": 0.02
       },
       "equipment": null,
       "source": {
@@ -947,7 +943,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-hids"
       },
-      "scenario_note": "가상 프로세스 상태 수집",
+      "scenario_note": "가상 프로세스 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -961,17 +957,17 @@
       "nids": null,
       "hids": {
         "TRUN": 1,
-        "TSLPI": 2,
+        "TSLPI": 4,
         "TSLPU": 0,
         "POLI": "norm",
         "NICE": 0,
         "PRI": 120,
         "RTPR": 0,
         "CPUNR": 1,
-        "Status": "0",
+        "Status": "NE",
         "EXC": 0,
-        "State": "S",
-        "CPU": 0.12
+        "State": "R",
+        "CPU": 1
       },
       "equipment": null,
       "source": {
@@ -979,7 +975,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-hids"
       },
-      "scenario_note": "가상 프로세스 상태 수집",
+      "scenario_note": "가상 프로세스 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -992,18 +988,18 @@
       "profile": "nf",
       "nids": null,
       "hids": {
-        "TRUN": 4,
-        "TSLPI": 0,
+        "TRUN": 0,
+        "TSLPI": 2,
         "TSLPU": 0,
         "POLI": "norm",
         "NICE": 0,
-        "PRI": 120,
+        "PRI": 100,
         "RTPR": 0,
-        "CPUNR": 2,
+        "CPUNR": 0,
         "Status": "0",
         "EXC": 0,
         "State": "R",
-        "CPU": 60
+        "CPU": 0.1
       },
       "equipment": null,
       "source": {
@@ -1011,7 +1007,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-hids"
       },
-      "scenario_note": "가상 프로세스 부하 증가",
+      "scenario_note": "가상 프로세스 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -1024,18 +1020,18 @@
       "profile": "nf",
       "nids": null,
       "hids": {
-        "TRUN": 4,
-        "TSLPI": 0,
+        "TRUN": 0,
+        "TSLPI": 30,
         "TSLPU": 0,
         "POLI": "norm",
         "NICE": 0,
-        "PRI": 120,
+        "PRI": 100,
         "RTPR": 0,
-        "CPUNR": 3,
-        "Status": "0",
+        "CPUNR": 2,
+        "Status": "NE",
         "EXC": 0,
         "State": "R",
-        "CPU": 62
+        "CPU": 3
       },
       "equipment": null,
       "source": {
@@ -1043,7 +1039,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-hids"
       },
-      "scenario_note": "가상 프로세스 부하 증가",
+      "scenario_note": "가상 프로세스 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -1056,18 +1052,18 @@
       "profile": "nf",
       "nids": null,
       "hids": {
-        "TRUN": 4,
-        "TSLPI": 0,
+        "TRUN": 0,
+        "TSLPI": 1,
         "TSLPU": 0,
         "POLI": "norm",
         "NICE": 0,
-        "PRI": 120,
+        "PRI": 139,
         "RTPR": 0,
-        "CPUNR": 0,
+        "CPUNR": 2,
         "Status": "0",
         "EXC": 0,
-        "State": "R",
-        "CPU": 64
+        "State": "I",
+        "CPU": 0
       },
       "equipment": null,
       "source": {
@@ -1075,7 +1071,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-hids"
       },
-      "scenario_note": "가상 프로세스 부하 증가",
+      "scenario_note": "가상 프로세스 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -1088,18 +1084,18 @@
       "profile": "nf",
       "nids": null,
       "hids": {
-        "TRUN": 4,
-        "TSLPI": 0,
+        "TRUN": 0,
+        "TSLPI": 2,
         "TSLPU": 0,
         "POLI": "norm",
         "NICE": 0,
-        "PRI": 120,
+        "PRI": 139,
         "RTPR": 0,
-        "CPUNR": 1,
-        "Status": "0",
+        "CPUNR": 3,
+        "Status": "NS",
         "EXC": 0,
-        "State": "R",
-        "CPU": 66
+        "State": "I",
+        "CPU": 0.01
       },
       "equipment": null,
       "source": {
@@ -1107,7 +1103,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-hids"
       },
-      "scenario_note": "가상 프로세스 부하 증가",
+      "scenario_note": "가상 프로세스 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -1120,18 +1116,18 @@
       "profile": "nf",
       "nids": null,
       "hids": {
-        "TRUN": 4,
+        "TRUN": 0,
         "TSLPI": 0,
         "TSLPU": 0,
         "POLI": "norm",
         "NICE": 0,
-        "PRI": 120,
+        "PRI": 139,
         "RTPR": 0,
         "CPUNR": 2,
-        "Status": "0",
+        "Status": "NE",
         "EXC": 0,
-        "State": "R",
-        "CPU": 68
+        "State": "S",
+        "CPU": 0.05
       },
       "equipment": null,
       "source": {
@@ -1139,7 +1135,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-hids"
       },
-      "scenario_note": "가상 프로세스 부하 증가",
+      "scenario_note": "가상 프로세스 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -1152,18 +1148,18 @@
       "profile": "nf",
       "nids": null,
       "hids": {
-        "TRUN": 4,
-        "TSLPI": 0,
+        "TRUN": 0,
+        "TSLPI": 1,
         "TSLPU": 0,
         "POLI": "norm",
         "NICE": 0,
-        "PRI": 120,
+        "PRI": 100,
         "RTPR": 0,
         "CPUNR": 3,
         "Status": "0",
         "EXC": 0,
-        "State": "R",
-        "CPU": 70
+        "State": "I",
+        "CPU": 0.05
       },
       "equipment": null,
       "source": {
@@ -1171,7 +1167,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-hids"
       },
-      "scenario_note": "가상 프로세스 부하 증가",
+      "scenario_note": "가상 프로세스 관측: 세 상태 시연을 위해 선택한 입력",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -1184,18 +1180,17 @@
       "profile": "nf",
       "nids": null,
       "hids": {
-        "TRUN": 4,
-        "TSLPI": 0,
+        "TRUN": 0,
+        "TSLPI": 1,
         "TSLPU": 0,
         "POLI": "norm",
         "NICE": 0,
-        "PRI": 120,
+        "PRI": 139,
         "RTPR": 0,
-        "CPUNR": 0,
+        "CPUNR": 3,
         "Status": "0",
         "EXC": 0,
-        "State": "R",
-        "CPU": 72
+        "State": "R"
       },
       "equipment": null,
       "source": {
@@ -1203,7 +1198,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-hids"
       },
-      "scenario_note": "가상 프로세스 부하 증가",
+      "scenario_note": "가상 수집 오류: 프로세스 CPU 지표 누락",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -1216,18 +1211,17 @@
       "profile": "nf",
       "nids": null,
       "hids": {
-        "TRUN": 4,
-        "TSLPI": 0,
+        "TRUN": 1,
+        "TSLPI": 4,
         "TSLPU": 0,
         "POLI": "norm",
         "NICE": 0,
         "PRI": 120,
         "RTPR": 0,
         "CPUNR": 1,
-        "Status": "0",
+        "Status": "NE",
         "EXC": 0,
-        "State": "R",
-        "CPU": 74
+        "State": "R"
       },
       "equipment": null,
       "source": {
@@ -1235,7 +1229,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-hids"
       },
-      "scenario_note": "가상 프로세스 부하 증가",
+      "scenario_note": "가상 수집 오류: 프로세스 CPU 지표 누락",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -1248,18 +1242,17 @@
       "profile": "nf",
       "nids": null,
       "hids": {
-        "TRUN": 4,
-        "TSLPI": 0,
+        "TRUN": 0,
+        "TSLPI": 2,
         "TSLPU": 0,
         "POLI": "norm",
         "NICE": 0,
-        "PRI": 120,
+        "PRI": 100,
         "RTPR": 0,
-        "CPUNR": 2,
+        "CPUNR": 0,
         "Status": "0",
         "EXC": 0,
-        "State": "R",
-        "CPU": 76
+        "State": "R"
       },
       "equipment": null,
       "source": {
@@ -1267,7 +1260,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-hids"
       },
-      "scenario_note": "가상 프로세스 부하 증가",
+      "scenario_note": "가상 수집 오류: 프로세스 CPU 지표 누락",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -1280,18 +1273,17 @@
       "profile": "nf",
       "nids": null,
       "hids": {
-        "TRUN": 4,
-        "TSLPI": 0,
+        "TRUN": 0,
+        "TSLPI": 30,
         "TSLPU": 0,
         "POLI": "norm",
         "NICE": 0,
-        "PRI": 120,
+        "PRI": 100,
         "RTPR": 0,
-        "CPUNR": 3,
-        "Status": "0",
+        "CPUNR": 2,
+        "Status": "NE",
         "EXC": 0,
-        "State": "R",
-        "CPU": 78
+        "State": "R"
       },
       "equipment": null,
       "source": {
@@ -1299,7 +1291,7 @@
         "kind": "authored_synthetic",
         "sequence_id": "fictional-hids"
       },
-      "scenario_note": "가상 프로세스 부하 증가",
+      "scenario_note": "가상 수집 오류: 프로세스 CPU 지표 누락",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     },
     {
@@ -1313,19 +1305,19 @@
       "nids": null,
       "hids": null,
       "equipment": {
-        "WaterLevel": 20.0,
+        "WaterLevel": 20,
         "WaterPumpToTank": "Inactive",
         "WaterPumpFromTank": "Inactive",
-        "WaterTemperature": 25.0,
+        "WaterTemperature": 25,
         "Ec": 800,
         "Tds": 300,
         "LightIntensity": 1000,
-        "Humidity": 65.0,
-        "Temperature": 26.0,
-        "HeatIndex": 27.0,
+        "Humidity": 65,
+        "Temperature": 26,
+        "HeatIndex": 27,
         "AirQuality": 400,
-        "SoilHumidity1": 35.0,
-        "SoilHumidity2": 34.0,
+        "SoilHumidity1": 35,
+        "SoilHumidity2": 34,
         "Light": "On"
       },
       "source": {
@@ -1422,11 +1414,11 @@
         "Ec": 806,
         "Tds": 303,
         "LightIntensity": 1015,
-        "Humidity": 65.0,
+        "Humidity": 65,
         "Temperature": 26.15,
         "HeatIndex": 27.15,
         "AirQuality": 403,
-        "SoilHumidity1": 35.0,
+        "SoilHumidity1": 35,
         "SoilHumidity2": 34.3,
         "Light": "On"
       },
@@ -1452,16 +1444,16 @@
         "WaterLevel": 20.4,
         "WaterPumpToTank": "Inactive",
         "WaterPumpFromTank": "Inactive",
-        "WaterTemperature": 25.0,
+        "WaterTemperature": 25,
         "Ec": 808,
         "Tds": 304,
         "LightIntensity": 1020,
         "Humidity": 65.1,
-        "Temperature": 26.0,
-        "HeatIndex": 27.0,
+        "Temperature": 26,
+        "HeatIndex": 27,
         "AirQuality": 404,
         "SoilHumidity1": 35.1,
-        "SoilHumidity2": 34.0,
+        "SoilHumidity2": 34,
         "Light": "On"
       },
       "source": {
@@ -1483,7 +1475,7 @@
       "nids": null,
       "hids": null,
       "equipment": {
-        "WaterLevel": 20.0,
+        "WaterLevel": 20,
         "WaterPumpToTank": "Inactive",
         "WaterPumpFromTank": "Inactive",
         "WaterTemperature": 25.02,
@@ -1524,11 +1516,11 @@
         "Ec": 812,
         "Tds": 301,
         "LightIntensity": 1030,
-        "Humidity": 65.0,
+        "Humidity": 65,
         "Temperature": 26.1,
         "HeatIndex": 27.1,
         "AirQuality": 400,
-        "SoilHumidity1": 35.0,
+        "SoilHumidity1": 35,
         "SoilHumidity2": 34.2,
         "Light": "On"
       },
@@ -1588,16 +1580,16 @@
         "WaterLevel": 20.3,
         "WaterPumpToTank": "Inactive",
         "WaterPumpFromTank": "Inactive",
-        "WaterTemperature": 25.0,
+        "WaterTemperature": 25,
         "Ec": 802,
         "Tds": 303,
         "LightIntensity": 1000,
         "Humidity": 65.2,
-        "Temperature": 26.0,
-        "HeatIndex": 27.0,
+        "Temperature": 26,
+        "HeatIndex": 27,
         "AirQuality": 402,
         "SoilHumidity1": 35.2,
-        "SoilHumidity2": 34.0,
+        "SoilHumidity2": 34,
         "Light": "On"
       },
       "source": {
@@ -1626,11 +1618,11 @@
         "Ec": 804,
         "Tds": 304,
         "LightIntensity": 1005,
-        "Humidity": 65.0,
+        "Humidity": 65,
         "Temperature": 26.05,
         "HeatIndex": 27.05,
         "AirQuality": 403,
-        "SoilHumidity1": 35.0,
+        "SoilHumidity1": 35,
         "SoilHumidity2": 34.1,
         "Light": "On"
       },
@@ -1653,7 +1645,7 @@
       "nids": null,
       "hids": null,
       "equipment": {
-        "WaterLevel": 20.0,
+        "WaterLevel": 20,
         "WaterPumpToTank": "Inactive",
         "WaterPumpFromTank": "Inactive",
         "WaterTemperature": 25.04,
@@ -1724,16 +1716,16 @@
         "WaterLevel": 20.2,
         "WaterPumpToTank": "Inactive",
         "WaterPumpFromTank": "Inactive",
-        "WaterTemperature": 25.0,
+        "WaterTemperature": 25,
         "Ec": 810,
         "Tds": 302,
         "LightIntensity": 1020,
-        "Humidity": 65.0,
-        "Temperature": 26.0,
-        "HeatIndex": 27.0,
+        "Humidity": 65,
+        "Temperature": 26,
+        "HeatIndex": 27,
         "AirQuality": 400,
-        "SoilHumidity1": 35.0,
-        "SoilHumidity2": 34.0,
+        "SoilHumidity1": 35,
+        "SoilHumidity2": 34,
         "Light": "On"
       },
       "source": {
@@ -1823,18 +1815,18 @@
       "nids": null,
       "hids": null,
       "equipment": {
-        "WaterLevel": 20.0,
+        "WaterLevel": 20,
         "WaterPumpToTank": "Inactive",
         "WaterPumpFromTank": "Inactive",
         "WaterTemperature": 25.06,
         "Ec": 802,
         "Tds": 300,
         "LightIntensity": 1035,
-        "Humidity": 65.0,
+        "Humidity": 65,
         "Temperature": 26.15,
         "HeatIndex": 27.15,
         "AirQuality": 403,
-        "SoilHumidity1": 35.0,
+        "SoilHumidity1": 35,
         "SoilHumidity2": 34.3,
         "Light": "On"
       },
@@ -1860,16 +1852,16 @@
         "WaterLevel": 20.1,
         "WaterPumpToTank": "Inactive",
         "WaterPumpFromTank": "Inactive",
-        "WaterTemperature": 25.0,
+        "WaterTemperature": 25,
         "Ec": 804,
         "Tds": 301,
         "LightIntensity": 1000,
         "Humidity": 65.1,
-        "Temperature": 26.0,
-        "HeatIndex": 27.0,
+        "Temperature": 26,
+        "HeatIndex": 27,
         "AirQuality": 404,
         "SoilHumidity1": 35.1,
-        "SoilHumidity2": 34.0,
+        "SoilHumidity2": 34,
         "Light": "On"
       },
       "source": {
@@ -1932,11 +1924,11 @@
         "Ec": 808,
         "Tds": 303,
         "LightIntensity": 1010,
-        "Humidity": 65.0,
+        "Humidity": 65,
         "Temperature": 26.1,
         "HeatIndex": 27.1,
         "AirQuality": 400,
-        "SoilHumidity1": 35.0,
+        "SoilHumidity1": 35,
         "SoilHumidity2": 34.2,
         "Light": "On"
       },
@@ -1993,19 +1985,19 @@
       "nids": null,
       "hids": null,
       "equipment": {
-        "WaterLevel": 20.0,
+        "WaterLevel": 20,
         "WaterPumpToTank": "Inactive",
         "WaterPumpFromTank": "Inactive",
-        "WaterTemperature": 25.0,
+        "WaterTemperature": 25,
         "Ec": 812,
         "Tds": 300,
         "LightIntensity": 1020,
         "Humidity": 65.2,
-        "Temperature": 26.0,
-        "HeatIndex": 27.0,
+        "Temperature": 26,
+        "HeatIndex": 27,
         "AirQuality": 402,
         "SoilHumidity1": 35.2,
-        "SoilHumidity2": 34.0,
+        "SoilHumidity2": 34,
         "Light": "On"
       },
       "source": {
@@ -2034,11 +2026,11 @@
         "Ec": 800,
         "Tds": 301,
         "LightIntensity": 1025,
-        "Humidity": 65.0,
+        "Humidity": 65,
         "Temperature": 26.05,
         "HeatIndex": 27.05,
         "AirQuality": 403,
-        "SoilHumidity1": 35.0,
+        "SoilHumidity1": 35,
         "SoilHumidity2": 34.1,
         "Light": "On"
       },
@@ -2132,16 +2124,16 @@
         "WaterLevel": 20.4,
         "WaterPumpToTank": "Inactive",
         "WaterPumpFromTank": "Inactive",
-        "WaterTemperature": 25.0,
+        "WaterTemperature": 25,
         "Ec": 806,
         "Tds": 304,
         "LightIntensity": 1000,
-        "Humidity": 65.0,
-        "Temperature": 26.0,
-        "HeatIndex": 27.0,
+        "Humidity": 65,
+        "Temperature": 26,
+        "HeatIndex": 27,
         "AirQuality": 400,
-        "SoilHumidity1": 35.0,
-        "SoilHumidity2": 34.0,
+        "SoilHumidity1": 35,
+        "SoilHumidity2": 34,
         "Light": "On"
       },
       "source": {
@@ -2163,7 +2155,7 @@
       "nids": null,
       "hids": null,
       "equipment": {
-        "WaterLevel": 20.0,
+        "WaterLevel": 20,
         "WaterPumpToTank": "Inactive",
         "WaterPumpFromTank": "Inactive",
         "WaterTemperature": 25.02,
@@ -2238,11 +2230,11 @@
         "Ec": 812,
         "Tds": 302,
         "LightIntensity": 1015,
-        "Humidity": 65.0,
+        "Humidity": 65,
         "Temperature": 26.15,
         "HeatIndex": 27.15,
         "AirQuality": 403,
-        "SoilHumidity1": 35.0,
+        "SoilHumidity1": 35,
         "SoilHumidity2": 34.3,
         "Light": "On"
       },
@@ -2268,16 +2260,16 @@
         "WaterLevel": 20.3,
         "WaterPumpToTank": "Inactive",
         "WaterPumpFromTank": "Inactive",
-        "WaterTemperature": 25.0,
+        "WaterTemperature": 25,
         "Ec": 800,
         "Tds": 303,
         "LightIntensity": 1020,
         "Humidity": 65.1,
-        "Temperature": 26.0,
-        "HeatIndex": 27.0,
+        "Temperature": 26,
+        "HeatIndex": 27,
         "AirQuality": 404,
         "SoilHumidity1": 35.1,
-        "SoilHumidity2": 34.0,
+        "SoilHumidity2": 34,
         "Light": "On"
       },
       "source": {
@@ -2333,18 +2325,18 @@
       "nids": null,
       "hids": null,
       "equipment": {
-        "WaterLevel": 20.0,
+        "WaterLevel": 20,
         "WaterPumpToTank": "Inactive",
         "WaterPumpFromTank": "Inactive",
         "WaterTemperature": 25.04,
         "Ec": 804,
         "Tds": 300,
         "LightIntensity": 1030,
-        "Humidity": 65.0,
+        "Humidity": 65,
         "Temperature": 26.1,
         "HeatIndex": 27.1,
         "AirQuality": 400,
-        "SoilHumidity1": 35.0,
+        "SoilHumidity1": 35,
         "SoilHumidity2": 34.2,
         "Light": "On"
       },
@@ -2404,16 +2396,16 @@
         "WaterLevel": 20.2,
         "WaterPumpToTank": "Inactive",
         "WaterPumpFromTank": "Inactive",
-        "WaterTemperature": 25.0,
+        "WaterTemperature": 25,
         "Ec": 808,
         "Tds": 302,
         "LightIntensity": 1000,
         "Humidity": 65.2,
-        "Temperature": 26.0,
-        "HeatIndex": 27.0,
+        "Temperature": 26,
+        "HeatIndex": 27,
         "AirQuality": 402,
         "SoilHumidity1": 35.2,
-        "SoilHumidity2": 34.0,
+        "SoilHumidity2": 34,
         "Light": "On"
       },
       "source": {
@@ -2442,11 +2434,11 @@
         "Ec": 810,
         "Tds": 303,
         "LightIntensity": 1005,
-        "Humidity": 65.0,
+        "Humidity": 65,
         "Temperature": 26.05,
         "HeatIndex": 27.05,
         "AirQuality": 403,
-        "SoilHumidity1": 35.0,
+        "SoilHumidity1": 35,
         "SoilHumidity2": 34.1,
         "Light": "On"
       },
@@ -2503,7 +2495,7 @@
       "nids": null,
       "hids": null,
       "equipment": {
-        "WaterLevel": 20.0,
+        "WaterLevel": 20,
         "WaterPumpToTank": "Inactive",
         "WaterPumpFromTank": "Inactive",
         "WaterTemperature": 25.06,
@@ -2540,16 +2532,16 @@
         "WaterLevel": 20.1,
         "WaterPumpToTank": "Inactive",
         "WaterPumpFromTank": "Inactive",
-        "WaterTemperature": 25.0,
+        "WaterTemperature": 25,
         "Ec": 802,
         "Tds": 301,
         "LightIntensity": 1020,
-        "Humidity": 65.0,
-        "Temperature": 26.0,
-        "HeatIndex": 27.0,
+        "Humidity": 65,
+        "Temperature": 26,
+        "HeatIndex": 27,
         "AirQuality": 400,
-        "SoilHumidity1": 35.0,
-        "SoilHumidity2": 34.0,
+        "SoilHumidity1": 35,
+        "SoilHumidity2": 34,
         "Light": "On"
       },
       "source": {
@@ -2646,11 +2638,11 @@
         "Ec": 808,
         "Tds": 304,
         "LightIntensity": 1035,
-        "Humidity": 65.0,
+        "Humidity": 65,
         "Temperature": 26.15,
         "HeatIndex": 27.15,
         "AirQuality": 403,
-        "SoilHumidity1": 35.0,
+        "SoilHumidity1": 35,
         "SoilHumidity2": 34.3,
         "Light": "On"
       },
@@ -2748,7 +2740,7 @@
         "Ec": 812,
         "Tds": 305,
         "LightIntensity": 1010,
-        "Humidity": 65.0,
+        "Humidity": 65,
         "Temperature": 26.55,
         "HeatIndex": 27.55,
         "AirQuality": 400,
@@ -2850,7 +2842,7 @@
         "Ec": 830,
         "Tds": 306,
         "LightIntensity": 1025,
-        "Humidity": 65.0,
+        "Humidity": 65,
         "Temperature": 26.95,
         "HeatIndex": 27.95,
         "AirQuality": 403,
@@ -2952,7 +2944,7 @@
         "Ec": 848,
         "Tds": 312,
         "LightIntensity": 1000,
-        "Humidity": 65.0,
+        "Humidity": 65,
         "Temperature": 27.35,
         "HeatIndex": 28.35,
         "AirQuality": 400,
@@ -3024,7 +3016,7 @@
         "Temperature": 27.75,
         "HeatIndex": 28.75,
         "AirQuality": 402,
-        "SoilHumidity1": 33.0,
+        "SoilHumidity1": 33,
         "SoilHumidity2": 32.55,
         "Light": "Off"
       },
@@ -3054,7 +3046,7 @@
         "Ec": 852,
         "Tds": 313,
         "LightIntensity": 1015,
-        "Humidity": 65.0,
+        "Humidity": 65,
         "Temperature": 27.95,
         "HeatIndex": 28.95,
         "AirQuality": 403,
@@ -3127,7 +3119,7 @@
         "HeatIndex": 29.15,
         "AirQuality": 405,
         "SoilHumidity1": 32.4,
-        "SoilHumidity2": 32.0,
+        "SoilHumidity2": 32,
         "Light": "Off"
       },
       "source": {
@@ -3156,11 +3148,11 @@
         "Ec": 870,
         "Tds": 319,
         "LightIntensity": 1030,
-        "Humidity": 65.0,
+        "Humidity": 65,
         "Temperature": 28.35,
         "HeatIndex": 29.35,
         "AirQuality": 400,
-        "SoilHumidity1": 32.0,
+        "SoilHumidity1": 32,
         "SoilHumidity2": 31.95,
         "Light": "Off"
       },
@@ -3258,7 +3250,7 @@
         "Ec": 874,
         "Tds": 320,
         "LightIntensity": 1005,
-        "Humidity": 65.0,
+        "Humidity": 65,
         "Temperature": 28.75,
         "HeatIndex": 29.75,
         "AirQuality": 403,
@@ -3342,5 +3334,6 @@
       "scenario_note": "가상 수위·온도·펌프 변화",
       "display_binding_note": "장치·시각·수치는 모두 시연용 가상 정보이며 실제 수집 기록이 아닙니다."
     }
-  ]
+  ],
+  "demo_selection": "Fixed-model verdicts were inspected to choose demonstration inputs. Counts are deliberately unrepresentative of performance."
 }

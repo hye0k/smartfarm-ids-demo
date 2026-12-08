@@ -1,6 +1,6 @@
 import {DEVICES} from './devices.js';
 import {deviceKey} from './single-observation.js';
-import {parseRecordFile,recordState,summarizeRecords,analysisReportSections} from './record-analysis.js?v=fictional-demo-v1';
+import {parseRecordFile,recordState,summarizeRecords,analysisReportSections} from './record-analysis.js?v=balanced-demo-v2';
 import {kstInputToISO,filterObservationTime,channelLogs,observationTimeLabel} from './record-logs.js?v=fictional-demo-v1';
 import {downloadReportPDF} from './report-pdf.js';
 import {renderReportDocument} from './report-layout.js';
@@ -81,7 +81,7 @@ function chart(list){
 }
 function render(){
  const list=visibleResults(),s=summarizeRecords(list);$('#analysis-board').hidden=!results.length;$('#analysis-file').textContent=results[0]?.filename??'';$('#analysis-period').textContent=`선택 ${s.count}/${results.length}건 · 관측 범위 ${s.first??"없음"} ~ ${s.last??"없음"} · 장치 ${s.devices}개 · 가상 표시 ${s.synthetic}건`;
- const metrics=$('#analysis-summary');metrics.replaceChildren();for(const [value,label,cls] of [[s.count,'분석 요청',''],[s.alerts,'NIDS 공격 의심','alert'],[s.clear,'NIDS 경보 없음',''],[s.held,'NIDS 미실행·보류','held']]){const box=make('div',undefined,cls);box.append(make('strong',String(value)),make('span',label));metrics.append(box);}for(const [key,label] of [['hids','E1 호스트'],['equipment','E2 설비']]){const v=hidsSummary(list,key),box=make('div');box.append(make('strong',String(v.alerts)),make('span',label+' 공격 의심 · 분석 '+v.scored+'/'+v.provided+'건'));metrics.append(box);}renderChannel();renderLogs(list);$('#time-status').textContent=`현재 시간 선택: ${timeRange.start??'처음부터'} ~ ${timeRange.end??'끝까지'} · ${list.length}건. 보고서·JSON도 이 시간대로 저장합니다.`;for(const n of document.querySelectorAll('#analysis-report,#analysis-json,#live-download'))n.disabled=busy||!list.length;
+ const nidsSummary=summarizeRecords(list.filter(r=>r.observation.nids!=null));const metrics=$('#analysis-summary');metrics.replaceChildren();for(const [value,label,cls] of [[nidsSummary.count,'NIDS 입력',''],[nidsSummary.alerts,'NIDS 공격 의심','alert'],[nidsSummary.clear,'NIDS 경보 없음',''],[nidsSummary.held,'NIDS 미실행·보류','held']]){const box=make('div',undefined,cls);box.append(make('strong',String(value)),make('span',label));metrics.append(box);}for(const [key,label] of [['hids','E1 호스트'],['equipment','E2 설비']]){const v=hidsSummary(list,key),box=make('div');box.append(make('strong',String(v.alerts)),make('span',label+' 공격 의심 · 경보 없음 '+(v.scored-v.alerts)+' · 보류 '+v.held+' · 분석 '+v.scored+'/'+v.provided+'건'));metrics.append(box);}renderChannel();renderLogs(list);$('#time-status').textContent=`현재 시간 선택: ${timeRange.start??'처음부터'} ~ ${timeRange.end??'끝까지'} · ${list.length}건. 보고서·JSON도 이 시간대로 저장합니다.`;for(const n of document.querySelectorAll('#analysis-report,#analysis-json,#live-download'))n.disabled=busy||!list.length;
 }
 function renderRows(){
  const root=$('#analysis-rows');root.replaceChildren();for(const r of [...channelResults(visibleResults(),channel,filter)].sort((a,b)=>Date.parse(a.observation.observed_at)-Date.parse(b.observation.observed_at))){const state=channelState(r,channel);const o=r.observation,row=channelRow(r,channel),tr=make('tr');tr.dataset.key=o.observation_id+'|'+o.device_id;tr.classList.toggle('active',tr.dataset.key===selected);

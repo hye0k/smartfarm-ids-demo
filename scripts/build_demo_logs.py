@@ -1,5 +1,6 @@
 """Author fictional observations for UI demonstration, never an evaluation dataset."""
 import json
+import subprocess
 from datetime import datetime,timedelta,timezone
 from pathlib import Path
 
@@ -40,3 +41,6 @@ for i in range(60):
 file=root/'frontend/demo/dist/record-examples/demo-logs.json'
 file.write_text(json.dumps({'input_contract':'observation-batch-v1','description':'All values are authored fiction. No empirical targets or model outputs are embedded.','observations':observations},ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
 print(str(file))
+
+# Selection is for UI coverage only. It never changes model weights or evaluation data.
+subprocess.run(["node",str(root/"scripts/balance_demo_logs.mjs")],check=True)
