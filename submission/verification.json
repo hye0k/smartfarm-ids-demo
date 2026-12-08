@@ -17,5 +17,13 @@
   "notion_updated": false,
   "public_site_deployed": false,
   "model_package": "Current browser artifact included; Python CLI still needs original A ZIP for preprocessor/type",
-  "clean_archive_tests": "pending"
+  "clean_archive_tests": {
+    "web_groups": 17,
+    "python_tests": 151,
+    "contracts": "passed",
+    "source_commit": "3a39b79",
+    "no_ignored_local_dependencies": true
+  },
+  "readme_folder_summaries": 42,
+  "markdown_local_links_checked": 294
 }
