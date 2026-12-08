@@ -10,4 +10,4 @@
 
 이 폴더의 `train`, `prepare`, `profiles`, 예전 X-IIoTID 공통 입력 예제는 이전 연구 참고 코드다. 현재 HIDS의 데이터·피처를 강제하거나 동일 사건 시험을 필수로 요구하는 시작점이 아니다.
 
-[현재 시작 안내](../../../README.md) · [연결 가이드](../../../docs/INTEGRATION_GUIDE.md)
+[현재 시작 안내](../../../README.md) · [연결 가이드](../../../COMMON/docs/INTEGRATION_GUIDE.md)

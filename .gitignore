@@ -7,11 +7,11 @@ __pycache__/
 !.env.example
 node_modules/
 dist/
-!frontend/demo/dist/
-!frontend/demo/dist/**
+!WEB/dist/
+!WEB/dist/**
 .next/
-data/*
-!data/README.md
+COMMON/data/*
+!COMMON/data/README.md
 *.pcap
 *.pcapng
 *.csv
@@ -33,4 +33,11 @@ tools/
 *.log
 
 # Final browser demo includes the frozen A model; raw training packages remain excluded.
-!/frontend/demo/dist/record-examples/observations.csv
+!/WEB/dist/record-examples/observations.csv
+
+# Local-only equipment leftovers and model packages
+HIDS/data/
+
+# Local execution records retained outside release
+COMMON/local_runs/
+COMMON/local_cache/

@@ -4,7 +4,7 @@
 
 필수 입력을 실제 관측에서 만들 수 있는지 먼저 확인한다. NIDS NF/Farm13과 현 X CSV는 8개 항목이 맞지 않아 현재 승인 불가다. HIDS는 선택 모델에 따라 확인한다. source 모델링은 가능하지만 지금 통합 가중치를 결정할 수 있다는 뜻은 아니다.
 
-입력 가능성을 통과하면 모델·저장 전처리·변환기·점수 함수·사건 집계를 고정한다. 새 `contracts/templates/adapter_acceptance.template.json`의 `pairing_spec`과 `evaluation_spec`을 채운다. fusion_validation에서는 기준IDS의 재현율에서 선언한 허용 감소폭을 뺀 하한을 지키는 후보 중 FAR이 가장 낮은 w와 t를 고른다. 기본 허용 감소폭은0, 공통 입력 처리 비율 하한은1이다. 각IDS의 단독 기준과 근거를 명시하고0.5로 추정하지 않는다. 최종test에서는 정책을 고정해 같은 공통 유효 사례의 성능과 전체 처리 가능 비율을 보고한다.
+입력 가능성을 통과하면 모델·저장 전처리·변환기·점수 함수·사건 집계를 고정한다. 새 `COMMON/contracts/templates/adapter_acceptance.template.json`의 `pairing_spec`과 `evaluation_spec`을 채운다. fusion_validation에서는 기준IDS의 재현율에서 선언한 허용 감소폭을 뺀 하한을 지키는 후보 중 FAR이 가장 낮은 w와 t를 고른다. 기본 허용 감소폭은0, 공통 입력 처리 비율 하한은1이다. 각IDS의 단독 기준과 근거를 명시하고0.5로 추정하지 않는다. 최종test에서는 정책을 고정해 같은 공통 유효 사례의 성능과 전체 처리 가능 비율을 보고한다.
 
 `python -m team_ids.fusion select --nids N.json --hids H.json --truth truth.json --acceptance acceptance.json --out policy.json`
 

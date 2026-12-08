@@ -18,15 +18,15 @@
 
 기존 역할·모델·학습 분할·원본 데이터는 유지한다. 병렬 실행기 `backend.parallel_observation`과 개별 결과 웹을 구현했다. 실제 HIDS 전달물과 두 실제 모델의 동시 연동 완료는 별도 확인한다. 가상 예시·저장 출력 재생·실제 병렬 명령 실행을 구분한다.
 
-[전체 설계](../../../docs/SERVICE_DESIGN.md) · [문제 인식](../../../docs/PROBLEM_STATEMENT.md) · [개발 Contract](../../../docs/DEVELOPMENT_CONTRACT.md) · [데이터](../../../docs/DATA_SOURCES.md) · [서비스 연결](../../../docs/INTEGRATION_GUIDE.md) · [역할 B 결과](../../../docs/role_b/README.md)
+[전체 설계](../../../COMMON/docs/SERVICE_DESIGN.md) · [문제 인식](../../../COMMON/docs/PROBLEM_STATEMENT.md) · [개발 Contract](../../../COMMON/docs/DEVELOPMENT_CONTRACT.md) · [데이터](../../../COMMON/docs/DATA_SOURCES.md) · [서비스 연결](../../../COMMON/docs/INTEGRATION_GUIDE.md) · [역할 B 결과](../../../NIDS/docs/role_b/README.md)
 
-이전 가중 통합 기획은 `archive/docs/weighted_fusion_before_service_20261201/`에 보존했다. 공통 출력 이름 `output-fusion-v1`은 기존 실행기 호환을 위해 유지하며 점수 결합을 의무화하지 않는다.
+이전 가중 통합 기획은 `archive/COMMON/docs/weighted_fusion_before_service_20261201/`에 보존했다. 공통 출력 이름 `output-fusion-v1`은 기존 실행기 호환을 위해 유지하며 점수 결합을 의무화하지 않는다.
 
 ## 실행
 
 ```powershell
-python -m backend.parallel_observation --config my_run.json --out runs/observation.json
+python -m COMMON.backend.parallel_observation --config my_run.json --out runs/observation.json
 python -m joint_ids.serve --result runs/observation.json --port 8765
 ```
 
-설정은 `contracts/templates/parallel_run.example.json`을 복사해 실제 명령·입력·정책·시스템 해시를 채운다. 모델을 브라우저에서 실행하지 않는다. HIDS가 아직 없으면 null로 두고 NIDS 결과를 먼저 연결할 수 있다.
+설정은 `COMMON/contracts/templates/parallel_run.example.json`을 복사해 실제 명령·입력·정책·시스템 해시를 채운다. 모델을 브라우저에서 실행하지 않는다. HIDS가 아직 없으면 null로 두고 NIDS 결과를 먼저 연결할 수 있다.

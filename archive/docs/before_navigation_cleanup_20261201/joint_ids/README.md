@@ -23,4 +23,4 @@ python -m joint_ids.train --data data/joint_ids_v2 --role A --model rf --out run
 
 HIDS는 자신의 학습 데이터/피처를 사용할 수 있지만 최종 결합 평가 사례를 처리할 입력 근거가 필요하다. 출력 JSON만 임의로 맞춰 같은 사건으로 가정하지 않는다.
 
-공통 통합은 `backend.output_fusion`과 `contracts/ids_output.schema.json`을 사용합니다. 이 폴더의 network26/host30·공통 클래스·학습 코드는 선택적 예제이며 외부 HIDS가 맞춰야 할 내부 형식이 아닙니다.
+공통 통합은 `backend.output_fusion`과 `COMMON/contracts/ids_output.schema.json`을 사용합니다. 이 폴더의 network26/host30·공통 클래스·학습 코드는 선택적 예제이며 외부 HIDS가 맞춰야 할 내부 형식이 아닙니다.

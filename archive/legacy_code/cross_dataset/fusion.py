@@ -1,7 +1,7 @@
 """Protocol gate around generic fusion: require reviewed external-only lineage."""
 from pathlib import Path
 import argparse,json,re
-from backend.output_fusion import select,evaluate
+from COMMON.backend.output_fusion import select,evaluate
 from archive.legacy_code.cross_dataset.prepare import PROTOCOL,sha,write
 
 def validate_provenance(p,batch):

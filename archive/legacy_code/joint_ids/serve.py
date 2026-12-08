@@ -2,14 +2,14 @@
 from pathlib import Path
 import argparse,json
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
-from backend.parallel_observation import validate_report
+from COMMON.backend.parallel_observation import validate_report
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--result',type=Path);p.add_argument('--port',type=int,default=8765);a=p.parse_args()
     result=json.loads(a.result.read_text(encoding='utf-8')) if a.result else None
     if result:validate_report(result)
-    root=Path(__file__).resolve().parents[3]/'frontend/demo/dist'
+    root=Path(__file__).resolve().parents[3]/'WEB/dist'
     class Handler(SimpleHTTPRequestHandler):
         def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(root),**kwargs)
         def do_GET(self):

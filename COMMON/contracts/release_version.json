@@ -1,0 +1,17 @@
+{
+  "project_protocol": "team-ids-v7",
+  "output_contract": "output-fusion-v1",
+  "documentation_audit_date": "2026-12-08",
+  "source_data_changed": false,
+  "role_assignments_changed": false,
+  "working_branch": "main",
+  "role_branches": [],
+  "review_pr": "https://github.com/hye0k/smartfarm-ids-demo/pull/2",
+  "default_branch_warning": "main is the final integrated branch; prior branch tips are retained as archive/20261208/* tags",
+  "service_nids_binary": "NF_then_Farm43",
+  "service_nids_threshold": 0.8190640807151794,
+  "type_source": "A reference only; not validated on Farm/adapted gate",
+  "legacy_root": "archive/",
+  "model_selection_changed": true,
+  "model_retraining_performed": false
+}

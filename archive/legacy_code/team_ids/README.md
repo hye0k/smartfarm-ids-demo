@@ -10,4 +10,4 @@
 
 notebooks/의 설명 → network.py·train.py의 학습 → evaluate_farm.py의 외부 평가. fusion.py는 과거 연구입니다.
 
-[상세 설명](../../../docs/role_b/README.md) · [프로젝트 소개](../../../README.md)
+[상세 설명](../../../NIDS/docs/role_b/README.md) · [프로젝트 소개](../../../README.md)

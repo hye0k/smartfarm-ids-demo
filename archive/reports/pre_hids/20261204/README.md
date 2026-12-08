@@ -8,4 +8,4 @@
 
 웹14개·하네스13개 검사 그룹 통과. 가상 카드의 서로 다른 판정과 명시적 가상 보고서, PDF 생성 성공을 브라우저에서 확인했다. HIDS 데이터·모델과 역할 배정은 변경하지 않았다.
 
-[준비·인계 안내](../../../../docs/PRE_HIDS_READINESS.md) / [기사·공식 근거](../../../../docs/NEWS_EVIDENCE_20261204.md)
+[준비·인계 안내](../../../../COMMON/docs/PRE_HIDS_READINESS.md) / [기사·공식 근거](../../../../COMMON/docs/NEWS_EVIDENCE_20261204.md)

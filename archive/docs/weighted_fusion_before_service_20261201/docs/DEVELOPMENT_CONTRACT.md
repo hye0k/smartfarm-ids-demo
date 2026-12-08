@@ -16,13 +16,13 @@
 | 근거·버전 | 학습·검증 자료와 분할 근거, 모델·전처리·코드·설정의 해시와 재현 환경 |
 | 인계 예제 | 정상 입력과 실패 입력, 두 번 실행한 공통 출력, 기대하는 상태 |
 
-`contracts/templates/ids_handoff.template.json`을 복사해 작성한다. 입력 설명과 모델 형식은 자유다. 빈칸·null은 미완료 표시로 검사에 통과하지 않는다. 모델·전처리뿐 아니라 실행 코드·입력 설명·의존성·단독 정책 파일도 해시 목록에 포함한다. 서비스라면 불변 릴리스ID와 모델·코드 버전 근거를 전달한다.
+`COMMON/contracts/templates/ids_handoff.template.json`을 복사해 작성한다. 입력 설명과 모델 형식은 자유다. 빈칸·null은 미완료 표시로 검사에 통과하지 않는다. 모델·전처리뿐 아니라 실행 코드·입력 설명·의존성·단독 정책 파일도 해시 목록에 포함한다. 서비스라면 불변 릴리스ID와 모델·코드 버전 근거를 전달한다.
 
 추론 명령 예시는 `YOUR_RUNTIME predict_entrypoint --input {input} --output {output}`이다. 특정 런타임이나 공통 입력 형식을 강제하지 않는다. 추론 명령이 학습이나 기준 재선택을 실행해서는 안 된다.
 
 ## 2. 공통 출력 — 기존 형식 유지
 
-`contracts/ids_output.schema.json`을 따른다. 배치에는 `contract_version`, `evaluation_id`, `split`, `modality`, `system_sha256`, `records`가 있다.
+`COMMON/contracts/ids_output.schema.json`을 따른다. 배치에는 `contract_version`, `evaluation_id`, `split`, `modality`, `system_sha256`, `records`가 있다.
 
 ```json
 {
@@ -49,7 +49,7 @@
 
 ## 3. 같은 사건과 여러 관측을 묶는 규칙
 
-`contracts/templates/pairing_spec.template.json`에 다음을 작성하고 실제 원본으로 검수한다. 특정10초 구간이나 특정 HIDS 피처를 강제하는 규칙은 아니다.
+`COMMON/contracts/templates/pairing_spec.template.json`에 다음을 작성하고 실제 원본으로 검수한다. 특정10초 구간이나 특정 HIDS 피처를 강제하는 규칙은 아니다.
 
 | 항목 | 결정할 내용 |
 |---|---|
@@ -69,7 +69,7 @@
 
 `S = w × NIDS점수 + (1-w) × HIDS점수`. `S >= t`면공격의심, 그미만이면공격경보없음이다. 한쪽이 실패하면 판단 보류이며 남은 점수를 임의로 재가중하지 않는다. w=0/1 비교도 같은 공통 관측 범위에서 한다.
 
-비중 탐색 전에 `contracts/templates/evaluation_spec.template.json`을 작성한다.
+비중 탐색 전에 `COMMON/contracts/templates/evaluation_spec.template.json`을 작성한다.
 
 - **비교 기준IDS:** 기본 권장은NIDS. 다른 기준을 쓰면 비중 탐색 전에 명시한다.
 - **단독 기준:** 각 팀이 개별 검증에서 확정한 값과 근거를 기록한다. B 단독은0.42지만 새 A/B 앙상블은 그 실행기의 기준을 별도로 확정한다.
@@ -106,7 +106,7 @@ python -m team_ids.check_handoff --root DELIVERY --manifest DELIVERY/handoff.jso
 1. 각IDS 개발·인계를 완료한다. 내부 모델 후보와 앙상블은 각팀이 정한다.
 2. 임시 점수로ID연결·가중합·판단 보류의 동작을 확인한다. 실제 탐지 성능이라고 부르지 않는다.
 3. 실제자료의 사건 연결·입력 변환을 검수하고 고정한다.
-4. 새 `contracts/templates/adapter_acceptance.template.json`을 작성해 승인받는다. 기존ZIP의 옛 양식은 새 명세로 보완한다. 데이터 파일 자체를 다시 만들 필요는 없다.
+4. 새 `COMMON/contracts/templates/adapter_acceptance.template.json`을 작성해 승인받는다. 기존ZIP의 옛 양식은 새 명세로 보완한다. 데이터 파일 자체를 다시 만들 필요는 없다.
 5. 조정 자료에서 정책을 선택하고 별도test에서 고정 평가한다.
 
 ```text

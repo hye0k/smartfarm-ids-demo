@@ -5,7 +5,7 @@ import joblib,numpy as np,pandas as pd
 from archive.legacy_code.team_ids.network import FEATURES
 from archive.legacy_code.team_ids.farm_inputs import prepare_farm_inputs
 from archive.legacy_code.cross_dataset.prepare import sha,write
-from backend.output_fusion import metrics
+from COMMON.backend.output_fusion import metrics
 from archive.legacy_code.independent_ids.model_output import model_output,verify_runtime_sources
 
 def evaluate(run,data,out,technical=False):

@@ -7,7 +7,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer,OneHotEncoder,StandardScaler
 from sklearn.metrics import f1_score,accuracy_score
-from backend.fusion_selection import metrics
+from COMMON.backend.fusion_selection import metrics
 
 ROLES={'A':('nids',None),'B':('nids',None),'C':('hids',None),'D':('hids',None)}
 PARTS=['train','model_validation','fusion_validation','test']

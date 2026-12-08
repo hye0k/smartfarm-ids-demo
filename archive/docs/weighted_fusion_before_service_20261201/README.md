@@ -22,6 +22,6 @@ NIDS는 nids_development, Farm은 nids_farm_external, HIDS 참고는 hids_option
 
 [개발 Contract](docs/DEVELOPMENT_CONTRACT.md) · [자료실](docs/DATA_SOURCES.md) · [통합](docs/INTEGRATION_GUIDE.md)
 
-Contract 개정 `2026-11-27-r2`: [팀원 인계 안내](docs/TEAM_HANDOFF.md)와 [작성 템플릿](../../../contracts/templates)을 사용한다. 각 IDS의 단독 기준을 명시하고, 기준 IDS의 공격 재현율을 유지하는 후보 중 FAR을 최소화한다. 출력 형식·역할·모델 선택 자유는 유지한다. 기존 데이터 ZIP은 그대로 사용하되 옛 통합 승인 양식은 새 템플릿으로 보완한다.
+Contract 개정 `2026-11-27-r2`: [팀원 인계 안내](docs/TEAM_HANDOFF.md)와 [작성 템플릿](../../../COMMON/contracts/templates)을 사용한다. 각 IDS의 단독 기준을 명시하고, 기준 IDS의 공격 재현율을 유지하는 후보 중 FAR을 최소화한다. 출력 형식·역할·모델 선택 자유는 유지한다. 기존 데이터 ZIP은 그대로 사용하되 옛 통합 승인 양식은 새 템플릿으로 보완한다.
 
-현재 프로젝트 규약은 team-ids-v7, 출력 규약은 output-fusion-v1입니다. [버전 점검](../../../docs/VERSION_AUDIT.md)을 확인하세요. 기본 main은 이전 버전이므로 [현재 공유 브랜치](https://github.com/hye0k/smartfarm-ids-demo/tree/project/joint-v2)를 사용합니다.
+현재 프로젝트 규약은 team-ids-v7, 출력 규약은 output-fusion-v1입니다. [버전 점검](../../../COMMON/docs/VERSION_AUDIT.md)을 확인하세요. 기본 main은 이전 버전이므로 [현재 공유 브랜치](https://github.com/hye0k/smartfarm-ids-demo/tree/project/joint-v2)를 사용합니다.

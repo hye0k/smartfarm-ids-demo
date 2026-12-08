@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,json
 import joblib,numpy as np,pandas as pd
-from backend.output_fusion import check_batch
+from COMMON.backend.output_fusion import check_batch
 from archive.legacy_code.cross_dataset.prepare import PROTOCOL,sha,write
 from archive.legacy_code.cross_dataset.network import observable
 

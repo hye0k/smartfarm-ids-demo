@@ -29,4 +29,4 @@
 
 ## 확인
 
-`npm test --prefix frontend/demo`로 결과 검증과 시나리오 결합·판단 보류를 검사합니다.
+`npm test --prefix WEB`로 결과 검증과 시나리오 결합·판단 보류를 검사합니다.

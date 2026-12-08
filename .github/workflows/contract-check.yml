@@ -10,12 +10,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pip install -r COMMON/requirements-dev.txt
       - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: python -m pip install -r archive/legacy_code/joint_ids/requirements.txt
-      - run: python -m unittest discover -s tests -v
-      - run: python scripts/validate_contracts.py
+      - run: python -m unittest discover -s COMMON/tests -v
+      - run: python COMMON/scripts/validate_contracts.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm test --prefix frontend/demo
+      - run: npm test --prefix WEB

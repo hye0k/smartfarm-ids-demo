@@ -5,7 +5,7 @@ import pandas as pd,numpy as np
 from archive.legacy_code.independent_ids.infer import load_team
 from archive.legacy_code.independent_ids.inputs import adapt
 from archive.legacy_code.cross_dataset.prepare import write
-from backend.output_fusion import check_batch
+from COMMON.backend.output_fusion import check_batch
 from archive.legacy_code.independent_ids.model_output import model_output
 
 def export(cases,run,evaluation_id,part,out,diagnostics_out,demo=False):

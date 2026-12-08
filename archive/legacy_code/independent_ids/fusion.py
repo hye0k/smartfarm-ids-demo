@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,json
 from archive.legacy_code.independent_ids import PROTOCOL
 from archive.legacy_code.cross_dataset.prepare import sha,write
-from backend.output_fusion import select,evaluate
+from COMMON.backend.output_fusion import select,evaluate
 
 def validate_handoff(provenance,spec,adapter_report,batch):
     from archive.legacy_code.independent_ids.inputs import validate_spec

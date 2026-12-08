@@ -10,8 +10,8 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.utils.class_weight import compute_sample_weight
 from xgboost import XGBClassifier
-from nids.pytorch_mlp import BasicMLP,TorchMLPPredictor
-from backend.contract_runtime import validate
+from NIDS.pytorch_mlp import BasicMLP,TorchMLPPredictor
+from COMMON.backend.contract_runtime import validate
 from archive.legacy_code.joint_ids.common import ROLES,dataset,load_view,preprocessing,probabilities,score,prediction_frame,sha,write
 
 

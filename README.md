@@ -54,7 +54,7 @@ NIDS는 스위치 등에서 수집한 통신 기록을, E1은 Linux 프로세스
 
 NIDS는 A의 저장 전처리를 유지해 프로토콜을 원핫 인코딩하고 나머지 수치는 그대로 사용합니다. Farm TCP 플래그는 유효 범위를 검사한 뒤 하위8비트를 사용합니다. E1·E2는 학습 구간에 맞춘 표준화·인코딩을 저장해 추론 때 재사용합니다. E2는 연속31개 관측이 필요하여 첫30개는 문맥 준비로 보류합니다.
 
-원본에 없는 필수 피처를 임의로 만들지 않습니다. NF와 Farm의 추출기·방향·플로우 분할이 완전히 같다고 보장하지는 않습니다. [전처리·분할 상세](docs/DATA_SOURCES.md)
+원본에 없는 필수 피처를 임의로 만들지 않습니다. NF와 Farm의 추출기·방향·플로우 분할이 완전히 같다고 보장하지는 않습니다. [전처리·분할 상세](COMMON/docs/DATA_SOURCES.md)
 
 ## 4. 모델과 결과
 
@@ -62,11 +62,11 @@ NIDS는 A의 저장 전처리를 유지해 프로토콜을 원핫 인코딩하�
 
 이진 탐지는 NF 사전 학습 A500trees에 Farm300trees를 추가한 **43차 XGBoost**를 사용합니다. 1단계에서 정상/공격 점수를 계산하고, 경보 기준 이상이면2단계에서 backdoor·DDoS·DoS·injection·MITM·password·ransomware·scanning·XSS 중 유형을 제시합니다.
 
-범용 IoT 자료로 만든 탐지기를 스마트팜 자료로 적응시켰을 때 얼마나 개선되는지 확인했습니다. 같은 Farm 시험에서 Farm 단독 학습보다 정확도·공격 재현율이 높았습니다. 추가 학습 없는 무수정 적용 성능과 구분합니다. 공격 유형은 기존 A의 참고 추정이며 Farm 유형 성능은 미검증입니다. [NIDS 모델 설명](docs/NIDS_ROLE_A.md)
+범용 IoT 자료로 만든 탐지기를 스마트팜 자료로 적응시켰을 때 얼마나 개선되는지 확인했습니다. 같은 Farm 시험에서 Farm 단독 학습보다 정확도·공격 재현율이 높았습니다. 추가 학습 없는 무수정 적용 성능과 구분합니다. 공격 유형은 기존 A의 참고 추정이며 Farm 유형 성능은 미검증입니다. [NIDS 모델 설명](NIDS/docs/MODEL.md)
 
 ### HIDS — 호스트와 설비를 별도로 관측
 
-E1은 프로세스 상태를, E2는 센서·구동기의 최근 변화를 사용합니다. RF·XGBoost·LightGBM을 검증에서 비교하고 두 경로 모두 LightGBM을 선택했습니다. 모델·기준을 고정한 뒤 시험했으며, 현재 출력은 **정상/공격 이진 판정용 점수**입니다. 공격 유형이나 고장 원인을 구분하지 않습니다. [E1 설명](docs/hids/E1_HOST.md) · [E2 설명](docs/hids/E2_EQUIPMENT.md)
+E1은 프로세스 상태를, E2는 센서·구동기의 최근 변화를 사용합니다. RF·XGBoost·LightGBM을 검증에서 비교하고 두 경로 모두 LightGBM을 선택했습니다. 모델·기준을 고정한 뒤 시험했으며, 현재 출력은 **정상/공격 이진 판정용 점수**입니다. 공격 유형이나 고장 원인을 구분하지 않습니다. [E1 설명](HIDS/docs/E1_HOST.md) · [E2 설명](HIDS/docs/E2_EQUIPMENT.md)
 
 ### 저장된 시험 결과
 
@@ -80,7 +80,7 @@ E1은 프로세스 상태를, E2는 센서·구동기의 최근 변화를 사용
 | E1 호스트 | Linux 시험13,412건 | 74.92% | 99.62% | 64.19% |
 | E2 설비 | 설비 시험34,500건 | 88.89% | 91.64% | 7.21% |
 
-E2는 모두 정상으로 예측해도 정확도88.11%인 자료입니다. 현재 정확도만으로 충분한 공격 탐지 성능이라고 설명할 수 없습니다. NF 사전 학습에는 정답 조건부 정제 한계가 있고 Farm도 이미 평가했던 자료입니다. 같은 Farm 입력의 중복·정상 캡처 부족·시나리오 라벨 한계도 함께 봐야 합니다. [혼동행렬·평가 해석](docs/RESULTS.md)
+E2는 모두 정상으로 예측해도 정확도88.11%인 자료입니다. 현재 정확도만으로 충분한 공격 탐지 성능이라고 설명할 수 없습니다. NF 사전 학습에는 정답 조건부 정제 한계가 있고 Farm도 이미 평가했던 자료입니다. 같은 Farm 입력의 중복·정상 캡처 부족·시나리오 라벨 한계도 함께 봐야 합니다. [혼동행렬·평가 해석](COMMON/docs/RESULTS.md)
 
 ## 5. 웹에서 어떻게 보여주나
 
@@ -99,10 +99,10 @@ E2는 모두 정상으로 예측해도 정확도88.11%인 자료입니다. 현�
 Python3와 최신 브라우저가 필요합니다. 저장소를 내려받고 최상위 폴더에서 실행합니다. 웹 모델과 예시 로그가 포함되어 있어 별도 학습·모델 다운로드·Python 패키지 설치가 필요 없습니다.
 
 ```powershell
-python scripts/serve_record_analysis.py --port 8766
+python WEB/serve.py --port 8766
 ```
 
-브라우저에서 **http://127.0.0.1:8766/** 를 엽니다. HTML을 파일로 직접 열지 않습니다. [웹 실행·입력·보고서 안내](docs/RECORD_ANALYSIS_APP.md)
+브라우저에서 **http://127.0.0.1:8766/** 를 엽니다. HTML을 파일로 직접 열지 않습니다. [웹 실행·입력·보고서 안내](WEB/docs/USAGE.md)
 
 Farm 단독 대비 공격 누락은9,793→2,419건으로 줄었지만 정상 오경보는108→244건으로 늘었습니다. 전체 지표가 모두 개선된 것은 아닙니다.
 
@@ -116,20 +116,22 @@ Farm 단독 대비 공격 누락은9,793→2,419건으로 줄었지만 정상 �
 
 향후에는 장치ID·시각·수집 간격을 확인한 실제 로그를 모으고, 각 모델의 외부 성능과 분석가의 조사에 도움이 되는지를 따로 검증하려 합니다.
 
-## 7. 코드와 상세 자료
+## 7. 폴더 구성
 
-| 위치 | 내용 |
-| --- | --- |
-| [frontend/demo/](frontend/demo/README.md) | 최종 웹·포함 모델·예시 로그·웹 검사 |
-| [nids/farm_adapted/](nids/farm_adapted/README.md) | 현재 Farm 적응 모델 Python 실행기 |
-| [research/hids_independent/](research/hids_independent/README.md) | E1/E2 노트북·전처리·학습·추론 코드 |
-| [reports/](reports/README.md) | 모델 평가·데이터 점검·웹 검수 근거 |
-| [docs/](docs/README.md) | 기획·데이터·모델·성능·출처 상세 |
-| [무건경민/](archive/team_hids/README.md) | 팀 전달 HIDS 연구 원본. 현재 웹 모델과 구분 |
+```text
+smartfarm-ids-demo/
+├─ NIDS/       네트워크 모델·실행기·평가·설명
+├─ HIDS/       호스트·설비 모델 연구·평가·설명
+├─ WEB/        웹 화면·모델 아티팩트·가상 로그·웹 검사
+├─ COMMON/     공통 문서·규약·도구·검사·제출 근거
+└─ archive/    이전 연구·발표·팀 전달 원본
+```
 
-이전 공통 데이터 코드·발표·팀 전달 원본·옛 보고서는 [archive/](archive/README.md)에 모았습니다. B MLP·앙상블·이전 기획은 연구 기록으로 보존합니다. 최종 웹의 모델과 섞어 성능을 제시하지 않습니다. [주요 폴더 안내](docs/FOLDER_INDEX.md)
+[NIDS 안내](NIDS/README.md) · [HIDS 안내](HIDS/README.md) · [웹 실행](WEB/README.md) · [공통 자료](COMMON/README.md) · [보관 자료](archive/README.md)
 
-웹 검사 명령은 `npm test --prefix frontend/demo`입니다(Node.js 필요). 이 검사는 입력·추론 재생·오류·필터·보고서를 확인하며 실제 농장 성능 검증을 대신하지 않습니다.
+각 폴더의 README에서 용도와 읽는 순서를 확인합니다. 현재 서비스 모델과 이전 연구의 결과를 혼용하지 않습니다.
+
+검사 명령은 `npm test --prefix WEB`와 `python -m unittest discover -s COMMON/tests`입니다. 실제 농장 성능 검증과 구현 검사를 구분합니다.
 
 ## 데이터와 논문
 
@@ -138,4 +140,4 @@ Farm 단독 대비 공격 누락은9,793→2,419건으로 줄었지만 정상 �
 - **ToN-IoT Linux:** [UNSW 공식](https://research.unsw.edu.au/projects/toniot-datasets) · [사용 미러](https://huggingface.co/datasets/SilverDragon9/UNSW_TON-IoT_Train_Test_OS_Datasets) · [Linux 데이터 논문](https://arxiv.org/abs/2010.08521)
 - **Smart-Farm-IDS:** [저자 데이터 저장소](https://github.com/kadirileri/Smart-Farm-IDS) · [스마트팜 설비 피처 선택 논문](https://doi.org/10.1177/18761364251359885)
 
-대용량 원본은 배포처에서 확보합니다. 출처·이용 조건·가공 근거는 [참고자료](docs/REFERENCES.md)에 정리했습니다.
+대용량 원본은 배포처에서 확보합니다. 출처·이용 조건·가공 근거는 [참고자료](COMMON/docs/REFERENCES.md)에 정리했습니다.

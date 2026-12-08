@@ -8,8 +8,8 @@ from sklearn.pipeline import Pipeline
 from sklearn.ensemble import RandomForestClassifier
 from xgboost import XGBClassifier
 from archive.legacy_code.joint_ids.common import preprocessing
-from nids.pytorch_mlp import BasicMLP,TorchMLPPredictor
-from backend.output_fusion import metrics
+from NIDS.pytorch_mlp import BasicMLP,TorchMLPPredictor
+from COMMON.backend.output_fusion import metrics
 from archive.legacy_code.cross_dataset.prepare import sha,write,PROTOCOL
 
 def train(data,role,model,out,epochs=40,smoke=False):

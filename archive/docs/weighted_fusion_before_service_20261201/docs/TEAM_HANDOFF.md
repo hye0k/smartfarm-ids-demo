@@ -5,7 +5,7 @@
 1. 모델과 학습 때 저장한 전처리를 고정한다.
 2. 입력 설명·설치 방법·추론 명령 하나를 작성한다.
 3. 공격 점수 계산법과 개별 검증에서 확정한 단독 기준을 기록한다.
-4. `contracts/templates/ids_handoff.template.json`에 파일 목록·버전·해시를 채운다.
+4. `COMMON/contracts/templates/ids_handoff.template.json`에 파일 목록·버전·해시를 채운다.
 5. 정상 입력·필수값 누락·단위 오류·비정상 수치·추론 실패·관측 없음의 예제를 두 번 실행한다.
 6. `python -m team_ids.check_handoff ...`로 파일과 출력을 검사한다. 실제 새 환경 실행은 통합 담당과 따로 확인한다.
 

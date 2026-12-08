@@ -1,0 +1,30 @@
+{
+  "nids": {
+    "command": [
+      "python",
+      "-m",
+      "NIDS.farm_adapted.runtime",
+      "--package",
+      "COMMON/data/runtime/role_a_nids.zip",
+      "--input",
+      "{input}",
+      "--out",
+      "{output}",
+      "--input-profile",
+      "farm",
+      "--confirm-csv-units"
+    ],
+    "cwd": "../../..",
+    "input": "../../WEB/dist/record-examples/observations.csv",
+    "timeout_seconds": 120,
+    "policy": {
+      "threshold": 0.8190640807151794,
+      "threshold_reference": "NIDS/models/farm_adapted/selection_lock.json",
+      "system_sha256": "4eef1f6cfddc50fe75389aa38c8baf735459bcb3e7a6880245ef838a312a4554",
+      "source": "Authored fictional CSV demo; NF→Farm43 fixed binary",
+      "target": "display device mapping only",
+      "window": "single flow"
+    }
+  },
+  "hids": null
+}

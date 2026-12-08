@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse
 import joblib
 from archive.legacy_code.joint_ids.common import load_view,dataset,probabilities,read,write,sha
-from backend.output_fusion import check_batch
+from COMMON.backend.output_fusion import check_batch
 
 
 if __name__=='__main__':

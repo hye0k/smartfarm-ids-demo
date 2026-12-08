@@ -1,8 +1,8 @@
 """Model-independent integration. Neither HIDS model files nor its feature schema are prescribed."""
 from pathlib import Path
 import argparse,json
-from backend.output_fusion import select,evaluate,digest
-from backend.contract_runtime import validate
+from COMMON.backend.output_fusion import select,evaluate,digest
+from COMMON.backend.contract_runtime import validate
 
 def approve(nids,hids,truth,acceptance):
     if truth.get('pairing_kind')!='observed':raise ValueError('Actual paired observations required')

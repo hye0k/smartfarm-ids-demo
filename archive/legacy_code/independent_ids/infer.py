@@ -5,7 +5,7 @@ import joblib,numpy as np
 from archive.legacy_code.independent_ids import PROTOCOL
 from archive.legacy_code.independent_ids.inputs import adapt,validate_spec
 from archive.legacy_code.cross_dataset.prepare import sha,write
-from backend.output_fusion import final_result
+from COMMON.backend.output_fusion import final_result
 from archive.legacy_code.independent_ids.model_output import model_output,verify_runtime_sources
 
 def load_team(run,modality,demo=False):

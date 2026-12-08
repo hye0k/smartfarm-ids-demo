@@ -1,8 +1,8 @@
 """Check delivered files and two saved fixture outputs; never execute a model or install packages."""
 from pathlib import Path
 import argparse,hashlib,json,math
-from backend.contract_runtime import validate
-from backend.output_fusion import check_batch
+from COMMON.backend.contract_runtime import validate
+from COMMON.backend.output_fusion import check_batch
 
 REQUIRED_CASES={'valid','missing_required','invalid_unit','nonfinite','inference_error','observation_absent'}
 

@@ -8,4 +8,4 @@
 
 `python -m joint_ids.serve --result runs/result.json --port 8765`로 로컬 결과 API와 웹을 엽니다. 결과 없이 화면만 보려면 --result를 생략합니다. 배포 웹에서는 JSON 파일을 직접 불러옵니다. 저장 결과 재생이며 실시간 추론·공격 실행·자동 대응은 아닙니다.
 
-허구 가중 판단 예시는 모델 성능·실제 선택 정책과 구분합니다. `npm test --prefix frontend/demo`로 점수·판정 불일치와 입력 오류를 검사합니다. 정본 Contract는 `docs/DEVELOPMENT_CONTRACT.md`입니다.
+허구 가중 판단 예시는 모델 성능·실제 선택 정책과 구분합니다. `npm test --prefix WEB`로 점수·판정 불일치와 입력 오류를 검사합니다. 정본 Contract는 `COMMON/docs/DEVELOPMENT_CONTRACT.md`입니다.

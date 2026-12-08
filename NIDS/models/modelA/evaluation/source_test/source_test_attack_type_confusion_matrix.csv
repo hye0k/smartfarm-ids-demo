@@ -1,0 +1,10 @@
+,backdoor,ddos,dos,injection,mitm,password,ransomware,scanning,xss
+backdoor,0,0,0,0,0,0,0,0,1
+ddos,0,1828,2,54,0,8,0,2,4
+dos,0,1,11,2,1,0,0,0,2
+injection,0,64,0,895,0,154,0,3,183
+mitm,0,1,0,0,8,1,0,0,0
+password,0,12,2,62,0,1287,0,4,188
+ransomware,0,0,0,1,0,0,7,0,0
+scanning,0,1,0,9,0,6,0,145,5
+xss,0,3,1,57,1,122,0,1,2202

@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-08",
+  "scope": "NIDS/HIDS/WEB directory organization; locked models unchanged",
+  "binary_source": "NF_then_Farm43",
+  "threshold": 0.8190640807151794,
+  "artifact_sha256": "78f0140ed8ba4d113dd7f6e69b1dac47abeeb1a7e5943c63e5248a4a3e430568",
+  "original_A_weights_preserved": true,
+  "retraining_performed": false,
+  "september_replay_rows": 198968,
+  "saved_confusion_reproduced": true,
+  "python_tests_passed": 151,
+  "web_test_groups_passed": 17,
+  "harness_groups_passed": 14,
+  "browser": "Previous UI verification retained; this change relocates files without changing UI behavior",
+  "max_python_js_score_error": 5.960464477539063e-08,
+  "type_scope": "A reference only; not validated on Farm/adapted gate",
+  "notion_updated": false,
+  "public_site_deployed": false,
+  "model_package": "Current browser artifact included; Python CLI still needs original A ZIP for preprocessor/type",
+  "clean_archive_tests": {
+    "web_groups": 17,
+    "python_tests": 151,
+    "contracts": "passed",
+    "source_commit": "pre-commit staged directory migration (397 paths)",
+    "no_ignored_local_dependencies": true
+  },
+  "readme_folder_summaries": 42,
+  "markdown_local_links_checked": 297
+}
