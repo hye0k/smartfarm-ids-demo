@@ -1,0 +1,29 @@
+{
+  "rows": 172800,
+  "fields": [
+    "Timestamp",
+    "WaterLevel",
+    "WaterPumpToTank",
+    "WaterPumpFromTank",
+    "WaterTemperature",
+    "Ec",
+    "Tds",
+    "LightIntensity",
+    "Humidity",
+    "Temperature",
+    "HeatIndex",
+    "AirQuality",
+    "SoilHumidity1",
+    "SoilHumidity2",
+    "Light",
+    "Class"
+  ],
+  "class_counts": {
+    "Normal": 156252,
+    "Attack": 16548
+  },
+  "first_timestamp": "14.6.2024 2:0:0",
+  "last_timestamp": "16.6.2024 1:59:59",
+  "bytes": 17998501,
+  "sha256": "ca19bccb1f6429786fbeca3d8397d574337d3f341197487735dd2d7d922cca1e"
+}

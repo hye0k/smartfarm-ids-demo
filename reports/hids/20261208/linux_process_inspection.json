@@ -1,0 +1,40 @@
+{
+  "rows": 90112,
+  "fields": [
+    "PID",
+    "TRUN",
+    "TSLPI",
+    "TSLPU",
+    "POLI",
+    "NICE",
+    "PRI",
+    "RTPR",
+    "CPUNR",
+    "Status",
+    "EXC",
+    "State",
+    "CPU",
+    "CMD",
+    "label",
+    "type"
+  ],
+  "label_counts": {
+    "1": 60112,
+    "0": 30000
+  },
+  "type_counts": {
+    "dos": 10000,
+    "ddos": 10000,
+    "injection": 10000,
+    "mitm": 112,
+    "normal": 30000,
+    "password": 10000,
+    "scanning": 10000,
+    "xss": 10000
+  },
+  "bytes": 4900281,
+  "sha256": "63a878f944bea1d3347da7335833738d3e616fe3db41157330d3bb0dc3f23f7e",
+  "source_type": "third_party_mirror",
+  "official_byte_identity_verified": false,
+  "team_used_file_identity_verified": false
+}

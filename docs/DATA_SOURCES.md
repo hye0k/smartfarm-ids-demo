@@ -1,5 +1,27 @@
 # 데이터 수집 — 원본·가공·현재 사용 위치
 
+## HIDS 원본 자료 확보 현황
+확인 기준: 2026-12-08. 팀이 보고한 E1·E2의 원본 출처를 조사하고 아래 CSV를 별도 보관했다. 기존 NIDS 배포본과 학습·평가 분할은 변경하지 않았다.
+
+| 구분 | 확보한 자료 | 크기·라벨 | 용도·주의 |
+| --- | --- | --- | --- |
+| E1 호스트 | Train_Test_Linux_process.mirror.csv | 90,112행·16열. normal 30,000, 공격 60,112 | Linux 프로세스 관측의 입력 구조 확인. 제3자 미러이며 공식 원본·팀 사용본과 바이트 일치는 미확인 |
+| E2 설비 | Smart-Farm-IDS.csv | 172,800행·16열. Normal 156,252, Attack 16,548 | 센서·구동기 관측 구조 확인. 저자 저장소에서 확보했으나 팀 사용본과 일치는 미확인 |
+
+E1 공식 출처는 [UNSW ToN_IoT](https://research.unsw.edu.au/projects/toniot-datasets)다. 공식 다운로드의 접근이 되지 않아 [공개 미러](https://huggingface.co/datasets/SilverDragon9/UNSW_TON-IoT_Train_Test_OS_Datasets/tree/main)에서 별도 이름으로 받았다. 원본 이용 조건과 논문 인용은 UNSW 안내를 따른다. 관련 논문은 [Data Analytics-enabled Intrusion Detection: Evaluations of ToN_IoT Linux Datasets](https://arxiv.org/abs/2010.08521)다.
+
+E2는 [저자 GitHub](https://github.com/kadirileri/Smart-Farm-IDS)의 CSV다. 저장소는 CC BY 4.0을 안내한다. 관련 논문은 [A Hybrid Feature Selection Method for Anomaly Detection Using Shallow and Deep ANN Classifiers in Smart Farming](https://doi.org/10.1177/18761364251359885)다.
+
+| 자료 | 실제 열 | 해석 범위 |
+| --- | --- | --- |
+| E1 | PID, TRUN, TSLPI, TSLPU, POLI, NICE, PRI, RTPR, CPUNR, Status, EXC, State, CPU, CMD, label, type | 프로세스·CPU·상태 정보. 로그인 기록이나 절대 Timestamp는 없음 |
+| E2 | Timestamp, WaterLevel, WaterPumpToTank, WaterPumpFromTank, WaterTemperature, Ec, Tds, LightIntensity, Humidity, Temperature, HeatIndex, AirQuality, SoilHumidity1, SoilHumidity2, Light, Class | 센서·구동기 14개 값과 시간·정답. Attack이라는 라벨만으로 공격 원인·고장 여부를 확정하지 않음 |
+
+현재는 원본 CSV와 열·행 수·라벨 분포·SHA256 검사 기록을 확보한 단계다. 새 전처리, 피처 선택, 재분할, 재학습은 수행하지 않았다. label·type·Class는 정답이며 모델 입력과 분리해야 한다. Timestamp와 PID 등의 사용 여부도 팀 모델 명세를 확인한 뒤 결정한다.
+
+로컬 보관: output/hids_sources_20261208/. README와 inspection JSON에 출처·체크섬·한계를 기록했다. 큰 CSV는 GitHub에 추가하지 않고 출처와 검사 기록을 공유한다. HIDS 실행 모델·저장 전처리·입력 명세는 팀원 인계 후 대조한다.
+
+
 현재 운영 모델은 **역할 A 단독**이며 B는 연구 기록이다. [A 실행 안내](NIDS_ROLE_A.md).
 
 현재 NIDS는 **NF 개발 자료로 모델을 만들고, Farm 외부 자료로 다른 환경의 성능을 확인**한다. 새 병렬 관측 구조 때문에 기존 모델이나 데이터를 다시 가공하지 않는다. HIDS 공통 데이터 배포·개발 안내는 제거하고 인계 대기 상태로 둔다. NIDS 데이터·분할은 유지한다.
