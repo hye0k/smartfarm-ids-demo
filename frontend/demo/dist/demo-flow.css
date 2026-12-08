@@ -7,3 +7,5 @@
 .demo-log-record{padding:14px;border-bottom:1px solid #e0e9e4}.demo-log-record strong,.demo-log-record small{display:block;overflow-wrap:anywhere}
 .demo-log-record small{color:#798c83;font-size:12px;margin-top:5px}.demo-log-record pre{font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 0;color:#37584a}
 @media(max-width:900px){.demo-log-columns{grid-template-columns:1fr}.demo-log-scroll{max-height:220px}}
+
+.ids-channel-filter{margin-top:24px}.ids-channel-filter button{font-weight:700;min-width:130px}

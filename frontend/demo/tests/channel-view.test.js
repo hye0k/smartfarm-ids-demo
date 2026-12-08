@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {channelState,channelResults,channelThreshold} from '../dist/channel-view.js';
+const both={observation:{nids:{},hids:{}},threshold:.5,records:[{status:'ok',attack_score:.2}],hids_result:{status:'ok',attack_score:.8,threshold:.7}};
+const host={observation:{hids:{}},records:[{status:'unavailable',attack_score:null}],hids_result:{status:'ok',attack_score:.1,threshold:.7}};
+const warmup={observation:{equipment:{}},records:[{status:'unavailable',attack_score:null}],equipment_result:{status:'unavailable',attack_score:null,threshold:.8}};
+const equip={observation:{equipment:{}},records:[{status:'unavailable',attack_score:null}],equipment_result:{status:'ok',attack_score:.8,threshold:.8}};
+const all=[both,host,warmup,equip];
+assert.equal(channelState(both,'nids'),'clear');assert.equal(channelState(both,'hids'),'alert');
+assert.deepEqual(channelResults(all,'nids'),[both]);
+assert.deepEqual(channelResults(all,'hids','alert'),[both]);assert.deepEqual(channelResults(all,'hids','clear'),[host]);
+assert.deepEqual(channelResults(all,'equipment','held'),[warmup]);assert.deepEqual(channelResults(all,'equipment','alert'),[equip]);
+assert.equal(channelThreshold(both,'hids'),.7);assert.equal(channelResults(all,'nids','held').length,0,'host-only rows must not inflate NIDS held count');
+assert.equal(channelResults(all,'equipment','clear').length,0);assert.throws(()=>channelState(both,'unknown'));
+console.log('PASS IDS-specific input scope, conflicting verdicts, threshold boundaries and warmup/state filtering');

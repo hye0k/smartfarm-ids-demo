@@ -5,10 +5,11 @@ import {kstInputToISO,filterObservationTime,channelLogs,observationTimeLabel} fr
 import {downloadReportPDF} from './report-pdf.js';
 import {renderReportDocument} from './report-layout.js';
 import {analyzeHIDS,hidsText,hidsSummary} from './hids-runtime.js?v=hids-final-v2';
+import {CHANNEL_LABELS,channelRow,channelThreshold,channelState,channelResults} from './channel-view.js';
 const $=s=>document.querySelector(s);
 const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const stateText={alert:'공격 의심',clear:'경보 없음',held:'미실행·보류'};
-let input=[],results=[],filename='',worker=null,busy=false,sequence=0,filter='all',selected=null,timeRange={start:null,end:null};
+let input=[],results=[],filename='',worker=null,busy=false,sequence=0,filter='all',channel='nids',selected=null,timeRange={start:null,end:null};
 const hash=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))),n=>n.toString(16).padStart(2,'0')).join('');
 function status(text,error=false){$('#live-status').textContent=text;$('#live-status').classList.toggle('input-error',error);}
 function save(value,name){const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));const a=make('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
@@ -56,7 +57,7 @@ async function analyzeLoaded(){
  }
  results=next;filter='all';selected=null;timeRange={start:null,end:null};$('#time-start').value='';$('#time-end').value='';busy=false;$('#live-results').replaceChildren();render();controls();
  for(const r of results)window.dispatchEvent(new CustomEvent('nids-live-result',{detail:r}));
- if(results.length)select(results[0]);
+ const first=channelResults(visibleResults(),channel,filter)[0];if(first)select(first);
  status(`처리 완료 · ${results.length}건 · ${(performance.now()-started).toFixed(0)}ms${errorCount?' · 실행 오류 '+errorCount+'건 (보류로 보존)':''}`);
  $('#analysis-board').focus({preventScroll:true});$('#analysis-board').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
 }
@@ -64,29 +65,44 @@ $('#live-run').addEventListener('click',analyzeLoaded);
 function select(r){selected=r.observation.observation_id+'|'+r.observation.device_id;window.dispatchEvent(new CustomEvent('nids-record-selected',{detail:r}));for(const tr of $('#analysis-rows').children)tr.classList.toggle('active',tr.dataset.key===selected);$('#selected-record-label').textContent=r.observation.observation_id;}
 function visibleResults(){return filterObservationTime(results,timeRange);}
 function chart(list){
+ const label=CHANNEL_LABELS[channel];$('#channel-chart-title').textContent='관측 시각별 '+label+' 점수';
  const root=$('#analysis-timeline');root.replaceChildren();
- const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 900 180');svg.setAttribute('role','img');svg.setAttribute('aria-label','관측 시각별 NIDS 공격 점수. 각 점은 개별 관측이며 연속선으로 연결하지 않습니다.');
- if(!list.length){root.append(make('p','선택한 시간대에 관측이 없습니다. 빈 구간을 정상으로 해석하지 않습니다.'));return;}
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 900 180');svg.setAttribute('role','img');svg.setAttribute('aria-label','관측 시각별 '+label+' 공격 점수. 각 점은 개별 관측이며 연속선으로 연결하지 않습니다.');
+ if(!list.length){root.append(make('p','선택한 IDS·시간·상태에 해당하는 관측이 없습니다. 빈 구간은 정상 판정이 아닙니다.'));return;}
  const times=list.map(r=>Date.parse(r.observation.observed_at)),min=Math.min(...times),max=Math.max(...times);
  const line=(x1,y1,x2,y2,color)=>{const n=document.createElementNS(ns,'line');for(const [k,v] of Object.entries({x1,y1,x2,y2,stroke:color}))n.setAttribute(k,v);svg.append(n);};
  line(48,15,48,140,'#b7cec2');line(48,140,875,140,'#b7cec2');
  const text=(x,y,label)=>{const n=document.createElementNS(ns,'text');n.setAttribute('x',x);n.setAttribute('y',y);n.setAttribute('font-size','13');n.setAttribute('fill','#526c63');n.textContent=label;svg.append(n);};
  for(const score of [0,.5,1])text(8,143-score*120,String(score));
- const thresholds=[...new Set(list.filter(r=>r.records[0].status==='ok').map(r=>r.threshold))];if(thresholds.length===1){const y=140-thresholds[0]*120;line(48,y,875,y,'#b9842a');text(650,y-6,'경보 기준 '+thresholds[0].toFixed(3));}
- list.forEach((r,i)=>{const state=recordState(r),row=r.records[0],p=document.createElementNS(ns,'circle'),x=max===min?460:48+(times[i]-min)/(max-min)*827,y=state==='held'?160:140-row.attack_score*120;p.setAttribute('cx',x);p.setAttribute('cy',y);p.setAttribute('r',6);p.setAttribute('fill',state==='alert'?'#b93e32':state==='held'?'#b9842a':'#24765a');p.setAttribute('tabindex','0');p.setAttribute('role','button');p.classList.add('chart-point');const label=`${r.observation.observed_at} ${r.observation.device_id} ${stateText[state]} ${row.attack_score??'점수 없음'}`;p.setAttribute('aria-label',label);const title=document.createElementNS(ns,'title');title.textContent=label;p.append(title);p.addEventListener('click',()=>select(r));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(r);}});svg.append(p);});
+ const thresholds=[...new Set(list.filter(r=>channelState(r,channel)!=='held').map(r=>channelThreshold(r,channel)))];if(thresholds.length===1){const y=140-thresholds[0]*120;line(48,y,875,y,'#b9842a');text(650,y-6,'경보 기준 '+thresholds[0].toFixed(3));}
+ list.forEach((r,i)=>{const state=channelState(r,channel),row=channelRow(r,channel),p=document.createElementNS(ns,'circle'),x=max===min?460:48+(times[i]-min)/(max-min)*827,y=state==='held'?160:140-row.attack_score*120;p.setAttribute('cx',x);p.setAttribute('cy',y);p.setAttribute('r',6);p.setAttribute('fill',state==='alert'?'#b93e32':state==='held'?'#b9842a':'#24765a');p.setAttribute('tabindex','0');p.setAttribute('role','button');p.classList.add('chart-point');const label=`${r.observation.observed_at} ${r.observation.device_id} ${stateText[state]} ${row.attack_score??'점수 없음'}`;p.setAttribute('aria-label',label);const title=document.createElementNS(ns,'title');title.textContent=label;p.append(title);p.addEventListener('click',()=>select(r));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(r);}});svg.append(p);});
  const clock=t=>new Date(t).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});text(48,178,clock(min));if(max!==min)text(720,178,clock(max));
  root.append(svg,make('p','가로축: 관측 시각(KST). 빨강: 공격 의심 · 초록: 경보 없음 · 주황: 미실행·보류. 점수는 사고 확률이 아닙니다. 같은 위치의 점은 겹칠 수 있으므로 아래 표에서 전체 기록을 확인하세요.'));
 }
 function render(){
  const list=visibleResults(),s=summarizeRecords(list);$('#analysis-board').hidden=!results.length;$('#analysis-file').textContent=results[0]?.filename??'';$('#analysis-period').textContent=`선택 ${s.count}/${results.length}건 · 관측 범위 ${s.first??"없음"} ~ ${s.last??"없음"} · 장치 ${s.devices}개 · 가상 표시 ${s.synthetic}건`;
- const metrics=$('#analysis-summary');metrics.replaceChildren();for(const [value,label,cls] of [[s.count,'분석 요청',''],[s.alerts,'NIDS 공격 의심','alert'],[s.clear,'NIDS 경보 없음',''],[s.held,'NIDS 미실행·보류','held']]){const box=make('div',undefined,cls);box.append(make('strong',String(value)),make('span',label));metrics.append(box);}for(const [key,label] of [['hids','E1 호스트'],['equipment','E2 설비']]){const v=hidsSummary(list,key),box=make('div');box.append(make('strong',String(v.alerts)),make('span',label+' 공격 의심 · 분석 '+v.scored+'/'+v.provided+'건'));metrics.append(box);}chart(list);renderRows();renderLogs(list);$('#time-status').textContent=`현재 시간 선택: ${timeRange.start??'처음부터'} ~ ${timeRange.end??'끝까지'} · ${list.length}건. 보고서·JSON도 이 시간대로 저장합니다.`;for(const n of document.querySelectorAll('#analysis-report,#analysis-json,#live-download'))n.disabled=busy||!list.length;
+ const metrics=$('#analysis-summary');metrics.replaceChildren();for(const [value,label,cls] of [[s.count,'분석 요청',''],[s.alerts,'NIDS 공격 의심','alert'],[s.clear,'NIDS 경보 없음',''],[s.held,'NIDS 미실행·보류','held']]){const box=make('div',undefined,cls);box.append(make('strong',String(value)),make('span',label));metrics.append(box);}for(const [key,label] of [['hids','E1 호스트'],['equipment','E2 설비']]){const v=hidsSummary(list,key),box=make('div');box.append(make('strong',String(v.alerts)),make('span',label+' 공격 의심 · 분석 '+v.scored+'/'+v.provided+'건'));metrics.append(box);}renderChannel();renderLogs(list);$('#time-status').textContent=`현재 시간 선택: ${timeRange.start??'처음부터'} ~ ${timeRange.end??'끝까지'} · ${list.length}건. 보고서·JSON도 이 시간대로 저장합니다.`;for(const n of document.querySelectorAll('#analysis-report,#analysis-json,#live-download'))n.disabled=busy||!list.length;
 }
 function renderRows(){
- const root=$('#analysis-rows');root.replaceChildren();for(const r of [...visibleResults()].sort((a,b)=>Date.parse(a.observation.observed_at)-Date.parse(b.observation.observed_at))){const state=recordState(r);if(filter!=='all'&&filter!==state)continue;const o=r.observation,row=r.records[0],tr=make('tr');tr.dataset.key=o.observation_id+'|'+o.device_id;tr.classList.toggle('active',tr.dataset.key===selected);
+ const root=$('#analysis-rows');root.replaceChildren();for(const r of [...channelResults(visibleResults(),channel,filter)].sort((a,b)=>Date.parse(a.observation.observed_at)-Date.parse(b.observation.observed_at))){const state=channelState(r,channel);const o=r.observation,row=channelRow(r,channel),tr=make('tr');tr.dataset.key=o.observation_id+'|'+o.device_id;tr.classList.toggle('active',tr.dataset.key===selected);
   tr.append(make('td',o.observed_at),make('td',DEVICES[deviceKey(o.device_id)].name));const td=make('td'),badge=make('span',stateText[state],'state-badge '+state);td.append(badge);tr.append(td,make('td',row.attack_score?.toFixed(4)??'—'),make('td',row.attack_type??'—'),make('td',o.reference_label?.scenario??o.target?.attack_fine??'미제공'),make('td',hidsText(r.hids_result)),make('td',hidsText(r.equipment_result)));const action=make('td'),b=make('button',o.observation_id);b.type='button';b.addEventListener('click',()=>{select(r);$('#results').scrollIntoView({behavior:'smooth',block:'start'});});action.append(b);tr.append(action);root.append(tr);
  }if(!root.children.length){const tr=make('tr'),td=make('td','해당하는 기록이 없습니다.');td.colSpan=9;tr.append(td);root.append(tr);}for(const b of document.querySelectorAll('[data-record-filter]'))b.setAttribute('aria-pressed',String(b.dataset.recordFilter===filter));
 }
-for(const b of document.querySelectorAll('[data-record-filter]'))b.addEventListener('click',()=>{filter=b.dataset.recordFilter;renderRows();});
+for(const b of document.querySelectorAll('[data-record-filter]'))b.addEventListener('click',()=>{filter=b.dataset.recordFilter;renderChannel();});
+function renderChannel(){
+ const list=channelResults(visibleResults(),channel,filter),label=CHANNEL_LABELS[channel];
+ for(const b of document.querySelectorAll('[data-ids-channel]'))b.setAttribute('aria-pressed',String(b.dataset.idsChannel===channel));
+ $('#channel-result-heading').textContent=label+' 결과';
+ $('#channel-view-note').textContent=label+' 입력이 있는 기록 '+channelResults(visibleResults(),channel).length+'건 중 '+list.length+'건 표시 · 상태 필터는 선택한 IDS의 판정 기준입니다. 보고서는 선택 시간대의 세 IDS 결과를 모두 포함합니다.';
+ $('#record-status-filter').setAttribute('aria-label',label+' 결과 필터');
+ chart(list);renderRows();
+ if(list.length&&!list.some(r=>r.observation.observation_id+'|'+r.observation.device_id===selected))select(list[0]);
+ if(!list.length){selected=null;$('#selected-record-label').textContent='';window.dispatchEvent(new Event('nids-selection-cleared'));}
+}
+for(const b of document.querySelectorAll('[data-ids-channel]'))b.addEventListener('click',()=>{
+ channel=b.dataset.idsChannel;filter='all';renderChannel();
+ const list=channelResults(visibleResults(),channel);if(list.length)select(list[0]);
+});
 function exportValue(){return {contract_version:'record-analysis-session-v1',filename:results[0]?.filename,time_selection:timeRange,total_file_records:results.length,summary:summarizeRecords(visibleResults()),model_policy:'binary A; attack type A; B research-only',hids_model_connected:true,equipment_model_connected:true,records:visibleResults()};}
 for(const id of ['#live-download','#analysis-json'])$(id).addEventListener('click',()=>{if(results.length)save(exportValue(),'smartfarm-record-analysis.json');});
 $('#analysis-report').addEventListener('click',()=>{
@@ -110,7 +126,7 @@ function renderLogs(list){
 }
 function updateTime(range){
  filterObservationTime(results,range);timeRange=range;render();
- const view=visibleResults();if(!view.some(r=>r.observation.observation_id+'|'+r.observation.device_id===selected)){if(view.length)select(view[0]);else{selected=null;$('#selected-record-label').textContent='';window.dispatchEvent(new Event('nids-selection-cleared'));}}
+ const view=channelResults(visibleResults(),channel,filter);if(!view.some(r=>r.observation.observation_id+'|'+r.observation.device_id===selected)){if(view.length)select(view[0]);else{selected=null;$('#selected-record-label').textContent='';window.dispatchEvent(new Event('nids-selection-cleared'));}}
 }
 $('#time-range-form').addEventListener('submit',e=>{e.preventDefault();try{const next={start:kstInputToISO($('#time-start').value),end:kstInputToISO($('#time-end').value)};updateTime(next);$('#time-status').classList.remove('input-error');}catch(err){$('#time-status').textContent=err.message+' 기존 시간 선택은 유지합니다.';$('#time-status').classList.add('input-error');}});
 $('#time-clear').addEventListener('click',()=>{$('#time-start').value='';$('#time-end').value='';updateTime({start:null,end:null});$('#time-status').classList.remove('input-error');});
