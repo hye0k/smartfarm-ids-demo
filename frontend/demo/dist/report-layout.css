@@ -1,0 +1,26 @@
+/* Document layout shared by single, batch and monitoring reports. */
+#report-dialog,#analysis-report-dialog{max-width:1080px;width:94vw}
+#report-dialog .dialog-body,#analysis-report-dialog .dialog-body{background:#eef1f2;padding:24px}
+.report-document{box-sizing:border-box;width:100%;min-width:0;max-width:920px;margin:auto;background:white;padding:44px 48px;color:#243b45;box-shadow:0 2px 12px #16333b12;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+.report-masthead{display:grid;grid-template-columns:1fr auto;gap:12px;border-bottom:3px solid #244b57;padding-bottom:23px;margin-bottom:22px}
+.report-brand{font-size:12px;letter-spacing:1.2px;font-weight:700;color:#32675c}.report-id{font:12px/1.6 Consolas,monospace;color:#71818a}
+.report-masthead h1{grid-column:1/-1;margin:10px 0 0;font-size:30px;line-height:1.5;letter-spacing:-.7px;color:#203f4a}.report-subtitle{grid-column:1/-1;margin:0!important;color:#607781;font-size:14px!important}
+.report-meta{display:grid;grid-template-columns:1fr 1fr;border:1px solid #dbe2e5;background:#f7f9fa;margin-bottom:22px}
+.report-document .report-meta p{margin:0!important;padding:10px 13px;border-bottom:1px solid #e4e9ec;font-size:12px!important;line-height:1.8!important;overflow-wrap:anywhere}
+.report-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #dbe2e5;border-bottom:1px solid #dbe2e5;margin:22px 0 30px}
+.report-document .report-metrics p{margin:0!important;padding:16px 12px;border-right:1px solid #dbe2e5;line-height:1.5!important}
+.report-metrics strong{display:block;font-size:27px;color:#214c54}.report-metrics span{display:block;font-size:12px;color:#607781;margin-top:5px}
+.report-document .report-section{padding:20px 0 15px;border:0!important;border-bottom:1px solid #e1e7ea!important;border-radius:0!important;margin:0!important;break-inside:auto}
+.report-document .report-section h3,.report-document .report-section summary{font-size:18px!important;color:#244b57;margin:0 0 13px!important;line-height:1.6;font-weight:700;break-after:avoid}
+.report-document .report-section p{font-size:14px!important;line-height:1.9!important;margin:8px 0!important;overflow-wrap:anywhere}
+.report-document .report-section.alert{background:linear-gradient(90deg,#fdf3ef,white);padding-left:14px;border-left:3px solid #b36149!important}
+.report-document .report-section.warning{background:#fffbf2;padding-left:14px;border-left:3px solid #b58a43!important}
+.report-document details p{font:12px/1.85 Consolas,"Malgun Gothic",monospace!important;color:#526a73}
+.report-table-wrap{overflow-x:auto;margin:14px 0}.report-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px;line-height:1.7}
+.report-table th,.report-table td{border:1px solid #dbe2e5;padding:9px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere;white-space:pre-line}.report-table th{background:#edf2f4;color:#244b57;font-weight:700}.report-table tr:nth-child(even) td{background:#fafbfc}.report-table thead{display:table-header-group}.report-table tr{break-inside:avoid}
+.report-signoff{display:block!important;margin:26px 0 0!important;padding:17px 0 0!important;border-top:2px solid #244b57!important;font-size:12px;color:#607781}
+.report-document .report-signoff p{font-size:12px!important;line-height:1.8!important;margin:5px 0!important}
+@media(max-width:700px){#report-dialog .dialog-body,#analysis-report-dialog .dialog-body{padding:10px}.report-document{padding:22px 18px}.report-masthead{grid-template-columns:1fr}.report-id{grid-column:1}.report-masthead h1{font-size:24px}.report-meta{grid-template-columns:1fr}.report-metrics{grid-template-columns:1fr 1fr}.report-table{min-width:650px}}
+@page{size:A4;margin:15mm}
+@media print{body>dialog:not([open]){display:none!important}body>dialog[open]{position:static!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;border:0!important;box-shadow:none!important}dialog[open] .dialog-header,dialog[open] .dialog-footer{display:none!important}dialog[open] .dialog-body{padding:0!important;overflow:visible!important;background:white!important;max-height:none!important}.report-document{padding:0!important;max-width:none!important;box-shadow:none!important}.report-table-wrap{overflow:visible}.report-table{min-width:0;font-size:9px}.report-document details{display:block}.report-document details>*{display:block!important}.report-section h3{break-after:avoid}.report-signoff{break-inside:avoid}}
+

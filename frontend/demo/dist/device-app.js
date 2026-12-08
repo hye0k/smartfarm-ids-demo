@@ -6,6 +6,7 @@ import {summarizeLiveNIDS} from './live-map.js';
 import {attachMapWiring} from './map-wiring.js';
 import {downloadReportPDF} from './report-pdf.js';
 import {renderLiveReport} from './plain-report.js';
+import {frameExistingReport} from './report-layout.js';
 import {createMonitor,nidsState,monitoringSections} from './monitoring.js';
 const $=s=>document.querySelector(s);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -135,7 +136,7 @@ $('#report-button').addEventListener('click',()=>{
  }else{
   for(const section of parallelReportSections(current.value)){const box=el('section',undefined,'report-block');box.append(el('h3',section.title));for(const text of section.paragraphs)box.append(el('p',text));p.append(box);}
  }
- if(current.kind!=='live')p.append(el('p','자동 공격·차단·센서 고장 원인 진단은 수행하지 않습니다. 두 IDS 점수는 합산하지 않습니다.'));$('#report-dialog').showModal();
+ if(current.kind!=='live'){p.append(el('p','자동 공격·차단·센서 고장 원인 진단은 수행하지 않습니다. 두 IDS 점수는 합산하지 않습니다.'));frameExistingReport(p,current.kind==='monitoring'?'모니터링 기록 보고서':current.kind==='demo'?'시나리오 관측 설계 보고서':'IDS 실행 결과 보고서');}$('#report-dialog').showModal();
 });
 $('#close-report').addEventListener('click',()=>$('#report-dialog').close());$('#print-button').addEventListener('click',()=>window.print());
 $('#pdf-download').addEventListener('click',async()=>{const b=$('#pdf-download'),message=$('#pdf-status');b.disabled=true;message.textContent='PDF를 생성하고 있습니다…';try{await downloadReportPDF($('#report-content'));message.textContent='PDF 파일을 내려받았습니다.';}catch(err){message.textContent='PDF 저장 실패: '+err.message;}finally{b.disabled=false;}});

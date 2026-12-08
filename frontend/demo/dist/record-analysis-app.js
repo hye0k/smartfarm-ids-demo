@@ -3,6 +3,7 @@ import {deviceKey} from './single-observation.js';
 import {parseRecordFile,recordState,summarizeRecords,analysisReportSections} from './record-analysis.js';
 import {kstInputToISO,filterObservationTime,channelLogs,observationTimeLabel} from './record-logs.js';
 import {downloadReportPDF} from './report-pdf.js';
+import {renderReportDocument} from './report-layout.js';
 const $=s=>document.querySelector(s);
 const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const stateText={alert:'공격 의심',clear:'경보 없음',held:'미실행·보류'};
@@ -86,7 +87,12 @@ function renderRows(){
 for(const b of document.querySelectorAll('[data-record-filter]'))b.addEventListener('click',()=>{filter=b.dataset.recordFilter;renderRows();});
 function exportValue(){return {contract_version:'record-analysis-session-v1',filename:results[0]?.filename,time_selection:timeRange,total_file_records:results.length,summary:summarizeRecords(visibleResults()),model_policy:'binary A; attack type A; B research-only',hids_model_connected:false,equipment_model_connected:false,records:visibleResults()};}
 for(const id of ['#live-download','#analysis-json'])$(id).addEventListener('click',()=>{if(results.length)save(exportValue(),'smartfarm-record-analysis.json');});
-$('#analysis-report').addEventListener('click',()=>{if(!visibleResults().length)return;const root=$('#analysis-report-content');root.replaceChildren();for(const section of analysisReportSections(visibleResults(),results[0].filename,timeRange)){const box=make('section');box.append(make('h3',section.title));for(const p of section.paragraphs)box.append(make('p',p));root.append(box);}$('#analysis-report-status').textContent='';$('#analysis-report-dialog').showModal();});
+$('#analysis-report').addEventListener('click',()=>{
+ const list=visibleResults();if(!list.length)return;const s=summarizeRecords(list);
+ const sections=analysisReportSections(list,results[0].filename,timeRange).map(section=>section.title!=='관측별 결과'?section:{title:section.title,paragraphs:['시간순으로 정렬한 개별 결과입니다. 경보 건수는 정확도나 실제 사고 건수가 아닙니다.'],table:{columns:['관측 시각 / ID','장치','NIDS 판정','점수','추정 유형','참조 시나리오'],weights:[2.5,1.2,1.3,1,1.1,1.4],rows:[...list].sort((a,b)=>Date.parse(a.observation.observed_at)-Date.parse(b.observation.observed_at)).map(r=>[r.observation.observed_at+'\n'+r.observation.observation_id,r.observation.device_id,stateText[recordState(r)]+(r.records[0].reason?'\n'+r.records[0].reason:''),r.records[0].attack_score?.toFixed(6)??'—',r.records[0].attack_type??'—',r.observation.reference_label?.scenario??r.observation.target?.attack_fine??'미제공'])}});
+ renderReportDocument($('#analysis-report-content'),{title:'관측 기록 분석 보고서',subtitle:'선택한 기록과 시간 범위에 대한 분석 결과',meta:[['입력 파일',results[0].filename],['관측 장치',s.devices+'개'],['관측 시작',s.first??'없음'],['관측 종료',s.last??'없음']],metrics:[['분석 요청',s.count+'건'],['공격 의심',s.alerts+'건'],['경보 없음',s.clear+'건'],['미실행·보류',s.held+'건']],sections});
+ $('#analysis-report-status').textContent='';$('#analysis-report-dialog').showModal();
+});
 $('#analysis-report-close').addEventListener('click',()=>$('#analysis-report-dialog').close());
 $('#analysis-report-json').addEventListener('click',()=>save(exportValue(),'smartfarm-record-analysis.json'));
 $('#analysis-report-pdf').addEventListener('click',async()=>{const b=$('#analysis-report-pdf');b.disabled=true;$('#analysis-report-status').textContent='PDF 생성 중…';try{await downloadReportPDF($('#analysis-report-content'));$('#analysis-report-status').textContent='PDF를 저장했습니다.';}catch(e){$('#analysis-report-status').textContent='저장 실패: '+e.message;}finally{b.disabled=false;}});

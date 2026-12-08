@@ -1,4 +1,5 @@
 import {DEVICES} from './devices.js';
+import {renderReportDocument} from './report-layout.js';
 const types={Normal:'정상으로 가정',ddos:'DDoS · 분산 서비스 거부',dos:'DoS · 서비스 거부',scanning:'Scanning · 서비스 탐색',password:'Password · 인증 시도 공격',backdoor:'Backdoor · 비인가 원격 접근',injection:'Injection · 입력값 악용',xss:'XSS · 악성 스크립트',mitm:'MITM · 중간 경로 개입',ransomware:'Ransomware · 랜섬웨어 관련 통신'};
 const definitions={ddos:'여러 출발지의 통신으로 서비스를 방해하는 공격 범주입니다. 이 플로우 하나로 여러 출발지의 존재를 확인한 것은 아닙니다.',dos:'서비스 이용을 방해하는 공격 범주입니다. 실제 서비스가 중단됐는지는 운영 기록으로 확인해야 합니다.',scanning:'접속 가능한 서비스나 대상을 탐색하는 공격 범주입니다. 현재 입력에는 IP·포트 목록이 없어 탐색 전체를 재구성하지 못합니다.',password:'계정 인증을 반복 시도하는 공격 범주입니다. 비밀번호 내용이나 로그인 성공 여부는 이 입력으로 확인하지 못합니다.',backdoor:'허가되지 않은 원격 접근과 관련된 공격 범주입니다. 실제 악성 프로그램 실행을 확인한 결과는 아닙니다.',injection:'비정상 입력으로 서비스 동작을 바꾸려는 공격 범주입니다. 모델은 통신 수치를 분석하며 실제 명령·SQL 내용은 읽지 않습니다.',xss:'웹 화면에 악성 스크립트를 넣는 공격 범주입니다. 현재 모델에는 스크립트 내용이 입력되지 않습니다.',mitm:'통신 중간에 개입하는 공격 범주입니다. 실제 내용 변조나 통신 무결성을 검증한 결과는 아닙니다.',ransomware:'랜섬웨어와 관련해 라벨이 붙은 통신 범주입니다. 파일 암호화나 감염 사실을 확인한 것은 아닙니다.'};
 const displayType=v=>types[v]??String(v??'유형 미제공');
@@ -50,8 +51,6 @@ export function liveReportSections(result){
  return {device,verdict,sections};
 }
 export function renderLiveReport(container,result){
- const report=liveReportSections(result),make=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n;};
- container.append(make('p',report.device+' · 네트워크 관측 보고서'));
- for(const section of report.sections){const box=document.createElement(section.technical?'details':'section');box.className='plain-report-section '+section.tone;
-  box.append(make(section.technical?'summary':'h3',section.title));for(const text of section.paragraphs)box.append(make('p',text));container.append(box);}
+ const report=liveReportSections(result),obs=result.observation??{},row=result.records[0];
+ renderReportDocument(container,{title:'개별 관측 분석 보고서',subtitle:'네트워크 관측에 대한 모델 결과와 추가 확인 사항',meta:[['분석 대상',report.device],['관측 ID',obs.observation_id??row.row_id],['관측 시각',obs.observed_at],['입력 파일',result.filename??'미제공']],metrics:[['분석 관측','1건'],['NIDS 판정',report.verdict],['호스트 E1','미분석'],['설비 E2','미분석']],sections:report.sections});
 }

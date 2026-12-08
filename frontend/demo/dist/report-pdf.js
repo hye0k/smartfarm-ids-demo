@@ -12,20 +12,56 @@ export function imagePagesPDF(images){
 export function wrapLine(text,measure,maxWidth){
  const lines=[];let line='';for(const character of text){if(character==='\n'){lines.push(line);line='';continue;}if(line&&measure(line+character)>maxWidth){lines.push(line);line=character;}else line+=character;}if(line)lines.push(line);return lines.length?lines:[''];
 }
+export function layoutReportBlocks(blocks,measure,{width=794,height=1123,margin=54}={}){
+ const bottom=height-68,bodyWidth=width-margin*2,pages=[[]];let y=130,tableHead=null;
+ const next=()=>{pages.push([]);y=108;};const push=row=>{pages.at(-1).push({...row,y});y+=row.height;};
+ const rowShape=b=>{const weights=b.weights?.length===b.cells.length?b.weights:b.cells.map(()=>1),sum=weights.reduce((a,b)=>a+b,0),widths=weights.map(w=>bodyWidth*w/sum),size=b.kind==='tableHead'?11:10.5;const cells=b.cells.map((text,i)=>({lines:wrapLine(String(text),t=>measure(t,size,b.kind==='tableHead'),widths[i]-14)}));return {...b,size,widths,cells,height:Math.max(...cells.map(c=>c.lines.length))*16+16};};
+ const newTablePage=()=>{next();if(tableHead)push(tableHead);};
+ for(const b of blocks){
+  if(b.kind==='tableHead'){tableHead=rowShape(b);if(y+tableHead.height+48>bottom)next();push(tableHead);continue;}
+  if(b.kind==='tableRow'){
+   const row=rowShape(b),maxLines=Math.max(...row.cells.map(c=>c.lines.length));let offset=0;
+   if(row.height<bottom-108-(tableHead?.height??0)&&y+row.height>bottom)newTablePage();
+   while(offset<maxLines){let limit=Math.floor((bottom-y-16)/16);if(limit<1){newTablePage();limit=Math.floor((bottom-y-16)/16);}const take=Math.min(limit,maxLines-offset);
+    push({...row,cells:row.cells.map(c=>({lines:c.lines.slice(offset,offset+take)})),height:take*16+16});offset+=take;if(offset<maxLines)newTablePage();}
+   y+=0;continue;
+  }
+  tableHead=null;
+  const heading=b.kind==='heading',title=b.kind==='title',small=['meta','technical'].includes(b.kind),size=title?28:heading?18:small?11: b.kind==='metric'?16:14,lineHeight=title?40:heading?30:small?19:24,bold=heading||title||b.kind==='metric';
+  if(heading&&y+90>bottom)next();
+  for(const text of wrapLine(b.text,t=>measure(t,size,bold),bodyWidth)){if(y+lineHeight>bottom)next();push({kind:b.kind,text,size,bold,height:lineHeight,small});}y+=heading?7:title?12:9;
+ }
+ if(pages.length>50)throw Error('보고서가 너무 깁니다. 시간 범위를 줄여 주세요.');return pages;
+}
+export function reportBlocks(content){
+ const marked=[...content.querySelectorAll('[data-report-block]')];
+ if(marked.length)return marked.map(n=>{
+  const kind=n.dataset.reportBlock;
+  if(kind==='tableHead'||kind==='tableRow'){let weights;try{weights=JSON.parse(n.closest('table').dataset.widths);}catch{}return {kind,weights,cells:[...n.cells].map(c=>c.textContent.trim())};}
+  return {kind,text:kind==='metric'?[n.querySelector('span')?.textContent,n.querySelector('strong')?.textContent].filter(Boolean).join(' : '):n.textContent.trim()};
+ }).filter(b=>b.cells||b.text);
+ return [...content.querySelectorAll('h2,h3,p,details > summary')].map(n=>({kind:/^(H[23]|SUMMARY)$/.test(n.tagName)?'heading':'paragraph',text:n.textContent.trim()})).filter(b=>b.text);
+}
 export async function reportPDF(content){
  await document.fonts.ready;const canvas=document.createElement('canvas');canvas.width=1588;canvas.height=2246;const ctx=canvas.getContext('2d');ctx.scale(2,2);
- const width=794,height=1123,margin=54,bodyWidth=width-margin*2,font='"Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
- const blocks=[...content.querySelectorAll('h2,h3,p,details > summary')].map(n=>({text:n.textContent.trim(),heading:/^(H[23]|SUMMARY)$/.test(n.tagName)})).filter(b=>b.text);
- if(!blocks.length)throw Error('먼저 관측 보고서를 여세요.');if(blocks.length>2000)throw Error('보고서가 너무 큽니다. 인쇄 기능을 이용하세요.');
- const pages=[[]];let y=146;
- for(const block of blocks){if(block.heading&&y+100>height-70){pages.push([]);y=115;}const technical=/^(모델:|입력:)/.test(block.text),size=block.heading?21:technical?12:16,lineHeight=block.heading?32:technical?20:27;ctx.font=`${block.heading?'700':'400'} ${size}px ${font}`;const lines=wrapLine(block.text,t=>ctx.measureText(t).width,bodyWidth);for(const line of lines){if(y+lineHeight>height-70){pages.push([]);y=115;}pages.at(-1).push({text:line,y,size,bold:block.heading,technical});y+=lineHeight;}y+=block.heading?8:15;}
- if(pages.length>50)throw Error('보고서가 너무 깁니다. 인쇄 기능을 이용하세요.');const images=[];
+ const width=794,height=1123,margin=54,font='"Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
+ const blocks=reportBlocks(content);if(!blocks.length)throw Error('먼저 관측 보고서를 여세요.');if(blocks.length>3000)throw Error('보고서가 너무 큽니다. 시간 범위를 줄여 주세요.');
+ const setFont=(size,bold)=>{ctx.font=(bold?'700':'400')+' '+size+'px '+font;};
+ const pages=layoutReportBlocks(blocks,(text,size,bold)=>{setFont(size,bold);return ctx.measureText(text).width;}),images=[];
  for(let index=0;index<pages.length;index++){
-  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,width,height);ctx.fillStyle='#1d6b50';ctx.fillRect(0,0,width,10);ctx.font=`700 12px ${font}`;ctx.fillText('SMART FARM · OBSERVATION REPORT',margin,43);ctx.font=`700 ${index===0?29:20}px ${font}`;ctx.fillText(index===0?'스마트팜 관측 보고서':'관측 보고서 · 계속',margin,index===0?92:81);
-  for(const line of pages[index]){ctx.font=`${line.bold?'700':'400'} ${line.size}px ${font}`;ctx.fillStyle=line.technical?'#526b61':'#193e32';ctx.fillText(line.text,margin,line.y);}
-  ctx.strokeStyle='#dce8e1';ctx.beginPath();ctx.moveTo(margin,height-48);ctx.lineTo(width-margin,height-48);ctx.stroke();ctx.font=`400 11px ${font}`;ctx.fillStyle='#607568';ctx.fillText('온실지킴 · 개별 관측 결과',margin,height-27);ctx.textAlign='right';ctx.fillText(`${index+1} / ${pages.length}`,width-margin,height-27);ctx.textAlign='left';
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,width,height);ctx.fillStyle='#244b57';ctx.fillRect(margin,65,width-margin*2,3);
+  setFont(11,true);ctx.fillText('온실지킴  /  OBSERVATION REPORT',margin,46);setFont(10,false);ctx.textAlign='right';ctx.fillText(content.dataset.reportId??'관측 분석 기록',width-margin,46);ctx.textAlign='left';
+  for(const b of pages[index]){
+   if(b.cells){let x=margin;const head=b.kind==='tableHead';ctx.fillStyle=head?'#eaf0f3':'#ffffff';ctx.fillRect(margin,b.y,width-margin*2,b.height);ctx.strokeStyle='#cfd9df';ctx.lineWidth=.6;setFont(b.size,head);ctx.fillStyle='#243e49';for(let i=0;i<b.cells.length;i++){ctx.strokeRect(x,b.y,b.widths[i],b.height);b.cells[i].lines.forEach((text,j)=>ctx.fillText(text,x+7,b.y+18+j*16));x+=b.widths[i];}continue;}
+   setFont(b.size,b.bold);ctx.fillStyle=b.small?'#5b727d':'#243f4b';
+   if(b.kind==='heading'){ctx.fillStyle='#32675c';ctx.fillRect(margin,b.y+3,3,19);ctx.fillStyle='#244b57';}
+   if(b.kind==='metric')ctx.fillStyle='#32675c';
+   ctx.fillText(b.text,margin+(b.kind==='heading'?10:0),b.y+b.size);
+  }
+  ctx.strokeStyle='#ccd8de';ctx.beginPath();ctx.moveTo(margin,height-48);ctx.lineTo(width-margin,height-48);ctx.stroke();setFont(10,false);ctx.fillStyle='#647b85';ctx.fillText('관측 분석 기록 · 분석가 확인 전',margin,height-28);ctx.textAlign='right';ctx.fillText((index+1)+' / '+pages.length,width-margin,height-28);ctx.textAlign='left';
   const jpeg=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.94));if(!jpeg)throw Error('PDF 페이지 생성에 실패했습니다.');images.push({width:canvas.width,height:canvas.height,bytes:new Uint8Array(await jpeg.arrayBuffer())});
  }
  canvas.width=1;canvas.height=1;return imagePagesPDF(images);
 }
 export async function downloadReportPDF(content){const blob=await reportPDF(content),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='스마트팜_관측보고서.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
+

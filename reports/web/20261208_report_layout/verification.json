@@ -1,0 +1,18 @@
+{
+  "scope": "report presentation only; inference unchanged",
+  "browser_dataset": "Farm100 actual",
+  "counts": {
+    "records": 100,
+    "alerts": 39,
+    "clear": 61,
+    "held": 0
+  },
+  "single_report_checked": true,
+  "batch_report_checked": true,
+  "browser_pdf_download_succeeded": true,
+  "pdf_pages": 10,
+  "all_pdf_pages_rendered_and_reviewed": true,
+  "web_test_groups": 14,
+  "table_pagination": "100 rows preserved; repeated headers; long rows retain all text",
+  "hids_equipment": "still unavailable; no fabricated normal verdict"
+}
