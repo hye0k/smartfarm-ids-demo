@@ -1,0 +1,27 @@
+{
+  "refs": {
+    "origin": "7c1e7fe1de953a0cb68dedb94f1acb8429017d74",
+    "origin/add-mugeonkyungmin-results": "339e7c93a54638089b0069ef74c3dd07b94ba54f",
+    "origin/joint-v2/a-nids": "5d2b766a065d6f8bc00b37fdbe0c305fe0f86022",
+    "origin/joint-v2/b-nids": "2336fe49a113ec42b7f37d6432b0dcdf3b772c01",
+    "origin/joint-v2/c-hids": "5d2b766a065d6f8bc00b37fdbe0c305fe0f86022",
+    "origin/joint-v2/d-hids": "5d2b766a065d6f8bc00b37fdbe0c305fe0f86022",
+    "origin/main": "7c1e7fe1de953a0cb68dedb94f1acb8429017d74",
+    "origin/model/a-nids": "8c5f2e685ff6e4275968a821cb19f8727099af6c",
+    "origin/model/b-nids": "1bb1259f067ea5c0f201fcc17cf1015aa0b8a473",
+    "origin/model/c-hids": "8c5f2e685ff6e4275968a821cb19f8727099af6c",
+    "origin/model/d-hids": "8c5f2e685ff6e4275968a821cb19f8727099af6c",
+    "origin/project/joint-v2": "7e69b72a38e09b95c0de006141f24041791169e2"
+  },
+  "source_branch": "origin/add-mugeonkyungmin-results",
+  "source_commit": "339e7c93a54638089b0069ef74c3dd07b94ba54f",
+  "source_diff_from_main": "A\t\"\\353\\254\\264\\352\\261\\264\\352\\262\\275\\353\\257\\274/README.md\"",
+  "new_HIDS_model_received": false,
+  "runtime_integration": "waiting_for_model_code_preprocessor_input_spec",
+  "nids_changed": false,
+  "readme_sha256": "b40e83267b84307fa8116e0c6e1ec5e104fb3deafa5547ca54e61bc7afebecb5",
+  "previous_receipt_content_unchanged": true,
+  "check_groups": 13,
+  "check_result": "PASS",
+  "action": "Only HIDS delivery status refreshed; no model/runtime/dataset/PPT modifications"
+}
