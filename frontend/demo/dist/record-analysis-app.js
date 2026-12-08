@@ -24,7 +24,7 @@ function load(text,name){
   p.append(make('p','NIDS A·호스트 E1·설비 E2를 개별 실행합니다. E2는 같은 장치·수집열의 연속 31개 관측이 필요하며 앞 30개는 보류합니다. 파일 순서가 수집 순서여야 합니다. 점수를 합치거나 사건을 자동 연결하지 않습니다.','analysis-note'));
   const d=make('details'),s=make('summary','입력 메타데이터 확인');d.append(s);
   const table=make('table',undefined,'input-table');for(const o of input){const tr=make('tr');tr.append(make('td',o.observed_at),make('td',o.device_id),make('td',o.observation_id),make('td',observationTimeLabel(o)));table.append(tr);}d.append(table);p.append(d);
-  renderDemoLogs(input);status('예시 로그 준비 완료 · 로그 분석을 누르세요.');
+  renderDemoLogs(input);status(`예시 로그 ${input.length}건 입력 완료 · NIDS ${input.filter(o=>o.nids).length}건 / 호스트 ${input.filter(o=>o.hids).length}건 / 설비 ${input.filter(o=>o.equipment).length}건 · 로그 분석을 누르세요.`);
  }catch(e){status(e.message,true);}controls();
 }
 $('#observation-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file||busy)return;try{if(file.size>2*1024*1024)throw Error('2MB 이하 파일을 사용하세요.');load(await file.text(),file.name);}catch(err){input=[];$('#upload-preview').hidden=true;status(err.message,true);controls();}finally{e.target.value='';}});
