@@ -13,6 +13,7 @@ export function filterObservationTime(results,{start=null,end=null}={}){
  return results.filter(r=>{const t=Date.parse(r.observation.observed_at);return Number.isFinite(t)&&t>=from&&t<=to;});
 }
 export function observationTimeLabel(o){
+ if(o.source?.kind==='authored_synthetic')return '가상 데모 시각';
  return o.synthetic===true?'시연용 부여 시각':o.time_source==='pcap_first_seen_ms'?'PCAP 재추출 시각 · 현장 시계 검증 별도':'파일 제공 시각 · 출처 확인 별도';
 }
 export function channelLogs(results,channel){

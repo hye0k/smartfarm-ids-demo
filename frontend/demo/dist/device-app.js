@@ -6,7 +6,7 @@ import {replayForScenario,replayOutcome} from './model-replay.js';
 import {summarizeLiveNIDS} from './live-map.js';
 import {attachMapWiring} from './map-wiring.js';
 import {downloadReportPDF} from './report-pdf.js';
-import {renderLiveReport} from './plain-report.js?v=hids-final-v2';
+import {renderLiveReport} from './plain-report.js?v=fictional-demo-v1';
 import {frameExistingReport} from './report-layout.js';
 import {createMonitor,nidsState,monitoringSections} from './monitoring.js';
 const $=s=>document.querySelector(s);

@@ -5,10 +5,11 @@ NIDS와 HIDS를 병렬 실행하고 **각자의 판정·유형·입력 상태를
 ```text
 네트워크 기록 → NIDS 입력·추론 → 네트워크 관측 ┐
                                                 ├→ 통합 관측 화면·보고서
-호스트 기록   → HIDS 입력·추론 → 호스트 관측   ┘
+호스트 기록   → E1 HIDS 입력·추론 → 호스트 관측 ┤
+설비 기록     → E2 입력·추론 → 설비 상태 관측   ┘
 ```
 
-최종 목표는 통합 모니터링 프로그램이며 현재는 웹 인터페이스로 시연한다. 지금은 JSON 관측을 수동 전달하고 이후 자동 수집기가 같은 입력 형식으로 전달하도록 설계한다. 장치별 최근 상태·관측 이력·IDS별 결과·보고서를 제공한다. 자동 수집과 HIDS 실모델 연결은 아직 완료되지 않았다. [프로그램·입력·이력 계약](docs/MONITORING_PROGRAM.md) · [실제 NIDS 웹 실행](docs/NIDS_WEB_INFERENCE.md)
+최종 목표는 통합 모니터링 프로그램이며 현재는 웹 인터페이스로 시연한다. 가상 데모 로그 NIDS20건·호스트20건·설비60건을 미리 채워 두고 로그 분석 → IDS별 그래프·판정 조회 → 보고서·PDF 저장 순서로 진행한다. NIDS는 역할 A, E1·E2는 별도 개발한 LightGBM을 실제 실행한다. 자동 수집·현장 검증은 아직 완료되지 않았다. [현재 시연 안내](docs/RECORD_ANALYSIS_APP.md) · [HIDS 최종 평가·한계](reports/hids/20261208_independent/README.md)
 
 ## 처음 읽는 순서
 
@@ -20,9 +21,10 @@ NIDS와 HIDS를 병렬 실행하고 **각자의 판정·유형·입력 상태를
 | 현재 상태 | 내용 |
 | --- | --- |
 | NIDS | A 이진 탐지 + A 공격 유형 확정. 기존 NF 시험·Farm 외부 평가 보존 |
-| 웹 시제품 | 수동 JSON·고정 NIDS 실제 추론·장치별 최근 관측·최근100건 이력·개별/세션 보고서·PDF |
+| 웹 시제품 | 예시 로그·세 IDS 실제 추론·IDS별 그래프/판정 필터·관측 이력·보고서·PDF |
 | 병렬 실행기 | 예제 기반 동시 실행·실패 격리 검사. 실제 HIDS 연결은 별도 |
-| HIDS 실제 연동 | 전달물·개별 정책을 받은 뒤 두 실모델 병렬 실행 확인 필요 |
+| E1 호스트 HIDS | 프로세스12개 컬럼·23차원 LightGBM. [원본 대비 변경점](docs/hids/E1_HOST.md) |
+| E2 설비 HIDS | 센서 변화량·작동 상태53차원 LightGBM. [논문 대비 변경점](docs/hids/E2_EQUIPMENT.md) |
 
 [전체 진행 상태](docs/STATUS.md) · [문서 목차](docs/README.md) · [NIDS A 운영 안내](docs/NIDS_ROLE_A.md) · [B 연구 기록](docs/role_b/README.md)
 
@@ -41,6 +43,7 @@ python -m joint_ids.serve --result runs/observation.json --port 8765
 
 - [노션 프로젝트](https://www.notion.so/41eb67a952c4817f9112fc5305cf780b)
 - [통합 관측 데모](https://smartfarm-ids-lab-demo.sinhyeog68.chatgpt.site) — 소유자 비공개
-- 현재 공통 브랜치: `project/joint-v2`. 이전 배포본·옛 문서는 [기록 안내](docs/archive/README.md)에서 구분한다.
+- 최종 브랜치: **`main`**. 예전 작업 브랜치는 보관 태그로 남기고 정리했다. [브랜치 보존·복구 안내](docs/BRANCH_ARCHIVE.md).
+- 앞으로 노션은 갱신하지 않고, 필요한 변경은 GitHub에 반영한다.
 
 스마트팜 전용은 관측 배치·구성도·확인 안내의 설계 대상이다. 두 모델의 현장 효과, 동일 사건 점수 결합, 자동 차단·고장 원인 진단을 입증했다는 뜻은 아니다.

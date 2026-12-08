@@ -1,7 +1,7 @@
 import {DEVICES} from './devices.js';
 import {deviceKey} from './single-observation.js';
-import {parseRecordFile,recordState,summarizeRecords,analysisReportSections} from './record-analysis.js?v=hids-final-v2';
-import {kstInputToISO,filterObservationTime,channelLogs,observationTimeLabel} from './record-logs.js?v=hids-final-v2';
+import {parseRecordFile,recordState,summarizeRecords,analysisReportSections} from './record-analysis.js?v=fictional-demo-v1';
+import {kstInputToISO,filterObservationTime,channelLogs,observationTimeLabel} from './record-logs.js?v=fictional-demo-v1';
 import {downloadReportPDF} from './report-pdf.js';
 import {renderReportDocument} from './report-layout.js';
 import {analyzeHIDS,hidsText,hidsSummary} from './hids-runtime.js?v=hids-final-v2';
@@ -141,14 +141,14 @@ for(const channel of ['e1','e2'])document.querySelector('#load-'+channel)?.addEv
 });
 
 async function loadThree(){
- if(busy)return;try{const r=await fetch('record-examples/three-channel-logs.json',{cache:'no-store'});if(!r.ok)throw Error('예시 로그 로드 실패');load(await r.text(),'three-channel-logs.json');}catch(e){status(e.message,true);}
+ if(busy)return;try{const r=await fetch('record-examples/demo-logs.json',{cache:'no-store'});if(!r.ok)throw Error('예시 로그 로드 실패');load(await r.text(),'demo-logs.json');}catch(e){status(e.message,true);}
 }
 document.querySelector('#load-three')?.addEventListener('click',loadThree);
 function renderDemoLogs(observations){
  const root=document.querySelector('#demo-raw-logs');if(!root)return;root.replaceChildren();
  for(const [key,title] of [['nids','NIDS · 네트워크 통신'],['hids','E1 · 호스트 내부'],['equipment','E2 · 설비 상태']]){
   const records=observations.filter(o=>o[key]);const box=make('article',undefined,'demo-log-column');box.append(make('h3',title),make('p',records.length+'개 예시 기록'));const scroll=make('div',undefined,'demo-log-scroll');
-  for(const o of records){const entry=make('div',undefined,'demo-log-record');entry.append(make('strong',o.observation_id),make('small',o.observed_at),make('pre',JSON.stringify(o[key],null,2)));scroll.append(entry);}
+  for(const o of records){const entry=make('div',undefined,'demo-log-record');entry.append(make('strong',o.observation_id),make('small',o.observed_at),make('p',o.scenario_note??'예시 관측'),make('pre',JSON.stringify(o[key],null,2)));scroll.append(entry);}
   box.append(scroll);root.append(box);
  }
 }

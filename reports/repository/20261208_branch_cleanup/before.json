@@ -1,0 +1,75 @@
+{
+  "repository": "hye0k/smartfarm-ids-demo",
+  "default_before": "main",
+  "keep_branch": "main",
+  "original_final": "project/joint-v2",
+  "branches_before": [
+    {
+      "branch": "add-mugeonkyungmin-results",
+      "sha": "a395155a00d2303cd2aec1c4e03816eddaa50870",
+      "backup_tag": "archive/20261208/add-mugeonkyungmin-results",
+      "commits_not_in_precleanup_final": 5
+    },
+    {
+      "branch": "joint-v2/a-nids",
+      "sha": "5d2b766a065d6f8bc00b37fdbe0c305fe0f86022",
+      "backup_tag": "archive/20261208/joint-v2/a-nids",
+      "commits_not_in_precleanup_final": 0
+    },
+    {
+      "branch": "joint-v2/b-nids",
+      "sha": "2336fe49a113ec42b7f37d6432b0dcdf3b772c01",
+      "backup_tag": "archive/20261208/joint-v2/b-nids",
+      "commits_not_in_precleanup_final": 5
+    },
+    {
+      "branch": "joint-v2/c-hids",
+      "sha": "5d2b766a065d6f8bc00b37fdbe0c305fe0f86022",
+      "backup_tag": "archive/20261208/joint-v2/c-hids",
+      "commits_not_in_precleanup_final": 0
+    },
+    {
+      "branch": "joint-v2/d-hids",
+      "sha": "5d2b766a065d6f8bc00b37fdbe0c305fe0f86022",
+      "backup_tag": "archive/20261208/joint-v2/d-hids",
+      "commits_not_in_precleanup_final": 0
+    },
+    {
+      "branch": "main",
+      "sha": "7c1e7fe1de953a0cb68dedb94f1acb8429017d74",
+      "backup_tag": "archive/20261208/main",
+      "commits_not_in_precleanup_final": 3
+    },
+    {
+      "branch": "model/a-nids",
+      "sha": "8c5f2e685ff6e4275968a821cb19f8727099af6c",
+      "backup_tag": "archive/20261208/model/a-nids",
+      "commits_not_in_precleanup_final": 0
+    },
+    {
+      "branch": "model/b-nids",
+      "sha": "1bb1259f067ea5c0f201fcc17cf1015aa0b8a473",
+      "backup_tag": "archive/20261208/model/b-nids",
+      "commits_not_in_precleanup_final": 0
+    },
+    {
+      "branch": "model/c-hids",
+      "sha": "8c5f2e685ff6e4275968a821cb19f8727099af6c",
+      "backup_tag": "archive/20261208/model/c-hids",
+      "commits_not_in_precleanup_final": 0
+    },
+    {
+      "branch": "model/d-hids",
+      "sha": "8c5f2e685ff6e4275968a821cb19f8727099af6c",
+      "backup_tag": "archive/20261208/model/d-hids",
+      "commits_not_in_precleanup_final": 0
+    },
+    {
+      "branch": "project/joint-v2",
+      "sha": "5030ce9d2a97deb28dc8eb2d81e20e3f50241d49",
+      "backup_tag": "archive/20261208/project/joint-v2",
+      "commits_not_in_precleanup_final": 0
+    }
+  ],
+  "policy": "Preserve all branch tips as archive tags and a verified local bundle. Preserve original A/team HIDS in final history; older B-only experiments remain recoverable via archive tags."
+}

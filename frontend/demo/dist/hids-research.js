@@ -32,5 +32,5 @@ if (root) {
   const details=add('details','');add('summary','두 경보의 연결 연구와 한계',details);
   add('p','팀 연구는 서로 다른 환경의 두 자료를 합성한 실험대에서 연결 규칙을 평가했습니다. 실제 탐지기 사용 시 사슬 연결 성공률은 2.7%, 완벽한 탐지기를 가정하면 100%라고 보고했습니다. 실제 농장의 동일 사건·인과관계를 확인한 결과는 아닙니다.',details);
   add('p','서비스는 NIDS·E1·E2의 개별 결과를 보존합니다. 합성 연구의 경보를 현재 장치의 경보로 만들거나 세 점수를 합쳐 공격을 확정하지 않습니다. 누락된 필수 입력은 보류합니다.',details);
-  const link=add('a','팀 연구 원문');link.href='https://github.com/hye0k/smartfarm-ids-demo/tree/add-mugeonkyungmin-results';
+  const link=add('a','팀 연구 원문');link.href='https://github.com/hye0k/smartfarm-ids-demo/tree/archive/20261208/add-mugeonkyungmin-results';
 }

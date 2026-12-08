@@ -21,7 +21,7 @@ NIDS A 단독 운영 정책·기존 모델·데이터 분할은 유지한다. �
 | 원격 브랜치 | 점검 시작 시 project/joint-v2와 역할4개 브랜치는 모두3c813da. 기본 main은5cb33a8로 이전 버전 |
 | 통합 준비 | X 원본 조정21,600/시험15,375 예약. NF/Farm13 필수8개 부재로 변환·실제 비중 선택 미승인 |
 
-현재 시작 링크는 [공유 브랜치](https://github.com/hye0k/smartfarm-ids-demo/tree/project/joint-v2)와 [학습 노트북](https://github.com/hye0k/smartfarm-ids-demo/blob/project/joint-v2/team_ids/notebooks/IDS_start.ipynb)이다. 저장소 기본 화면 main을 최신 기획으로 간주하지 않는다. [PR2](https://github.com/hye0k/smartfarm-ids-demo/pull/2)는 검토 중이며 이번 점검에서 main 병합은 수행하지 않는다.
+현재 시작 링크는 [공유 브랜치](https://github.com/hye0k/smartfarm-ids-demo/tree/project/joint-v2)와 [학습 노트북](https://github.com/hye0k/smartfarm-ids-demo/blob/main/team_ids/notebooks/IDS_start.ipynb)이다. 저장소 기본 화면 main을 최신 기획으로 간주하지 않는다. [PR2](https://github.com/hye0k/smartfarm-ids-demo/pull/2)는 검토 중이며 이번 점검에서 main 병합은 수행하지 않는다.
 
 LID-DS 2021 최신 공식 배포 링크를 실제 브라우저로 열어 시나리오 ZIP15개 목록을 확인했다. 가장 작은 CVE-2014-0160.zip은391.91MB, Bruteforce_CWE-307.zip은1.26GB다. 다운로드 목록이 정상 표시된 것까지 확인했으며 ZIP 전체·모델 호환 검수 완료는 아니다. 이전의 JavaScript 때문에 목록 미확인이라는 상태를 갱신했다.
 
