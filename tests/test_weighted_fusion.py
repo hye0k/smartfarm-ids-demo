@@ -9,8 +9,8 @@ ROOT=Path(__file__).resolve().parents[1]
 
 class WeightedFusionTests(unittest.TestCase):
     def setUp(self):
-        self.pred=json.loads((ROOT/'examples/weighted_predictions_demo.json').read_text(encoding='utf-8'))
-        self.policy=json.loads((ROOT/'examples/weighted_policy_demo.json').read_text(encoding='utf-8'))
+        self.pred=json.loads((ROOT/'archive/examples/weighted_predictions_demo.json').read_text(encoding='utf-8'))
+        self.policy=json.loads((ROOT/'archive/examples/weighted_policy_demo.json').read_text(encoding='utf-8'))
         self.pair=dict(verified=True,verification_reference='unit-test://pairing-fixture',
             event_id=self.pred[0]['event_id'],observation_ids={p['modality']:p['observation_id'] for p in self.pred})
 

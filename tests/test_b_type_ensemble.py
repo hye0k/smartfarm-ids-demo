@@ -3,8 +3,8 @@ import numpy as np
 import pandas as pd
 import torch
 from nids.b_role.type_ensemble import TypeEnsemble,run_batch
-from independent_ids.inputs import build_spec
-from team_ids.network import PROFILE,FEATURES
+from archive.legacy_code.independent_ids.inputs import build_spec
+from archive.legacy_code.team_ids.network import PROFILE,FEATURES
 
 
 class Binary:

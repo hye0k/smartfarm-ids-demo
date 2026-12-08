@@ -2,7 +2,7 @@ import json,tempfile,unittest
 from pathlib import Path
 import numpy as np,pandas as pd
 from nids.two_stage_mlp import TwoStageMLP,FlagBitsPreprocessor
-from independent_ids.model_output import model_output
+from archive.legacy_code.independent_ids.model_output import model_output
 from nids.train_two_stage_mlp import select_source_only
 
 

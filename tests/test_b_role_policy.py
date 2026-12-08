@@ -4,8 +4,8 @@ from unittest.mock import patch
 import numpy as np,pandas as pd
 from nids.b_role.inference import apply_policy,collect_evidence,validate_policy,run_batch
 from nids.b_role.review import type_metrics
-from independent_ids.inputs import build_spec
-from team_ids.network import PROFILE,FEATURES
+from archive.legacy_code.independent_ids.inputs import build_spec
+from archive.legacy_code.team_ids.network import PROFILE,FEATURES
 
 
 class Detector:

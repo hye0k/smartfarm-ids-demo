@@ -26,7 +26,7 @@ python scripts/serve_record_analysis.py --port 8766
 | 객체 | 필수 입력 | 반환 |
 | --- | --- | --- |
 | 공통 관측 | observation_id, device_id, observed_at, input_contract | 등록 장치·시간대 포함ISO 시각 확인 |
-| nids | profile과13개 네트워크 값 | A 점수·개별 기준·정상/공격, 공격일 때9종 유형 |
+| nids | profile과13개 네트워크 값 | NF→Farm43 점수·기준·정상/공격, 유형은 A 참고 추정(Farm미검증) |
 | hids | E1 프로세스12개 | LightGBM 점수·기준·개별 판정, 유형null |
 | equipment | 센서·구동기14개 + 동일 장치/수집열31관측 | LightGBM 점수·기준·개별 판정, 유형null |
 
@@ -47,7 +47,7 @@ PDF는 현재 화면 내용을 이미지 페이지로 담는 방식이라 텍스
 | scripts/serve_record_analysis.py | 로컬 정적 서버 |
 | frontend/demo/dist/index.html | 최종 진입 화면 |
 | frontend/demo/dist/record-analysis-app.js | 기본 로그 로드·분석·IDS/시간 필터·보고서 |
-| frontend/demo/dist/nids-runtime.js, model/ | NIDS A 저장 전처리·트리 추론 |
+| frontend/demo/dist/nids-runtime.js, model/ | NF→Farm43 저장 전처리·800trees 추론 |
 | frontend/demo/dist/hids-runtime.js, hids-models/ | E1/E2 실제 추론·설비 과거 관측 계산 |
 | frontend/demo/dist/plain-report.js, record-analysis.js | 결과를 보고서 문장/표로 구성 |
 | scripts/build_demo_logs.py | 가상100건 생성. 학습·예측 성공 기반 샘플 선정 없음 |
@@ -59,7 +59,7 @@ PDF는 현재 화면 내용을 이미지 페이지로 담는 방식이라 텍스
 npm test --prefix frontend/demo
 ```
 
-Node.js를 설치한 환경에서16묶음을 실행합니다. Python/브라우저 NIDS 판정·유형 일치와 E1/E2 점수 오차도 보존한 확인 기록으로 검증했습니다. [모델 결과와 근거](RESULTS.md).
+Node.js를 설치한 환경에서17묶음을 실행합니다. Python/브라우저 현재 NIDS 판정·참고 유형 일치와 E1/E2 점수 오차도 보존한 확인 기록으로 검증했습니다. [모델 결과와 근거](RESULTS.md).
 
 자동 수집·장기 저장·로그인·농장별 권한은 미구현입니다. 새로고침하면 탭 이력이 지워집니다. 실제 장치가 위 입력을 수집해 전달하는 어댑터와 안전한 수집 채널은 향후 구현 대상입니다. 세 경보를 하나의 공격 사건으로 자동 연결하거나 점수를 합치지 않습니다.
 

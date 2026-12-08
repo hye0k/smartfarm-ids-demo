@@ -1,0 +1,26 @@
+{
+  "version": "browser-nids-a-v1",
+  "artifact_sha256": "3cf8b76019999e776598b2e6dabb4fdec73bb1ecbdc5ec502fd75a67723e4688",
+  "artifact": "model/frozen-nids.json",
+  "package_sha256": "f4cdf1e644e87c42e505fe4b7c1df63fb477e38414ae05251a04c048b22167e0",
+  "python_system_sha256": "60b8b0a7ee983cae2c58f854dc0f6c5f1549f2f219cb76e386419d76f05c79d4",
+  "features": [
+    "PROTOCOL",
+    "IN_BYTES",
+    "IN_PKTS",
+    "OUT_BYTES",
+    "OUT_PKTS",
+    "DURATION_IN",
+    "DURATION_OUT",
+    "MAX_IP_PKT_LEN",
+    "TCP_FLAGS",
+    "CLIENT_TCP_FLAGS",
+    "SERVER_TCP_FLAGS",
+    "TCP_WIN_MAX_IN",
+    "TCP_WIN_MAX_OUT"
+  ],
+  "threshold": 0.4964379668235779,
+  "binary_source": "A",
+  "type_source": "A",
+  "B_included": false
+}

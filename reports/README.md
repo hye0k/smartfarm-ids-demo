@@ -1,9 +1,11 @@
-# 평가와 검수 기록
+# 현재 평가와 검수 근거
 
-각 모델의 시험·데이터 점검·팀 전달·웹 검수 결과를 보관합니다. 날짜와 대상 모델이 다른 수치를 합쳐 통합 성능으로 계산하지 않습니다.
+이 폴더는 **현재 모델 평가와 웹 검수의 근거를 모은 폴더**입니다.
 
-## 읽는 순서
+**요약:** NIDS·E1·E2의 자료와 시험 범위를 구분해 읽습니다. 가상 데모 건수는 성능 지표가 아닙니다.
 
-현재 결과: hids/20261208_independent/. A 수치: role_b/ensemble_20261130/의 A_original·A 필드. 웹 시연: web/demo_state_coverage/. B와 과거 준비 기록은 연구 이력입니다.
+- [nids/farm_adapted/](nids/farm_adapted/README.md): 현재 NF→Farm 모델의 저장 시험 재생·Python/JS 일치 검사.
+- [hids/20261208_independent/](hids/20261208_independent/README.md): E1/E2 검증·선택·고정 시험.
+- web/: 보고서 양식·가상 세 상태 시연 검사.
 
-[상세 설명](../docs/RESULTS.md) · [프로젝트 소개](../README.md)
+이전 A/B 연구·인계·데이터 점검은 [archive/reports](../archive/reports/)로 이동했습니다. 수치는 변경하지 않았으며 현재 결과는 [성능 설명](../docs/RESULTS.md)을 따릅니다.

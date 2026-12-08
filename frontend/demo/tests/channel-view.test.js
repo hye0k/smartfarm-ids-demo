@@ -25,7 +25,7 @@ const observations=parseRecordFile(JSON.stringify(demo),'demo.json');
 assert.equal(observations.length,100);
 assert.ok(observations.every(o=>o.synthetic&&o.source.kind==='authored_synthetic'&&!('target' in o)&&!('attack_score' in o)));
 for(const [key,channel,expected] of [['nids','NIDS',{alert:8,clear:8,held:4}],['hids','E1',{alert:8,clear:8,held:4}],['equipment','E2',{alert:17,clear:13,held:30}]]){
- const rows=observations.filter(o=>o[key]!=null),model=read(key==='nids'?'model/frozen-nids.json':`hids-models/${channel}.json`);
+ const rows=observations.filter(o=>o[key]!=null),model=read(key==='nids'?read('model/manifest.json').artifact:`hids-models/${channel}.json`);
  const runtime=key==='nids'?new BrowserNIDS(model):null;
  const predictions=runtime?rows.map(o=>runtime.predict(observationRow(o),o.profile)):inferHIDSBatch(rows,channel,model);
  const threshold=runtime?runtime.threshold:model.policy.threshold;

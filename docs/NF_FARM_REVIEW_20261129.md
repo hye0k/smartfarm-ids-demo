@@ -109,7 +109,7 @@ individual_decision_policy.json이 기준이다. 원본 해시를 보존하기 �
 
 ## 근거
 
-- [집계 결과와 검증 기록](../reports/nf_farm_review_20261129/)
+- [집계 결과와 검증 기록](../archive/reports/nf_farm_review_20261129)
 - [nProbe 필드 정의](https://www.ntop.org/guides/nprobe/flow_information_elements.html)
 - [NFStream API](https://www.nfstream.org/docs/api)
 

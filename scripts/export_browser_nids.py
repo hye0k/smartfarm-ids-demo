@@ -40,7 +40,7 @@ def main():
     entries=[]
     for name,frame in [('nids_example',mixed),('farm_normal',normal),('farm_attack',attacks)]:
         csv_path=examples/(name+'.csv');frame[['row_id']+m.features].to_csv(csv_path,index=False)
-        entries.append(dict(id=name,path='examples/'+csv_path.name,rows=len(frame),sha256=digest(csv_path),
+        entries.append(dict(id=name,path='archive/examples/'+csv_path.name,rows=len(frame),sha256=digest(csv_path),
             scenario_counts=frame.scenario_label.value_counts().to_dict()))
     truth=mixed[['row_id','target_binary','scenario_label','label_scope']]
     truth.to_csv(examples/'farm_scenario_reference.csv',index=False)

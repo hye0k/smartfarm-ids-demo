@@ -29,7 +29,8 @@ function treesPredict(model,x){
 }
 export class BrowserNIDS{
  constructor(model){
-  if(model.version!=='browser-nids-a-v1'||model.binary_source!=='A'||model.type_source!=='A'||model.features.length!==13||model.b_layers||model.b_pre||model.type_weights)throw Error('지원하지 않는 모델입니다.');
+  const supported=(model.version==='browser-nids-a-v1'&&model.binary_source==='A')||(model.version==='browser-nids-farm-adapted-v1'&&model.binary_source==='NF_then_Farm43');
+  if(!supported||model.type_source!=='A'||model.features.length!==13||model.b_layers||model.b_pre||model.type_weights)throw Error('지원하지 않는 모델입니다.');
   this.model=model;this.features=model.features;this.threshold=model.threshold;
  }
  prepare(row,profile){

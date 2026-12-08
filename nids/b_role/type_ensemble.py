@@ -125,7 +125,7 @@ class TypeEnsemble:
 
 
 def run_batch(cases,model,evaluation_id,split='demo'):
-    from independent_ids.inputs import adapt
+    from archive.legacy_code.independent_ids.inputs import adapt
     from backend.output_fusion import check_batch
     if split not in ['demo','fusion_validation','test']:raise ValueError('Invalid split')
     ids=[c.get('event_id') for c in cases]

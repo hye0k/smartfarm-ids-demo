@@ -10,7 +10,7 @@ def main():
     for path in (ROOT/'contracts').glob('*.schema.json'):
         Draft202012Validator.check_schema(json.loads(path.read_text(encoding='utf-8')))
     for name in ['observation','prediction','fusion','report']:
-        validate(name,json.loads((ROOT/'examples'/f'{name}.json').read_text(encoding='utf-8')))
+        validate(name,json.loads((ROOT/'archive/examples'/f'{name}.json').read_text(encoding='utf-8')))
     api=json.loads((ROOT/'contracts/openapi.json').read_text(encoding='utf-8'))
     assert api['openapi']=='3.1.0'
     def walk(x):

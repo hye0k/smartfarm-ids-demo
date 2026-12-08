@@ -1,22 +1,21 @@
 {
   "date": "2026-12-08",
-  "scope": "Final documentation, self-contained browser model asset and explanatory web page; no training",
-  "web_test_groups_passed": 16,
-  "harness_groups_passed": 13,
-  "final_doc_local_links_checked": 82,
-  "model_weights_unchanged": true,
-  "browser_assets": [
-    "frontend/demo/dist/model/frozen-nids.json",
-    "frontend/demo/dist/hids-models/E1.json",
-    "frontend/demo/dist/hids-models/E2.json",
-    "frontend/demo/dist/record-examples/demo-logs.json"
-  ],
-  "nids_asset_sha256": "3cf8b76019999e776598b2e6dabb4fdec73bb1ecbdc5ec502fd75a67723e4688",
-  "browser": "plan.html model table, metrics, primary source links and scope verified",
+  "scope": "NF→Farm43 current service and archive reorganization",
+  "binary_source": "NF_then_Farm43",
+  "threshold": 0.8190640807151794,
+  "artifact_sha256": "8e93a4d62529bee7ad784cbc13091e61b1c5b876e93ce22ebee00429ecd03115",
+  "original_A_weights_preserved": true,
+  "retraining_performed": false,
+  "september_replay_rows": 198968,
+  "saved_confusion_reproduced": true,
+  "python_tests_passed": 151,
+  "web_test_groups_passed": 17,
+  "harness_groups_passed": 14,
+  "browser": "actual threshold0.819064; NIDS8/8/4, E1 8/8/4, E2 17/13/30; report updated model and type limit verified",
+  "max_python_js_score_error": 5.960464477539063e-08,
+  "type_scope": "A reference only; not validated on Farm/adapted gate",
   "notion_updated": false,
   "public_site_deployed": false,
-  "presentation_updated": false,
-  "limits": "Original datasets and Python A ZIP are not included; browser demo is self-contained; received A training search is incomplete.",
-  "committed_archive_web_tests": "All16groups passed after extracting git archive; no ignored model or fixture dependencies",
-  "archive_test_commit": "658def4e999a94b79a2d614f29e9cba7ff4d83e0"
+  "model_package": "Current browser artifact included; Python CLI still needs original A ZIP for preprocessor/type",
+  "clean_archive_tests": "pending"
 }

@@ -2,8 +2,8 @@ import json,tempfile,unittest
 from pathlib import Path
 import pandas as pd
 from nids.b_role.input_adapter import read_input,predict_input
-from independent_ids.inputs import build_spec
-from team_ids.network import FEATURES,PROFILE
+from archive.legacy_code.independent_ids.inputs import build_spec
+from archive.legacy_code.team_ids.network import FEATURES,PROFILE
 from backend.output_fusion import check_batch
 
 

@@ -1,6 +1,6 @@
 import unittest
 import pandas as pd,numpy as np
-from cross_dataset.network import transform,BASE,FEATURES,observable
+from archive.legacy_code.cross_dataset.network import transform,BASE,FEATURES,observable
 
 class ZeekCandidateTests(unittest.TestCase):
     def fixture(self):

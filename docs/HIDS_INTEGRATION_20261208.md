@@ -10,7 +10,7 @@ E1·E2 독립 LightGBM을 로컬 웹에 연결했다. [최종 결과·한계·�
 
 공유 기획: https://paper-feverfew-dff.notion.site/42d57053e7dc802ba1eaf1f14061d879
 
-GitHub 원본: `add-mugeonkyungmin-results`의 `339e7c9`, `무건경민/README.md`. 원격 브랜치에는 새 README 1개만 추가됐다. 가중치·추론 코드·예측 원본·입력 명세는 아직 없다. 사용자는 모델·실행 코드를 추가로 올릴 예정이라고 확인했다.
+GitHub 원본: `add-mugeonkyungmin-results`의 `339e7c9`, `archive/team_hids/README.md`. 원격 브랜치에는 새 README 1개만 추가됐다. 가중치·추론 코드·예측 원본·입력 명세는 아직 없다. 사용자는 모델·실행 코드를 추가로 올릴 예정이라고 확인했다.
 
 ## 모델 업로드 재확인 — 2026-12-08
 

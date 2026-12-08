@@ -4,7 +4,7 @@
 
 ## 삭제 전 보존한 것
 
-11개 원격 브랜치의 원래 커밋을 `archive/20261208/<이전 브랜치명>` 태그로 GitHub에 보존했다. 태그는 작업 브랜치가 아닌 고정 스냅샷이다. 별도로 로컬 Git bundle을 만들고 `git bundle verify`를 통과했다. [원래 브랜치·커밋·태그 목록](../reports/repository/20261208_branch_cleanup/before.json).
+11개 원격 브랜치의 원래 커밋을 `archive/20261208/<이전 브랜치명>` 태그로 GitHub에 보존했다. 태그는 작업 브랜치가 아닌 고정 스냅샷이다. 별도로 로컬 Git bundle을 만들고 `git bundle verify`를 통과했다. [원래 브랜치·커밋·태그 목록](../archive/reports/repository/20261208_branch_cleanup/before.json).
 
 | 이전 브랜치 | 처리 |
 | --- | --- |

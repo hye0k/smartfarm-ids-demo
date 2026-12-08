@@ -30,9 +30,9 @@ GitHub 원격을 갱신하고 원격 브랜치 10개를 확인했다. 새 HIDS �
 
 7쪽 입력 설명의 TTL 표기를 바로잡았다. 실제 A의 필수 입력은 `TCP_WIN_MAX_IN`, `TCP_WIN_MAX_OUT`을 포함한 13개다. 모델 입력을 변경한 것이 아니라 발표 설명 오류를 정정한 것이다.
 
-- [모델 점검 목록](../reports/model_delivery/20261206/inventory.json)
-- [원본·서비스 비교](../reports/model_delivery/20261206/farm100_verification.json)
-- [웹 실행 코드 확인](../reports/model_delivery/20261206/browser_verification.json)
-- [병렬 실행 요약](../reports/model_delivery/20261206/parallel_summary.json)
+- [모델 점검 목록](../archive/reports/model_delivery/20261206/inventory.json)
+- [원본·서비스 비교](../archive/reports/model_delivery/20261206/farm100_verification.json)
+- [웹 실행 코드 확인](../archive/reports/model_delivery/20261206/browser_verification.json)
+- [병렬 실행 요약](../archive/reports/model_delivery/20261206/parallel_summary.json)
 - [기존 NIDS 실행 안내](NIDS_ROLE_A.md)
 - [HIDS 수령 전 준비](PRE_HIDS_READINESS.md)

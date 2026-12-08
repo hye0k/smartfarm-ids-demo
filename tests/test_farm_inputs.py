@@ -8,10 +8,10 @@ import numpy as np
 import pandas as pd
 from pandas.testing import assert_frame_equal
 
-from team_ids.farm_inputs import normalize_farm_tcp_flags, prepare_farm_inputs, FLAG_COLUMNS
-from team_ids.network import FEATURES
-from cross_dataset.prepare import sha
-from team_ids.evaluate_farm import evaluate
+from archive.legacy_code.team_ids.farm_inputs import normalize_farm_tcp_flags, prepare_farm_inputs, FLAG_COLUMNS
+from archive.legacy_code.team_ids.network import FEATURES
+from archive.legacy_code.cross_dataset.prepare import sha
+from archive.legacy_code.team_ids.evaluate_farm import evaluate
 
 
 def frame(values):
@@ -72,7 +72,7 @@ class FarmInputTests(unittest.TestCase):
             df.to_parquet(data/'farm_external.parquet', index=False)
             source_hash = sha(data/'farm_external.parquet')
             (data/'manifest.json').write_text(json.dumps({'file_sha256':source_hash}))
-            with patch('team_ids.evaluate_farm.joblib.load', return_value=FakePipeline()):
+            with patch('archive.legacy_code.team_ids.evaluate_farm.joblib.load', return_value=FakePipeline()):
                 result = evaluate(run, data, root/'out')
             self.assertEqual(result['threshold'], .42)
             self.assertEqual(result['metrics']['confusion_scored']['fp'], 1)  # .45 is attack at .42, not at .5.

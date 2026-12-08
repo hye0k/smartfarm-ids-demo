@@ -1,5 +1,9 @@
 > **연구 기록 (2026-12-04):** 아래 B·앙상블 실행/성능은 당시 연구 내용이다. 현재 서비스는 A 단독이며 [A 운영 안내](../NIDS_ROLE_A.md)를 따른다. 기존 실험 수치는 변경하지 않았다.
 
+이 폴더는 **프로젝트 기획·데이터·모델·결과를 설명하는 폴더**입니다.
+
+**요약:** 최종 문서 목차에서 읽을 내용을 고릅니다. 연구 기록과 현재 구현을 구분합니다.
+
 # B 및 유형 앙상블 연구 기록
 
 **과제용 NIDS 모델 개발·내부 앙상블·실행기·공통 출력 검수는 완료했다.** 현재 구성으로 모델을 고정하고 NIDS·HIDS 병렬 통합 관측 시스템에 전달한다. 실제 스마트팜 서비스 검증이나 NIDS/HIDS 전체 통합이 끝났다는 뜻은 아니다.
@@ -24,7 +28,7 @@
 | `B_실험결과_통합.ipynb` | 로컬의 01~42회차 결과·설정·해석. 학습 코드 제외 |
 | `README.md` | 로컬 실행 안내 |
 
-GitHub의 [동일 실행 노트북](../../team_ids/notebooks/B_type_ensemble_run.ipynb), [통합 결과](../../team_ids/notebooks/B_experiment_results.ipynb), [상세 실험·CLI 설명](ENSEMBLE_20261130.md)을 참고한다. 원본·행별 예측·모델 ZIP은 GitHub에 올리지 않는다.
+GitHub의 [동일 실행 노트북](../../archive/legacy_code/team_ids/notebooks/B_type_ensemble_run.ipynb), [통합 결과](../../archive/legacy_code/team_ids/notebooks/B_experiment_results.ipynb), [상세 실험·CLI 설명](ENSEMBLE_20261130.md)을 참고한다. 원본·행별 예측·모델 ZIP은 GitHub에 올리지 않는다.
 
 ## 로컬·웹 연결용 실행
 
@@ -69,4 +73,4 @@ A의 이진 공격 재현율 **98.60%**, FAR **8.59%**는 그대로다. 모델 �
 
 따라서 **NIDS 모델링은 마무리하고 통합 단계로 넘어갈 수 있다.** 같은 시험으로 추가 튜닝하지 않는다. 필요 피처가 없는 통합 자료를 0으로 채우지 않으며, NIDS의 새 시스템 식별자와 개별 기준을 병렬 실행 설정에 연결한다. NIDS/HIDS 가중 최종 판정은 현재 범위에서 제외한다. Farm 방향·플로우 분할의 동등성, 시나리오 라벨의 한계는 유지된다. 이진 Farm 재현율 38.00%라는 A의 외부 평가 한계도 유형 결합으로 해결되지 않았다.
 
-B 단독 학습·유형 보류 분석을 다시 볼 때는 기존 `nids/b_role/inference.py`, [보존된 학습 코드](../../team_ids/notebooks/B_MLP_v7_two_stage_final.ipynb), 통합 실험 결과를 사용한다. 현재 최종 NIDS 실행 경로와 구분한다.
+B 단독 학습·유형 보류 분석을 다시 볼 때는 기존 `nids/b_role/inference.py`, [보존된 학습 코드](../../archive/legacy_code/team_ids/notebooks/B_MLP_v7_two_stage_final.ipynb), 통합 실험 결과를 사용한다. 현재 최종 NIDS 실행 경로와 구분한다.

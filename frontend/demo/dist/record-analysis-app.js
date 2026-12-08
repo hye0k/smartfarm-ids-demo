@@ -1,6 +1,6 @@
 import {DEVICES} from './devices.js';
 import {deviceKey} from './single-observation.js';
-import {parseRecordFile,recordState,summarizeRecords,analysisReportSections} from './record-analysis.js?v=balanced-demo-v2';
+import {parseRecordFile,recordState,summarizeRecords,analysisReportSections} from './record-analysis.js?v=farm43-v1';
 import {kstInputToISO,filterObservationTime,channelLogs,observationTimeLabel} from './record-logs.js?v=fictional-demo-v1';
 import {downloadReportPDF} from './report-pdf.js';
 import {renderReportDocument} from './report-layout.js';
@@ -38,7 +38,7 @@ async function samples(){
 samples();
 $('#load-batch').addEventListener('click',async()=>{if(busy)return;try{const r=await fetch('record-examples/observations.json');if(!r.ok)throw Error('예제 파일을 불러올 수 없습니다.');load(await r.text(),'observations.json');}catch(e){status(e.message,true);}});
 function predict(observation){
- if(!worker)worker=new Worker(new URL('./nids-worker.js',import.meta.url),{type:'module'});
+ if(!worker)worker=new Worker(new URL('./nids-worker.js?v=farm43-v2',import.meta.url),{type:'module'});
  const id=++sequence;
  return new Promise((resolve,reject)=>{
   const timer=setTimeout(()=>{worker?.terminate();worker=null;reject(Error('모델 실행 시간이 초과됐습니다.'));},60000);
@@ -103,7 +103,7 @@ for(const b of document.querySelectorAll('[data-ids-channel]'))b.addEventListene
  channel=b.dataset.idsChannel;filter='all';renderChannel();
  const list=channelResults(visibleResults(),channel);if(list.length)select(list[0]);
 });
-function exportValue(){return {contract_version:'record-analysis-session-v1',filename:results[0]?.filename,time_selection:timeRange,total_file_records:results.length,summary:summarizeRecords(visibleResults()),model_policy:'binary A; attack type A; B research-only',hids_model_connected:true,equipment_model_connected:true,records:visibleResults()};}
+function exportValue(){return {contract_version:'record-analysis-session-v1',filename:results[0]?.filename,time_selection:timeRange,total_file_records:results.length,summary:summarizeRecords(visibleResults()),model_policy:'NF pretrained A + Farm43 300 trees; type A reference only, not Farm-validated; B research-only',hids_model_connected:true,equipment_model_connected:true,records:visibleResults()};}
 for(const id of ['#live-download','#analysis-json'])$(id).addEventListener('click',()=>{if(results.length)save(exportValue(),'smartfarm-record-analysis.json');});
 $('#analysis-report').addEventListener('click',()=>{
  const list=visibleResults();if(!list.length)return;const s=summarizeRecords(list);

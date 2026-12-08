@@ -1,9 +1,9 @@
-# 모델 원본과 인터페이스
+# 저장 모델과 입력 명세
 
-nids/modelA/는 팀이 전달한 A 모델·설정·추론·평가 원본입니다. 현재 웹용 모델은 frontend/demo/dist/model 및 hids-models에 포함되어 있습니다.
+이 폴더는 **모델 가중치·설정·평가 근거를 보관하는 폴더**입니다.
 
-## 읽는 순서
+- [nids/farm_adapted/](nids/farm_adapted/README.md): 현재 NF→Farm800trees·정책·분할·결과.
+- nids/modelA/: 추가 학습 전 A 원본. 비교·참고 유형 분류에 사용.
+- hids/: 독립 E1/E2 상세 문서로 연결. 브라우저 모델은 frontend/demo/dist/hids-models/.
 
-nids/modelA/specs → models → src → evaluation. 당시 원본 README와 현재 운영 안내를 구분합니다.
-
-[상세 설명](../docs/NIDS_ROLE_A.md) · [프로젝트 소개](../README.md)
+**요약:** 원본 A와 현재 추가 학습본은 별개로 보존합니다. [전체 모델 결과](../docs/RESULTS.md).

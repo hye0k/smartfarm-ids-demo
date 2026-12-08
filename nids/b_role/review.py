@@ -8,10 +8,10 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from nids.train_multiclass_mlp import CLASSES,sha,write
 from nids.multiclass_common import load_source
-from independent_ids.infer import load_team
+from archive.legacy_code.independent_ids.infer import load_team
 from nids.b_role.inference import collect_evidence,apply_policy,validate_policy
 from backend.output_fusion import metrics
-from team_ids.farm_inputs import prepare_farm_inputs
+from archive.legacy_code.team_ids.farm_inputs import prepare_farm_inputs
 
 
 def type_metrics(labels,evidence,policy):

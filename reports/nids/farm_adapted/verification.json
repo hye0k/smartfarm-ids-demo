@@ -1,0 +1,13 @@
+{
+  "purpose": "Replay locked saved model only; no training or selection",
+  "september_rows": 198968,
+  "recomputed_confusion": {
+    "TP": 192683,
+    "TN": 3622,
+    "FP": 244,
+    "FN": 2419
+  },
+  "saved_metrics_reproduced": true,
+  "vectors": 256,
+  "binary_sha256": "2f4cd82ff5c416e962b5de6290f90c736728c2f839cde079800b12406f3daf49"
+}

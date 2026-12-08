@@ -8,7 +8,7 @@ const model=read('../frontend/demo/dist/model/frozen-nids.json');
 assert.equal(model.binary_source,'A');assert.equal(model.type_source,'A');
 for(const key of ['b_pre','b_layers','type_weights'])assert.equal(Object.hasOwn(model,key),false);
 const runtime=new BrowserNIDS(model);
-const manifest=read('../frontend/demo/dist/model/manifest.json');
+const manifest=read('../frontend/demo/dist/model/a-reference-manifest.json');
 const observations=parseRecordFile(readFileSync(new URL('../frontend/demo/dist/record-examples/farm100.json',import.meta.url),'utf8'),'farm100.json');
 const records=observations.map(observation=>({observation,filename:'farm100.json',
  contract_version:'nids-browser-run-v1',execution_mode:'browser_live_inference',

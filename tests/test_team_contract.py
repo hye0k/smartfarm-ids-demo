@@ -1,8 +1,8 @@
 import copy,unittest
 from backend.output_fusion import digest
-from team_ids.fusion import run
-from team_ids.network import capability_x,PROFILE
-from independent_ids.inputs import build_spec,validate_spec
+from archive.legacy_code.team_ids.fusion import run
+from archive.legacy_code.team_ids.network import capability_x,PROFILE
+from archive.legacy_code.independent_ids.inputs import build_spec,validate_spec
 from tests.test_output_fusion import evaluation_spec
 
 def fixture(split='fusion_validation'):

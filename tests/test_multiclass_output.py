@@ -4,7 +4,7 @@ import pandas as pd
 import tempfile
 import unittest
 from pathlib import Path
-from independent_ids.model_output import model_output
+from archive.legacy_code.independent_ids.model_output import model_output
 
 class Predictor:
     def __init__(self, p): self.p=np.array(p);self.classes_=np.arange(self.p.shape[1])

@@ -1,11 +1,11 @@
 import copy,tempfile,unittest,json
 from pathlib import Path
 import numpy as np
-from independent_ids.inputs import build_spec,adapt,validate_spec
-from independent_ids.nf import PROFILE,FEATURES
-from independent_ids.assess_adapters import assess
-from independent_ids.capability import x_capability
-from independent_ids.fusion import validate_handoff
+from archive.legacy_code.independent_ids.inputs import build_spec,adapt,validate_spec
+from archive.legacy_code.independent_ids.nf import PROFILE,FEATURES
+from archive.legacy_code.independent_ids.assess_adapters import assess
+from archive.legacy_code.independent_ids.capability import x_capability
+from archive.legacy_code.independent_ids.fusion import validate_handoff
 
 class IndependentInputTests(unittest.TestCase):
     def setUp(self):
@@ -48,7 +48,7 @@ class IndependentInputTests(unittest.TestCase):
     def test_synthetic_cases_cannot_be_accepted_as_observed_evaluation(self):
         self.case['pairing_kind']='synthetic';self.assertFalse(assess([self.case],self.spec)['input_adapter_ready'])
     def test_final_gate_rejects_pending_adapter_and_synthetic_pairing(self):
-        from independent_ids import PROTOCOL
+        from archive.legacy_code.independent_ids import PROTOCOL
         p={'protocol_id':PROTOCOL,'modality':'nids','technical_check_only':False,'model_input_features':FEATURES}
         batch={'modality':'nids','evaluation_id':'fixture'}
         with self.assertRaisesRegex(ValueError,'Observed pairing'):validate_handoff(p,self.spec,{'evaluation_id':'fixture','pairing_kind':'synthetic'},batch)

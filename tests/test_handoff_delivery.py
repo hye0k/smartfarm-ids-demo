@@ -1,6 +1,6 @@
 import copy,hashlib,json,tempfile,unittest
 from pathlib import Path
-from team_ids.check_handoff import check
+from archive.legacy_code.team_ids.check_handoff import check
 
 
 class HandoffDeliveryTests(unittest.TestCase):

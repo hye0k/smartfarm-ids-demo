@@ -12,9 +12,9 @@ from sklearn.metrics import classification_report, confusion_matrix, f1_score
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from joint_ids.common import preprocessing
-from independent_ids.inputs import build_spec
-from independent_ids.model_output import model_output
+from archive.legacy_code.joint_ids.common import preprocessing
+from archive.legacy_code.independent_ids.inputs import build_spec
+from archive.legacy_code.independent_ids.model_output import model_output
 from nids.pytorch_mlp import BasicMLP, TorchMLPPredictor
 from backend.output_fusion import metrics
 
@@ -74,7 +74,7 @@ def run(data, out):
     write(out/'individual_decision_policy.json',{'threshold':threshold,'selection_split':'model_validation','objective':'binary Macro-F1; grid 0.05..0.95 step 0.01','model_sha256':sha(out/'pipeline.joblib')})
     write(out/'input_spec.json',build_spec(profile,'nids'))
     write(out/'training_config.json',{'experiment':16,'seed':42,'architecture':[a.shape[1],128,64,10],'dropout':.1,'batch_size':128,'optimizer':'Adam','learning_rate':.001,'class_weights':None,'max_epochs':120,'patience':6,'selected_epoch':selected,'epochs_completed':len(history),'checkpoint':'unweighted model_validation cross entropy','source_manifest_sha256':sha(data/'manifest.json'),'training_logic_sha256':sha(__file__)})
-    write(out/'system_provenance.json',{'protocol_id':'team-ids-v7','modality':'nids','role':'B','algorithm':'pytorch_multiclass_mlp','technical_check_only':False,'model_input_features':features,'artifact_sha256':sha(out/'pipeline.joblib'),'training_config_sha256':sha(out/'training_config.json'),'input_spec_sha256':sha(out/'input_spec.json'),'class_mapping_sha256':sha(out/'class_mapping.json'),'decision_policy_sha256':sha(out/'individual_decision_policy.json'),'adapter_sha256':sha(Path('independent_ids/inputs.py')),'training_datasets':['nf-ton-iot-v2'],'target_used_for_model_fit':False,'target_used_for_model_selection':False,'joint_evaluation_ready':False})
+    write(out/'system_provenance.json',{'protocol_id':'team-ids-v7','modality':'nids','role':'B','algorithm':'pytorch_multiclass_mlp','technical_check_only':False,'model_input_features':features,'artifact_sha256':sha(out/'pipeline.joblib'),'training_config_sha256':sha(out/'training_config.json'),'input_spec_sha256':sha(out/'input_spec.json'),'class_mapping_sha256':sha(out/'class_mapping.json'),'decision_policy_sha256':sha(out/'individual_decision_policy.json'),'adapter_sha256':sha(Path('archive/legacy_code/independent_ids/inputs.py')),'training_datasets':['nf-ton-iot-v2'],'target_used_for_model_fit':False,'target_used_for_model_selection':False,'joint_evaluation_ready':False})
     restored = joblib.load(out/'pipeline.joblib')
     assert np.array_equal(vp,restored.predict_proba(v))
     report = {'experiment':16,'classes':CLASSES,'seconds':time.monotonic()-started,'selected_epoch':selected,'epochs_completed':len(history),'threshold':threshold,'history':history,'supports':{},'evaluations':{},'limitations':['Existing source test and Farm results were exposed during earlier binary model development; these are not newly untouched tests.','Backdoor has only 3 training examples; validation has no Backdoor examples.','Farm labels describe capture scenarios, not verified flow-level attack types.','NF and Farm exporter direction and splitting equivalence is unverified.','Scores are model outputs, not calibrated incident probabilities.','No same-event NIDS/HIDS integration validation has been completed.']}

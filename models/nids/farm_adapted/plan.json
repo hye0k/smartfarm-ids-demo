@@ -1,0 +1,110 @@
+{
+  "experiment": 43,
+  "date": "2026-12-02",
+  "purpose": "Farm-only vs NF transfer; optional Farm adaptation selected on validation only",
+  "data_sha256": "5cdf89c617ea5ae253f917de344920ff9f667e324ed74bf094efbbe2e09d5f7e",
+  "package_sha256": "db8dff9aba74524e971ca398116e1296d0ddd198180f2e91126f80704286ed6f",
+  "A_snapshot": "7c1e7fe",
+  "A_model_sha256": "6e3f5d82dc5909f1d4323678d2ca3d9d468ae84bec84bcbd7bb9dc87d859cf98",
+  "features": [
+    "PROTOCOL",
+    "IN_BYTES",
+    "IN_PKTS",
+    "OUT_BYTES",
+    "OUT_PKTS",
+    "DURATION_IN",
+    "DURATION_OUT",
+    "MAX_IP_PKT_LEN",
+    "TCP_FLAGS",
+    "CLIENT_TCP_FLAGS",
+    "SERVER_TCP_FLAGS",
+    "TCP_WIN_MAX_IN",
+    "TCP_WIN_MAX_OUT"
+  ],
+  "split_rule": "08 folder: per-capture70th percentile first_seen cut; training last_seen<cut, validation first_seen>=cut; crossing flows purged. 09 whole captures common test. 10 attack-only challenge.",
+  "folder_month_is_not_verified_calendar_month": true,
+  "cut_timestamps_ms": {
+    "farm:08_2022:BotNet_DDOS:bot_net_original": 1660991494424,
+    "farm:08_2022:HTTP_Flood:http_flood_node_red_1_original": 1661000215938,
+    "farm:08_2022:HTTP_Flood:http_flood_node_red_2_original": 1660998412274,
+    "farm:08_2022:ICMP_Flood:icmp_flood_august_original": 1661306370635,
+    "farm:08_2022:MQTT_Flood:mqtt_flood_august_original": 1660932525352,
+    "farm:08_2022:Normal:normal_traffic_august_original": 1662808218129,
+    "farm:08_2022:Port_Scanning:port_scanning_august_original": 1661308768703,
+    "farm:08_2022:TCP_Flood:tcp_flood_total_original": 1660929933493,
+    "farm:08_2022:UDP_Flood:udp_flood_august_original": 1660931415945
+  },
+  "split_counts": {
+    "attack_only_october": {
+      "rows": 394963,
+      "normal": 0,
+      "attack": 394963
+    },
+    "purged_crossing_cut": {
+      "rows": 76566,
+      "normal": 8,
+      "attack": 76558
+    },
+    "test_september": {
+      "rows": 198968,
+      "normal": 3866,
+      "attack": 195102
+    },
+    "train": {
+      "rows": 90473,
+      "normal": 1374,
+      "attack": 89099
+    },
+    "validation": {
+      "rows": 71624,
+      "normal": 592,
+      "attack": 71032
+    }
+  },
+  "split_assignment_uses_labels": false,
+  "conflicting_label_filter": false,
+  "deduplication": false,
+  "representation": "shared frozen13-feature schema/A column ordering, protocol one-hot and numeric passthrough; no fitted numeric statistics",
+  "farm_normalization": "existing reviewed Farm low8 TCP flags adapter; no raw file modification",
+  "baseline": "Farm classifier from scratch; same XGBoost A hyperparameters, initial500trees",
+  "adaptation": "NF pretrained A500trees plus0/100/300Farm trees at learning_rate0.03; original unchanged",
+  "matched_baseline_candidates": "Farm500trees plus0/100/300Farm trees at learning_rate0.03",
+  "candidate_selection": "each family independently minimizes validation FP subject to attack recall floor; ties lowerFN then fewer extra trees",
+  "validation_recall_floor": 0.987012987012987,
+  "base_params": {
+    "objective": "binary:logistic",
+    "colsample_bytree": 0.8,
+    "eval_metric": "logloss",
+    "gamma": 0,
+    "learning_rate": 0.1,
+    "max_depth": 5,
+    "min_child_weight": 3,
+    "reg_alpha": 0.5,
+    "reg_lambda": 1,
+    "scale_pos_weight": 1,
+    "subsample": 0.7,
+    "tree_method": "hist",
+    "nthread": 2,
+    "seed": 42,
+    "verbosity": 0
+  },
+  "base_rounds": 500,
+  "extra_rounds": [
+    0,
+    100,
+    300
+  ],
+  "trials_per_family": 3,
+  "seed": 42,
+  "test_repeated_for_selection": false,
+  "limitations": [
+    "Farm previously evaluated; not a fresh independent holdout.",
+    "Only2normal captures. October has no normal examples.",
+    "Same greenhouse/testbed; capture separation does not prove different-farm/host generalization.",
+    "Validation comes from later portions of training captures; repeated patterns may remain.",
+    "Farm labels are capture-scenario labels, not verified per-flow maliciousness.",
+    "NF pretrained model retains previously documented source label-conditioned-cleaning limitations.",
+    "Farm-adapted model uses Farm labels; cannot be called zero-shot transfer or NF-only training.",
+    "Binary comparison only; Farm scenario names do not match the NF nine-type taxonomy."
+  ]
+}

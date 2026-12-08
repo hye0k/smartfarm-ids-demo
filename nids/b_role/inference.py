@@ -2,8 +2,8 @@
 from pathlib import Path
 import argparse,hashlib,json
 import numpy as np,pandas as pd
-from independent_ids.infer import load_team
-from independent_ids.inputs import adapt
+from archive.legacy_code.independent_ids.infer import load_team
+from archive.legacy_code.independent_ids.inputs import adapt
 from backend.output_fusion import check_batch,digest
 
 

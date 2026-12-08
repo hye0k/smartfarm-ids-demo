@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 class ContractTests(unittest.TestCase):
     def setUp(self):
-        self.p=json.loads((ROOT/'examples/prediction.json').read_text(encoding='utf-8'))
+        self.p=json.loads((ROOT/'archive/examples/prediction.json').read_text(encoding='utf-8'))
     def normal(self,modality='hids'):
         p=copy.deepcopy(self.p);p.update(modality=modality,observation_id='host-1',predicted_label='Normal',class_probabilities={'Normal':0.9,'DDoS':0.1},attack_detected=False,attack_score=0.1)
         return p
@@ -34,7 +34,7 @@ class ContractTests(unittest.TestCase):
         h=self.normal();h['event_id']='another-event'
         with self.assertRaises(ValueError):fuse([self.p,h],'same_event')
     def test_target_leakage_rejected(self):
-        p=json.loads((ROOT/'examples/observation.json').read_text(encoding='utf-8'));p['features']['Attack']='DDoS'
+        p=json.loads((ROOT/'archive/examples/observation.json').read_text(encoding='utf-8'));p['features']['Attack']='DDoS'
         with self.assertRaises(ValueError):validate('observation',p)
     def test_four_states_require_two_evidence_types(self):
         self.assertEqual(state_for(True,True),'attack_and_fault_suspected')
@@ -48,7 +48,7 @@ class ContractTests(unittest.TestCase):
         other=copy.deepcopy(self.p);other['label_namespace']='another'
         with self.assertRaises(ValueError):soft_vote(self.p,other,['Normal','DDoS'])
     def test_mock_report_cannot_claim_metrics(self):
-        r=json.loads((ROOT/'examples/report.json').read_text(encoding='utf-8'))
+        r=json.loads((ROOT/'archive/examples/report.json').read_text(encoding='utf-8'))
         r['metrics']={'label_scope':'fictional','evaluated_count':1,'accuracy':1,'binary_macro_f1':1,'attack_recall':1,'far':None,'undefined_reasons':[]}
         with self.assertRaises(ValueError):validate('report',r)
 

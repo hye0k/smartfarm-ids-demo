@@ -1,0 +1,48 @@
+{
+  "selected": {
+    "farm_only": {
+      "family": "farm_only",
+      "extra_rounds": 0,
+      "total_rows": 71624,
+      "scored_rows": 71624,
+      "unscored_rows": 0,
+      "coverage": 1.0,
+      "normal_rows": 592,
+      "attack_rows": 71032,
+      "TN": 592,
+      "FP": 0,
+      "FN": 269,
+      "TP": 70763,
+      "FAR": 0.0,
+      "attack_recall": 0.9962129744340579,
+      "accuracy": 0.9962442756617893,
+      "macro_f1": 0.906484344965798,
+      "roc_auc": 0.9999209530230759,
+      "attack_average_precision": 0.9999993044724778,
+      "threshold": 0.9970832467079163
+    },
+    "nf_then_farm": {
+      "family": "nf_then_farm",
+      "extra_rounds": 300,
+      "total_rows": 71624,
+      "scored_rows": 71624,
+      "unscored_rows": 0,
+      "coverage": 1.0,
+      "normal_rows": 592,
+      "attack_rows": 71032,
+      "TN": 592,
+      "FP": 0,
+      "FN": 96,
+      "TP": 70936,
+      "FAR": 0.0,
+      "attack_recall": 0.9986484964523031,
+      "accuracy": 0.9986596671506758,
+      "macro_f1": 0.9621618956384538,
+      "roc_auc": 0.9997968178788091,
+      "attack_average_precision": 0.9999982780196696,
+      "threshold": 0.8190640807151794
+    }
+  },
+  "plan_sha256": "3937b0e174c321bf9ff4fb6ec6d42fc278ff8f4f159f7ac68774cdb1ad22e3e5",
+  "test_metrics_read": false
+}

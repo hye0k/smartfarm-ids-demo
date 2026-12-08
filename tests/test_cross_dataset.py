@@ -1,17 +1,17 @@
 import copy,json,tempfile,unittest
 from pathlib import Path
 import numpy as np,pandas as pd
-from cross_dataset.prepare import x_network,normalized,prepare_source,FEATURES
-from cross_dataset.fusion import validate_provenance,run
-from cross_dataset.prepare import sha,write,PROTOCOL
-from cross_dataset.host import windows,HOST_MAPPING,HOST_FEATURES
-from cross_dataset.event import infer,PROFILES
-from cross_dataset.network import FEATURES as NETWORK_FEATURES,PROFILE as NETWORK_PROFILE
+from archive.legacy_code.cross_dataset.prepare import x_network,normalized,prepare_source,FEATURES
+from archive.legacy_code.cross_dataset.fusion import validate_provenance,run
+from archive.legacy_code.cross_dataset.prepare import sha,write,PROTOCOL
+from archive.legacy_code.cross_dataset.host import windows,HOST_MAPPING,HOST_FEATURES
+from archive.legacy_code.cross_dataset.event import infer,PROFILES
+from archive.legacy_code.cross_dataset.network import FEATURES as NETWORK_FEATURES,PROFILE as NETWORK_PROFILE
 from sklearn.dummy import DummyClassifier
 import joblib
-from cross_dataset.export import export
+from archive.legacy_code.cross_dataset.export import export
 from tests.test_output_fusion import example
-from cross_dataset.train import train
+from archive.legacy_code.cross_dataset.train import train
 
 class CrossDatasetTests(unittest.TestCase):
     def test_ip_bytes_not_double_counted_and_zero_ratio_missing(self):

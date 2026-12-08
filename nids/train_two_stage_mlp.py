@@ -10,7 +10,7 @@ from nids.pytorch_mlp import BasicMLP,TorchMLPPredictor
 from nids.two_stage_mlp import TwoStageMLP,FlagBitsPreprocessor
 from nids.train_multiclass_mlp import CLASSES,sha,write
 from nids.multiclass_common import BASE,load_source,plot
-from independent_ids.model_output import model_output
+from archive.legacy_code.independent_ids.model_output import model_output
 from backend.output_fusion import metrics
 
 
@@ -94,7 +94,7 @@ def train(data,binary_run,out,config):
     write(out/'training_config.json',cfg)
     write(out/'class_mapping.json',dict(output_mode='two_stage_frozen_binary_v1',classes=CLASSES,normal_index=0,attack_score='exact frozen binary stage1 attack score; no rescaling',attack_type='stage2 argmax among nine attacks only when stage1 score >=0.42'))
     write(out/'individual_decision_policy.json',dict(threshold=threshold,selection_split='model_validation',objective='unchanged experiment10 binary threshold; no stage2 threshold tuning',model_sha256=sha(out/'pipeline.joblib'),original_binary_model_sha256=sha(binary_run/'pipeline.joblib')))
-    write(out/'system_provenance.json',dict(protocol_id='team-ids-v7',modality='nids',role='B',algorithm='pytorch_two_stage_mlp',technical_check_only=False,model_input_features=features,artifact_sha256=sha(out/'pipeline.joblib'),training_config_sha256=sha(out/'training_config.json'),input_spec_sha256=sha(out/'input_spec.json'),class_mapping_sha256=sha(out/'class_mapping.json'),decision_policy_sha256=sha(out/'individual_decision_policy.json'),adapter_sha256=sha(Path('independent_ids/inputs.py')),binary_artifact_sha256=sha(binary_run/'pipeline.joblib'),training_datasets=['nf-ton-iot-v2'],target_used_for_model_fit=False,target_used_for_model_selection=False,joint_evaluation_ready=False))
+    write(out/'system_provenance.json',dict(protocol_id='team-ids-v7',modality='nids',role='B',algorithm='pytorch_two_stage_mlp',technical_check_only=False,model_input_features=features,artifact_sha256=sha(out/'pipeline.joblib'),training_config_sha256=sha(out/'training_config.json'),input_spec_sha256=sha(out/'input_spec.json'),class_mapping_sha256=sha(out/'class_mapping.json'),decision_policy_sha256=sha(out/'individual_decision_policy.json'),adapter_sha256=sha(Path('archive/legacy_code/independent_ids/inputs.py')),binary_artifact_sha256=sha(binary_run/'pipeline.joblib'),training_datasets=['nf-ton-iot-v2'],target_used_for_model_fit=False,target_used_for_model_selection=False,joint_evaluation_ready=False))
     result=dict(experiment=cfg['experiment'],config=cfg,classes=CLASSES,threshold=threshold,history=history,seconds=time.monotonic()-started,evaluations={},evaluated_splits=['train','model_validation'],source_test_opened=False,farm_opened=False)
     restored=joblib.load(out/'pipeline.joblib')
     for part,xx in [('train',x),('model_validation',v)]:

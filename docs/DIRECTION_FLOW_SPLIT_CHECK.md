@@ -106,4 +106,4 @@ MAX_IP_PKT_LEN은 방향 교환 자체에는 불변이지만, 플로우 경계�
 - [nProbe 설정 설명](https://www.ntop.org/guides/nprobe/cli_options.html)
 - [ntop의 흐름과 방향 설명](https://www.ntop.org/how-flow-based-traffic-classification-works/)
 - [ntop 방향 보정 설명](https://www.ntop.org/flow-direction-swapping-explained/)
-- [제어 시험 실제 출력](../reports/direction_split_20261129/controlled_tests.json)
+- [제어 시험 실제 출력](../archive/reports/direction_split_20261129/controlled_tests.json)

@@ -1,8 +1,8 @@
 import tempfile,unittest
 from pathlib import Path
 import numpy as np
-from joint_ids.prepare import grouped_components,allocate_groups
-from joint_ids.common import write
+from archive.legacy_code.joint_ids.prepare import grouped_components,allocate_groups
+from archive.legacy_code.joint_ids.common import write
 
 
 class JointProtocol(unittest.TestCase):
