@@ -32,5 +32,4 @@ private/
 tools/
 *.log
 
-# Generated frozen model weights; export locally from the team model package.
-/frontend/demo/dist/model/frozen-nids.json
+# Final browser demo includes the frozen A model; raw training packages remain excluded.

@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-08",
+  "scope": "Final documentation, self-contained browser model asset and explanatory web page; no training",
+  "web_test_groups_passed": 16,
+  "harness_groups_passed": 13,
+  "final_doc_local_links_checked": 82,
+  "model_weights_unchanged": true,
+  "browser_assets": [
+    "frontend/demo/dist/model/frozen-nids.json",
+    "frontend/demo/dist/hids-models/E1.json",
+    "frontend/demo/dist/hids-models/E2.json",
+    "frontend/demo/dist/record-examples/demo-logs.json"
+  ],
+  "nids_asset_sha256": "3cf8b76019999e776598b2e6dabb4fdec73bb1ecbdc5ec502fd75a67723e4688",
+  "browser": "plan.html model table, metrics, primary source links and scope verified",
+  "notion_updated": false,
+  "public_site_deployed": false,
+  "presentation_updated": false,
+  "limits": "Original datasets and Python A ZIP are not included; browser demo is self-contained; received A training search is incomplete."
+}
