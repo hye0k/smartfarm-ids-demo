@@ -1,0 +1,9 @@
+{
+  "protocol_id": "team-ids-v7",
+  "source_dataset": "farm-flow",
+  "rows": 832594,
+  "usage": "NIDS-only external evaluation; never create paired host observations",
+  "file_sha256": "5cdf89c617ea5ae253f917de344920ff9f667e324ed74bf094efbbe2e09d5f7e",
+  "used_for_fit": false,
+  "label_scope": "capture-scenario binary; not per-flow verified maliciousness"
+}

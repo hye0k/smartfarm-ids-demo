@@ -1,0 +1,50 @@
+[
+  {
+    "channel": "NIDS NF",
+    "rows": 9286,
+    "TN": 1778,
+    "FP": 167,
+    "FN": 103,
+    "TP": 7238,
+    "accuracy": 0.9709239715701056,
+    "precision": 0.9774476704929101,
+    "recall": 0.9859692140035418,
+    "evidence": "reports/role_b/ensemble_20261130/source_test_report.json: metrics.A_original"
+  },
+  {
+    "channel": "NIDS Farm",
+    "rows": 832594,
+    "TN": 5464,
+    "FP": 376,
+    "FN": 512584,
+    "TP": 314170,
+    "accuracy": 0.383901397319702,
+    "precision": 0.9988046263503589,
+    "recall": 0.38000420923273426,
+    "evidence": "reports/role_b/ensemble_20261130/farm_report.json: metrics.A"
+  },
+  {
+    "channel": "E1 Linux",
+    "rows": 13412,
+    "TN": 4058,
+    "FP": 23,
+    "FN": 3341,
+    "TP": 5990,
+    "accuracy": 0.7491798389501939,
+    "precision": 0.9961749542657575,
+    "recall": 0.6419462008359232,
+    "evidence": "reports/hids/20261208_independent/final_test.json: E1.selected"
+  },
+  {
+    "channel": "E2 설비",
+    "rows": 34500,
+    "TN": 30370,
+    "FP": 27,
+    "FN": 3807,
+    "TP": 296,
+    "accuracy": 0.8888695652173914,
+    "precision": 0.9164086687306502,
+    "recall": 0.07214233487691933,
+    "evidence": "reports/hids/20261208_independent/final_test.json: E2.selected"
+  }
+]

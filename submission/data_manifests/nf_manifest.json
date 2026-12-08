@@ -1,0 +1,108 @@
+{
+  "protocol_id": "team-ids-v7",
+  "source_dataset": "nf-ton-iot-v2",
+  "profile": {
+    "feature_profile_id": "nids-nf-farm-ip13-v1",
+    "features": [
+      "PROTOCOL",
+      "IN_BYTES",
+      "IN_PKTS",
+      "OUT_BYTES",
+      "OUT_PKTS",
+      "DURATION_IN",
+      "DURATION_OUT",
+      "MAX_IP_PKT_LEN",
+      "TCP_FLAGS",
+      "CLIENT_TCP_FLAGS",
+      "SERVER_TCP_FLAGS",
+      "TCP_WIN_MAX_IN",
+      "TCP_WIN_MAX_OUT"
+    ],
+    "categorical": [
+      "PROTOCOL"
+    ],
+    "log1p": [
+      "IN_BYTES",
+      "IN_PKTS",
+      "OUT_BYTES",
+      "OUT_PKTS",
+      "DURATION_IN",
+      "DURATION_OUT",
+      "MAX_IP_PKT_LEN",
+      "TCP_WIN_MAX_IN",
+      "TCP_WIN_MAX_OUT"
+    ]
+  },
+  "target_data_used": false,
+  "files": [
+    {
+      "file": "train_inputs.parquet",
+      "rows": 22401,
+      "sha256": "8eb54729e8ee01b7bf8847643041b81133b6262029835868d383bfc449bee377"
+    },
+    {
+      "file": "train_labels.parquet",
+      "rows": 22401,
+      "sha256": "3817e3980a601c5a1ffc954aa36236edaa2ede04179cc2ece1f5b5b6bda1ce83"
+    },
+    {
+      "file": "model_validation_inputs.parquet",
+      "rows": 6723,
+      "sha256": "b156a860f4a80dd60b9962768afcce6ba18e320dfae95702aebfe076d2a3ba47"
+    },
+    {
+      "file": "model_validation_labels.parquet",
+      "rows": 6723,
+      "sha256": "d3b0eaf9cdb1539bddddee0fcd510d75c453f273eafa90867346feaa5355103a"
+    },
+    {
+      "file": "source_test_inputs.parquet",
+      "rows": 9286,
+      "sha256": "9818a7a54e1a1706308127525cff9c23c8dba3f4e40553ce48919ae5c5f5d610"
+    },
+    {
+      "file": "source_test_labels.parquet",
+      "rows": 9286,
+      "sha256": "b770c99f577ce60567dc054d536bc0187173684aa0090b2c6c88b0413b686952"
+    }
+  ],
+  "splits": {
+    "train": {
+      "rows": 22401,
+      "normal": 4589,
+      "attack": 17812
+    },
+    "model_validation": {
+      "rows": 6723,
+      "normal": 1256,
+      "attack": 5467
+    },
+    "source_test": {
+      "rows": 9286,
+      "normal": 1945,
+      "attack": 7341
+    }
+  },
+  "cleaning_audit": {
+    "train": {
+      "original_rows": 200000,
+      "retained_complete_unambiguous_unique_inputs": 22401
+    },
+    "model_validation": {
+      "original_rows": 40000,
+      "retained_complete_unambiguous_unique_inputs": 6723
+    },
+    "source_test": {
+      "original_rows": 39990,
+      "retained_complete_unambiguous_unique_inputs": 9286
+    }
+  },
+  "conflicting_input_groups": 126,
+  "limitations": [
+    "NF and NFStream exporter semantics are comparable proxies, not identical.",
+    "Source duplicates and conflicting binary input groups are removed; source population frequencies change.",
+    "Input-hash split does not guarantee host separation.",
+    "Farm capture-scenario labels are not verified maliciousness for every flow.",
+    "X CSV does not supply all required network fields."
+  ]
+}

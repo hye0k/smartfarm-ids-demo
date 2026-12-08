@@ -54,3 +54,9 @@ Smart-Farm-IDS CSV는16개 컬럼이다. Timestamp와 정답 Class를 모델 입
 - [최종 결과·한계](../../reports/hids/20261208_independent/README.md)
 
 원 연구: Kadir Ileri (2025), [A hybrid feature selection method for anomaly detection using shallow and deep ANN classifiers in smart farming](https://journals.sagepub.com/doi/10.1177/18761364251359885). [저자 데이터 저장소](https://github.com/kadirileri/Smart-Farm-IDS), CC BY4.0.
+
+## 저장 전처리와 모델 설정
+
+학습 구간에서 수치 중앙값 대체·표준화, 범주 최빈값 대체·원핫 인코딩을 맞추고 검증·시험에는 저장한 변환을 적용합니다. 웹은 필수 원본 값이 없으면 보류하므로 결측 대체 기능을 입력 생성 허가로 쓰지 않습니다. LightGBM 설정은300 trees, num_leaves15, max_depth6, min_child_samples40, learning_rate0.05, reg_lambda10, class_weight=balanced, random_state42입니다. [최종 학습 코드](../../research/hids_independent/final_three_models.py).
+
+[전체 성능·혼동행렬](../RESULTS.md) · [원본과 논문 출처](../REFERENCES.md) · [웹 실행](../RECORD_ANALYSIS_APP.md).

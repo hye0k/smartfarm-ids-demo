@@ -43,3 +43,9 @@ CMD를 분리했어도 시험 행의95.44%는 학습에도 동일한 입력 조�
 - [웹 실행 안내](../RECORD_ANALYSIS_APP.md)
 
 원 연구: [Data Analytics-enabled Intrusion Detection: Evaluations of ToN_IoT Linux Datasets](https://arxiv.org/abs/2010.08521). [공식 데이터 설명](https://research.unsw.edu.au/projects/toniot-datasets) · [확보한 공개 미러](https://huggingface.co/datasets/SilverDragon9/UNSW_TON-IoT_Train_Test_OS_Datasets).
+
+## 저장 전처리와 모델 설정
+
+학습 구간에서 수치 중앙값 대체·표준화, 범주 최빈값 대체·원핫 인코딩을 맞추고 검증·시험에는 저장한 변환을 적용합니다. 웹은 필수 원본 값이 없으면 보류하므로 결측 대체 기능을 입력 생성 허가로 쓰지 않습니다. LightGBM 설정은300 trees, num_leaves15, max_depth6, min_child_samples40, learning_rate0.05, reg_lambda10, class_weight=balanced, random_state42입니다. [최종 학습 코드](../../research/hids_independent/final_three_models.py).
+
+[전체 성능·혼동행렬](../RESULTS.md) · [원본과 논문 출처](../REFERENCES.md) · [웹 실행](../RECORD_ANALYSIS_APP.md).

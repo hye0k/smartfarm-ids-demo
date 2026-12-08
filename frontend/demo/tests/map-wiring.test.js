@@ -7,4 +7,5 @@ const html=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');as
 console.log('PASS continuous icon anchors, separate analysis routes, direct/sample controls and input-before-map layout');
 
 for(const key of ["temperature","humidity","irrigation","ventilation","gateway","server"]){assert.ok(d["edge-hids-"+key],key+" host route missing");assert.ok(html.includes(`id="edge-hids-${key}"`));}
-assert.ok(html.includes("현재 HIDS 실시간 수집·추론은 연결되지 않았습니다"));
+assert.ok(html.includes("E1·E2 고정 모델을 실제 실행"));
+assert.ok(html.includes("실시간 수집은 연결 전"));

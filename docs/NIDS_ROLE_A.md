@@ -1,39 +1,56 @@
-# NIDS 운영: 역할 A 단독
+# 최종 NIDS — 역할 A XGBoost
 
-2026-12-04 사용자 결정에 따라 **정상·공격 판정과 공격 유형 모두 A의 고정 XGBoost 모델만 사용**한다. B MLP·A80/B20 결합·실험43은 연구 결과다. 이를 현재 서비스의 성능으로 대체하여 제시하지 않는다.
+## 사용하는 모델과 흐름
 
-## 실행 흐름
+최종 웹은 **A의 이진 XGBoost와 공격 유형 XGBoost**만 실행합니다. B MLP와 A80/B20은 연구 기록입니다.
 
-공통13개 실제 관측값 → 저장된 A 전처리 → A 이진 점수 → 기준 이상인 행만 A 공격 유형 → 웹·개별 보고서.
-정상 행은 유형 null, 입력 누락·오류는 점수와 유형 null로 보류한다. A의 원 가중치·전처리·0.4964379668235779 기준과 데이터 분할은 바꾸지 않았다. Farm TCP 플래그의 하위8비트 변환과 방향·분할 한계도 유지한다.
-
-## 파일과 명령
-
-[팀 노션 자료실](https://www.notion.so/41eb67a952c481c1b1e5e2cd37cfa82d)에서 `role_a_nids.zip`을 내려받아 저장소의 `data/runtime/`에 둔다. 압축을 풀지 않는다. 모델 가중치는 GitHub에 올리지 않고 기존 팀 노션 첨부로 전달한다.
-
-
-- Python 운영 실행기: `nids/a_role/runtime.py` (B·PyTorch 의존 없음)
-- A 전용 패키지: `data/runtime/role_a_nids.zip` (원 패키지의 A 파일을 해시 검증 후 그대로 복사)
-- 브라우저 실행기: `frontend/demo/dist/nids-runtime.js`
-- 브라우저 아티팩트·해시: `frontend/demo/dist/model/manifest.json`
-- 원본 B·앙상블 코드와 노트북은 재현 가능한 연구 기록으로 유지한다.
-
-```powershell
-python -m nids.a_role.runtime --package data/runtime/role_a_nids.zip --input frontend/demo/dist/examples/nids_example.csv --input-profile farm --confirm-csv-units --out runs/a_predictions.json --diagnostics-out runs/a_diagnostics.json
+```text
+13개 실제 피처 → 입력 검사·저장 전처리 → 이진 공격 점수
+    ├─ 0.4964379668235779 미만 → 경보 없음, attack_type=null
+    └─ 기준 이상 → 유형 XGBoost → 가장 높은 점수의 공격 이름
 ```
 
-출력 파일을 덮어쓰지 않으므로 새 경로를 사용한다. Python CSV 변환 출력은 실행기뿐 아니라 변환 설정까지 반영한 시스템 해시를 갖는다. 병렬 실행 정책은 실제 출력의 `system_sha256`과 일치시킨다. 실행 예제 `contracts/templates/parallel_run.role_a.json`은 이 작업 공간의 `../.venv_smartfarm/Scripts/python.exe`를 사용한다. 다른 환경에서는 같은 의존성을 가진 Python 경로로 바꾼다. HIDS는 별도 팀의 실제 전달물을 받은 뒤 연결한다.
+유형은 backdoor, ddos, dos, injection, mitm, password, ransomware, scanning, xss입니다. 입력이 없거나 잘못되면 점수null·미실행/보류이며 정상으로 바꾸지 않습니다. 점수는 보정된 실제 사고 확률이 아닙니다.
 
-## 연구 기록과 평가
+## 데이터와 전처리
 
-`docs/role_b/`, B 노트북·기존 실험 보고서는 연구용이다. 현재 A 성능은 기존 A 평가 자료와 비교하며, 과거 앙상블 지표를 A 단독 지표로 이름만 바꿔 쓰지 않는다. 이번 변경의 QA는 구현 일치성 확인이며 새 일반화 성능 실험·튜닝이 아니다. 실험43의 NF→Farm 결과 역시 별도 연구 후보다.
+NF-ToN-IoT-v2로 개발하고 Farm-Flow PCAP 재추출 자료로 외부 평가했습니다. Farm을 학습 자료에 섞지 않았습니다. [원본과 논문](REFERENCES.md) · [가공·13개 입력·분할](DATA_SOURCES.md).
 
-## 식별자
+PROTOCOL은 정수 번호를 문자열로 정규화한 뒤 저장된 범주로 원핫 인코딩합니다. 숫자12개는 그대로 사용하고 로그 변환·표준화·결측 대체는 하지 않습니다. 이진 입력은 프로토콜 범주5개+수치12개=17차원, 유형 입력은 저장 범주2개+수치12개=14차원입니다. `17→128→64`는 B MLP 구조이며 A가 아닙니다.
 
-- A 패키지 SHA-256: `f4cdf1e644e87c42e505fe4b7c1df63fb477e38414ae05251a04c048b22167e0`
-- 브라우저 모델 SHA-256: `3cf8b76019999e776598b2e6dabb4fdec73bb1ecbdc5ec502fd75a67723e4688`
-- NF Python 모델 시스템 SHA-256: `60b8b0a7ee983cae2c58f854dc0f6c5f1549f2f219cb76e386419d76f05c79d4`
+NF TCP 플래그는0~255, Farm은0~511을 검사한 후 하위8비트 `value & 0xFF`를 씁니다. 255는 유효합니다. 원본 CSV/Parquet를 수정하지 않고 입력 변환에서 처리합니다. 추출기 방향·플로우 분할의 완전 동등성은 미검증입니다.
 
-## 원본 데이터 없이 웹 실행 준비
+## 학습 설정과 기준
 
-A ZIP만 받은 팀원은 `python scripts/export_browser_nids.py --package data/runtime/role_a_nids.zip --model-only`로 브라우저 모델을 만든다. NF/Farm 원본 Parquet를 읽거나 예제를 다시 뽑지 않는다. 이후 로컬 화면을 실행한다. [인계 전 준비 안내](PRE_HIDS_READINESS.md)를 참고한다.
+이진 모델의 저장 설정: XGBoost, 500trees, max_depth5, learning_rate0.1, subsample0.7, colsample_bytree0.8, min_child_weight3, reg_alpha0.5, reg_lambda1, random_state42. 학습22,401/검증6,723/기존시험9,286행입니다. 검증에서 공격 재현율 제약 아래 정상 오경보를 줄이는 기준을 선택했습니다. 최종 정리에서 가중치·기준·분할은 변경하지 않았습니다.
+
+[전체 저장 설정](../models/nids/modelA/models/training_config.json) · [유형 정책](../models/nids/modelA/models/attack_type_policy.json). 전체 학습 탐색 코드는 전달되지 않아 처음부터 동일 모델을 재학습하는 완전 재현은 확인하지 못했습니다. 저장 모델 추론과 평가 기록을 제공합니다.
+
+## 결과
+
+| 평가 | 정확도 | 정밀도 | 공격 재현율 |
+| --- | ---: | ---: | ---: |
+| NF 기존시험9,286 | 97.09% | 97.74% | 98.60% |
+| Farm 외부832,594 | 38.39% | 99.88% | 38.00% |
+
+공격 유형 모델을 실제 NF 공격7,341건에 적용한 유형 정확도86.95%, 1단계 누락까지 포함한 정확한 공격 이름 식별은6,306/7,341=85.90%입니다. Farm의 공격 유형 성능은 검증하지 않았습니다. [혼동행렬·수치 근거](RESULTS.md).
+
+NF는 시험 라벨을 참고한 충돌 제거 및 반복 평가의 한계가 있습니다. Farm은 극단적인 클래스 불균형과 시나리오 라벨을 갖습니다. 높은 Farm 정밀도를 전체 탐지 성공으로 설명하지 않습니다.
+
+## 실행 코드와 배포 형태
+
+| 파일 | 역할 |
+| --- | --- |
+| [브라우저 실행기](../frontend/demo/dist/nids-runtime.js) | 웹에서 저장 전처리와 트리 실제 실행 |
+| [브라우저 모델 manifest](../frontend/demo/dist/model/manifest.json) | A 전용 모델·체크섬·기준 |
+| [Python 실행기](../nids/a_role/runtime.py) | 별도 A ZIP이 있는 환경에서 CSV 추론 |
+| [원본 A 추론 코드](../models/nids/modelA/src/predict.py) | 팀 인계 원본 실행 코드 |
+| [동작 일치 확인](../reports/role_a/20261204_a_only/verification.json) | Python/JS 판정·유형 일치 및 오차 기록 |
+
+웹은 포함된 `frontend/demo/dist/model/frozen-nids.json`을 사용하므로 별도 ZIP 없이 실행합니다. Python 실행기는 별도 전달한 `data/runtime/role_a_nids.zip`이 필요합니다. ZIP은 GitHub에 포함하지 않았으며 웹 시연과 Python 패키지 실행의 조건을 혼동하지 않습니다.
+
+```powershell
+python scripts/serve_record_analysis.py --port 8766
+```
+
+[웹 전체 안내](RECORD_ANALYSIS_APP.md). 원본 A README는 당시 인계 기록으로 보존하며 그 안의 앙상블·미완료 안내는 현재 제출 기준이 아닙니다.

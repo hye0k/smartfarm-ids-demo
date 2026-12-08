@@ -1,3 +1,5 @@
+> **최종 제출 기준 (2026-12-08):** NIDS A와 독립 E1/E2 LightGBM은 현재 웹에서 실제 실행합니다. 자동 수집은 연결 전입니다. 최신 입력·전처리·성능·실행은 [최종 기획](SUBMISSION.md), [데이터](DATA_SOURCES.md), [웹 안내](RECORD_ANALYSIS_APP.md)를 따릅니다. 아래의 연결 대기·팀 인계 절차는 당시 설계/개발 기록입니다.
+
 # 스마트팜 통합 모니터링 프로그램
 
 개정: 2026-12-01. 서비스 범위는 `parallel-observation-system-v1`이다.
