@@ -33,3 +33,4 @@ tools/
 *.log
 
 # Final browser demo includes the frozen A model; raw training packages remain excluded.
+!/frontend/demo/dist/record-examples/observations.csv
