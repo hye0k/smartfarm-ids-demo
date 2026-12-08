@@ -64,4 +64,3 @@ export async function reportPDF(content){
  canvas.width=1;canvas.height=1;return imagePagesPDF(images);
 }
 export async function downloadReportPDF(content){const blob=await reportPDF(content),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='스마트팜_관측보고서.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
-
