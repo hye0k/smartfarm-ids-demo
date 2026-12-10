@@ -1,0 +1,25 @@
+{
+  "status": "exploratory, post-hoc (not a locked test result)",
+  "date": "2026-12-10",
+  "test_rows": {"normal": 30397, "attack": 4103, "range": [138300, 172799]},
+  "test_confusion": {
+    "E2-SUP": {"TP": 296, "FP": 27, "FN": 3807, "TN": 30370, "recall": 0.0721, "FAR": 0.0009, "precision": 0.9164, "episodes_hit_of_5": 4},
+    "REL-adaptive": {"TP": 1861, "FP": 10, "FN": 2242, "TN": 30387, "recall": 0.4536, "FAR": 0.0003, "precision": 0.9947, "episodes_hit_of_5": 2},
+    "HYBRID": {"TP": 2131, "FP": 37, "FN": 1972, "TN": 30360, "recall": 0.5194, "FAR": 0.0012, "precision": 0.9829, "episodes_hit_of_5": 5},
+    "REL-PR": {"TP": 1868, "FP": 25, "FN": 2235, "TN": 30372, "recall": 0.4553, "FAR": 0.0008, "precision": 0.9868, "episodes_hit_of_5": 2},
+    "HYBRID-PR": {"TP": 2137, "FP": 52, "FN": 1966, "TN": 30345, "recall": 0.5208, "FAR": 0.0017, "precision": 0.9762, "episodes_hit_of_5": 5}
+  },
+  "thresholds": {"E2-SUP": 0.8646740600386619, "REL-adaptive_single": 424.6,
+                 "REL-PR_per_relation": {"HeatIndex": 1.58, "Tds": 424.79, "SoilHumidity1": 13.25, "WaterTemperature": 3.39, "Ec": 6.63}},
+  "synthetic_mitm": {
+    "note": "synthetic tampering, not a real MITM detection rate; 44 positions (seeds 801-803), 600 s each",
+    "false_alarms_per_hour_clean_test": {"E2-SUP": 1.023, "HYBRID": 1.023, "REL-PR": 0.0, "HYBRID-PR": 1.023},
+    "event_confusion_attack_conditions": {
+      "REL-PR": {"TP": 599, "FN": 61, "FP": 0, "TN": 44},
+      "HYBRID-PR": {"TP": 608, "FN": 52, "FP": 7, "TN": 37},
+      "HYBRID": {"TP": 508, "FN": 152, "FP": 7, "TN": 37}
+    },
+    "net_detection_controls": {"replay_all": {"REL-PR": 0.0, "HYBRID-PR": 0.591, "HYBRID": 0.591},
+                               "relation_consistent_forgery": {"REL-PR": 0.045, "HYBRID-PR": 0.068, "HYBRID": 0.023}}
+  }
+}

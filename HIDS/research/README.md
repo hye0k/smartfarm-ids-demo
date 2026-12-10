@@ -11,3 +11,7 @@ E1은 Linux 프로세스12개, E2는 센서·구동기14개 관측을 사용합�
 E1_final.ipynb / E2_final.ipynb → experiment.py의 전처리·분할 → final_three_models.py의 선택 → export_web.py의 브라우저 변환
 
 [상세 설명](../reports/20261208_independent/README.md) · [프로젝트 소개](../../README.md)
+
+## 개선안 (탐색적)
+
+[E2 HYBRID-PR](e2_hybrid_pr/README.md): 기존 E2에 정상 관계 점수(관계별 기준)를 더한 개선안과 합성 MITM 변조 실험. 기존 E2 모델과 웹은 바꾸지 않았습니다.

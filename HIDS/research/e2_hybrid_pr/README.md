@@ -1,0 +1,37 @@
+# E2 HYBRID-PR — 설비 HIDS 개선안 (탐색적)
+
+**요약:** 기존 E2(lgbm_dynamic, 지도학습)에 **정상 관계 점수(REL-PR)**를 더한 개선안입니다. 기존 E2 모델과 웹 데모는 바꾸지 않았습니다. 결과와 한계는 [평가 기록](../../reports/20261210_hybrid_pr/README.md)에 있습니다.
+
+## 무엇을 더했나
+| 이름 | 내용 |
+|---|---|
+| E2-SUP | 기존 레포 E2(lgbm_dynamic, 기준 0.8647)를 그대로 재현 |
+| REL-PR | 센서 관계식 5개를 **정상 행만으로** 학습하고, 관계가 깨진 정도를 점수로 씀. 관계마다 기준값을 따로 둠 |
+| **HYBRID-PR** | E2-SUP 경보 **또는** REL-PR 경보 |
+
+관계식 5개: 열지수~온도·습도(2차식), TDS~EC, 토양습도1~토양습도2, 수온~기온, EC~수위.
+
+REL-PR 점수 계산:
+1. 관계식 잔차(실제 값 − 예측 값)
+2. 직전 3,600행(1시간) 잔차 중앙값을 뺌 (운전 상태가 바뀌어도 따라가기 위해)
+3. 정상 잔차의 MAD로 나누고 10행 평균
+4. 학습 정상 99% 분위로 나눈 뒤, 관계마다 검증 정상 점수의 (1 − 1%/5) 분위 기준값으로 나눔
+5. 관계 하나라도 1 이상이면 경보
+
+## 파일
+| 파일 | 내용 |
+|---|---|
+| `e2_anomaly.py` | 분할(레포 E2와 동일), dynamic 피처, 관계 점수, 평가 함수 |
+| `build_notebook_e2_anomaly.py` → `E2_anomaly.ipynb` | 정상 기반 이상 탐지기 비교, HYBRID 시험 평가 (Colab) |
+| `e2_mitm_hybrid.py` | HYBRID / HYBRID-PR 모델과 합성 MITM 변조 실험 코드 |
+| `build_notebook_e2_mitm_hybrid.py` → `E2_mitm_hybrid.ipynb` | 합성 MITM 변조 20종 실험 (Colab) |
+| `export_rel_pr.py` | REL-PR 파라미터를 JSON으로 내보내고, JSON만으로 점수를 다시 계산 |
+
+## 재현
+- Colab: 노트북을 열고 "모두 실행"하면 CSV를 저자 GitHub에서 받습니다. CPU로 충분합니다.
+- 파라미터: `python export_rel_pr.py Smart-Farm-IDS.csv ../../reports/20261210_hybrid_pr/rel_pr_params.json`
+  - JSON만으로 다시 계산한 시험 결과(TP 1,868 / FP 25 / FN 2,235 / TN 30,372)가 Colab 결과와 같습니다.
+
+## 주의
+- **탐색적 결과입니다.** 관계 점수 설계 전에 시험 구간을 들여다봤고, 관계별 기준(PR)은 MITM 스모크 테스트에서 원래 HYBRID의 약점을 본 뒤 추가한 사후 변형입니다. 개발 구간 전진 검증으로 다시 고르지 않았습니다.
+- 웹 데모(`WEB/dist/hids-models/E2.json`, `hids-runtime.js`)에는 아직 연결하지 않았습니다. 연결하려면 1시간 이력과 관계식 계산을 추론 코드에 추가해야 합니다.
