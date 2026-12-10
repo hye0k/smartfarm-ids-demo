@@ -56,14 +56,14 @@ def main():
  assert sum(overlap.values())==4103
  assert overlap['rel_only']==1841 and overlap['sup_only']==269
  payload={'date':'2026-12-10','scope':'Aggregation of fixed outputs and saved parameters; no fit, threshold change, or fresh independent evaluation',
- 'service_model_changed':False,'nids':nrows,'host':hrows,'equipment_confusion':cm,'equipment_attack_overlap':overlap,'equipment_runs_ge10':erows,
+ 'service_model_changed':True,'current_equipment_model':'HYBRID-PR','nids':nrows,'host':hrows,'equipment_confusion':cm,'equipment_attack_overlap':overlap,'equipment_runs_ge10':erows,
  'cross_layer_joint_dataset_available':False,'cross_layer_combined_recall':None,'equipment_research_post_hoc':True,
  'context':'Full original equipment sequence preceding context retained; synthetic experiments not rerun; row durations not verified seconds',
  'sources':{k:{'file':p.name,'sha256':sha(p)} for k,p in sources.items()}}
  out=REPO/'COMMON/submission/attack_coverage.json';out.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
  blocks=[]
  def section(title,text,headers=None,rows=None):blocks.append((title,text,headers,rows))
- section('1. 변경 모델의 사용 판단','HYBRID-PR은 설비 개선 연구·시연 후보로 보존합니다. 기존 고정 웹 모델을 즉시 교체하지 않습니다. 시험을 본 후 설계한 후보이며 긴 이력의 시작 정책(명세 3,600행과 실제 900행부터 이동 중앙값 사용)이 일치하지 않습니다. 서비스 연결 전 이력·단위·보류 정책을 명시하고 새 자료로 검증해야 합니다. 현재 표는 새 모델이 이미 서비스에서 실행된다는 뜻이 아닙니다.')
+ section('1. 변경 모델의 사용 판단','사용자 결정에 따라 HYBRID-PR을 현재 설비 경로에 연결했습니다. 기존 LightGBM과 저장 REL-PR의 OR 규칙이며 새 학습·기준 조정은 없습니다. 앞 30관측은 보류하고, 관계식은 원 코드대로 과거 잔차 900개 전까지 학습 중심값을 사용한 뒤 직전 최대 3,600관측 중앙값을 씁니다. 시험을 본 후 설계한 탐색 시제품이라는 한계를 유지합니다. 새 독립 자료와 현장 운영 검증은 남아 있습니다.')
  section('2. 현재 NIDS — Farm 공통 시험','현재 NF→Farm 43차 이진 모델의 공격 시나리오별 재현율입니다. 공격 이름을 맞춘 비율이 아니라 해당 시나리오의 공격 라벨 플로우를 공격으로 표시한 비율입니다. Farm09_2022 폴더 198,968행 중 공격 195,102행이며 캡처 시나리오 라벨입니다. ICMP는 24행뿐이므로 작은 표본의 수치를 일반화하지 않습니다.',
  ['시나리오','공격 관측','탐지','누락','공격 재현율'],[[x['attack'],f"{x['attacks']:,}",f"{x['detected']:,}",f"{x['missed']:,}",pct(x['recall'])] for x in nrows if x['split']=='test_september'])
  section('3. 현재 NIDS — 별도 공격 전용 구간','Farm10_2022 폴더 394,963행은 공격 라벨만 있는 추가 진단입니다. 앞 표의 공통 시험과 합치지 않으며 정상 오경보·정밀도·전체 운영 성능을 검증하는 구간이 아닙니다. 관측 수의 차이와 시나리오 라벨 한계를 유지합니다.',
@@ -91,7 +91,7 @@ def main():
    for row in rows:body+='<tr>'+''.join('<td>'+html.escape(str(x))+'</td>' for x in row)+'</tr>'
    body+='</tbody></table></div>'
   body+='</section>'
- page='''<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>온실지킴 · 공격별 탐지와 보완 근거</title><style>body{font-family:system-ui,sans-serif;background:#f3f7f4;color:#183e32;line-height:1.75;margin:0}main{max-width:1100px;margin:auto;padding:28px 22px}header{padding:12px 0}section{background:white;padding:24px;border:1px solid #dce8df;border-radius:16px;margin:20px 0}h1{font-size:30px}h2{font-size:22px}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:10px;border-bottom:1px solid #dce8df;text-align:left}th{background:#edf5ef}.scroll{overflow-x:auto}a{color:#17684f}.notice{background:#fff3d8;padding:16px;border-radius:12px}@media print{body{background:white}section{break-inside:avoid}}</style><main><header><a href="index.html">← 관측 화면</a> · <a href="plan.html">모델·데이터 안내</a><h1>공격별 탐지 범위와 보완 결과</h1><p>2026-12-10 · 실제 저장 예측 집계 · 현재 서비스와 탐색 연구를 구분합니다.</p><p class="notice">현재 웹의 E2는 기존 고정 LightGBM입니다. HYBRID-PR은 연구 후보이며, 세 IDS의 통합 탐지율이나 자동 차단을 입증한 결과는 아닙니다.</p></header>'''+body+'''<footer><a href="https://github.com/hye0k/smartfarm-ids-demo/blob/main/COMMON/docs/ATTACK_COVERAGE.md">GitHub 수치·코드·평가 범위</a></footer></main></html>'''
+ page='''<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>온실지킴 · 공격별 탐지와 보완 근거</title><style>body{font-family:system-ui,sans-serif;background:#f3f7f4;color:#183e32;line-height:1.75;margin:0}main{max-width:1100px;margin:auto;padding:28px 22px}header{padding:12px 0}section{background:white;padding:24px;border:1px solid #dce8df;border-radius:16px;margin:20px 0}h1{font-size:30px}h2{font-size:22px}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:10px;border-bottom:1px solid #dce8df;text-align:left}th{background:#edf5ef}.scroll{overflow-x:auto}a{color:#17684f}.notice{background:#fff3d8;padding:16px;border-radius:12px}@media print{body{background:white}section{break-inside:avoid}}</style><main><header><a href="index.html">← 관측 화면</a> · <a href="plan.html">모델·데이터 안내</a><h1>공격별 탐지 범위와 보완 결과</h1><p>2026-12-10 · 실제 저장 예측 집계 · 현재 서비스와 탐색 연구를 구분합니다.</p><p class="notice">현재 웹의 E2는 HYBRID-PR을 실제 실행합니다. 시험 후 설계한 탐색 시제품이며, 여러 공격 징후를 관측하지만 세 IDS의 통합 탐지율이나 자동 차단을 입증한 결과는 아닙니다.</p></header>'''+body+'''<footer><a href="https://github.com/hye0k/smartfarm-ids-demo/blob/main/COMMON/docs/ATTACK_COVERAGE.md">GitHub 수치·코드·평가 범위</a></footer></main></html>'''
  (REPO/'WEB/dist/attack-coverage.html').write_text(page,encoding='utf8')
  print(json.dumps({'nids_attack_rows':len(nrows),'host_attack_types':len(hrows),'same_row_equipment_confusion':cm,'overlap':overlap,'long_runs':len(erows)},ensure_ascii=False))
 

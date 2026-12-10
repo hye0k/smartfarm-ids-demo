@@ -11,3 +11,6 @@
 package.json의 test 순서에 맞춰 각 .test.js를 확인합니다.
 
 [상세 설명](../docs/USAGE.md) · [프로젝트 소개](../../README.md)
+
+
+현재 검사는18묶음입니다. e2-hybrid.test.js는 실제 저장 모델로 OR/표시점수 일치, 첫30관측 보류, 900관측 이전 학습 기준, 장치·수집열 분리, 오류 초기화, 정답 배제, 미래값 미사용을 확인합니다. 브라우저와 Python의 원본 시험34500행 일치는 HIDS 보고서의 web_runtime_verification.json에 별도로 기록했습니다.

@@ -1,3 +1,5 @@
+> **현재 상태:** 사용자 결정으로 저장 HYBRID-PR을 웹에 연결했습니다. 아래 원 연구·이전 main 검수 기록은 그대로 보존합니다. [현재 정책](../../docs/E2_HYBRID.md) · [브라우저 34,500행 일치 검증](web_runtime_verification.json). 사후 탐색이라는 평가 범위는 유지합니다.
+
 # E2 HYBRID-PR 평가 기록 (2026-12-10, 탐색적)
 
 코드: [HIDS/research/e2_hybrid_pr](../../research/e2_hybrid_pr/README.md) · 파라미터: [rel_pr_params.json](rel_pr_params.json) · 숫자: [metrics.json](metrics.json)

@@ -7,7 +7,7 @@ const data=JSON.parse(fs.readFileSync(path,'utf8'));
 const activeManifest=JSON.parse(fs.readFileSync(new URL('model/manifest.json',base),'utf8'));
 const nids=new BrowserNIDS(JSON.parse(fs.readFileSync(new URL(activeManifest.artifact,base),'utf8')));
 const host=JSON.parse(fs.readFileSync(new URL('hids-models/E1.json',base),'utf8'));
-const equipment=JSON.parse(fs.readFileSync(new URL('hids-models/E2.json',base),'utf8'));
+const equipment=JSON.parse(fs.readFileSync(new URL('hids-models/E2-hybrid.json',base),'utf8'));
 const state=(r,t)=>r.status!=='ok'?'held':r.attack_score>=t?'alert':'clear';
 let seed=20261208;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
 const pick=a=>a[Math.floor(random()*a.length)];

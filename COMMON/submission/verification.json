@@ -1,6 +1,6 @@
 {
   "date": "2026-12-08",
-  "scope": "NIDS/HIDS/WEB directory organization; locked models unchanged",
+  "scope": "NIDS unchanged; equipment switched to frozen exploratory HYBRID-PR",
   "binary_source": "NF_then_Farm43",
   "threshold": 0.8190640807151794,
   "artifact_sha256": "78f0140ed8ba4d113dd7f6e69b1dac47abeeb1a7e5943c63e5248a4a3e430568",
@@ -9,21 +9,35 @@
   "september_replay_rows": 198968,
   "saved_confusion_reproduced": true,
   "python_tests_passed": 151,
-  "web_test_groups_passed": 17,
-  "harness_groups_passed": 14,
-  "browser": "Previous UI verification retained; this change relocates files without changing UI behavior",
+  "web_test_groups_passed": 18,
+  "harness_groups_passed": 15,
+  "browser": "Actual current E2 HYBRID-PR execution verified; NIDS8/8/4 E1 8/8/4 E2 20/10/30; report model/52.08%/post-hoc/source shown",
   "max_python_js_score_error": 5.960464477539063e-08,
   "type_scope": "A reference only; not validated on Farm/adapted gate",
   "notion_updated": false,
   "public_site_deployed": false,
   "model_package": "Current browser artifact included; Python CLI still needs original A ZIP for preprocessor/type",
   "clean_archive_tests": {
-    "web_groups": 17,
+    "web_groups": 18,
     "python_tests": 151,
     "contracts": "passed",
-    "source_commit": "pre-commit staged directory migration (397 paths)",
+    "source_commit": "precommit staged HYBRID-PR switch",
     "no_ignored_local_dependencies": true
   },
   "readme_folder_summaries": 42,
-  "markdown_local_links_checked": 297
+  "markdown_local_links_checked": 297,
+  "equipment_current": {
+    "asset": "WEB/dist/hids-models/E2-hybrid.json",
+    "model": "HYBRID-PR",
+    "threshold": 0.5,
+    "source_parameters_refit": false,
+    "post_hoc_evaluation": true,
+    "web_saved_replay_rows": 34500,
+    "browser_demo_counts": {
+      "alert": 20,
+      "clear": 10,
+      "held": 30
+    },
+    "report_model_and_source_verified": true
+  }
 }

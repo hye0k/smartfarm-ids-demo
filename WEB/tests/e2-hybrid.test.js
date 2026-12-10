@@ -1,0 +1,31 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {inferHIDSBatch,hidsText} from '../dist/hids-runtime.js';
+const read=p=>JSON.parse(fs.readFileSync(new URL('../dist/'+p,import.meta.url),'utf8'));
+const art=read('hids-models/E2-hybrid.json');
+const demo=read('record-examples/demo-logs.json').observations.filter(o=>o.equipment);
+const out=inferHIDSBatch(demo,'E2',art);
+assert.equal(out.filter(r=>r.status==='ok').length,30);
+assert.deepEqual(out.reduce((a,r)=>(a[r.status==='ok'?(r.attack_score>=r.threshold?'alert':'clear'):'held']++,a),{alert:0,clear:0,held:0}),{alert:20,clear:10,held:30});
+assert(out.slice(0,30).every(r=>r.attack_score===null));
+for(const r of out.slice(30)){
+ const expected=r.components.supervised.alarm||r.components.relation.alarm;
+ assert.equal(r.attack_score>=r.threshold,expected,'OR rule equals displayed normalized score');
+ assert.equal(r.threshold,.5);assert(r.attack_score>=0&&r.attack_score<=1);assert.equal(r.attack_type,null);assert(r.exploratory);
+}
+const long=Array.from({length:950},(_,i)=>({...demo[0],observation_id:'synthetic:'+i,equipment:{...demo[0].equipment}}));
+const lr=inferHIDSBatch(long,'E2',art);
+assert(lr[899].components.relation.relations.every(r=>r.baseline==='training_center_startup'));
+assert(lr[900].components.relation.relations.every(r=>r.baseline==='previous_window_median'));
+const future=structuredClone(long);future[949].equipment.HeatIndex+=5;
+assert.deepEqual(inferHIDSBatch(future,'E2',art).slice(0,949),lr.slice(0,949),'no future leakage');
+const interrupted=structuredClone(long);delete interrupted[910].equipment.Temperature;
+const ir=inferHIDSBatch(interrupted,'E2',art);assert.equal(ir[910].status,'invalid_input');assert.equal(ir[940].status,'unavailable');assert.equal(ir[941].status,'ok');assert.equal(ir[941].components.relation.relations[0].prior_observations,30);
+const different=structuredClone(long);different[930].source={sequence_id:'new-sequence'};
+assert.equal(inferHIDSBatch(different,'E2',art)[930].status,'unavailable','sequence isolation');
+const missing=structuredClone(long);delete missing[930].equipment;
+assert.equal(inferHIDSBatch(missing,'E2',art)[930].attack_score,null);
+const labels=structuredClone(long);labels.forEach(o=>{o.equipment.Class='Attack';o.target={binary:1};});assert.deepEqual(inferHIDSBatch(labels,'E2',art),lr,'targets excluded');
+const broken=structuredClone(art);broken.relations.relations[0].scale=0;
+assert.equal(inferHIDSBatch(demo,'E2',broken)[30].attack_score,null,'nonfinite branch cannot become clear');
+console.log('PASS HYBRID-PR OR and normalized score, actual frozen execution, per-device/sequence reset, 900-prior startup, missing input and future/target exclusion');

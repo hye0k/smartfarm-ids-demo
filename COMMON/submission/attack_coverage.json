@@ -1,7 +1,8 @@
 {
   "date": "2026-12-10",
   "scope": "Aggregation of fixed outputs and saved parameters; no fit, threshold change, or fresh independent evaluation",
-  "service_model_changed": false,
+  "service_model_changed": true,
+  "current_equipment_model": "HYBRID-PR",
   "nids": [
     {
       "split": "test_september",

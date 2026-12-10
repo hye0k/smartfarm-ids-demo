@@ -44,6 +44,12 @@ export function liveReportSections(result){
   alarm&&['injection','xss','password'].includes(row.attack_type)?'관리 서버의 웹 서비스·인증·오류 로그에서 실제 요청 내용과 로그인 성공 여부를 담당자가 확인해야 합니다.':alarm?'네트워크 관리자에게 관련 시간대의 원본 통신과 장치 접속·서비스 상태 기록 확인을 요청하세요.':'서비스 지연이나 접속 이상이 계속되면 경보가 없더라도 네트워크·호스트 원본 기록을 함께 확인하세요.',
   '이 안내는 추가 점검 항목입니다. 시스템은 장치를 자동 차단하거나 농장 설비를 제어하지 않습니다.'
  ]);
+ if(result.equipment_result?.components)add('설비 HYBRID-PR 실행 근거',[
+  '기존 LightGBM 또는 정상 관계식 경보를 사용하는 탐색 시제품입니다. 표시 점수는 두 하위 기준 대비 최대비율을 0~1로 바꾼 값이며 기준0.5는 확률50%가 아닙니다.',
+  '경보 근거: '+(result.equipment_result.alarm_sources?.join(' + ')||'하위 기준 미만 또는 문맥 부족'),
+  result.equipment_result.context_note??'첫30관측은 보류하며 관계식 시작은 저장 학습 중심값을 사용합니다.',
+  '시험 확인 뒤 설계한 사후 탐색 모델입니다. 고장·공격 원인과 실제 차단 효과를 확정하지 않습니다.'
+ ]);
  add('분석 범위와 한계',[
   ...(result.binary_source==='NF_then_Farm43'?['이진 탐지는 NF 사전 학습 후 Farm 추가 학습43차 모델입니다. 공격 유형은 A 원본의 참고 추정이며 Farm에서 유형 성능은 검증하지 않았습니다.']:[]),
   '이 보고서는 관측 한 건의 모델 결과입니다. 여러 장치·시간에 걸친 공격 전체나 실제 피해를 확인한 결과가 아닙니다.',

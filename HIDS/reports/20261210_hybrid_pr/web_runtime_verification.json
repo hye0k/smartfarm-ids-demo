@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-10",
+  "scope": "Frozen parameters and original E2 replay, no training or threshold fitting",
+  "rows": 34500,
+  "preceding_context_rows": 3620,
+  "confusion": {
+    "TP": 2137,
+    "FP": 52,
+    "FN": 1966,
+    "TN": 30345
+  },
+  "max_relation_ratio_error": 8.602563106308025e-13,
+  "max_supervised_score_error": 2.220446049250313e-16,
+  "max_combined_score_error": 6.910166883145052e-13,
+  "all_verdicts_match": true,
+  "not_independent_evaluation": true,
+  "history": "same original sequence preceding context retained"
+}

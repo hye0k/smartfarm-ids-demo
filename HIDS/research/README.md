@@ -14,4 +14,4 @@ E1_final.ipynb / E2_final.ipynb → experiment.py의 전처리·분할 → final
 
 ## 개선안 (탐색적)
 
-[E2 HYBRID-PR](e2_hybrid_pr/README.md): 기존 E2에 정상 관계 점수(관계별 기준)를 더한 개선안과 합성 MITM 변조 실험. 기존 E2 모델과 웹은 바꾸지 않았습니다.
+[E2 HYBRID-PR](e2_hybrid_pr/README.md): 기존 E2에 정상 관계 점수(관계별 기준)를 더한 개선안과 합성 MITM 변조 실험. 현재 웹은 저장 HYBRID-PR을 탐색 시제품으로 연결했습니다. 새 학습은 없으며 기존 E2 가중치도 그대로 하위 모델로 사용합니다.

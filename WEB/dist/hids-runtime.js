@@ -1,5 +1,6 @@
+import {inferHybridBatch} from './e2-hybrid-runtime.js';
 // Independent research models. No weighted fusion, target input or invented fields.
-export function hidsText(r){return !r?'미분석':r.status!=='ok'?'보류 · '+r.reason:(r.attack_score>=r.threshold?'공격 의심':'경보 없음')+' · '+r.attack_score.toFixed(4);}
+export function hidsText(r){return !r?'미분석':r.status!=='ok'?'보류 · '+r.reason:(r.attack_score>=r.threshold?'공격 의심':'경보 없음')+' · '+r.attack_score.toFixed(4)+(r.alarm_sources?.length?' · 근거 '+r.alarm_sources.join(' + '):'');}
 export function hidsSummary(results,key){const rows=results.filter(r=>r.observation[key]!=null).map(r=>r[key+'_result']);return {provided:rows.length,scored:rows.filter(r=>r?.status==='ok').length,alerts:rows.filter(r=>r?.status==='ok'&&r.attack_score>=r.threshold).length,held:rows.filter(r=>r?.status!=='ok').length};}
 export function evaluateTree(tree,x){
  while(tree.leaf_value===undefined){const v=x[tree.split_feature];tree=(Number.isNaN(v)?tree.default_left:v<=Number(tree.threshold))?tree.left_child:tree.right_child;}
@@ -22,6 +23,7 @@ function features(history,artifact){
  return x;
 }
 export function inferHIDSBatch(observations,channel,artifact){
+ if(channel==='E2'&&artifact.kind==='e2-hybrid-pr-v1')return inferHybridBatch(observations,artifact,inferHIDSBatch(observations,channel,artifact.supervised));
  const p=artifact.policy,key=channel==='E1'?'hids':'equipment',history=new Map(),actuators=new Set(['WaterPumpToTank','WaterPumpFromTank','Light']);
  return observations.map(o=>{
   const base={channel,model:p.model,model_sha256:p.model_sha256,threshold:p.threshold,attack_type:null,attack_score:null};
@@ -38,7 +40,7 @@ export function inferHIDSBatch(observations,channel,artifact){
 let assets;
 async function load(){
  if(!assets)assets=Promise.allSettled(['E1','E2'].map(async channel=>{
-  const response=await fetch(new URL(`./hids-models/${channel}.json`,import.meta.url));if(!response.ok)throw Error(channel+' 모델 로드 실패');return response.json();
+  const response=await fetch(new URL(`./hids-models/${channel==='E2'?'E2-hybrid':channel}.json`,import.meta.url));if(!response.ok)throw Error(channel+' 모델 로드 실패');return response.json();
  }));
  return assets;
 }
