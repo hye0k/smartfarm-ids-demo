@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-10",
+  "scope": "Aggregation of fixed outputs and saved parameters; no fit, threshold change, or fresh independent evaluation",
+  "service_model_changed": false,
+  "nids": [
+    {
+      "split": "test_september",
+      "attack": "HTTP_Flood",
+      "attacks": 18857,
+      "detected": 18843,
+      "missed": 14,
+      "recall": 0.9992575701331071
+    },
+    {
+      "split": "test_september",
+      "attack": "ICMP_Flood",
+      "attacks": 24,
+      "detected": 19,
+      "missed": 5,
+      "recall": 0.7916666666666666
+    },
+    {
+      "split": "test_september",
+      "attack": "MQTT_Flood",
+      "attacks": 52315,
+      "detected": 52314,
+      "missed": 1,
+      "recall": 0.9999808850234159
+    },
+    {
+      "split": "test_september",
+      "attack": "Port_Scanning",
+      "attacks": 71475,
+      "detected": 69081,
+      "missed": 2394,
+      "recall": 0.9665057712486883
+    },
+    {
+      "split": "test_september",
+      "attack": "UDP_Flood",
+      "attacks": 52431,
+      "detected": 52426,
+      "missed": 5,
+      "recall": 0.9999046365699682
+    },
+    {
+      "split": "attack_only_october",
+      "attack": "HTTP_Flood",
+      "attacks": 24450,
+      "detected": 24408,
+      "missed": 42,
+      "recall": 0.9982822085889571
+    },
+    {
+      "split": "attack_only_october",
+      "attack": "ICMP_Flood",
+      "attacks": 59442,
+      "detected": 59439,
+      "missed": 3,
+      "recall": 0.9999495306349047
+    },
+    {
+      "split": "attack_only_october",
+      "attack": "MQTT_Flood",
+      "attacks": 60572,
+      "detected": 60571,
+      "missed": 1,
+      "recall": 0.9999834907217856
+    },
+    {
+      "split": "attack_only_october",
+      "attack": "Port_Scanning",
+      "attacks": 112859,
+      "detected": 105644,
+      "missed": 7215,
+      "recall": 0.9360706722547604
+    },
+    {
+      "split": "attack_only_october",
+      "attack": "TCP_Flood",
+      "attacks": 87983,
+      "detected": 87965,
+      "missed": 18,
+      "recall": 0.9997954150233568
+    },
+    {
+      "split": "attack_only_october",
+      "attack": "UDP_Flood",
+      "attacks": 49657,
+      "detected": 49650,
+      "missed": 7,
+      "recall": 0.9998590329661478
+    }
+  ],
+  "host": [
+    {
+      "attack": "ddos",
+      "attacks": 1148,
+      "detected": 1096,
+      "missed": 52,
+      "recall": 0.9547038327526133
+    },
+    {
+      "attack": "dos",
+      "attacks": 1758,
+      "detected": 1720,
+      "missed": 38,
+      "recall": 0.9783845278725825
+    },
+    {
+      "attack": "injection",
+      "attacks": 1384,
+      "detected": 1357,
+      "missed": 27,
+      "recall": 0.9804913294797688
+    },
+    {
+      "attack": "mitm",
+      "attacks": 27,
+      "detected": 8,
+      "missed": 19,
+      "recall": 0.2962962962962963
+    },
+    {
+      "attack": "password",
+      "attacks": 1335,
+      "detected": 321,
+      "missed": 1014,
+      "recall": 0.24044943820224718
+    },
+    {
+      "attack": "scanning",
+      "attacks": 1986,
+      "detected": 725,
+      "missed": 1261,
+      "recall": 0.365055387713998
+    },
+    {
+      "attack": "xss",
+      "attacks": 1693,
+      "detected": 763,
+      "missed": 930,
+      "recall": 0.45067926757235677
+    }
+  ],
+  "equipment_confusion": {
+    "E2-SUP": {
+      "TP": 296,
+      "FP": 27,
+      "FN": 3807,
+      "TN": 30370
+    },
+    "REL-PR": {
+      "TP": 1868,
+      "FP": 25,
+      "FN": 2235,
+      "TN": 30372
+    },
+    "HYBRID-PR": {
+      "TP": 2137,
+      "FP": 52,
+      "FN": 1966,
+      "TN": 30345
+    }
+  },
+  "equipment_attack_overlap": {
+    "both": 27,
+    "sup_only": 269,
+    "rel_only": 1841,
+    "neither": 1966
+  },
+  "equipment_runs_ge10": [
+    {
+      "start_original_row": 147508,
+      "observations": 1183,
+      "sup_detected": 26,
+      "rel_detected": 1183,
+      "hybrid_detected": 1183,
+      "hybrid_recall": 1.0
+    },
+    {
+      "start_original_row": 151156,
+      "observations": 27,
+      "sup_detected": 27,
+      "rel_detected": 0,
+      "hybrid_detected": 27,
+      "hybrid_recall": 1.0
+    },
+    {
+      "start_original_row": 157291,
+      "observations": 1771,
+      "sup_detected": 216,
+      "rel_detected": 0,
+      "hybrid_detected": 216,
+      "hybrid_recall": 0.12196499153020893
+    },
+    {
+      "start_original_row": 165324,
+      "observations": 686,
+      "sup_detected": 0,
+      "rel_detected": 684,
+      "hybrid_detected": 684,
+      "hybrid_recall": 0.9970845481049563
+    },
+    {
+      "start_original_row": 166566,
+      "observations": 424,
+      "sup_detected": 21,
+      "rel_detected": 0,
+      "hybrid_detected": 21,
+      "hybrid_recall": 0.049528301886792456
+    }
+  ],
+  "cross_layer_joint_dataset_available": false,
+  "cross_layer_combined_recall": null,
+  "equipment_research_post_hoc": true,
+  "context": "Full original equipment sequence preceding context retained; synthetic experiments not rerun; row durations not verified seconds",
+  "sources": {
+    "nids_scenarios": {
+      "file": "scenario_results.csv",
+      "sha256": "3f9ee503e7851d69a856b0f1657309f3f9bc4056dac69f46fc38d1b04bf873f3"
+    },
+    "nids_test": {
+      "file": "test_september_predictions.parquet",
+      "sha256": "701f25d44fcd84a1f5d2b22b4fdb5cde9a6ee49193457b09724a77842991bd9c"
+    },
+    "host_csv": {
+      "file": "Train_Test_Linux_process.mirror.csv",
+      "sha256": "63a878f944bea1d3347da7335833738d3e616fe3db41157330d3bb0dc3f23f7e"
+    },
+    "host_predictions": {
+      "file": "test_predictions.csv.gz",
+      "sha256": "cc395badd0b3bd694fc7932112a934c4449ff4ab7ca7569ae51e4a8f1573f728"
+    },
+    "equipment_csv": {
+      "file": "Smart-Farm-IDS.csv",
+      "sha256": "ca19bccb1f6429786fbeca3d8397d574337d3f341197487735dd2d7d922cca1e"
+    },
+    "equipment_predictions": {
+      "file": "test_predictions.csv.gz",
+      "sha256": "baa072f6a668f9b96f8024836a56909736b1af2961594daf52af33d8f371bbf3"
+    },
+    "relation_params": {
+      "file": "rel_pr_params.json",
+      "sha256": "54585e807d9bfe96cdcf43cc3175ce856ff55440c03bee0cab8c87a00efe0549"
+    }
+  }
+}
