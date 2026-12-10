@@ -1,0 +1,22 @@
+{
+  "scope": "Saved REL-PR parameters replay and static integration review, no fitting/tuning or synthetic-event rerun",
+  "source_commit": "73f088cbd8c0bb15172e5f4ed58db4ffa07d556d",
+  "source_csv_sha256": "ca19bccb1f6429786fbeca3d8397d574337d3f341197487735dd2d7d922cca1e",
+  "test_rows": 34500,
+  "REL_PR_replayed_confusion": {
+    "TP": 1868,
+    "FP": 25,
+    "FN": 2235,
+    "TN": 30372
+  },
+  "stored_confusion_reproduced": true,
+  "prefix_1200_invariance": true,
+  "new_python_syntax": "passed",
+  "notebook_json": "passed",
+  "stored_metric_arithmetic": "passed",
+  "current_web_assets_unchanged": true,
+  "synthetic_599_of_660_independently_replayed": false,
+  "sup_hybrid_retrained": false,
+  "not_independent_evaluation": true,
+  "context_note": "Replay preserves full file preceding context, including validation history; not a fresh per-batch 3600-row warmup test."
+}

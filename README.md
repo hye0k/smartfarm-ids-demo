@@ -150,3 +150,7 @@ smartfarm-ids-demo/
 - [E1 호스트 HIDS: Linux 프로세스 12개 입력](HIDS/docs/E1_HOST.md)
 - [E2 설비 HIDS: 센서·구동기 14개 입력과 과거 변화](HIDS/docs/E2_EQUIPMENT.md)
 - [E1·E2 역할과 결과 비교](HIDS/README.md)
+
+## 추가 연구: 설비 센서 관계 기반 탐지
+
+2026-12-10 팀의 [E2 HYBRID-PR 연구](HIDS/research/e2_hybrid_pr/README.md)를 반영했습니다. 기존 설비 LightGBM에 정상 센서 관계 위반 경보를 추가하는 후보입니다. 같은 시험의 공격 재현율 7.21%→52.08%는 **시험 확인 뒤 설계한 탐색적 결과**이며, 현재 웹 운영 모델의 성능으로 표시하지 않습니다. 코드·파라미터·평가 조건과 [반영 검수](HIDS/reports/20261210_hybrid_pr/integration_review.json)를 보존했습니다. NIDS·E1·E2의 고정 웹 모델과 병렬 관측 방식은 유지합니다.
