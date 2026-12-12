@@ -1,6 +1,6 @@
 {
-  "checked_date": "2026-12-01",
-  "scope": "NIDS preserved datasets; label-conditioned cleaning and repeated-test limitations documented",
+  "checked_date": "2026-12-12",
+  "scope": "Current NIDS source links and usage; original file manifests preserve historical preparation snapshots",
   "data_modified": false,
   "source_links": {
     "nf_ton_iot_v2": {
@@ -11,14 +11,16 @@
     "farm_flow": {
       "publisher": "https://github.com/ipleiria-ciic/ia-iot-security/tree/master/Smart%20Farms",
       "original_archive": "https://zenodo.org/records/10964648",
-      "pcap_inventory": "https://github.com/ipleiria-ciic/ia-iot-security/blob/master/Smart%20Farms/Captures/Datasets.md"
+      "pcap_inventory": "https://github.com/ipleiria-ciic/ia-iot-security/blob/master/Smart%20Farms/Captures/Datasets.md",
+      "download": "https://zenodo.org/api/records/10964648/files/farm-flow.zip/content",
+      "filename": "farm-flow.zip"
     }
   },
   "prepared_datasets": [
     {
-      "path": "data/team_v7/nids_development",
+      "path": "COMMON/data/team_v7/nids_development",
       "source": "nf-ton-iot-v2",
-      "manifest": "data/team_v7/nids_development/manifest.json",
+      "manifest": "COMMON/data/team_v7/nids_development/manifest.json",
       "splits": {
         "train": {
           "rows": 22401,
@@ -40,13 +42,15 @@
       "used_for_fit": true
     },
     {
-      "path": "data/team_v7/nids_farm_external",
+      "path": "COMMON/data/team_v7/nids_farm_external",
       "source": "farm-flow",
-      "manifest": "data/team_v7/nids_farm_external/manifest.json",
+      "manifest": "COMMON/data/team_v7/nids_farm_external/manifest.json",
       "splits": null,
       "rows": 832594,
-      "used_for_fit": false
+      "used_for_fit": true,
+      "fit_scope": "Only designated 08_2022 training portion in experiment43; 09_2022 held for common reported test, 10_2022 attack-only diagnostic; not all832594 rows trained"
     }
   ],
-  "evaluation_limitations": "docs/NIDS_EVALUATION_LIMITATIONS.md"
+  "evaluation_limitations": "COMMON/docs/NIDS_EVALUATION_LIMITATIONS.md",
+  "download_guide": "COMMON/docs/DATASET_DOWNLOADS.md"
 }

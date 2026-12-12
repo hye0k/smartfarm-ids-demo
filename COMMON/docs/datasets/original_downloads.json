@@ -1,0 +1,51 @@
+{
+  "checked_date": "2026-12-12",
+  "verification": "HTTP HEAD for download URLs; Zenodo metadata fetched; no full dataset downloads or remote checksum comparison",
+  "datasets": [
+    {
+      "id": "nf_ton_iot_v2",
+      "name": "NF-ToN-IoT-v2",
+      "role": "NIDS 사전 학습 원본",
+      "file": "NF-ToN-IoT-v2 CSV (공식 V2 다운로드 포털에서 선택)",
+      "page": "https://staff.itee.uq.edu.au/marius/NIDS_datasets/",
+      "download": "https://rdm.uq.edu.au/files/a4ad7080-ef9c-11ed-a964-b70596e96ad5",
+      "kind": "공식 다운로드 포털 — CSV 파일 직접 응답이 아님",
+      "status": 200
+    },
+    {
+      "id": "farm_flow",
+      "name": "Farm-Flow",
+      "role": "NIDS Farm 추가 학습·검증·시험",
+      "file": "farm-flow.zip 내 PCAP",
+      "page": "https://zenodo.org/records/10964648",
+      "download": "https://zenodo.org/api/records/10964648/files/farm-flow.zip/content",
+      "kind": "저자 PCAP 저장소의 ZIP 직접 다운로드",
+      "status": 200,
+      "bytes": 500991597
+    },
+    {
+      "id": "ton_iot_linux_process",
+      "name": "ToN-IoT Linux process",
+      "role": "E1 호스트 HIDS",
+      "file": "Train_Test_Linux_process.csv",
+      "page": "https://research.unsw.edu.au/projects/toniot-datasets",
+      "download": "https://huggingface.co/datasets/SilverDragon9/UNSW_TON-IoT_Train_Test_OS_Datasets/resolve/main/Train_Test_Linux_process.csv?download=true",
+      "mirror": "https://huggingface.co/datasets/SilverDragon9/UNSW_TON-IoT_Train_Test_OS_Datasets/blob/main/Train_Test_Linux_process.csv",
+      "kind": "실제 확보한 제3자 공개 미러 — UNSW 공식 호스팅 아님",
+      "status": 200,
+      "bytes": 4900281,
+      "local_sha256": "63a878f944bea1d3347da7335833738d3e616fe3db41157330d3bb0dc3f23f7e"
+    },
+    {
+      "id": "smart_farm_ids",
+      "name": "Smart-Farm-IDS",
+      "role": "E2-SUP·REL-PR·HYBRID-PR 설비 HIDS",
+      "file": "Smart-Farm-IDS.csv",
+      "page": "https://github.com/kadirileri/Smart-Farm-IDS",
+      "download": "https://raw.githubusercontent.com/kadirileri/Smart-Farm-IDS/main/Smart-Farm-IDS.csv",
+      "kind": "저자 GitHub CSV 직접 다운로드",
+      "status": 200,
+      "local_sha256": "ca19bccb1f6429786fbeca3d8397d574337d3f341197487735dd2d7d922cca1e"
+    }
+  ]
+}
