@@ -1,0 +1,376 @@
+{
+ "source": "Colab run 2026-12-13 (HIDS/research/e1_feature_eda/E1_feature_eda.ipynb, E1_7f_export.ipynb)",
+ "split_check": "train/validation/test rows and index sha256 identical to team E1",
+ "profile_train": [
+  [
+   "TRUN",
+   10,
+   "0",
+   0.8938,
+   0.0002,
+   0.5032
+  ],
+  [
+   "TSLPI",
+   46,
+   "1",
+   0.4494,
+   0.1066,
+   0.5217
+  ],
+  [
+   "TSLPU",
+   3,
+   "0",
+   0.9991,
+   0.0002,
+   0.5004
+  ],
+  [
+   "POLI",
+   3,
+   "norm",
+   0.96,
+   0.0117,
+   null
+  ],
+  [
+   "NICE",
+   6,
+   "0",
+   0.697,
+   0.012,
+   0.5326
+  ],
+  [
+   "PRI",
+   8,
+   "120",
+   0.657,
+   0.0188,
+   0.5114
+  ],
+  [
+   "RTPR",
+   1,
+   "0",
+   1.0,
+   0.0,
+   0.5
+  ],
+  [
+   "CPUNR",
+   6,
+   "0",
+   0.2771,
+   0.0369,
+   0.5117
+  ],
+  [
+   "Status",
+   5,
+   "-",
+   0.6421,
+   0.3,
+   null
+  ],
+  [
+   "EXC",
+   7,
+   "0",
+   0.9925,
+   0.0035,
+   0.5046
+  ],
+  [
+   "State",
+   6,
+   "S",
+   0.8657,
+   0.0197,
+   null
+  ],
+  [
+   "CPU",
+   224,
+   "0.0",
+   0.5682,
+   0.0082,
+   0.5279
+  ]
+ ],
+ "max_numeric_association": "NICE-PRI |Spearman| 0.80 (< 0.95, no redundancy removal)",
+ "filter_removed": {
+  "TRUN": "no label information (MI 0.0002 bits)",
+  "TSLPU": "near-constant (top value '0' = 99.91%)",
+  "RTPR": "near-constant (top value '0' = 100.00%)"
+ },
+ "full_validation": {
+  "TP": 9672,
+  "FN": 4059,
+  "FP": 119,
+  "TN": 2713,
+  "accuracy": 0.7478,
+  "recall": 0.7044,
+  "far": 0.042,
+  "macro_f1": 0.6937,
+  "roc_auc": 0.8572,
+  "threshold": 0.7374
+ },
+ "backward_path": [
+  [
+   9,
+   null,
+   0.6929,
+   0.8581,
+   0.703,
+   0.041
+  ],
+  [
+   8,
+   "State",
+   0.6919,
+   0.8579,
+   0.704,
+   0.0477
+  ],
+  [
+   7,
+   "EXC",
+   0.6917,
+   0.8467,
+   0.7042,
+   0.0491
+  ],
+  [
+   6,
+   "PRI",
+   0.6861,
+   0.8469,
+   0.6965,
+   0.0484
+  ],
+  [
+   5,
+   "CPU",
+   0.6775,
+   0.8366,
+   0.6729,
+   0.0145
+  ],
+  [
+   4,
+   "POLI",
+   0.6514,
+   0.8369,
+   0.6357,
+   0.0113
+  ],
+  [
+   3,
+   "TSLPI",
+   0.651,
+   0.8063,
+   0.6466,
+   0.0445
+  ],
+  [
+   2,
+   "NICE",
+   0.6509,
+   0.806,
+   0.6468,
+   0.0452
+  ],
+  [
+   1,
+   "CPUNR",
+   0.5508,
+   0.7633,
+   0.4957,
+   0.0251
+  ]
+ ],
+ "chosen": [
+  "TSLPI",
+  "POLI",
+  "NICE",
+  "PRI",
+  "CPUNR",
+  "Status",
+  "CPU"
+ ],
+ "no_status_validation": {
+  "TP": 4463,
+  "FN": 9268,
+  "FP": 140,
+  "TN": 2692,
+  "accuracy": 0.432,
+  "recall": 0.325,
+  "far": 0.0494,
+  "macro_f1": 0.4254,
+  "roc_auc": 0.6602,
+  "threshold": 0.7499
+ },
+ "test": {
+  "all12": {
+   "n": 12,
+   "TP": 5990,
+   "FN": 3341,
+   "FP": 23,
+   "TN": 4058,
+   "accuracy": 0.7492,
+   "recall": 0.6419,
+   "far": 0.0056,
+   "precision": 0.9962,
+   "macro_f1": 0.7439,
+   "roc_auc": 0.8636,
+   "threshold": 0.7374,
+   "per_type": {
+    "ddos": 0.955,
+    "dos": 0.978,
+    "injection": 0.98,
+    "mitm": 0.296,
+    "password": 0.24,
+    "scanning": 0.365,
+    "xss": 0.451
+   }
+  },
+  "selected7": {
+   "n": 7,
+   "TP": 6002,
+   "FN": 3329,
+   "FP": 29,
+   "TN": 4052,
+   "accuracy": 0.7496,
+   "recall": 0.6432,
+   "far": 0.0071,
+   "precision": 0.9952,
+   "macro_f1": 0.7442,
+   "roc_auc": 0.8666,
+   "threshold": 0.7326,
+   "per_type": {
+    "ddos": 0.955,
+    "dos": 0.978,
+    "injection": 0.98,
+    "mitm": 0.296,
+    "password": 0.246,
+    "scanning": 0.366,
+    "xss": 0.452
+   },
+   "per_type_exact_counts": {
+    "ddos": [
+     1096,
+     1148
+    ],
+    "dos": [
+     1720,
+     1758
+    ],
+    "injection": [
+     1357,
+     1384
+    ],
+    "mitm": [
+     8,
+     27
+    ],
+    "password": [
+     329,
+     1335
+    ],
+    "scanning": [
+     727,
+     1986
+    ],
+    "xss": [
+     765,
+     1693
+    ]
+   }
+  },
+  "diag_no_status": {
+   "n": 11,
+   "TP": 2365,
+   "FN": 6966,
+   "FP": 99,
+   "TN": 3982,
+   "accuracy": 0.4732,
+   "recall": 0.2535,
+   "far": 0.0243,
+   "precision": 0.9598,
+   "macro_f1": 0.4655,
+   "roc_auc": 0.6728,
+   "threshold": 0.7499,
+   "per_type": {
+    "ddos": 0.298,
+    "dos": 0.12,
+    "injection": 0.129,
+    "mitm": 0.444,
+    "password": 0.103,
+    "scanning": 0.365,
+    "xss": 0.449
+   }
+  },
+  "rf7": {
+   "TP": 5925,
+   "FN": 3406,
+   "FP": 45,
+   "TN": 4036,
+   "accuracy": 0.7426931106471816,
+   "recall": 0.6349801736148323,
+   "far": 0.011026709139916687,
+   "precision": 0.992462311557789,
+   "macro_f1": 0.7374856025567605,
+   "roc_auc": 0.8634730618804803,
+   "threshold": 0.7406524539291078,
+   "per_type": {
+    "ddos": 0.9486,
+    "dos": 0.971,
+    "injection": 0.9805,
+    "mitm": 0.2963,
+    "password": 0.2045,
+    "scanning": 0.3656,
+    "xss": 0.4519
+   }
+  }
+ },
+ "team_match_all12": true,
+ "conflicts": {
+  "distinct_vectors": 3264,
+  "ambiguous_vectors": 208,
+  "rows_in_ambiguous": 44414,
+  "oracle_accuracy": 0.8517,
+  "attack_rows_identical_to_normal": {
+   "ddos": 0.0388,
+   "dos": 0.0207,
+   "injection": 0.0131,
+   "mitm": 0.6786,
+   "password": 0.8142,
+   "scanning": 0.4559,
+   "xss": 0.5177
+  }
+ },
+ "rf12_reproduction": {
+  "TP": 5912,
+  "FN": 3419,
+  "FP": 41,
+  "TN": 4040,
+  "accuracy": 0.7420220697882494,
+  "recall": 0.6335869681706141,
+  "far": 0.010046557216368537,
+  "macro_f1": 0.7368963907839419
+ },
+ "rf12_reproduction_note": "team rf_raw baseline TP 5,911/FN 3,420; this Colab run TP 5,912/FN 3,419 (1 row, sklearn 1.6.1 vs team environment)",
+ "web_parity": {
+  "rows": 13412,
+  "max_abs_score_diff": 4.44e-16,
+  "confusion": [
+   6002,
+   3329,
+   29,
+   4052
+  ],
+  "evaluator": "WEB/dist/hids-runtime.js evaluateTree logic re-implemented in Python"
+ }
+}
