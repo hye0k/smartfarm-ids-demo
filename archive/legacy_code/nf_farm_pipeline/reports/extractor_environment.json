@@ -1,0 +1,9 @@
+{
+  "executable_exists": true,
+  "binary_sha256": "24e80bd8d32b13cd50da65f9e43f9e420629034e0045cb94ea179760bfe307e8",
+  "version_exit_code": 0,
+  "license_appears_invalid": true,
+  "redacted_version_output": "Running nProbe for Windows.\n\nWelcome to nProbe v.11.1.261103 for Windows\n\nBuilt with nDPI 5.1.0-5766-87eaede\n\nCopyright 2002-26 ntop.org\n\nVersion:       11.1.261103\nBuild OS:      Windows\nGIT rev:       dev:418c06b69dc3d65d54b2a5b605c42a890b56e043:20200805\nLicense:       Invalid license (nprobe.license) [Invalid encrypted license: please check your license file contents]\n\nnProbe is subject to the terms and conditions defined in\nthe LICENSE and EULA files that are part of this package.\n\nnProbe also contains third party code:\nRadix tree code - (C) The Regents of the University of Michigan\n                      (\"The Regents\") and Merit Network, Inc.\nsFlow collector - (C) InMon Inc.",
+  "source_exporter_version_reproduced": false,
+  "timeout_note": "120-second active, 60-second idle are explicit current-tool defaults; original NF release settings are not proven identical."
+}

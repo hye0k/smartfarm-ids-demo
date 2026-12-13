@@ -1,3 +1,9 @@
 # These files carry recorded byte hashes; preserve their exact line endings.
 *.json -text
 *.ipynb -text
+# Recovered historical sources have provenance hashes; keep original bytes.
+archive/legacy_code/nf_farm_pipeline/scripts/* -text
+archive/legacy_code/nf_farm_pipeline/historical_workspace/* -text
+archive/legacy_code/nf_farm_pipeline/requirements*.txt -text
+archive/legacy_code/nf_farm_pipeline/reports/farm_capture_manifest.csv -text
+archive/legacy_code/team_ids/notebooks/initial_b_20261127/B_MLP_v7_final_README.md -text

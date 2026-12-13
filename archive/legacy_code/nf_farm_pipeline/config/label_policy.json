@@ -1,0 +1,9 @@
+{
+  "method": "publisher_capture_scenario",
+  "normal_folder": "Normal",
+  "primary_excluded_scenarios": [
+    "Arp_Spoofing"
+  ],
+  "unsupported": "non-IPv4 packets are outside primary NF-v2 schema; report skipped counts",
+  "do_not": "Do not label by predicted type or by CSV row number; do not map ARP directly to NF MITM."
+}

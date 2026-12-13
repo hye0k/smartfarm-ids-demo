@@ -16,3 +16,10 @@
 | examples/ | 과거 계약·가중 결합 예시 |
 
 JSON 평가값과 모델 원본은 보존합니다. 일부 과거 기록 안의 경로·서비스 상태는 당시 기록입니다. 현재 모델은 [NIDS 안내](../NIDS/docs/MODEL.md), 현재 시험 해석은 [결과](../COMMON/docs/RESULTS.md)를 따릅니다. 이 자료를 현재 서비스의 자동 사건 결합이나 고장 진단 근거로 혼용하지 않습니다.
+
+## 2026-12-13 복원한 소스
+
+- [초기 B 브랜치의 4개 연구 파일](legacy_code/team_ids/notebooks/initial_b_20261127/README.md): 후속 B·현재 NIDS와 별도 보존.
+- [NF/Farm 추출·정제 코드](legacy_code/nf_farm_pipeline/README.md): 원본 가공 경로를 설명하는 실제 코드와 과거 환경 안내.
+
+두 보존본은 자동 실행하거나 현재 운영 모델과 교체하는 자료가 아닙니다.

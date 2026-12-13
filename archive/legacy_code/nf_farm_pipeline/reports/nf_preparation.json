@@ -1,0 +1,8 @@
+{
+  "raw_rows_scanned": 16940496,
+  "raw_file_bytes": 2676491000,
+  "features": 31,
+  "split_policy": "Reuse pre-existing fixed NF common-input-hash partition and row sample. No target labels used.",
+  "status": "source_ready_target_pending",
+  "target_export_verified": false
+}

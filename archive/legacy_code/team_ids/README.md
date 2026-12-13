@@ -10,4 +10,7 @@
 
 notebooks/의 설명 → network.py·train.py의 학습 → evaluate_farm.py의 외부 평가. fusion.py는 과거 연구입니다.
 
+- `notebooks/B_MLP_final_workflow.ipynb`: B 23차 구성의 학습·추론을 설명하는 단일 노트북입니다. 필요한 기존 데이터·모델·정책 파일과 작업 경로를 준비해야 하며 현재 서비스 모델을 학습하는 파일이 아닙니다.
+- [초기 B 연구](notebooks/initial_b_20261127/README.md): 이전 브랜치에서 복원한 네 파일입니다. 위 후속 노트북과 당시 이진 연구를 구분합니다.
+
 [상세 설명](../../../NIDS/docs/role_b/README.md) · [프로젝트 소개](../../../README.md)

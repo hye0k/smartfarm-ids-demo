@@ -1,0 +1,174 @@
+[
+  {
+    "destination": "archive/legacy_code/team_ids/notebooks/initial_b_20261127/B_MLP_v7_final.ipynb",
+    "source_ref": "2336fe49a113ec42b7f37d6432b0dcdf3b772c01",
+    "source_path": "team_ids/notebooks/B_MLP_v7_final.ipynb",
+    "sha256": "ce03c91450acf603ea91f76386895d043d1b4f6dd84dba217b73f7ab7cdb29e5"
+  },
+  {
+    "destination": "archive/legacy_code/team_ids/notebooks/initial_b_20261127/B_MLP_v7_final_LOCK.json",
+    "source_ref": "2336fe49a113ec42b7f37d6432b0dcdf3b772c01",
+    "source_path": "team_ids/notebooks/B_MLP_v7_final_LOCK.json",
+    "sha256": "7f5e944e6adf04d4bb722da5ae92565a224cefbe3d0a9f629eb498948fc83a28"
+  },
+  {
+    "destination": "archive/legacy_code/team_ids/notebooks/initial_b_20261127/B_MLP_v7_final_README.md",
+    "source_ref": "2336fe49a113ec42b7f37d6432b0dcdf3b772c01",
+    "source_path": "team_ids/notebooks/B_MLP_v7_final_README.md",
+    "sha256": "9e097bff1ba7aca691f2c551cf5fd342bed54738fd0417047812596c198e8b2f"
+  },
+  {
+    "destination": "archive/legacy_code/team_ids/notebooks/initial_b_20261127/B_MLP_v7_source_test_report.json",
+    "source_ref": "2336fe49a113ec42b7f37d6432b0dcdf3b772c01",
+    "source_path": "team_ids/notebooks/B_MLP_v7_source_test_report.json",
+    "sha256": "7d969f60b8fad435e2d3ba76a1f8d23502f9f6ccd4d6c39ac05d2118dcbff5e7"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/scripts/build_manifest.py",
+    "source_path": "nids_nf_farm_ready/scripts/build_manifest.py",
+    "sha256": "fe2accef7405246fc3565775be573a5c51af80d55b2d7b97ee555ed222638e8e"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/scripts/check_ready.py",
+    "source_path": "nids_nf_farm_ready/scripts/check_ready.py",
+    "sha256": "3188443f5b583e8d7c5a4b0e1c98ec6818deece292cb9aac74dbcf9b13bc4c64"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/scripts/export_farm.py",
+    "source_path": "nids_nf_farm_ready/scripts/export_farm.py",
+    "sha256": "0d51906ac2957e15951b56feca888ac2467ec8ac76cef2910efaaeb8eb961e0d"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/scripts/export_farm_free.py",
+    "source_path": "nids_nf_farm_ready/scripts/export_farm_free.py",
+    "sha256": "88f5a990bb86d7ec189233f8252529c27297f0e273794901487e2765ab3583eb"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/scripts/free_extractor.py",
+    "source_path": "nids_nf_farm_ready/scripts/free_extractor.py",
+    "sha256": "b2310fb36c6a22f4c45cc27139a2b642d20b8ff28f903d23f3ed07642dbe77b6"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/scripts/import_farm.py",
+    "source_path": "nids_nf_farm_ready/scripts/import_farm.py",
+    "sha256": "3ff2c4bfc6d86ae66e1b2563fd8f036b4481eecbcc4e7ef098a85be0cf6539c6"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/scripts/lock_profile.py",
+    "source_path": "nids_nf_farm_ready/scripts/lock_profile.py",
+    "sha256": "4bed95518364228eaf08155bfba239c665252876a2b0a301f766c0fa19d7da4f"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/scripts/nfstream_pilot.py",
+    "source_path": "nids_nf_farm_ready/scripts/nfstream_pilot.py",
+    "sha256": "2bb354d7f91e24d9d38e78760af9a1eaa362253039087bde1370e4788b9385c6"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/scripts/prediction_adapter.py",
+    "source_path": "nids_nf_farm_ready/scripts/prediction_adapter.py",
+    "sha256": "84666afe69ca342d7a6193fb14a84c9f457dd331c5c641b54227e24b98313a72"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/scripts/prepare_nf.py",
+    "source_path": "nids_nf_farm_ready/scripts/prepare_nf.py",
+    "sha256": "20bab445e4eefb1987def5008a9af263eaa3b6d29d7b5dcd71bcfc1ff18e7a1b"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/scripts/source_smoke.py",
+    "source_path": "nids_nf_farm_ready/scripts/source_smoke.py",
+    "sha256": "3c326c775356d968b3642129c13395c3c3b404a495042b5fb6c4febb2efb9ec8"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/scripts/train_ip13.py",
+    "source_path": "nids_nf_farm_ready/scripts/train_ip13.py",
+    "sha256": "d59d3766ad0a0c4f8ea09abbbf186f949b3bcfc57845c53b10559104247c013a"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/scripts/verify_free_extractor.py",
+    "source_path": "nids_nf_farm_ready/scripts/verify_free_extractor.py",
+    "sha256": "4cbf362cbaedfeabfb915485b998ff4f7578c3625bd6c6b9b2dba89ee33865d0"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/scripts/verify_transfer.py",
+    "source_path": "nids_nf_farm_ready/scripts/verify_transfer.py",
+    "sha256": "ca36a54fe914dfa9435d787261b9a89cb21af66e47ecf88532bc78ff7bb114d7"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/scripts/verify_web_contract.py",
+    "source_path": "nids_nf_farm_ready/scripts/verify_web_contract.py",
+    "sha256": "73b841eaf44f6fe82eee06ba4e4761ff3bfbcaa8acb5c77d45eaa69c8d99c801"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/config/feature_contract.json",
+    "source_path": "nids_nf_farm_ready/config/feature_contract.json",
+    "sha256": "0b3ba8b8d4c6c48795712c51b71b85ca45ea83995445e2adeab01b35a80e370f"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/config/feature_contract_nprobe_candidate_archived.json",
+    "source_path": "nids_nf_farm_ready/config/feature_contract_nprobe_candidate_archived.json",
+    "sha256": "49f50d5d9bb7783a5dcb68447b12f725266f575ae9865ddfe90398f56bd5c3a4"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/config/label_policy.json",
+    "source_path": "nids_nf_farm_ready/config/label_policy.json",
+    "sha256": "ba963e9250cc4f6e249668e5fd11468a1c192bf072e61c832e6975e9f0ca9248"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/reports/farm_capture_manifest.csv",
+    "source_path": "nids_nf_farm_ready/reports/farm_capture_manifest.csv",
+    "sha256": "05a17588e6f59b36a9b095f5b573464174f8a64dec98199da89d23eb1f891279"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/reports/farm_free_export.json",
+    "source_path": "nids_nf_farm_ready/reports/farm_free_export.json",
+    "sha256": "4700a9196050963eb28ca515c9c79e9508f8edf0794f2d73afc3143812dbf800"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/reports/free_extractor_fixture.json",
+    "source_path": "nids_nf_farm_ready/reports/free_extractor_fixture.json",
+    "sha256": "7f95f9dc8368c4a603787f3d74e73d142bca0fa8f57436ba932e4d308c6bffe0"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/reports/ip13_preparation.json",
+    "source_path": "nids_nf_farm_ready/reports/ip13_preparation.json",
+    "sha256": "1cee297d51c2964fe3642d1b7901df1bd9a191c5ade923c5876874de876609b9"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/reports/nf_preparation.json",
+    "source_path": "nids_nf_farm_ready/reports/nf_preparation.json",
+    "sha256": "1b10bf58bf61a6cad504e2f7d10646928c55f40e7b1613933f55791d334617db"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/reports/extractor_environment.json",
+    "source_path": "nids_nf_farm_ready/reports/extractor_environment.json",
+    "sha256": "447a2d8876df091acf0008877b24960cf9bfce6caee86d952d3c2bec7e8a92bb"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/historical_workspace/prepare_team_v7.py",
+    "source_path": "tmp/prepare_team_v7.py",
+    "sha256": "6333bfcc01b67f9002ae4852e47378bb2f843e2c6c94a2c52615354b1e2c1d25"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/historical_workspace/reextract_nf_farm_review.py",
+    "source_path": "tmp/reextract_nf_farm_review.py",
+    "sha256": "67ef12b5453868c69c22b97b5ba396475f28a19c1c02a880356bfee60aca4c09"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/requirements.txt",
+    "source_ref": "archive/20261208/main",
+    "source_path": "nids/requirements.txt",
+    "sha256": "da8a0c6431439770f9c900f08a4588debd4314caa8b184ffbb3021c4962cef13"
+  },
+  {
+    "destination": "archive/legacy_code/nf_farm_pipeline/requirements-extractor.txt",
+    "source_ref": "archive/20261208/main",
+    "source_path": "nids/requirements-extractor.txt",
+    "sha256": "1d285ed042072bba4958624d5a7cbcc98f26d2ef60a25ee2ba5982ae795a271a"
+  },
+  {
+    "destination": "archive/legacy_code/team_ids/notebooks/B_MLP_final_workflow.ipynb",
+    "source_path": "Existing local B 23-round explanatory workflow notebook",
+    "sha256": "90582b2a4a023a09c35c1684ca128bcb8c0b02b7f00d88716bdf88a73fe29402",
+    "note": "Preserved pre-existing local source; no fitting or cell execution performed."
+  }
+]

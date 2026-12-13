@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-13",
+  "deployed_assets": [
+    {
+      "path": "NIDS/models/farm_adapted/binary.ubj",
+      "sha256": "2f4cd82ff5c416e962b5de6290f90c736728c2f839cde079800b12406f3daf49",
+      "unchanged": true,
+      "comparison": "exact bytes"
+    },
+    {
+      "path": "WEB/dist/model/farm-adapted-nids.json",
+      "sha256": "78f0140ed8ba4d113dd7f6e69b1dac47abeeb1a7e5943c63e5248a4a3e430568",
+      "unchanged": true,
+      "comparison": "exact bytes"
+    },
+    {
+      "path": "WEB/dist/hids-models/E1.json",
+      "sha256": "f8dcf113d9bd6844d43c34af8250758ace474b882882a810b8a97844970a38a1",
+      "unchanged": true,
+      "comparison": "exact bytes"
+    },
+    {
+      "path": "WEB/dist/hids-models/E2-hybrid.json",
+      "sha256": "5d52fa5f84448c42d475b76c520a13457a15901415413458fdadf0cee1c7fa9d",
+      "unchanged": true,
+      "comparison": "exact bytes"
+    },
+    {
+      "path": "WEB/dist/e2-hybrid-runtime.js",
+      "sha256": "98de075dcfbc9c3cf6beadcef362388b880390d6bf225cb7e48bb031f5ca073e",
+      "unchanged": true,
+      "comparison": "LF-normalized text (checkout line endings only)"
+    }
+  ],
+  "candidate_parity": "e1_candidate_parity.json",
+  "no_training_performed": true,
+  "no_model_replacement": true,
+  "checks": {
+    "python_unit_tests": {
+      "passed": true,
+      "count": 151
+    },
+    "web_test_groups": {
+      "passed": true,
+      "count": 18
+    },
+    "harness_groups": {
+      "passed": true,
+      "count": 15
+    }
+  },
+  "documentation_scope": "Final input, preprocessing, fixed models, output and web/report code; no missing-initial-training-history limitation in current guides."
+}

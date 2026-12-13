@@ -1,33 +1,24 @@
-# 최종 브랜치와 이전 작업 보존
+# 브랜치와 main 반영 현황
 
-2026-12-08 사용자 요청에 따라 GitHub 작업 브랜치는 **main 하나**로 정리한다. 기존 project/joint-v2의 최신 시제품·연구 기록·문서에 main의 A 원본과 add-mugeonkyungmin-results의 팀 HIDS 원본을 함께 보존한다. 가중치·모델의 내부 구현을 변경하지 않으며 최종 시제품은 NIDS A 및 독립 E1/E2 LightGBM을 사용한다.
+2026-12-13 원격 3개 작업 브랜치, 로컬 브랜치 7개, 기존 보관 태그 11개를 다시 대조했습니다. main은 최종 서비스와 필요한 연구·근거를 함께 담으며, 연구 파일의 병합과 운영 모델 교체는 구분합니다. 이번 작업에서는 브랜치를 삭제하지 않았습니다.
 
-## 삭제 전 보존한 것
+| 브랜치·태그 | 점검 결과 | main 처리 |
+| --- | --- | --- |
+| `main` | 현재 정본 | NIDS 43차, E1 12개, E2 HYBRID-PR 유지 |
+| `hids/e2-hybrid-pr` | 이미 main에 포함 | 현재 E2 구현·연구·한계 유지 |
+| `hids/e1-feature-eda` | 새 EDA·7개 피처 후보·그림·노트북 17개 파일 | 연구로 반영. 현재 E1 모델은 교체하지 않음 |
+| 로컬 `joint-v2/b-nids` 및 같은 이름 보관 태그 | 초기 B 4개 파일·5개 고유 커밋 | [초기 연구 보존](../../archive/legacy_code/team_ids/notebooks/initial_b_20261127/README.md) |
+| 로컬 `model/a-nids`, `model/b-nids`, `model/c-hids`, `model/d-hids`, `project/joint-v2` | 커밋은 main 이력에 이미 포함 | 옛 구조로 되돌리지 않음 |
+| `archive/20261208/*` 11개 태그 | 12월 8일 정리 전 고정 스냅샷 | 원본 A·팀 HIDS·과거 B 및 가공 코드의 보존 근거 |
 
-11개 원격 브랜치의 원래 커밋을 `archive/20261208/<이전 브랜치명>` 태그로 GitHub에 보존했다. 태그는 작업 브랜치가 아닌 고정 스냅샷이다. 별도로 로컬 Git bundle을 만들고 `git bundle verify`를 통과했다. [원래 브랜치·커밋·태그 목록](../../archive/reports/repository/20261208_branch_cleanup/before.json).
+조상 커밋에 포함됐더라도 정리 과정에서 파일이 지워진 경우가 있어 파일 내용도 점검했습니다. NF/Farm 추출·정제 소스는 [이전 실행 코드 보존본](../../archive/legacy_code/nf_farm_pipeline/README.md)에 복원하고 [현재 전처리 안내](../../NIDS/preprocessing/README.md)에서 연결했습니다.
 
-| 이전 브랜치 | 처리 |
-| --- | --- |
-| project/joint-v2 | 현재 최종 시제품·문서를 main으로 통합 |
-| main (정리 전) | A 전달 원본을 최종본에 보존. 당시 README는 models/nids/modelA/README.md에 별도 보존 |
-| add-mugeonkyungmin-results | 팀 원본 README·실행기·가중치를 무건경민/에 보존. 운영 모델과 별도 자료 |
-| joint-v2/b-nids | 옛 B 1~15회차 독립 기록4개 파일·5커밋은 보관 태그에 보존. 현재 B 후속 연구를 덮어쓰지 않음 |
-| 그 외 model/*, joint-v2/a-nids, joint-v2/c-hids, joint-v2/d-hids | 기존 통합본에 이미 포함된 커밋. 원래 끝점도 태그로 보존 |
+[전체 점검 기록·복원 해시](../reports/repository/20261213_branch_review/README.md) · [최종 구현과 코드](FINAL_CODE.md)
 
-최종 구현의 HIDS 설명은 [호스트](../../HIDS/docs/E1_HOST.md)·[설비](../../HIDS/docs/E2_EQUIPMENT.md)에 있다. 역할 C/D 안내에서 두 문서로 연결하며 담당자 배정을 바꾸지 않는다.
-
-## 이전 코드 확인·복구
-
-조회만 하려면 다음과 같이 태그의 파일을 연다.
+## 과거 자료 조회
 
 ```powershell
 git show archive/20261208/joint-v2/b-nids:team_ids/notebooks/B_MLP_v7_final_README.md
 ```
 
-이전 작업을 실제로 재개해야 할 때만 새 로컬 브랜치를 만든다.
-
-```powershell
-git switch -c restored-b archive/20261208/joint-v2/b-nids
-```
-
-현재 작업은 main에서 진행한다. 예전 문서의 브랜치명·PR 제목·연구 수치는 당시 기록이며 최신 운영 지시로 사용하지 않는다. 노션은 갱신하지 않는다.
+태그는 고정 스냅샷입니다. 과거 실험의 분할·경로·가중 최종 판정은 현재 운영 지시가 아닙니다. 현재는 NIDS·E1·E2 개별 관측을 병렬로 보여주며 노션은 갱신하지 않습니다. 12월 8일 보관 전 목록은 [기존 기록](../../archive/reports/repository/20261208_branch_cleanup/before.json)에 있습니다.

@@ -1,0 +1,370 @@
+[
+  {
+    "ref": "joint-v2/b-nids",
+    "sha": "2336fe49a113ec42b7f37d6432b0dcdf3b772c01",
+    "main_only_commits": 64,
+    "ref_only_commits": 5,
+    "merge_diff_files": [
+      "team_ids/notebooks/B_MLP_v7_final.ipynb",
+      "team_ids/notebooks/B_MLP_v7_final_LOCK.json",
+      "team_ids/notebooks/B_MLP_v7_final_README.md",
+      "team_ids/notebooks/B_MLP_v7_source_test_report.json"
+    ],
+    "source_candidates": [
+      "cross_dataset/prepare.py",
+      "cross_dataset/train.py",
+      "independent_ids/train.py",
+      "joint_ids/prepare.py",
+      "joint_ids/train.py",
+      "team_ids/train.py"
+    ]
+  },
+  {
+    "ref": "main",
+    "sha": "0975fe88b2cbff580ac446fe6dae9fed7070250a",
+    "main_only_commits": 0,
+    "ref_only_commits": 0,
+    "merge_diff_files": [],
+    "source_candidates": [
+      "COMMON/scripts/prepare_role_a_runtime.py",
+      "NIDS/train_multiclass_mlp.py",
+      "NIDS/train_two_stage_mlp.py",
+      "archive/legacy_code/cross_dataset/prepare.py",
+      "archive/legacy_code/cross_dataset/train.py",
+      "archive/legacy_code/independent_ids/train.py",
+      "archive/legacy_code/joint_ids/prepare.py",
+      "archive/legacy_code/joint_ids/train.py",
+      "archive/legacy_code/team_ids/train.py"
+    ]
+  },
+  {
+    "ref": "model/a-nids",
+    "sha": "8c5f2e685ff6e4275968a821cb19f8727099af6c",
+    "main_only_commits": 93,
+    "ref_only_commits": 0,
+    "merge_diff_files": [],
+    "source_candidates": [
+      "hids/scripts/train_host.py",
+      "nids/scripts/free_extractor.py",
+      "nids/scripts/train_ip13.py",
+      "nids/scripts/verify_free_extractor.py"
+    ]
+  },
+  {
+    "ref": "model/b-nids",
+    "sha": "1bb1259f067ea5c0f201fcc17cf1015aa0b8a473",
+    "main_only_commits": 80,
+    "ref_only_commits": 0,
+    "merge_diff_files": [],
+    "source_candidates": [
+      "fusion_lab/prepare_x_native_pairs.py",
+      "hids/scripts/train_host.py",
+      "nids/scripts/free_extractor.py",
+      "nids/scripts/train_ip13.py",
+      "nids/scripts/train_pytorch_mlp.py",
+      "nids/scripts/verify_free_extractor.py"
+    ]
+  },
+  {
+    "ref": "model/c-hids",
+    "sha": "8c5f2e685ff6e4275968a821cb19f8727099af6c",
+    "main_only_commits": 93,
+    "ref_only_commits": 0,
+    "merge_diff_files": [],
+    "source_candidates": [
+      "hids/scripts/train_host.py",
+      "nids/scripts/free_extractor.py",
+      "nids/scripts/train_ip13.py",
+      "nids/scripts/verify_free_extractor.py"
+    ]
+  },
+  {
+    "ref": "model/d-hids",
+    "sha": "8c5f2e685ff6e4275968a821cb19f8727099af6c",
+    "main_only_commits": 93,
+    "ref_only_commits": 0,
+    "merge_diff_files": [],
+    "source_candidates": [
+      "hids/scripts/train_host.py",
+      "nids/scripts/free_extractor.py",
+      "nids/scripts/train_ip13.py",
+      "nids/scripts/verify_free_extractor.py"
+    ]
+  },
+  {
+    "ref": "project/joint-v2",
+    "sha": "d6f2501974809210b71705c4efe546ce67faa411",
+    "main_only_commits": 19,
+    "ref_only_commits": 0,
+    "merge_diff_files": [],
+    "source_candidates": [
+      "cross_dataset/prepare.py",
+      "cross_dataset/train.py",
+      "independent_ids/train.py",
+      "joint_ids/prepare.py",
+      "joint_ids/train.py",
+      "nids/train_multiclass_mlp.py",
+      "nids/train_two_stage_mlp.py",
+      "scripts/prepare_role_a_runtime.py",
+      "team_ids/train.py"
+    ]
+  },
+  {
+    "ref": "origin",
+    "sha": "0975fe88b2cbff580ac446fe6dae9fed7070250a",
+    "main_only_commits": 0,
+    "ref_only_commits": 0,
+    "merge_diff_files": [],
+    "source_candidates": [
+      "COMMON/scripts/prepare_role_a_runtime.py",
+      "NIDS/train_multiclass_mlp.py",
+      "NIDS/train_two_stage_mlp.py",
+      "archive/legacy_code/cross_dataset/prepare.py",
+      "archive/legacy_code/cross_dataset/train.py",
+      "archive/legacy_code/independent_ids/train.py",
+      "archive/legacy_code/joint_ids/prepare.py",
+      "archive/legacy_code/joint_ids/train.py",
+      "archive/legacy_code/team_ids/train.py"
+    ]
+  },
+  {
+    "ref": "origin/hids/e1-feature-eda",
+    "sha": "474fcec43a553d23c9e49d50896d1e195e3ce2b0",
+    "main_only_commits": 0,
+    "ref_only_commits": 1,
+    "merge_diff_files": [
+      "HIDS/reports/20261213_e1_feature_eda/E1-7f.json",
+      "HIDS/reports/20261213_e1_feature_eda/E1-7f_parity.json",
+      "HIDS/reports/20261213_e1_feature_eda/E1-7f_test.json",
+      "HIDS/reports/20261213_e1_feature_eda/README.md",
+      "HIDS/reports/20261213_e1_feature_eda/eda_selection_results.json",
+      "HIDS/reports/20261213_e1_feature_eda/figures/fig1_profile.png",
+      "HIDS/reports/20261213_e1_feature_eda/figures/fig2_status_state.png",
+      "HIDS/reports/20261213_e1_feature_eda/figures/fig3_backward.png",
+      "HIDS/reports/20261213_e1_feature_eda/figures/fig4_indistinguishable.png",
+      "HIDS/reports/20261213_e1_feature_eda/figures/fig5_test_compare.png",
+      "HIDS/research/README.md",
+      "HIDS/research/e1_feature_eda/E1_7f_export.ipynb",
+      "HIDS/research/e1_feature_eda/E1_feature_eda.ipynb",
+      "HIDS/research/e1_feature_eda/README.md",
+      "HIDS/research/e1_feature_eda/build_export_notebook.py",
+      "HIDS/research/e1_feature_eda/build_notebook.py",
+      "HIDS/research/e1_feature_eda/e1_feature_eda.py"
+    ],
+    "source_candidates": [
+      "COMMON/scripts/prepare_role_a_runtime.py",
+      "HIDS/research/e1_feature_eda/E1_7f_export.ipynb",
+      "HIDS/research/e1_feature_eda/E1_feature_eda.ipynb",
+      "HIDS/research/e1_feature_eda/build_export_notebook.py",
+      "HIDS/research/e1_feature_eda/build_notebook.py",
+      "HIDS/research/e1_feature_eda/e1_feature_eda.py",
+      "NIDS/train_multiclass_mlp.py",
+      "NIDS/train_two_stage_mlp.py",
+      "archive/legacy_code/cross_dataset/prepare.py",
+      "archive/legacy_code/cross_dataset/train.py",
+      "archive/legacy_code/independent_ids/train.py",
+      "archive/legacy_code/joint_ids/prepare.py",
+      "archive/legacy_code/joint_ids/train.py",
+      "archive/legacy_code/team_ids/train.py"
+    ]
+  },
+  {
+    "ref": "origin/hids/e2-hybrid-pr",
+    "sha": "73f088cbd8c0bb15172e5f4ed58db4ffa07d556d",
+    "main_only_commits": 4,
+    "ref_only_commits": 0,
+    "merge_diff_files": [],
+    "source_candidates": [
+      "COMMON/scripts/prepare_role_a_runtime.py",
+      "NIDS/train_multiclass_mlp.py",
+      "NIDS/train_two_stage_mlp.py",
+      "archive/legacy_code/cross_dataset/prepare.py",
+      "archive/legacy_code/cross_dataset/train.py",
+      "archive/legacy_code/independent_ids/train.py",
+      "archive/legacy_code/joint_ids/prepare.py",
+      "archive/legacy_code/joint_ids/train.py",
+      "archive/legacy_code/team_ids/train.py"
+    ]
+  },
+  {
+    "ref": "origin/main",
+    "sha": "0975fe88b2cbff580ac446fe6dae9fed7070250a",
+    "main_only_commits": 0,
+    "ref_only_commits": 0,
+    "merge_diff_files": [],
+    "source_candidates": [
+      "COMMON/scripts/prepare_role_a_runtime.py",
+      "NIDS/train_multiclass_mlp.py",
+      "NIDS/train_two_stage_mlp.py",
+      "archive/legacy_code/cross_dataset/prepare.py",
+      "archive/legacy_code/cross_dataset/train.py",
+      "archive/legacy_code/independent_ids/train.py",
+      "archive/legacy_code/joint_ids/prepare.py",
+      "archive/legacy_code/joint_ids/train.py",
+      "archive/legacy_code/team_ids/train.py"
+    ]
+  },
+  {
+    "ref": "archive/20261208/add-mugeonkyungmin-results",
+    "sha": "a395155a00d2303cd2aec1c4e03816eddaa50870",
+    "main_only_commits": 87,
+    "ref_only_commits": 0,
+    "merge_diff_files": [],
+    "source_candidates": [
+      "hids/scripts/train_host.py",
+      "nids/scripts/free_extractor.py",
+      "nids/scripts/train_ip13.py",
+      "nids/scripts/verify_free_extractor.py"
+    ]
+  },
+  {
+    "ref": "archive/20261208/joint-v2/a-nids",
+    "sha": "5d2b766a065d6f8bc00b37fdbe0c305fe0f86022",
+    "main_only_commits": 64,
+    "ref_only_commits": 0,
+    "merge_diff_files": [],
+    "source_candidates": [
+      "cross_dataset/prepare.py",
+      "cross_dataset/train.py",
+      "independent_ids/train.py",
+      "joint_ids/prepare.py",
+      "joint_ids/train.py",
+      "team_ids/train.py"
+    ]
+  },
+  {
+    "ref": "archive/20261208/joint-v2/b-nids",
+    "sha": "2336fe49a113ec42b7f37d6432b0dcdf3b772c01",
+    "main_only_commits": 64,
+    "ref_only_commits": 5,
+    "merge_diff_files": [
+      "team_ids/notebooks/B_MLP_v7_final.ipynb",
+      "team_ids/notebooks/B_MLP_v7_final_LOCK.json",
+      "team_ids/notebooks/B_MLP_v7_final_README.md",
+      "team_ids/notebooks/B_MLP_v7_source_test_report.json"
+    ],
+    "source_candidates": [
+      "cross_dataset/prepare.py",
+      "cross_dataset/train.py",
+      "independent_ids/train.py",
+      "joint_ids/prepare.py",
+      "joint_ids/train.py",
+      "team_ids/train.py"
+    ]
+  },
+  {
+    "ref": "archive/20261208/joint-v2/c-hids",
+    "sha": "5d2b766a065d6f8bc00b37fdbe0c305fe0f86022",
+    "main_only_commits": 64,
+    "ref_only_commits": 0,
+    "merge_diff_files": [],
+    "source_candidates": [
+      "cross_dataset/prepare.py",
+      "cross_dataset/train.py",
+      "independent_ids/train.py",
+      "joint_ids/prepare.py",
+      "joint_ids/train.py",
+      "team_ids/train.py"
+    ]
+  },
+  {
+    "ref": "archive/20261208/joint-v2/d-hids",
+    "sha": "5d2b766a065d6f8bc00b37fdbe0c305fe0f86022",
+    "main_only_commits": 64,
+    "ref_only_commits": 0,
+    "merge_diff_files": [],
+    "source_candidates": [
+      "cross_dataset/prepare.py",
+      "cross_dataset/train.py",
+      "independent_ids/train.py",
+      "joint_ids/prepare.py",
+      "joint_ids/train.py",
+      "team_ids/train.py"
+    ]
+  },
+  {
+    "ref": "archive/20261208/main",
+    "sha": "7c1e7fe1de953a0cb68dedb94f1acb8429017d74",
+    "main_only_commits": 89,
+    "ref_only_commits": 0,
+    "merge_diff_files": [],
+    "source_candidates": [
+      "hids/scripts/train_host.py",
+      "nids/scripts/free_extractor.py",
+      "nids/scripts/train_ip13.py",
+      "nids/scripts/verify_free_extractor.py"
+    ]
+  },
+  {
+    "ref": "archive/20261208/model/a-nids",
+    "sha": "8c5f2e685ff6e4275968a821cb19f8727099af6c",
+    "main_only_commits": 93,
+    "ref_only_commits": 0,
+    "merge_diff_files": [],
+    "source_candidates": [
+      "hids/scripts/train_host.py",
+      "nids/scripts/free_extractor.py",
+      "nids/scripts/train_ip13.py",
+      "nids/scripts/verify_free_extractor.py"
+    ]
+  },
+  {
+    "ref": "archive/20261208/model/b-nids",
+    "sha": "1bb1259f067ea5c0f201fcc17cf1015aa0b8a473",
+    "main_only_commits": 80,
+    "ref_only_commits": 0,
+    "merge_diff_files": [],
+    "source_candidates": [
+      "fusion_lab/prepare_x_native_pairs.py",
+      "hids/scripts/train_host.py",
+      "nids/scripts/free_extractor.py",
+      "nids/scripts/train_ip13.py",
+      "nids/scripts/train_pytorch_mlp.py",
+      "nids/scripts/verify_free_extractor.py"
+    ]
+  },
+  {
+    "ref": "archive/20261208/model/c-hids",
+    "sha": "8c5f2e685ff6e4275968a821cb19f8727099af6c",
+    "main_only_commits": 93,
+    "ref_only_commits": 0,
+    "merge_diff_files": [],
+    "source_candidates": [
+      "hids/scripts/train_host.py",
+      "nids/scripts/free_extractor.py",
+      "nids/scripts/train_ip13.py",
+      "nids/scripts/verify_free_extractor.py"
+    ]
+  },
+  {
+    "ref": "archive/20261208/model/d-hids",
+    "sha": "8c5f2e685ff6e4275968a821cb19f8727099af6c",
+    "main_only_commits": 93,
+    "ref_only_commits": 0,
+    "merge_diff_files": [],
+    "source_candidates": [
+      "hids/scripts/train_host.py",
+      "nids/scripts/free_extractor.py",
+      "nids/scripts/train_ip13.py",
+      "nids/scripts/verify_free_extractor.py"
+    ]
+  },
+  {
+    "ref": "archive/20261208/project/joint-v2",
+    "sha": "5030ce9d2a97deb28dc8eb2d81e20e3f50241d49",
+    "main_only_commits": 27,
+    "ref_only_commits": 0,
+    "merge_diff_files": [],
+    "source_candidates": [
+      "cross_dataset/prepare.py",
+      "cross_dataset/train.py",
+      "independent_ids/train.py",
+      "joint_ids/prepare.py",
+      "joint_ids/train.py",
+      "nids/train_multiclass_mlp.py",
+      "nids/train_two_stage_mlp.py",
+      "scripts/prepare_role_a_runtime.py",
+      "team_ids/train.py"
+    ]
+  }
+]

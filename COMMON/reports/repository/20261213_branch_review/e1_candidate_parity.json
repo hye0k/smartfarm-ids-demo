@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-13",
+  "rows": 13412,
+  "max_score_error": 2.220446049250313e-16,
+  "verdict_mismatches": 0,
+  "confusion": {
+    "tn": 4052,
+    "fp": 29,
+    "fn": 3329,
+    "tp": 6002
+  },
+  "passed": true,
+  "scope": "Saved 7-feature candidate vs current JS inference implementation; no training, selection, deployment or new generalization test."
+}
