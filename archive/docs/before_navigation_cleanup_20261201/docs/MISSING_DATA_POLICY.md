@@ -12,4 +12,4 @@
 
 특정 피처가 평가 데이터 전체에서 없으면 간헐적인 결측으로 취급하지 않는다. 필요한 공개 원시 자료를 확보하거나, 그 피처 없이 다시 학습·검증한 모델을 사용해야 한다. 실제 센서·패킷 값을 임의 생성해 탐지 성능을 평가하지 않는다.
 
-참고 변환기의 기본값은 모든 필드·값을 요구하고 임의 0 채우기를 금지한다. 선택적 결측을 허용하려면 input_spec.json에 항목별 source_train_imputer, validated_optional_missing_features, missing_validation_reference, max_imputed_features를 함께 기록한다. 변환기는 NaN을 유지하고 **외부 train에서 학습해 저장한 전처리**가 대체한다. 현재 입력이나 X 전체에서 대체 통계를 다시 계산하지 않는다. 유형과 인코딩 방식도 학습 때와 같아야 한다. 저장된 대체 통계가 0인 경우에도 그것은 실측0이 아니라 대체치다. 대체한 항목과 비율을 따로 기록하며 관측된 값처럼 표시하지 않는다.
+참고 변환기의 기본값은 모든 필드·값을 요구하고 임의 0 채우기를 금지한다. 선택적 결측을 허용하려면 input_spec.json에 항목별 source_train_imputer, validated_optional_missing_features, missing_validation_reference, max_imputed_features를 함께 기록한다. 변환기는 NaN을 유지하고 외부 train에서 학습해 저장한 전처리가 대체한다. 현재 입력이나 X 전체에서 대체 통계를 다시 계산하지 않는다. 유형과 인코딩 방식도 학습 때와 같아야 한다. 저장된 대체 통계가 0인 경우에도 그것은 실측0이 아니라 대체치다. 대체한 항목과 비율을 따로 기록하며 관측된 값처럼 표시하지 않는다.

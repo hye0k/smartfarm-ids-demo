@@ -1,8 +1,8 @@
 # 현재 평가와 검수 근거
 
-이 폴더는 **현재 모델 평가와 웹 검수의 근거를 모은 폴더**입니다.
+이 폴더는 현재 모델 평가와 웹 검수의 근거를 모은 폴더입니다.
 
-**요약:** NIDS·E1·E2의 자료와 시험 범위를 구분해 읽습니다. 가상 데모 건수는 성능 지표가 아닙니다.
+요약: NIDS·E1·E2의 자료와 시험 범위를 구분해 읽습니다. 가상 데모 건수는 성능 지표가 아닙니다.
 
 - [nids/farm_adapted/](../../NIDS/reports/farm_adapted/README.md): 현재 NF→Farm 모델의 저장 시험 재생·Python/JS 일치 검사.
 - [hids/20261208_independent/](../../HIDS/reports/20261208_independent/README.md): E1/E2 검증·선택·고정 시험.

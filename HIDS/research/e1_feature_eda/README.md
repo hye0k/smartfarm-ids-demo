@@ -9,4 +9,4 @@ E1 입력 12개를 EDA로 분석하고 7개로 줄인 실험의 코드입니다.
 | `E1_7f_export.ipynb` | 선택한 7개로 LightGBM·RF 학습, 웹 형식 `E1-7f.json`·계산 일치 파일 내보내기 |
 | `build_notebook.py`, `build_export_notebook.py` | 위 두 노트북 생성기 (`e1_feature_eda.py`를 노트북 안에 넣음) |
 
-**실행:** Colab에서 노트북을 열고 모두 실행합니다. 데이터는 Hugging Face 미러에서 내려받고 sha256을 확인합니다. 팀 E1 분할과 행 번호가 다르거나, 12개 모델의 시험 결과가 팀 결과와 다르면 멈춥니다.
+실행: Colab에서 노트북을 열고 모두 실행합니다. 데이터는 Hugging Face 미러에서 내려받고 sha256을 확인합니다. 팀 E1 분할과 행 번호가 다르거나, 12개 모델의 시험 결과가 팀 결과와 다르면 멈춥니다.

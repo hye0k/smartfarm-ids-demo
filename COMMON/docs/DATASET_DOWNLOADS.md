@@ -1,6 +1,6 @@
 # 원본 데이터셋 다운로드
 
-확인일: **2026-12-12**. 현재 프로젝트가 사용한 원본 4종을 모았습니다. 아래는 우리 가공본·모델 파일이 아니라 원본 배포처 링크입니다. 대용량 원본 전체를 이 GitHub에 다시 업로드하지 않습니다.
+확인일: 2026-12-12. 현재 프로젝트가 사용한 원본 4종을 모았습니다. 아래는 우리 가공본·모델 파일이 아니라 원본 배포처 링크입니다. 대용량 원본 전체를 이 GitHub에 다시 업로드하지 않습니다.
 
 ## 다운로드 링크와 선택할 파일
 
@@ -13,7 +13,7 @@
 
 ## 1. NIDS — NF-ToN-IoT-v2
 
-공식 소개에서 **NetFlow V2 → NF-ToN-IoT-v2**를 선택합니다. V1·V3나 NF-BoT-IoT-v2가 아닙니다. 위 UQ 링크는 현재 HTML 다운로드 포털로 응답하므로 CSV 직접 파일 주소처럼 사용하지 않습니다. 원본은 16,940,496개 플로우이며, 프로젝트에서는 Farm과 맞춘 13개 입력과 저장 전처리를 사용했습니다.
+공식 소개에서 NetFlow V2 → NF-ToN-IoT-v2를 선택합니다. V1·V3나 NF-BoT-IoT-v2가 아닙니다. 위 UQ 링크는 현재 HTML 다운로드 포털로 응답하므로 CSV 직접 파일 주소처럼 사용하지 않습니다. 원본은 16,940,496개 플로우이며, 프로젝트에서는 Farm과 맞춘 13개 입력과 저장 전처리를 사용했습니다.
 
 - [공식 소개](https://staff.itee.uq.edu.au/marius/NIDS_datasets/)
 - [V2 다운로드 포털](https://rdm.uq.edu.au/files/a4ad7080-ef9c-11ed-a964-b70596e96ad5)
@@ -22,18 +22,18 @@
 
 ## 2. NIDS — Farm-Flow
 
-`farm-flow.zip`을 받습니다. Zenodo API 메타데이터와 다운로드 헤더에서 파일명과 크기 **500,991,597 bytes (약501MB)**를 확인했습니다. 우리는 이 원본 ZIP의 PCAP을 NFStream 6.6.0과 TCP 헤더 계산 코드로 다시 추출했습니다. 공개 가공 CSV를 열 이름만 바꾼 것이 아닙니다.
+`farm-flow.zip`을 받습니다. Zenodo API 메타데이터와 다운로드 헤더에서 파일명과 크기 500,991,597 bytes (약501MB)를 확인했습니다. 우리는 이 원본 ZIP의 PCAP을 NFStream 6.6.0과 TCP 헤더 계산 코드로 다시 추출했습니다. 공개 가공 CSV를 열 이름만 바꾼 것이 아닙니다.
 
 - [원본 배포 페이지](https://zenodo.org/records/10964648)
 - [farm-flow.zip 직접 다운로드](https://zenodo.org/api/records/10964648/files/farm-flow.zip/content)
 - [저자 PCAP 출처 안내](https://github.com/ipleiria-ciic/ia-iot-security/blob/master/Smart%20Farms/Captures/Datasets.md)
 - [관련 논문](https://doi.org/10.1016/j.compeleceng.2024.109892)
 
-재추출한 832,594개 플로우 중 `08_2022` 지정 구간은 추가 학습·검증, `09_2022`는 공통 시험, `10_2022`는 공격 전용 추가 진단입니다. **현재 Farm은 학습에도 사용합니다.** 과거의 “학습 미사용 외부 평가” 문구는 이전 단계의 설명입니다. 폴더명이 검증된 캘린더 월을 보증하지 않습니다.
+재추출한 832,594개 플로우 중 `08_2022` 지정 구간은 추가 학습·검증, `09_2022`는 공통 시험, `10_2022`는 공격 전용 추가 진단입니다. 현재 Farm은 학습에도 사용합니다. 과거의 “학습 미사용 외부 평가” 문구는 이전 단계의 설명입니다. 폴더명이 검증된 캘린더 월을 보증하지 않습니다.
 
 ## 3. E1 호스트 — ToN-IoT Linux process
 
-필요한 파일은 **Train_Test_Linux_process.csv**입니다. 디스크·메모리·Windows·IoT 센서 CSV와 구분합니다. 공식 배포 안내와 실제 사용한 미러를 함께 제공합니다. 로컬에서는 미러임을 구분하려고 `Train_Test_Linux_process.mirror.csv`라는 이름으로 보관했습니다.
+필요한 파일은 Train_Test_Linux_process.csv입니다. 디스크·메모리·Windows·IoT 센서 CSV와 구분합니다. 공식 배포 안내와 실제 사용한 미러를 함께 제공합니다. 로컬에서는 미러임을 구분하려고 `Train_Test_Linux_process.mirror.csv`라는 이름으로 보관했습니다.
 
 - [UNSW 공식 소개·다운로드 안내](https://research.unsw.edu.au/projects/toniot-datasets)
 - [실제 확보한 공개 미러의 파일 페이지](https://huggingface.co/datasets/SilverDragon9/UNSW_TON-IoT_Train_Test_OS_Datasets/blob/main/Train_Test_Linux_process.csv)
@@ -44,7 +44,7 @@
 
 ## 4. E2 설비 — Smart-Farm-IDS
 
-저자 저장소의 **Smart-Farm-IDS.csv**를 받습니다. 확보본은 172,800행·16열입니다. Timestamp·Class를 모델 피처에서 제외하고 센서11개·구동기3개를 사용했습니다.
+저자 저장소의 Smart-Farm-IDS.csv를 받습니다. 확보본은 172,800행·16열입니다. Timestamp·Class를 모델 피처에서 제외하고 센서11개·구동기3개를 사용했습니다.
 
 - [저자 저장소](https://github.com/kadirileri/Smart-Farm-IDS)
 - [CSV 파일 페이지](https://github.com/kadirileri/Smart-Farm-IDS/blob/main/Smart-Farm-IDS.csv)
