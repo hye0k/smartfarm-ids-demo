@@ -13,3 +13,5 @@
 backend.parallel_observation은 검토한 명령을 병렬 호출하는 별도 실행기입니다. 각 경로의 실제 출력 해시·개별 기준·입력 경로를 설정합니다. [현재 NIDS 예제 설정](../contracts/templates/parallel_run.current_nids.json)은 수동 CSV 시연용이고 HIDS 명령은 별도 실제 입력과 실행기로 채웁니다.
 
 [현재 Contract](DEVELOPMENT_CONTRACT.md) · [웹 입력·보류·보고서](../../WEB/docs/USAGE.md). 한쪽 오류·관측 없음이 다른 유효 결과를 지우지 않으며 같은 사건 연결은 주장하지 않습니다.
+
+같은 사건을 출처로 잇는 방법은 [세 IDS 통합 설계](INTEGRATION_DESIGN.md)에 추후 과제로 정리했습니다. 현재 구현에는 포함하지 않습니다.

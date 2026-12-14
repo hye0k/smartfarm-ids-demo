@@ -160,6 +160,7 @@ smartfarm-ids-demo/
 | [E2 정상 센서 관계](HIDS/docs/E2_HYBRID.md) | 같은 설비 시험에서 기존 E2가 놓친 1,841개를 관계 경보가 탐지하고, 관계 경보가 놓친 269개를 기존 E2가 탐지 | HYBRID-PR로 연결. 시험 확인 후 설계한 탐색 결과 |
 | [E1 피처 분석](HIDS/reports/20261213_e1_feature_eda/README.md) | 거의 상수인 입력·정상/공격의 동일 입력·Status 의존성 진단, 7개 후보 비교 | 연구만 보존. 운영 E1은 12개 유지 |
 | [B MLP](NIDS/docs/role_b/README.md) | PyTorch 모델·2단계 탐지·앙상블 연구 | 현재 서비스에서는 제외 |
+| [세 IDS 통합 설계](COMMON/docs/INTEGRATION_DESIGN.md) | 경보를 시간이 아니라 출처(5-tuple → PID → Modbus 레지스터 → 장치)로 잇고, 반감기 감쇠와 점수 합으로 사건을 묶는 설계 | 추후 과제. 구현·검증 안 함 |
 
 [모델별 공격 탐지 결과](COMMON/docs/ATTACK_COVERAGE.md)에 탐지·누락 수와 재현율을 정리했습니다. 네트워크·호스트·설비의 서로 다른 징후를 관측하지만, 세 IDS 전체의 동일 사건 교차 탐지 효과와 공격 차단은 입증하지 않았습니다. E2 내부 상호 보완만 같은 행에서 대조했습니다.
 
