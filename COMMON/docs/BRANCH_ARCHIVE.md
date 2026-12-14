@@ -7,6 +7,7 @@
 | `main` | 현재 정본 | NIDS 43차, E1 12개, E2 HYBRID-PR 유지 |
 | `hids/e2-hybrid-pr` | 이미 main에 포함 | 현재 E2 구현·연구·한계 유지 |
 | `hids/e1-feature-eda` | 새 EDA·7개 피처 후보·그림·노트북 17개 파일 | 연구로 반영. 현재 E1 모델은 교체하지 않음 |
+| `hids/integration-design` | 2026-12-14 추가된 세 IDS 출처 기반 연결 설계 | [향후 설계](INTEGRATION_DESIGN.md)로 반영. 현재 모델·병렬 실행 변경 없음 |
 | 로컬 `joint-v2/b-nids` 및 같은 이름 보관 태그 | 초기 B 4개 파일·5개 고유 커밋 | [초기 연구 보존](../../archive/legacy_code/team_ids/notebooks/initial_b_20261127/README.md) |
 | 로컬 `model/a-nids`, `model/b-nids`, `model/c-hids`, `model/d-hids`, `project/joint-v2` | 커밋은 main 이력에 이미 포함 | 옛 구조로 되돌리지 않음 |
 | `archive/20261208/*` 11개 태그 | 12월 8일 정리 전 고정 스냅샷 | 원본 A·팀 HIDS·과거 B 및 가공 코드의 보존 근거 |
@@ -14,6 +15,8 @@
 조상 커밋에 포함됐더라도 정리 과정에서 파일이 지워진 경우가 있어 파일 내용도 점검했습니다. NF/Farm 추출·정제 소스는 [이전 실행 코드 보존본](../../archive/legacy_code/nf_farm_pipeline/README.md)에 복원하고 [현재 전처리 안내](../../NIDS/preprocessing/README.md)에서 연결했습니다.
 
 [전체 점검 기록·복원 해시](../reports/repository/20261213_branch_review/README.md) · [최종 구현과 코드](FINAL_CODE.md)
+
+2026-12-14 재확인에서 원격 작업 브랜치가 4개로 늘었습니다. 새 통합 설계는 구현·성능 결과와 분리했습니다. 단순 IP·PID 일치로 사건을 확정하지 않고 연결의 유효 기간·장치별 명령 맵·중복 경보를 검증해야 한다는 조건을 보완했습니다.
 
 ## 과거 자료 조회
 
